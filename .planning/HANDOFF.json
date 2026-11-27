@@ -1,13 +1,14 @@
 {
   "version": "1.0",
-  "timestamp": "2026-11-27T18:30:52+08:00",
+  "timestamp": "2026-11-27T11:10:52.778Z",
   "phase": "57",
   "phase_name": "visual-blueprint-classification-narration-ab",
   "phase_dir": ".planning/phases/57-visual-blueprint-classification-narration-ab",
   "plan": "57-02",
   "task": "T6",
   "total_tasks": 6,
-  "status": "BLOCKED_AWAITING_DECISION",
+  "status": "paused",
+  "continue_here": ".planning/phases/57-visual-blueprint-classification-narration-ab/.continue-here.md",
   "completed_tasks": [
     {
       "id": "57-01",
