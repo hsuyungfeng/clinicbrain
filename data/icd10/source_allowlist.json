@@ -1,0 +1,36 @@
+{
+  "open_access": false,
+  "excluded_sources": [
+    {
+      "host": "sp1.hso.mohw.gov.tw",
+      "name": "台灣e院",
+      "reason": "PRECHECK 實測 robots.txt 遭 WAF 封鎖 (Request Rejected)"
+    }
+  ],
+  "allowed_domains": [
+    {
+      "host": "medlineplus.gov",
+      "path_prefixes": ["/ency/", "/healthtopics/"],
+      "license": "NIH Public Domain",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "crawl_delay_seconds": 0.5,
+      "language": "en"
+    },
+    {
+      "host": "www.nhs.uk",
+      "path_prefixes": ["/conditions/"],
+      "license": "UK Open Government Licence v3.0 (OGL)",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "crawl_delay_seconds": 0.5,
+      "language": "en"
+    },
+    {
+      "host": "health99.hpa.gov.tw",
+      "path_prefixes": ["/"],
+      "license": "Taiwan HPA Public Health Education",
+      "attribution": "資料來源：衛生福利部國民健康署健康九九+",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    }
+  ]
+}

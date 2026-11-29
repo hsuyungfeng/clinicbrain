@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-11-29T17:33:52.771160",
+  "total_candidates": 3,
+  "metrics": {
+    "grounding_rate": 1.0,
+    "consistency_rate": 1.0,
+    "safety_pass_rate": 1.0,
+    "grounded_count": 3,
+    "consistent_count": 3,
+    "safety_pass_count": 3
+  },
+  "candidates": [
+    {
+      "topic_key": "icd-h6690-otitis-media",
+      "icd10_code": "H66.90",
+      "status": "candidate",
+      "applied": false,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://www.nhs.uk/conditions/ear-infections/",
+        "license": "UK Open Government Licence v3.0 (OGL)"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j069-uri",
+      "icd10_code": "J06.9",
+      "status": "candidate",
+      "applied": false,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://www.nhs.uk/conditions/common-cold/",
+        "license": "UK Open Government Licence v3.0 (OGL)"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j45909-asthma",
+      "icd10_code": "J45.909",
+      "status": "candidate",
+      "applied": false,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://www.nhs.uk/conditions/asthma/",
+        "license": "UK Open Government Licence v3.0 (OGL)"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "offline_fallback"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    }
+  ],
+  "t6_coverage_suggestions": {
+    "available": true,
+    "covered_catalog_codes": 43,
+    "top_queried": 0,
+    "uncovered": []
+  }
+}

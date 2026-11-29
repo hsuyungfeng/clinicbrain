@@ -1,0 +1,148 @@
+{
+  "topic_key": "icd-h6690-otitis-media",
+  "icd10_code": "H66.90",
+  "code_system": "ICD-10-CM",
+  "status": "candidate",
+  "applied": false,
+  "extraction_source": "llm",
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/ear-infections/",
+    "fetched_at_utc": "2026-11-29T09:32:51.791213+00:00",
+    "markdown_sha256": "8e89361e1b0592a0fda602d48a70cddb51648c1f374751c559bb0c44e36bb885",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en"
+  },
+  "validation": {
+    "summary_ok": true,
+    "summary_code": "ok",
+    "entry_ok": true,
+    "entry_code": "ok"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/ear-infections/#maincontent)\n\nEar infections\n==============\n\nEar infections are very common, particularly in children. They often get better on their own within 3 days.\n\nSymptoms of an ear infection\n----------------------------\n\nThe symptoms of an ear infection usually start quickly and include:\n\n*   [pain inside the ear (earache)](https://www.nhs.uk/symptoms/earache/)\n    \n*   a high temperature\n*   difficulty hearing\n*   discharge running out of the ear\n*   a feeling of pressure or fullness inside the ear\n*   itching and irritation in and around the ear\n*   scaly skin in and around the ear\n\nYoung children and babies with an ear infection may also:\n\n*   rub or pull their ear\n*   not react to some sounds\n*   be irritable or restless\n*   be off their food\n*   keep losing their balance\n\nMost ear infections clear up within 3 days, although sometimes symptoms can last up to a week.\n\nIf you, or your child, have a high temperature or you do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better.\n\nDifferences between inner, middle and outer ear infections\n\n|     |     |     |\n| --- | --- | --- |Differences between types of ear infections\n| Inner ear infection | Middle ear infection (otitis media) | Outer ear infection (otitis externa) |\n| --- | --- | --- |\n| Inner ear infection<br><br>Can affect both children and adults | Middle ear infection (otitis media)<br><br>Usually affects children | Outer ear infection (otitis externa)<br><br>Can affect both children and adults |\n| Inner ear infection<br><br>Caused by viral or bacterial infections | Middle ear infection (otitis media)<br><br>Caused by viruses like colds and flu | Outer ear infection (otitis externa)<br><br>Caused by something irritating the ear canal, such as eczema, water or wearing earplugs, or a fungal or bacterial infection |\n| Inner ear infection<br><br>Affects parts of the inner ear like the labyrinth and vestibular system, and can lead to [labyrinthitis](https://www.nhs.uk/conditions/labyrinthitis/) | Middle ear infection (otitis media)<br><br>Affects the eustachian tube, which connects the middle ear (area behind the eardrum) to the back of the nose | Outer ear infection (otitis externa)<br><br>Affects the ear canal (the tube between the outer ear and the eardrum) |\n\nThings you can do to help an ear infection\n------------------------------------------\n\nThere are things you can do to help ease any pain and discomfort from an ear infection.\n\n### Do\n\n*   use painkillers such as [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-children/)\n     or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-children/)\n     (children under 16 should not take aspirin)\n    \n*   remove any discharge by wiping the ear with cotton wool\n    \n\n### Don’t\n\n*   do not put anything inside your ear to remove [earwax](https://www.nhs.uk/conditions/earwax-build-up/)\n    , such as cotton buds or your finger\n    \n*   do not let water or shampoo get in your ear\n    \n*   do not go swimming while you have an ear infection\n    \n*   do not use decongestants or antihistamines – there's no evidence they help with ear infections\n    \n\nNon-urgent advice: See a pharmacist if:\n---------------------------------------\n\n*   your child is aged 1 to 17 years, and you think they have an ear infection\n\nA pharmacist can give children the same treatment",
+  "entry": {
+    "icd10_code": "H66.90",
+    "icd10_alt": [],
+    "specialty": "ent_peds_fm",
+    "topic_key": "icd-h6690-otitis-media",
+    "ir": {
+      "topic_key": "icd-h6690-otitis-media",
+      "title": "急性中耳炎",
+      "keywords": [
+        "中耳炎",
+        "耳痛",
+        "耳朵發炎",
+        "耳內悶脹",
+        "耳鳴"
+      ],
+      "scenes": [
+        {
+          "blueprint": "pathology_mechanism",
+          "title": "中耳積液的發炎過程",
+          "caption": "感冒後細菌或病毒可能經咽鼓管進入中耳，造成發炎積液與耳痛悶脹，多數經評估後逐步改善。",
+          "labels": [
+            {
+              "text": "耳痛悶脹",
+              "tone": "neutral"
+            },
+            {
+              "text": "及時評估",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "organ_system": "respiratory_mucosa",
+            "organ_label": "中耳腔黏膜",
+            "lesion_label": "積液發炎",
+            "trigger_label": "細菌病毒",
+            "defense_label": "積液引流",
+            "severity_level": 3,
+            "accent_fill": "warn",
+            "step_labels": [
+              "咽鼓管功能受阻",
+              "中耳積液發炎",
+              "積液排出消退"
+            ]
+          }
+        },
+        {
+          "blueprint": "contrast",
+          "title": "咽鼓管與耳部照護",
+          "caption": "感冒後鼻涕經咽鼓管逆流進入中耳，溫和擤鼻並避免二手菸，有助於積液排出，耳部變化請由醫師評估。",
+          "labels": [
+            {
+              "text": "感冒逆流",
+              "tone": "warning"
+            },
+            {
+              "text": "溫和清鼻",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "left": {
+              "title": "感冒後咽鼓管",
+              "note": "感冒鼻涕逆流入耳",
+              "mode": "mucosal_irritant_surge",
+              "core_effect": "none",
+              "core_label": "中耳積液發炎",
+              "footnote": "鼻涕反覆逆流",
+              "unit_fill": "warn"
+            },
+            "right": {
+              "title": "清潔鼻腔",
+              "note": "溫和擤鼻避免二手菸",
+              "mode": "barrier_hydration_shield",
+              "rows": 3,
+              "per_row": 5,
+              "footnote": "保持咽鼓管通暢",
+              "unit_fill": "ok"
+            }
+          }
+        },
+        {
+          "blueprint": "timeline",
+          "title": "中耳炎病程演進",
+          "caption": "急性中耳炎多數在積液逐漸吸收後改善，耳內悶脹與聽力恢復速度因人而異，請依醫師評估安排回診。",
+          "labels": [
+            {
+              "text": "逐步改善",
+              "tone": "optimal"
+            },
+            {
+              "text": "安排回診",
+              "tone": "neutral"
+            }
+          ],
+          "params": {
+            "milestones": [
+              "耳痛悶脹",
+              "積液消退",
+              "聽力恢復"
+            ],
+            "unit_effect": "steady",
+            "connectors": "mucosal_clearance",
+            "units": 3,
+            "unit_fill": "ok"
+          }
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "耳朵痛是不是中耳炎？",
+        "answer": "耳痛、耳內悶脹或聽力下降都可能與中耳炎有關，但需由醫師檢查耳道與鼓膜才能確認。在家中請避免自行挖耳或將異物塞入耳道。若出現高燒不退、耳朵流膿或劇烈耳痛，請立即就醫。"
+      },
+      {
+        "question": "小朋友得中耳炎要注意什麼？",
+        "answer": "兒童感冒後較容易發生中耳炎，家長應留意是否哭鬧、抓耳或食慾變差。避免二手菸並讓孩子依醫囑完成回診。若出現持續高燒不退或耳後腫脹，請儘速就醫。"
+      }
+    ],
+    "clinical_summary": {
+      "pathophysiology": "中耳炎多由感冒或流感病毒引起，影響連線中耳與鼻後方的咽鼓管。發炎時中耳內積聚分泌物，導致耳內壓力升高，進而引發耳痛與悶脹感，此症常見於孩童。",
+      "clinical_presentation": "症狀通常快速出現，包括耳內疼痛、發燒、聽力下降、耳朵分泌物流出、耳內悶脹與耳鳴，以及耳朵內外搔癢。孩童可能摀耳、揉耳、易怒、食慾下降或失去平衡。",
+      "management_care": "充分休息並適度補水有助於緩解不適，發燒或不適時應留在家中，避免與他人接觸。多數中耳炎會自行好轉，若症狀持續或加重，應尋求專業醫療評估。",
+      "red_flags_prevention": "若出現高燒不退、耳朵大量分泌物、聽力明顯下降、耳後腫痛或持續失衡，應儘快就醫檢查。平時注意感冒衛教、保持耳朵乾燥，可降低感染風險。"
+    }
+  }
+}
