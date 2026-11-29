@@ -359,3 +359,181 @@ def test_grounded_prompt_reinforced_without_touching_shared_prompt():
     grounded = _build_grounded_prompt(entry, "Some authoritative medical text.")
     assert "數字一律用中文" not in shared
     assert "數字一律用中文" in grounded
+
+
+# ---------------------------------------------------------------------------
+# Phase 60 T5: 多來源擷取、繁中免翻譯、URL 對照表與跨來源彙總測試
+# ---------------------------------------------------------------------------
+
+
+def test_source_url_map_consistent_with_allowlist():
+    """Phase 60 T5(1): source_url_map.json 所有非 null URL 皆符合 source_allowlist.json。"""
+    from src.scraper.policy import check_url_allowed, load_allowlist
+
+    map_path = Path(__file__).resolve().parents[1] / "data" / "icd10" / "source_url_map.json"
+    assert map_path.exists()
+    url_map = json.loads(map_path.read_text(encoding="utf-8"))
+    allowlist = load_allowlist(Path(__file__).resolve().parents[1] / "data" / "icd10" / "source_allowlist.json")
+
+    topics = url_map.get("topics") or {}
+    assert set(topics.keys()) >= {"J06.9", "J45.909", "H66.90"}
+    non_null_count = 0
+    for icd, info in topics.items():
+        for src_name, url in (info.get("sources") or {}).items():
+            if url is not None:
+                non_null_count += 1
+                check_url_allowed(url, allowlist)
+    assert non_null_count >= 7
+
+
+def test_extract_candidate_per_source_filename_and_no_overwrite(tmp_path):
+    """Phase 60 T5(2): 分來源輸出 <topic_key>__<source>.json 不覆蓋，不傳維持原檔名。"""
+    catalog = load_icd10_catalog()
+    entry = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j069-uri"))
+
+    valid_json = json.dumps({
+        "pathophysiology": "上呼吸道黏膜受常見病毒感染引發發炎與分泌物增加。",
+        "clinical_presentation": "常見流鼻水、喉嚨痛、輕微咳嗽與鼻塞等表現。",
+        "management_care": "多休息與補充水分並依醫師評估追蹤症狀變化。",
+        "red_flags_prevention": "若出現高燒不退或呼吸困難，請盡速就醫評估。",
+    }, ensure_ascii=False)
+
+    def fake_post(endpoint, json=None, timeout=45.0):
+        resp = MagicMock()
+        resp.json.return_value = {
+            "success": True,
+            "data": {"markdown": "Authoritative medical content about common cold symptoms and care " * 5},
+        }
+        return resp
+
+    r_nhs = extract_and_validate_candidate(
+        entry,
+        "https://www.nhs.uk/conditions/common-cold/",
+        candidates_dir=tmp_path,
+        robots_fn=lambda _u: True,
+        http_post=fake_post,
+        llm_call=lambda _p: valid_json,
+        source_name="nhs",
+    )
+    r_mlp = extract_and_validate_candidate(
+        entry,
+        "https://medlineplus.gov/ency/article/000678.htm",
+        candidates_dir=tmp_path,
+        robots_fn=lambda _u: True,
+        http_post=fake_post,
+        llm_call=lambda _p: valid_json,
+        source_name="medlineplus",
+    )
+    r_legacy = extract_and_validate_candidate(
+        entry,
+        "https://www.nhs.uk/conditions/common-cold/",
+        candidates_dir=tmp_path,
+        robots_fn=lambda _u: True,
+        http_post=fake_post,
+        llm_call=lambda _p: valid_json,
+    )
+
+    assert Path(r_nhs["candidate_path"]).name == "icd-j069-uri__nhs.json"
+    assert Path(r_mlp["candidate_path"]).name == "icd-j069-uri__medlineplus.json"
+    assert Path(r_legacy["candidate_path"]).name == "icd-j069-uri.json"
+    assert Path(r_nhs["candidate_path"]).exists()
+    assert Path(r_mlp["candidate_path"]).exists()
+    assert r_nhs["provenance"]["source_name"] == "nhs"
+    assert r_mlp["provenance"]["source_name"] == "medlineplus"
+
+
+def test_native_zh_prompt_skips_translation(tmp_path):
+    """Phase 60 T5(3): health99 (zh-TW) 自動切繁中免翻譯 prompt。"""
+    from src.visual.firecrawl_grounding import _build_grounded_prompt
+
+    catalog = load_icd10_catalog()
+    entry = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j45909-asthma"))
+
+    zh_prompt = _build_grounded_prompt(entry, "氣喘是慢性氣道發炎疾病，應避免接觸過敏原。" * 5, native_zh=True)
+    assert "請直接依據下方繁體中文權威原文精煉為衛教摘要，勿改寫臨床事實" in zh_prompt
+    assert "翻譯並彙整" not in zh_prompt
+
+    captured_prompts = []
+    valid_json = json.dumps({
+        "pathophysiology": "氣道長期慢性發炎導致黏膜腫脹與氣流受限。",
+        "clinical_presentation": "常見反覆喘鳴、胸悶、呼吸不順與夜間咳嗽。",
+        "management_care": "依醫囑規律追蹤並遠離過敏原與二手菸。",
+        "red_flags_prevention": "若發生嚴重呼吸困難或嘴唇發紫，請立即就醫急診。",
+    }, ensure_ascii=False)
+
+    def fake_post(endpoint, json=None, timeout=45.0):
+        resp = MagicMock()
+        resp.json.return_value = {
+            "success": True,
+            "data": {"markdown": "國民健康署健康九九氣喘衛教資訊，定期追蹤與遠離過敏原。" * 6},
+        }
+        return resp
+
+    def fake_llm(prompt: str) -> str:
+        captured_prompts.append(prompt)
+        return valid_json
+
+    extract_and_validate_candidate(
+        entry,
+        "https://health99.hpa.gov.tw/health99/Contents?nodeId=97",
+        candidates_dir=tmp_path,
+        robots_fn=lambda _u: True,
+        http_post=fake_post,
+        llm_call=fake_llm,
+        source_name="health99",
+    )
+    assert captured_prompts
+    assert "請直接依據下方繁體中文權威原文精煉為衛教摘要" in captured_prompts[0]
+    assert "翻譯並彙整" not in captured_prompts[0]
+
+
+def test_eval_cross_source_summary_and_contradiction(tmp_path):
+    """Phase 60 T5(4): 跨來源報告正確彙總分來源接地率、矛盾檢查與建議主來源。"""
+    cand_dir = tmp_path / "candidates"
+    rep_dir = tmp_path / "reports"
+    cand_dir.mkdir()
+
+    catalog = load_icd10_catalog()
+    base = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j45909-asthma"))
+
+    for src, ext_src, url, lic in [
+        ("nhs", "llm", "https://www.nhs.uk/conditions/asthma/", "UK OGL"),
+        ("medlineplus", "offline_fallback", "https://medlineplus.gov/ency/article/000141.htm", "NIH Public Domain"),
+        ("health99", "llm", "https://health99.hpa.gov.tw/health99/Contents?nodeId=97", "政府資料開放授權條款"),
+    ]:
+        e = copy.deepcopy(base)
+        (cand_dir / f"icd-j45909-asthma__{src}.json").write_text(json.dumps({
+            "topic_key": "icd-j45909-asthma",
+            "icd10_code": "J45.909",
+            "status": "candidate",
+            "applied": False,
+            "extraction_source": ext_src,
+            "fallback_reason": "forbidden_phrase" if ext_src == "offline_fallback" else None,
+            "provenance": {
+                "source_name": src,
+                "source_url": url,
+                "fetched_at_utc": "2026-11-29T00:00:00+00:00",
+                "markdown_sha256": "d" * 64,
+                "license": lic,
+            },
+            "source_markdown_excerpt": "Long enough authoritative medical markdown excerpt for consistency validation check.",
+            "entry": e,
+        }, ensure_ascii=False), encoding="utf-8")
+
+    out = evaluate_all_candidates(
+        candidates_dir=cand_dir,
+        reports_dir=rep_dir,
+        clinic_db_path=tmp_path / "missing_clinic.db",
+    )
+    cs = out["report"]["cross_source_summary"]
+    assert cs["source_metrics"]["health99"]["llm_grounding_rate"] == 1.0
+    assert cs["source_metrics"]["nhs"]["llm_grounding_rate"] == 1.0
+    assert cs["source_metrics"]["medlineplus"]["llm_grounding_rate"] == 0.0
+    assert len(cs["topics"]) == 1
+    t = cs["topics"][0]
+    assert t["recommended_primary_source"] == "health99"
+    assert t["auto_merged"] is False
+    assert any("mixed_llm_and_fallback" in c for c in t["contradictions"])
+    md_text = Path(out["md_path"]).read_text(encoding="utf-8")
+    assert "跨來源彙總" in md_text
+    assert "`health99`" in md_text

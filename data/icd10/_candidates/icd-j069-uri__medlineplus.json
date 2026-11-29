@@ -1,0 +1,150 @@
+{
+  "topic_key": "icd-j069-uri",
+  "icd10_code": "J06.9",
+  "code_system": "ICD-10-CM",
+  "status": "candidate",
+  "applied": false,
+  "extraction_source": "llm",
+  "fallback_reason": null,
+  "provenance": {
+    "source_url": "https://medlineplus.gov/commoncold.html",
+    "fetched_at_utc": "2026-11-29T10:47:36.877526+00:00",
+    "markdown_sha256": "d38c8b7d062808dae1772864526f0c09791b472dabf08f8c0141ed846f64a9a9",
+    "license": "NIH Public Domain",
+    "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+    "language": "en",
+    "source_name": "medlineplus"
+  },
+  "validation": {
+    "summary_ok": true,
+    "summary_code": "ok",
+    "entry_ok": true,
+    "entry_code": "ok"
+  },
+  "source_markdown_excerpt": "[Skip navigation](https://medlineplus.gov/commoncold.html#start)\n\n![](https://medlineplus.gov/uswds/img/icon-dot-gov.svg)\n\n**Official websites use .gov**  \nA **.gov** website belongs to an official government organization in the United States.\n\n![](https://medlineplus.gov/uswds/img/icon-https.svg)\n\n**Secure .gov websites use HTTPS**  \nA **lock** ( Lock Locked padlock icon ) or **https://** means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\n\nNIH Websites Are Changing\n-------------------------\n\n*   [Get the Latest Updates and FAQs on the transition](https://www.nih.gov/web-modernization)\n     \n*   Per [_**Executive Order 14434**_](https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/)\n    , federal agencies are now using 'Super Intelligence' (SI) in place of 'Artificial Intelligence' (AI). You may see both terms across NIH content during this transition.\n\nx\n\nURL of this page: https://medlineplus.gov/commoncold.html\n\nCommon Cold\n===========\n\n[![Email this page to a friend](https://medlineplus.gov/images/i_share_email.png)](mailto:?subject=Common%20Cold%20%7C%20Viral%20Infection%20%7C%20MedlinePlusLock&body=I%20found%20this%20information%20on%20MedlinePlus.gov%20and%20I'd%20like%20to%20share%20it%20with%20you%3A%0A%0Ahttps%3A%2F%2Fmedlineplus.gov%2Fcommoncold.html%3Futm_source%3Demail%26utm_medium%3Dshare%26utm_campaign%3Dmplus_share%0A%0AMedlinePlus%20(https%3A%2F%2Fmedlineplus.gov)%3A%20Trusted%20Health%20Information%20for%20you%0A%0ATo%20get%20updates%20by%20email%20when%20new%20information%20becomes%20available%20on%20MedlinePlus%2C%20sign%20up%20at%20https%3A%2F%2Fmedlineplus.gov%2Flistserv.html. \"Email this page to a friend\")\n [![Print](https://medlineplus.gov/images/i_share_print.png)](https://medlineplus.gov/commoncold.html# \"Print\")\n [![Facebook](https://medlineplus.gov/images/i_share_fb.png)](https://medlineplus.gov/commoncold.html# \"Facebook\")\n [![X](https://medlineplus.gov/images/i_share_twitter.png)](https://medlineplus.gov/commoncold.html# \"X\")\n [![Pinterest](https://medlineplus.gov/images/i_share_pinterest.png)](https://medlineplus.gov/commoncold.html# \"Pinterest\")\n [![Subscribe to RSS](https://medlineplus.gov/images/i_share_rss.png)](https://medlineplus.gov/feeds/topics/commoncold.xml \"Subscribe to RSS\")\n\nOn this page\n\n### Basics\n\n*   [Summary](https://medlineplus.gov/commoncold.html#summary \"Go to: Summary\")\n    \n*   [Start Here](https://medlineplus.gov/commoncold.html#cat_51 \"Go to: Start Here\")\n    \n*   [Diagnosis and Tests](https://medlineplus.gov/commoncold.html#cat_92 \"Go to: Diagnosis and Tests\")\n    \n*   [Treatments and Therapies](https://medlineplus.gov/commoncold.html#cat_78 \"Go to: Treatments and Therapies\")\n    \n\n### Learn More\n\n*   [Related Issues](https://medlineplus.gov/commoncold.html#cat_47 \"Go to: Related Issues\")\n    \n*   [Specifics](https://medlineplus.gov/commoncold.html#cat_42 \"Go to: Specifics\")\n    \n\n### See, Play and Learn\n\n*   [Test Your Knowledge](https://medlineplus.gov/commoncold.html#cat_65 \"Go to: Test Your Knowledge\")\n    \n\n### Research\n\n*   [Clinical Trials](https://medlineplus.gov/commoncold.html#cat_27 \"Go to: Clinical Trials\")\n    \n*   [Journal Articles](https://medlineplus.gov/commoncold.html#cat_59 \"Go to: Journal Articles\")\n    \n\n### Resources\n\n*   [Find an Expert](https://medlineplus.gov/commoncold.html#cat_83 \"Go to: Find an Expert\")\n    \n\n### For You\n\n*   [Children](https://medlineplus.gov/commoncold.html#cat_8 \"Go to: Children\")\n    \n*   [Patient Handouts](https://medlineplus.gov/commoncold.html#cat_69 \"Go to: Patient Handouts\")\n    \n\nSummary\n-------\n\n### What is the common cold?\n\nThe common cold is a mild infection of your upper respiratory tract (which includes your nose and throat). Colds are probably the most common illness. Adults have an average of 2-3 colds per year, and children have even more. Colds are more common in the winter and spring, but you can get ",
+  "entry": {
+    "icd10_code": "J06.9",
+    "icd10_alt": [],
+    "specialty": "ent_peds_fm",
+    "topic_key": "icd-j069-uri",
+    "ir": {
+      "topic_key": "icd-j069-uri",
+      "title": "感冒（急性上呼吸道感染）",
+      "keywords": [
+        "感冒",
+        "上呼吸道感染",
+        "鼻塞",
+        "喉嚨痛",
+        "流鼻水"
+      ],
+      "scenes": [
+        {
+          "blueprint": "pathology_mechanism",
+          "title": "感冒病毒的侵犯過程",
+          "caption": "病毒附著於鼻咽黏膜，引起局部發炎與鼻塞流涕，多數在一兩週內逐漸修復。",
+          "labels": [
+            {
+              "text": "鼻塞流涕",
+              "tone": "neutral"
+            },
+            {
+              "text": "多數自癒",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "organ_system": "respiratory_mucosa",
+            "organ_label": "鼻咽黏膜",
+            "lesion_label": "充血發炎區",
+            "trigger_label": "病毒入侵",
+            "defense_label": "纖毛排痰修復",
+            "severity_level": 3,
+            "accent_fill": "warn",
+            "step_labels": [
+              "病毒附著黏膜",
+              "免疫反應發炎",
+              "黏膜逐步修復"
+            ]
+          }
+        },
+        {
+          "blueprint": "contrast",
+          "title": "誘因與照護對照",
+          "caption": "淋雨受涼與熬夜過勞會削弱鼻咽防線，保暖休息並充分補充水分，有助於黏膜修復，實際變化請由醫師評估。",
+          "labels": [
+            {
+              "text": "受涼過勞",
+              "tone": "warning"
+            },
+            {
+              "text": "保暖補水",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "left": {
+              "title": "淋雨受涼",
+              "note": "病毒與寒冷刺激",
+              "mode": "mucosal_irritant_surge",
+              "core_effect": "none",
+              "core_label": "防線受損",
+              "footnote": "過勞熬夜，防線變弱",
+              "unit_fill": "warn"
+            },
+            "right": {
+              "title": "保暖補水",
+              "note": "充分休息與補水",
+              "mode": "barrier_hydration_shield",
+              "rows": 3,
+              "per_row": 5,
+              "footnote": "及時休養，屏障修復",
+              "unit_fill": "ok"
+            }
+          }
+        },
+        {
+          "blueprint": "timeline",
+          "title": "急性感染病程",
+          "caption": "感冒多數在數日內由急性發炎逐步轉為黏膜修復，病程長短因人而異，若未改善請由醫師評估。",
+          "labels": [
+            {
+              "text": "多數自癒",
+              "tone": "optimal"
+            },
+            {
+              "text": "持續評估",
+              "tone": "neutral"
+            }
+          ],
+          "params": {
+            "milestones": [
+              "鼻塞流涕",
+              "免疫清除",
+              "黏膜修復"
+            ],
+            "unit_effect": "steady",
+            "connectors": "mucosal_clearance",
+            "units": 3,
+            "unit_fill": "ok"
+          }
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "感冒一般多久會好？",
+        "answer": "一般感冒多由病毒引起，多數人在一到兩週內可逐漸緩解，期間可多休息、補充水分並注意保暖。若症狀持續超過兩週未改善，或出現持續高燒不退、呼吸困難等情形，請及時就醫評估。"
+      },
+      {
+        "question": "感冒期間應注意什麼？",
+        "answer": "建議充分休息、保持室內通風與適當濕度，並避免過度勞累。若出現高燒不退、呼吸急促或意識改變，請立即就醫或前往急診評估。"
+      }
+    ],
+    "clinical_summary": {
+      "pathophysiology": "感冒多由病毒感染上呼吸道引起，病毒侵入鼻喉黏膜後引發發炎反應，使血管擴張、分泌物增多，進而導致鼻塞、流鼻水與喉嚨不適等症狀。",
+      "clinical_presentation": "常見症狀包括鼻塞、流鼻水、喉嚨痛與打噴嚏，部分患者可能有輕微咳嗽或低燒，症狀通常在數天內逐漸改善，少數會伴隨全身乏力。",
+      "management_care": "應充分休息、補充水分，保持室內通風，並以溫水漱口緩解喉嚨不適，注意個人衛生；若症狀持續或加重，應尋求專業醫療評估。",
+      "red_flags_prevention": "若出現高燒不退、呼吸困難、胸悶或症狀持續惡化，應盡速就醫；平時應勤洗手、避免接觸呼吸道感染者，以減少傳染風險。"
+    }
+  }
+}

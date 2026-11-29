@@ -1,0 +1,150 @@
+{
+  "topic_key": "icd-h6690-otitis-media",
+  "icd10_code": "H66.90",
+  "code_system": "ICD-10-CM",
+  "status": "candidate",
+  "applied": false,
+  "extraction_source": "llm",
+  "fallback_reason": null,
+  "provenance": {
+    "source_url": "https://medlineplus.gov/earinfections.html",
+    "fetched_at_utc": "2026-11-29T10:48:34.441254+00:00",
+    "markdown_sha256": "c5fecc09ff0c0d2d60ffcbdb5c0728df1b7aed987dfcd316e43669aad8949592",
+    "license": "NIH Public Domain",
+    "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+    "language": "en",
+    "source_name": "medlineplus"
+  },
+  "validation": {
+    "summary_ok": true,
+    "summary_code": "ok",
+    "entry_ok": true,
+    "entry_code": "ok"
+  },
+  "source_markdown_excerpt": "[Skip navigation](https://medlineplus.gov/earinfections.html#start)\n\n![](https://medlineplus.gov/uswds/img/icon-dot-gov.svg)\n\n**Official websites use .gov**  \nA **.gov** website belongs to an official government organization in the United States.\n\n![](https://medlineplus.gov/uswds/img/icon-https.svg)\n\n**Secure .gov websites use HTTPS**  \nA **lock** ( Lock Locked padlock icon ) or **https://** means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\n\nNIH Websites Are Changing\n-------------------------\n\n*   [Get the Latest Updates and FAQs on the transition](https://www.nih.gov/web-modernization)\n     \n*   Per [_**Executive Order 14434**_](https://www.whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence/)\n    , federal agencies are now using 'Super Intelligence' (SI) in place of 'Artificial Intelligence' (AI). You may see both terms across NIH content during this transition.\n\nx\n\nURL of this page: https://medlineplus.gov/earinfections.html\n\nEar Infections\n==============\n\nAlso called: Otitis media\n\n[![Email this page to a friend](https://medlineplus.gov/images/i_share_email.png)](mailto:?subject=Ear%20Infections%20%7C%20Otitis%20Media%20%7C%20MedlinePlusLock&body=I%20found%20this%20information%20on%20MedlinePlus.gov%20and%20I'd%20like%20to%20share%20it%20with%20you%3A%0A%0Ahttps%3A%2F%2Fmedlineplus.gov%2Fearinfections.html%3Futm_source%3Demail%26utm_medium%3Dshare%26utm_campaign%3Dmplus_share%0A%0AMedlinePlus%20(https%3A%2F%2Fmedlineplus.gov)%3A%20Trusted%20Health%20Information%20for%20you%0A%0ATo%20get%20updates%20by%20email%20when%20new%20information%20becomes%20available%20on%20MedlinePlus%2C%20sign%20up%20at%20https%3A%2F%2Fmedlineplus.gov%2Flistserv.html. \"Email this page to a friend\")\n [![Print](https://medlineplus.gov/images/i_share_print.png)](https://medlineplus.gov/earinfections.html# \"Print\")\n [![Facebook](https://medlineplus.gov/images/i_share_fb.png)](https://medlineplus.gov/earinfections.html# \"Facebook\")\n [![X](https://medlineplus.gov/images/i_share_twitter.png)](https://medlineplus.gov/earinfections.html# \"X\")\n [![Pinterest](https://medlineplus.gov/images/i_share_pinterest.png)](https://medlineplus.gov/earinfections.html# \"Pinterest\")\n [![Subscribe to RSS](https://medlineplus.gov/images/i_share_rss.png)](https://medlineplus.gov/feeds/topics/earinfections.xml \"Subscribe to RSS\")\n\nOn this page\n\n### Basics\n\n*   [Summary](https://medlineplus.gov/earinfections.html#summary \"Go to: Summary\")\n    \n*   [Start Here](https://medlineplus.gov/earinfections.html#cat_51 \"Go to: Start Here\")\n    \n*   [Diagnosis and Tests](https://medlineplus.gov/earinfections.html#cat_92 \"Go to: Diagnosis and Tests\")\n    \n*   [Prevention and Risk Factors](https://medlineplus.gov/earinfections.html#cat_93 \"Go to: Prevention and Risk Factors\")\n    \n*   [Treatments and Therapies](https://medlineplus.gov/earinfections.html#cat_78 \"Go to: Treatments and Therapies\")\n    \n\n### Learn More\n\n*   [Related Issues](https://medlineplus.gov/earinfections.html#cat_47 \"Go to: Related Issues\")\n    \n\n### See, Play and Learn\n\n*   [Test Your Knowledge](https://medlineplus.gov/earinfections.html#cat_65 \"Go to: Test Your Knowledge\")\n    \n\n### Research\n\n*   [Clinical Trials](https://medlineplus.gov/earinfections.html#cat_27 \"Go to: Clinical Trials\")\n    \n*   [Journal Articles](https://medlineplus.gov/earinfections.html#cat_59 \"Go to: Journal Articles\")\n    \n\n### Resources\n\n*   [Reference Desk](https://medlineplus.gov/earinfections.html#cat_82 \"Go to: Reference Desk\")\n    \n*   [Find an Expert](https://medlineplus.gov/earinfections.html#cat_83 \"Go to: Find an Expert\")\n    \n\n### For You\n\n*   [Children](https://medlineplus.gov/earinfections.html#cat_8 \"Go to: Children\")\n    \n*   [Patient Handouts](https://medlineplus.gov/earinfections.html#cat_69 \"Go to: Patient Handouts\")\n    \n\nSummary\n-------\n\nEar infections are the most common reason parents bring their child to a doctor. Three out",
+  "entry": {
+    "icd10_code": "H66.90",
+    "icd10_alt": [],
+    "specialty": "ent_peds_fm",
+    "topic_key": "icd-h6690-otitis-media",
+    "ir": {
+      "topic_key": "icd-h6690-otitis-media",
+      "title": "急性中耳炎",
+      "keywords": [
+        "中耳炎",
+        "耳痛",
+        "耳朵發炎",
+        "耳內悶脹",
+        "耳鳴"
+      ],
+      "scenes": [
+        {
+          "blueprint": "pathology_mechanism",
+          "title": "中耳積液的發炎過程",
+          "caption": "感冒後細菌或病毒可能經咽鼓管進入中耳，造成發炎積液與耳痛悶脹，多數經評估後逐步改善。",
+          "labels": [
+            {
+              "text": "耳痛悶脹",
+              "tone": "neutral"
+            },
+            {
+              "text": "及時評估",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "organ_system": "respiratory_mucosa",
+            "organ_label": "中耳腔黏膜",
+            "lesion_label": "積液發炎",
+            "trigger_label": "細菌病毒",
+            "defense_label": "積液引流",
+            "severity_level": 3,
+            "accent_fill": "warn",
+            "step_labels": [
+              "咽鼓管功能受阻",
+              "中耳積液發炎",
+              "積液排出消退"
+            ]
+          }
+        },
+        {
+          "blueprint": "contrast",
+          "title": "咽鼓管與耳部照護",
+          "caption": "感冒後鼻涕經咽鼓管逆流進入中耳，溫和擤鼻並避免二手菸，有助於積液排出，耳部變化請由醫師評估。",
+          "labels": [
+            {
+              "text": "感冒逆流",
+              "tone": "warning"
+            },
+            {
+              "text": "溫和清鼻",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "left": {
+              "title": "感冒後咽鼓管",
+              "note": "感冒鼻涕逆流入耳",
+              "mode": "mucosal_irritant_surge",
+              "core_effect": "none",
+              "core_label": "中耳積液發炎",
+              "footnote": "鼻涕反覆逆流",
+              "unit_fill": "warn"
+            },
+            "right": {
+              "title": "清潔鼻腔",
+              "note": "溫和擤鼻避免二手菸",
+              "mode": "barrier_hydration_shield",
+              "rows": 3,
+              "per_row": 5,
+              "footnote": "保持咽鼓管通暢",
+              "unit_fill": "ok"
+            }
+          }
+        },
+        {
+          "blueprint": "timeline",
+          "title": "中耳炎病程演進",
+          "caption": "急性中耳炎多數在積液逐漸吸收後改善，耳內悶脹與聽力恢復速度因人而異，請依醫師評估安排回診。",
+          "labels": [
+            {
+              "text": "逐步改善",
+              "tone": "optimal"
+            },
+            {
+              "text": "安排回診",
+              "tone": "neutral"
+            }
+          ],
+          "params": {
+            "milestones": [
+              "耳痛悶脹",
+              "積液消退",
+              "聽力恢復"
+            ],
+            "unit_effect": "steady",
+            "connectors": "mucosal_clearance",
+            "units": 3,
+            "unit_fill": "ok"
+          }
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "耳朵痛是不是中耳炎？",
+        "answer": "耳痛、耳內悶脹或聽力下降都可能與中耳炎有關，但需由醫師檢查耳道與鼓膜才能確認。在家中請避免自行挖耳或將異物塞入耳道。若出現高燒不退、耳朵流膿或劇烈耳痛，請立即就醫。"
+      },
+      {
+        "question": "小朋友得中耳炎要注意什麼？",
+        "answer": "兒童感冒後較容易發生中耳炎，家長應留意是否哭鬧、抓耳或食慾變差。避免二手菸並讓孩子依醫囑完成回診。若出現持續高燒不退或耳後腫脹，請儘速就醫。"
+      }
+    ],
+    "clinical_summary": {
+      "pathophysiology": "急性中耳炎多因感冒或上呼吸道發炎，導致中耳與鼻咽之間的管道阻塞，液體積聚於鼓膜後方，引發耳朵發炎與腫脹，進而產生耳痛及耳內悶脹感。",
+      "clinical_presentation": "患者常見耳痛、耳內悶脹與耳鳴，可能伴隨發燒、聽力減退或耳朵流液。症狀常在夜間加重，影響睡眠與日常活動，兒童可能表現為煩躁與抓耳。",
+      "management_care": "應充分休息，多飲水，並保持耳朵清潔乾燥。可依醫師指示復診觀察病情變化，避免自行掏耳或讓髒水進入耳道，並協助正確說明症狀變化。",
+      "red_flags_prevention": "若出現高燒不退、耳後腫痛明顯、耳朵流出濃液、聽力突然下降或嚴重暈眩，應盡速就醫評估，以免延誤治療並預防併發症。"
+    }
+  }
+}

@@ -176,6 +176,125 @@ def get_uncovered_high_freq_icds(
     }
 
 
+def _infer_source_name(cand: Dict[str, Any], fpath: Path) -> str:
+    """從 provenance.source_name、檔名 __<source> 或 source_url 網域推斷來源名稱（不改動既有 JSON 內容）。"""
+    prov = cand.get("provenance") or {}
+    explicit = str(prov.get("source_name") or "").strip()
+    if explicit:
+        return explicit
+    stem = fpath.stem
+    if "__" in stem:
+        return stem.split("__", 1)[1]
+    url = str(prov.get("source_url") or "").lower()
+    if "health99.hpa.gov.tw" in url:
+        return "health99"
+    if "nhs.uk" in url:
+        return "nhs"
+    if "medlineplus.gov" in url:
+        return "medlineplus"
+    return "unknown"
+
+
+_SOURCE_PRIORITY = ("health99", "nhs", "medlineplus")
+_RED_FLAG_KEYWORDS = ("呼吸困難", "胸痛", "高燒", "意識", "發紺", "抽搐", "喘鳴", "劇痛", "流膿", "急診")
+
+
+def summarize_cross_source(results: List[Dict[str, Any]], raw_by_key: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """T4: 依 topic_key/icd10_code 分組，做規則式跨來源矛盾檢查與建議主來源提示（不自動合併）。"""
+    grouped: Dict[str, Dict[str, Any]] = {}
+    per_source_stats: Dict[str, Dict[str, int]] = {}
+
+    for item in results:
+        tkey = item["topic_key"]
+        src = item["source_name"]
+        st = per_source_stats.setdefault(src, {"total": 0, "llm": 0, "offline_fallback": 0, "safety_pass": 0})
+        st["total"] += 1
+        if item["extraction_source"] == "llm":
+            st["llm"] += 1
+        elif item["extraction_source"] == "offline_fallback":
+            st["offline_fallback"] += 1
+        if item["safety"]["passed"]:
+            st["safety_pass"] += 1
+
+        grp = grouped.setdefault(
+            tkey,
+            {
+                "topic_key": tkey,
+                "icd10_code": item["icd10_code"],
+                "sources": {},
+                "contradictions": [],
+                "recommended_primary_source": None,
+                "auto_merged": False,
+            },
+        )
+        grp["sources"][src] = {
+            "extraction_source": item["extraction_source"],
+            "fallback_reason": item["fallback_reason"],
+            "grounded": item["grounding"]["grounded"],
+            "consistent": item["consistency"]["consistent"],
+            "safety_status": item["safety"]["status"],
+            "source_url": item["grounding"]["source_url"],
+        }
+
+    # 計算各來源獨立 llm_grounding_rate
+    source_metrics: Dict[str, Dict[str, Any]] = {}
+    for src, st in sorted(per_source_stats.items()):
+        total = st["total"]
+        source_metrics[src] = {
+            **st,
+            "llm_grounding_rate": round(st["llm"] / total, 4) if total else 0.0,
+        }
+
+    # 規則式跨來源矛盾檢查 + 建議主來源（health99 > nhs > medlineplus）
+    topics_list: List[Dict[str, Any]] = []
+    for tkey in sorted(grouped.keys()):
+        grp = grouped[tkey]
+        srcs = grp["sources"]
+        contradictions: List[str] = []
+
+        if len(srcs) >= 2:
+            safety_statuses = {s: info["safety_status"] for s, info in srcs.items()}
+            if len(set(safety_statuses.values())) > 1:
+                contradictions.append(f"safety_status_mismatch:{safety_statuses}")
+
+            ext_sources = {s: info["extraction_source"] for s, info in srcs.items()}
+            if "llm" in ext_sources.values() and "offline_fallback" in ext_sources.values():
+                contradictions.append(f"mixed_llm_and_fallback:{ext_sources}")
+
+            red_flag_hits: Dict[str, List[str]] = {}
+            for s in srcs:
+                cand = raw_by_key.get(f"{tkey}__{s}", {})
+                rf_text = str(((cand.get("entry") or {}).get("clinical_summary") or {}).get("red_flags") or "")
+                red_flag_hits[s] = [kw for kw in _RED_FLAG_KEYWORDS if kw in rf_text]
+            has_any_rf = [s for s, hits in red_flag_hits.items() if hits]
+            no_rf = [s for s, hits in red_flag_hits.items() if not hits]
+            if has_any_rf and no_rf:
+                contradictions.append(f"red_flag_keyword_gap:with={has_any_rf},without={no_rf}")
+
+        grp["contradictions"] = contradictions
+
+        # 建議主來源：優先挑 safety PASS 且 extraction_source == "llm"
+        rec: Optional[str] = None
+        for p in _SOURCE_PRIORITY:
+            info = srcs.get(p)
+            if info and info["safety_status"] == "PASS" and info["extraction_source"] == "llm":
+                rec = p
+                break
+        if rec is None:
+            for p in _SOURCE_PRIORITY:
+                info = srcs.get(p)
+                if info and info["safety_status"] == "PASS":
+                    rec = p
+                    break
+        grp["recommended_primary_source"] = rec
+        topics_list.append(grp)
+
+    return {
+        "source_metrics": source_metrics,
+        "topics": topics_list,
+    }
+
+
 def evaluate_all_candidates(
     *,
     candidates_dir: Path | str = DEFAULT_CANDIDATES_DIR,
@@ -188,6 +307,7 @@ def evaluate_all_candidates(
     files = sorted(c_dir.glob("*.json")) if c_dir.exists() else []
 
     results: List[Dict[str, Any]] = []
+    raw_by_key: Dict[str, Dict[str, Any]] = {}
     grounded_count = 0
     consistent_count = 0
     safety_pass_count = 0
@@ -196,6 +316,7 @@ def evaluate_all_candidates(
 
     for fpath in files:
         cand = json.loads(fpath.read_text(encoding="utf-8"))
+        src_name = _infer_source_name(cand, fpath)
         g_res = check_provenance_grounding(cand)
         c_res = check_rule_consistency(cand)
         s_res = check_clinical_safety_gate(cand)
@@ -213,8 +334,11 @@ def evaluate_all_candidates(
         elif ext_src == "offline_fallback":
             fallback_count += 1
 
+        tkey = cand.get("topic_key", fpath.stem)
+        raw_by_key[f"{tkey}__{src_name}"] = cand
         results.append({
-            "topic_key": cand.get("topic_key", fpath.stem),
+            "topic_key": tkey,
+            "source_name": src_name,
             "icd10_code": cand.get("icd10_code", ""),
             "status": cand.get("status", "candidate"),
             "applied": cand.get("applied", False),
@@ -226,6 +350,7 @@ def evaluate_all_candidates(
         })
 
     total = len(results)
+    cross_source = summarize_cross_source(results, raw_by_key)
     coverage_suggestions = get_uncovered_high_freq_icds(
         clinic_db_path=clinic_db_path,
         catalog_path=catalog_path,
@@ -246,6 +371,7 @@ def evaluate_all_candidates(
             "consistent_count": consistent_count,
             "safety_pass_count": safety_pass_count,
         },
+        "cross_source_summary": cross_source,
         "candidates": results,
         "t6_coverage_suggestions": coverage_suggestions,
     }
@@ -272,12 +398,45 @@ def _render_md(r: Dict[str, Any]) -> str:
         f"- **真·原文接地率（`llm`）**：{m['llm_grounding_rate']:.2%}（{m['llm_grounded_count']}/{r['total_candidates']}，離線備援 `offline_fallback`：{m['fallback_count']} 筆）",
         f"- **規則一致性（Rule Consistency）**：{m['consistency_rate']:.2%}（{m['consistent_count']}/{r['total_candidates']}）",
         f"- **臨床安全 Gate 通過率**：{m['safety_pass_rate']:.2%}（{m['safety_pass_count']}/{r['total_candidates']}）",
-        "",
-        "## 2. 候選明細",
-        "",
-        "| `topic_key` | 接地 | 萃取來源 (`fallback_reason`) | 一致性 (score) | 安全 Gate | 來源 | 授權 |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
+    lines.extend([
+        "",
+        "## 2. 跨來源彙總（依主題分組，不自動合併入庫）",
+        "",
+        "### 2.1 各來源真·原文接地率",
+        "",
+        "| 來源 | 總數 | `llm` 成功 | `offline_fallback` | 真·接地率 (`llm`) | 安全 Gate 通過 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ])
+    cs = r.get("cross_source_summary") or {}
+    for src, sm in (cs.get("source_metrics") or {}).items():
+        lines.append(
+            f"| `{src}` | {sm['total']} | {sm['llm']} | {sm['offline_fallback']} | {sm['llm_grounding_rate']:.2%} | {sm['safety_pass']}/{sm['total']} |"
+        )
+
+    lines.extend([
+        "",
+        "### 2.2 主題跨來源對照與矛盾檢查",
+        "",
+        "| `topic_key` (`icd10`) | 各來源狀態 | 建議主來源（人工審核用） | 跨來源矛盾檢查 |",
+        "| :--- | :--- | :--- | :--- |",
+    ])
+    for t in cs.get("topics") or []:
+        src_desc = ", ".join(
+            f"`{s}`:{info['extraction_source']}/{info['safety_status']}"
+            for s, info in sorted(t["sources"].items())
+        )
+        rec = f"`{t['recommended_primary_source']}`" if t.get("recommended_primary_source") else "無"
+        contra = "無" if not t["contradictions"] else "; ".join(t["contradictions"])
+        lines.append(f"| `{t['topic_key']}` (`{t['icd10_code']}`) | {src_desc} | {rec} | {contra} |")
+
+    lines.extend([
+        "",
+        "## 3. 候選明細",
+        "",
+        "| `topic_key` | 來源 | 接地 | 萃取來源 (`fallback_reason`) | 一致性 (score) | 安全 Gate | 來源 URL | 授權 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ])
     for c in r["candidates"]:
         g = "✅" if c["grounding"]["grounded"] else "❌"
         con = f"{'✅' if c['consistency']['consistent'] else '⚠️'} ({c['consistency']['score']})"
@@ -285,12 +444,13 @@ def _render_md(r: Dict[str, Any]) -> str:
         ext = c.get("extraction_source", "unknown")
         fb = c.get("fallback_reason")
         ext_col = f"`{ext}`" + (f" ({fb})" if fb else "")
+        src_col = c.get("source_name", "unknown")
         lines.append(
-            f"| `{c['topic_key']}` | {g} | {ext_col} | {con} | **{saf}** | {c['grounding']['source_url']} | {c['grounding']['license']} |"
+            f"| `{c['topic_key']}` | `{src_col}` | {g} | {ext_col} | {con} | **{saf}** | {c['grounding']['source_url']} | {c['grounding']['license']} |"
         )
 
     cov = r["t6_coverage_suggestions"]
-    lines.extend(["", "## 3. T6 覆蓋率擴充建議（唯讀門診高頻未覆蓋碼）"])
+    lines.extend(["", "## 4. T6 覆蓋率擴充建議（唯讀門診高頻未覆蓋碼）"])
     if not cov.get("available"):
         lines.append(f"- 查詢略過或無資料：{cov.get('reason')}")
     elif not cov.get("uncovered"):

@@ -166,12 +166,27 @@ def scrape_authoritative_markdown(
     }
 
 
-def _build_grounded_prompt(entry: Dict[str, Any], markdown: str, max_chars: int = 3200) -> str:
+def _build_grounded_prompt(
+    entry: Dict[str, Any],
+    markdown: str,
+    max_chars: int = 3200,
+    *,
+    native_zh: bool = False,
+) -> str:
     base_prompt = build_llm_prompt(entry)
     excerpt = markdown[:max_chars]
+    if native_zh:
+        instruction = (
+            "【繁體中文權威醫學參考原文（請直接依據下方繁體中文權威原文精煉為衛教摘要，"
+            "勿改寫臨床事實，勿自行編造未提及之數據與藥名）】：\n"
+        )
+    else:
+        instruction = (
+            "【權威醫學參考原文（請僅依據下方內容翻譯並彙整為繁體中文，勿自行編造未提及之數據與藥名）】：\n"
+        )
     return (
         f"{base_prompt}\n\n"
-        "【權威醫學參考原文（請僅依據下方內容翻譯並彙整為繁體中文，勿自行編造未提及之數據與藥名）】：\n"
+        f"{instruction}"
         f"{excerpt}\n\n"
         "嚴禁出現「根治／保證／百分之」等療效保證字樣，數字一律用中文。"
     )
@@ -196,6 +211,8 @@ def extract_and_validate_candidate(
     http_post: Optional[Callable[..., Any]] = None,
     llm_call: Optional[Callable[[str], str]] = None,
     max_attempts: int = 3,
+    source_name: Optional[str] = None,
+    native_zh: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """T3+T4: 兩段式擷取→本地萃取（含重試與失敗原因記錄）→驗證→輸出候選檔（絕不改寫 catalog）。"""
     scraped = scrape_authoritative_markdown(
@@ -207,12 +224,17 @@ def extract_and_validate_candidate(
         http_post=http_post,
     )
     markdown = scraped["markdown"]
-    provenance = scraped["provenance"]
+    provenance = dict(scraped["provenance"])
+    clean_source = source_name.strip() if isinstance(source_name, str) and source_name.strip() else None
+    if clean_source:
+        provenance["source_name"] = clean_source
+
+    is_native_zh = (provenance.get("language") == "zh-TW") if native_zh is None else bool(native_zh)
 
     caller = llm_call or _default_locked_llm_call
 
     def _grounded_caller(_unused_prompt: str) -> str:
-        return caller(_build_grounded_prompt(entry, markdown))
+        return caller(_build_grounded_prompt(entry, markdown, native_zh=is_native_zh))
 
     fail_codes: List[str] = []
     enriched_entry, extraction_source = enrich_with_llm(
@@ -252,12 +274,14 @@ def extract_and_validate_candidate(
 
     out_dir = Path(candidates_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / f"{enriched_entry['topic_key']}.json"
+    stem = f"{enriched_entry['topic_key']}__{clean_source}" if clean_source else enriched_entry["topic_key"]
+    out_file = out_dir / f"{stem}.json"
     out_file.write_text(json.dumps(candidate_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     return {
         "ok": True,
         "topic_key": enriched_entry["topic_key"],
+        "source_name": clean_source,
         "candidate_path": str(out_file),
         "extraction_source": extraction_source,
         "fallback_reason": fallback_reason,

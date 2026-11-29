@@ -10,7 +10,7 @@
   "allowed_domains": [
     {
       "host": "medlineplus.gov",
-      "path_prefixes": ["/ency/", "/healthtopics/"],
+      "path_prefixes": ["/ency/", "/healthtopics/", "/commoncold.html", "/asthma.html", "/earinfections.html"],
       "license": "NIH Public Domain",
       "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
       "crawl_delay_seconds": 0.5,
