@@ -1,0 +1,150 @@
+{
+  "topic_key": "icd-j45909-asthma",
+  "icd10_code": "J45.909",
+  "code_system": "ICD-10-CM",
+  "status": "candidate",
+  "applied": false,
+  "extraction_source": "llm",
+  "fallback_reason": null,
+  "provenance": {
+    "source_url": "https://health99.hpa.gov.tw/health99/Contents?nodeId=97",
+    "fetched_at_utc": "2026-11-29T10:45:24.047376+00:00",
+    "markdown_sha256": "0e12c6eece14ea85e6b9349c1864ce7cbf09f9011f79854b8c7aa0578dbff144",
+    "license": "Taiwan HPA Public Health Education",
+    "attribution": "資料來源：衛生福利部國民健康署健康九九+",
+    "language": "zh-TW",
+    "source_name": "health99"
+  },
+  "validation": {
+    "summary_ok": true,
+    "summary_code": "ok",
+    "entry_ok": true,
+    "entry_code": "ok"
+  },
+  "source_markdown_excerpt": "| 漢堡選單<br><br> 大  中  小 全站搜尋<br><br> 關鍵字搜尋<br><br>[#青少年吸菸](https://health99.hpa.gov.tw/health99/Search?keyword=%E9%9D%92%E5%B0%91%E5%B9%B4%E5%90%B8%E8%8F%B8 \"搜尋 青少年吸菸\")<br> [#健康平等](https://health99.hpa.gov.tw/health99/Search?keyword=%E5%81%A5%E5%BA%B7%E5%B9%B3%E7%AD%89 \"搜尋 健康平等\")<br> [#高密度脂蛋白膽固醇](https://health99.hpa.gov.tw/health99/Search?keyword=%E9%AB%98%E5%AF%86%E5%BA%A6%E8%84%82%E8%9B%8B%E7%99%BD%E8%86%BD%E5%9B%BA%E9%86%87 \"搜尋 高密度脂蛋白膽固醇\")<br> [#親子關係](https://health99.hpa.gov.tw/health99/Search?keyword=%E8%A6%AA%E5%AD%90%E9%97%9C%E4%BF%82 \"搜尋 親子關係\")<br> [#生育規劃](https://health99.hpa.gov.tw/health99/Search?keyword=%E7%94%9F%E8%82%B2%E8%A6%8F%E5%8A%83 \"搜尋 生育規劃\")<br><br>每月健康星<br><br>[一月．守護【胃】來](https://health99.hpa.gov.tw/health99/CS/867 \"一月．守護【胃】來\")<br><br>[二月．營養補給站](https://health99.hpa.gov.tw/health99/CS/868 \"二月．營養補給站\")<br><br>[三月．女子．健康](https://health99.hpa.gov.tw/health99/CS/881 \"三月．女子．健康\")<br><br>[四月．守護童萌成長路](https://health99.hpa.gov.tw/health99/CS/923 \"四月．守護童萌成長路\")<br><br>[五月．數據看健康](https://health99.hpa.gov.tw/health99/CS/932 \"五月．數據看健康\")<br><br>[六月．健康體位生活誌](https://health99.hpa.gov.tw/health99/CS/944 \"六月．健康體位生活誌\")<br><br>[七月．守護成長 7+2](https://health99.hpa.gov.tw/health99/CS/1958 \"七月．守護成長 7+2\")<br><br>[八月．盛夏避暑方](https://health99.hpa.gov.tw/health99/CS/1960 \"八月．盛夏避暑方\")<br><br>[九月．逆轉代謝力](https://health99.hpa.gov.tw/health99/CS/1974 \"九月．逆轉代謝力\")<br><br>[十月．防癌五重奏](https://health99.hpa.gov.tw/health99/CS/2006 \"十月．防癌五重奏\")<br><br>[十一月．銀髮心生活](https://health99.hpa.gov.tw/health99/CS/2014 \"十一月．銀髮心生活\")<br><br>健康主題<br><br>[菸害防制館](https://health99.hpa.gov.tw/health99/CS/612 \"菸害防制館\")<br><br>[青少年好漾館](https://health99.hpa.gov.tw/health99/CS/613 \"青少年好漾館\")<br><br>[慢性病防治館](https://health99.hpa.gov.tw/health99/CS/614 \"慢性病防治館\")<br><br>[兒童健康館](https://health99.hpa.gov.tw/health99/CS/615 \"兒童健康館\")<br><br>[營養主題館](https://health99.hpa.gov.tw/health99/CS/616 \"營養主題館\")<br><br>[媽咪好孕館](https://health99.hpa.gov.tw/health99/CS/617 \"媽咪好孕館\")<br><br>[身體活動館](https://health99.hpa.gov.tw/health99/CS/618 \"身體活動館\")<br><br>[癌症防治館](https://health99.hpa.gov.tw/health99/CS/619 \"癌症防治館\")<br><br>[環境健康調適館](https://health99.hpa.gov.tw/health99/CS/620 \"環境健康調適館\")<br><br>[更年期保健館](https://health99.hpa.gov.tw/health99/CS/621 \"更年期保健館\")<br><br>[友善環境主題館](https://health99.hpa.gov.tw/health99/CS/622 \"友善環境主題館\")<br><br>健康檢測<br><br>[壓力指數測量表](https://health99.hpa.gov.tw/health99/HC/D/115/StressIndex \"壓力指數測量表\")<br><br>[冠心病風險](https://health99.hpa.gov.tw/health99/HC/D/115/CHDRisk \"冠心病風險\")<br><br>[簡式健康表(BSRS-5)](https://health99.hpa.gov.tw/health99/HC/D/115/SimpleHealthForm \"簡式健康表(BSRS-5)\")<br><br>[新版兒童生長曲線](https://health99.hpa.gov.tw/health99/HC/D/115/ChildGrowthCurve \"新版兒童生長曲線\")<br><br>[阿姆斯勒方格表 (AMSLER GRID)](https://health99.hpa.gov.tw/health99/HC/D/115/AmslerGrid \"阿姆斯勒方格表 (AMSLER GRID)\")<br><br>[長者量六力](https://health99.hpa.gov.tw/health99/HC/D/115/SeniorAbilities \"長者量六力\")<br><br>[糖尿病風險](https://health99.hpa.gov.tw/health99/HC/D/115/DiabetesRisk \"糖尿病風險\")<br><br>[身體質量指數BMI](https://health99.hpa.gov.tw/health99/HC/D/115/BMI \"身體質量指數BMI\")<br><br>[腦中風風險](https://health99.hpa.gov.tw/health99/HC/D/115/StrokeRisk \"腦中風風險\")<br><br>[尼古丁成癮度量表](https://health99.hpa.gov.tw/health99/HC/D/115/NicotineDependence \"尼古丁成癮度量表\")<br><br>[高血壓風險](https://health99.hpa.gov.tw/health99/HC/D/115/HypertensionRisk \"高血壓風險\")<br><br>[心血管不良事件風險](https://health99.hpa.gov.tw/health99/HC/D/115/CardiovascularAdverseEventRisk \"心血管不良事件風險\")<br><br>健康文章<br><br>[菸害防制](https://health99.hpa.gov.tw/health99/S/8/e6fafd63-f98f-4789-a15b-3857ced3cc3f \"菸害防制\")<br><br>[學齡前保健](https://health99.hpa.gov.tw/health99/S/8/fc214325-c5bd-4d09-ba3f-e6252efda47e \"學齡前保健\")<br><br>[兒少保健](https://health99.hpa.gov.tw/health99/S/8/9f8c7616-b4a3-4e11-8c8b-cc2150e9a05b \"兒少保健\")<br><br>[婦女健康](https://health99.hpa.gov.tw/health99/S/8/57308239-1bc8-485d-984b-892a83d0deb5 \"婦女健康\")<br><br>[孕產婦關懷](https://health99.hpa.gov.tw/health99/S/8/d844910b-ec2c-4009-8e26-9f7219dc5dda \"孕產婦關懷\")<br><br>[人工生殖](https://health99.hpa.gov.tw/health99/S/8/df4305f6-3e89-4d98-bf45-58",
+  "entry": {
+    "icd10_code": "J45.909",
+    "icd10_alt": [],
+    "specialty": "ent_peds_fm",
+    "topic_key": "icd-j45909-asthma",
+    "ir": {
+      "topic_key": "icd-j45909-asthma",
+      "title": "氣喘與慢性氣道發炎",
+      "keywords": [
+        "氣喘",
+        "喘鳴",
+        "呼吸喘",
+        "胸悶咳嗽",
+        "慢性氣道發炎"
+      ],
+      "scenes": [
+        {
+          "blueprint": "pathology_mechanism",
+          "title": "氣道收縮與平穩控制",
+          "caption": "過敏原或刺激物誘發氣道發炎與平滑肌收縮，造成喘鳴與胸悶，規律控制可降低發作。",
+          "labels": [
+            {
+              "text": "喘鳴胸悶",
+              "tone": "warning"
+            },
+            {
+              "text": "規律控制",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "organ_system": "respiratory_mucosa",
+            "organ_label": "氣道黏膜",
+            "lesion_label": "氣道收縮",
+            "trigger_label": "過敏刺激",
+            "defense_label": "規律控制",
+            "severity_level": 3,
+            "accent_fill": "warn",
+            "step_labels": [
+              "接觸誘發因子",
+              "氣道收縮發炎",
+              "控制後趨於平穩"
+            ]
+          }
+        },
+        {
+          "blueprint": "contrast",
+          "title": "誘因與控制對照",
+          "caption": "塵蟎、菸霧與寒冷空氣會誘發氣道收縮，避開誘因並保持空氣濕潤，配合醫師指示規律控制，有助減少發作，實際變化請由醫師評估。",
+          "labels": [
+            {
+              "text": "誘因誘發",
+              "tone": "warning"
+            },
+            {
+              "text": "避開控制",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "left": {
+              "title": "過敏與冷空氣",
+              "note": "塵蟎與寒冷空氣",
+              "mode": "mucosal_irritant_surge",
+              "core_effect": "none",
+              "core_label": "氣道持續發炎",
+              "footnote": "誘因反覆刺激氣道",
+              "unit_fill": "warn"
+            },
+            "right": {
+              "title": "避開誘因",
+              "note": "遠離塵蟎保持濕潤",
+              "mode": "barrier_hydration_shield",
+              "rows": 3,
+              "per_row": 5,
+              "footnote": "規律控制，減少發作",
+              "unit_fill": "ok"
+            }
+          }
+        },
+        {
+          "blueprint": "timeline",
+          "title": "長期控制病程",
+          "caption": "氣喘以長期控制為目標，發作頻率與症狀起伏因人而異，請依醫師評估調整長期控制計畫與追蹤肺功能。",
+          "labels": [
+            {
+              "text": "波動收斂",
+              "tone": "optimal"
+            },
+            {
+              "text": "定期追蹤",
+              "tone": "neutral"
+            }
+          ],
+          "params": {
+            "milestones": [
+              "急性發作",
+              "症狀控制",
+              "長期維持"
+            ],
+            "unit_effect": "steady",
+            "connectors": "homeostasis_control",
+            "units": 3,
+            "unit_fill": "ok"
+          }
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "氣喘可以根治嗎？",
+        "answer": "氣喘是慢性氣道發炎的疾病，目前多以長期控制為目標，讓症狀維持穩定並減少發作。請依醫師指示規律追蹤，不要自行停止治療。若出現呼吸困難、嘴唇發紫或喘鳴明顯加重，請立即就醫或前往急診。"
+      },
+      {
+        "question": "氣喘發作時該怎麼辦？",
+        "answer": "發作時應保持冷靜、採取舒適坐姿，並依醫師先前的指示處理。若症狀未緩解、說話困難或嘴唇發紫，請立即撥打119或前往急診。"
+      }
+    ],
+    "clinical_summary": {
+      "pathophysiology": "氣喘是一種慢性氣道發炎疾病，氣道對各種刺激過度敏感。接觸過敏原或刺激物後，氣道肌肉收縮、黏膜腫脹並分泌過多黏液，使氣道狹窄，影響空氣流通，形成慢性氣道發炎。",
+      "clinical_presentation": "常見症狀包括喘鳴、呼吸喘、胸悶與咳嗽，常在夜間或清晨較明顯。症狀會反覆發作，可能在運動、遇冷氣或接觸過敏原後加重，影響日常活動與睡眠。",
+      "management_care": "應避免接觸過敏原與煙霧等刺激物，保持環境清潔。規律作息與適當運動有助於控制症狀。遵醫囑追蹤檢查，學習正確呼吸技巧，並記錄症狀變化以便評估控制狀況。",
+      "red_flags_prevention": "若出現嚴重呼吸困難、無法說完整句子、嘴唇或指甲發紫、呼吸明顯急促或意識模糊，應立即就醫或呼叫救護車，切勿拖延，以免危及生命。"
+    }
+  }
+}

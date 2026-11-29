@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "description": "Phase 60 多來源 ICD-10 權威衛教 URL 對照表（人工維護，找不到穩定詳細頁者標為 null）",
+  "topics": {
+    "J06.9": {
+      "topic_key": "icd-j069-uri",
+      "zh_name": "急性上呼吸道感染（一般感冒）",
+      "sources": {
+        "nhs": "https://www.nhs.uk/conditions/common-cold/",
+        "medlineplus": "https://medlineplus.gov/commoncold.html",
+        "health99": null
+      }
+    },
+    "J45.909": {
+      "topic_key": "icd-j45909-asthma",
+      "zh_name": "氣喘",
+      "sources": {
+        "nhs": "https://www.nhs.uk/conditions/asthma/",
+        "medlineplus": "https://medlineplus.gov/asthma.html",
+        "health99": "https://health99.hpa.gov.tw/health99/Contents?nodeId=97"
+      }
+    },
+    "H66.90": {
+      "topic_key": "icd-h6690-otitis-media",
+      "zh_name": "急性中耳炎",
+      "sources": {
+        "nhs": "https://www.nhs.uk/conditions/ear-infections/",
+        "medlineplus": "https://medlineplus.gov/earinfections.html",
+        "health99": null
+      }
+    }
+  }
+}

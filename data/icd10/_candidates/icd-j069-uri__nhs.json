@@ -1,0 +1,148 @@
+{
+  "topic_key": "icd-j069-uri",
+  "icd10_code": "J06.9",
+  "code_system": "ICD-10-CM",
+  "status": "candidate",
+  "applied": false,
+  "extraction_source": "llm",
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/common-cold/",
+    "fetched_at_utc": "2026-11-29T09:31:49.672798+00:00",
+    "markdown_sha256": "26dff82331a2c924eb50c0c83d14b0a29fda3a2542c82f78cacc670342c36c30",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en"
+  },
+  "validation": {
+    "summary_ok": true,
+    "summary_code": "ok",
+    "entry_ok": true,
+    "entry_code": "ok"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/common-cold/#maincontent)\n\nCommon cold\n===========\n\nYou can often treat a cold without seeing a GP. You should begin to feel better in about 1 to 2 weeks.\n\nSymptoms of a cold\n------------------\n\nCold symptoms come on gradually over 2 to 3 days.\n\nThe main symptoms include:\n\n*   a blocked or runny nose\n*   sneezing\n*   a sore throat\n*   a hoarse voice\n*   a cough\n*   feeling tired and unwell\n\nYou may also have:\n\n*   a high temperature\n*   aching muscles\n*   a loss of taste and smell\n*   a feeling of pressure in your ears and face\n\nSymptoms of a cold can last longer in young children. They may also be irritable, have difficulty feeding and sleeping, breathe through their mouth, and get sick after coughing.\n\nTelling the difference between cold and flu\n\nCold and [flu](https://www.nhs.uk/conditions/flu/)\n symptoms are similar, but flu tends to be more severe.\n\n|     |     |\n| --- | --- |Difference between cold and flu\n| Cold | Flu |\n| --- | --- |\n| Appears gradually | Appears quickly within a few hours |\n| Affects mainly your nose and throat | Affects more than just your nose and throat |\n| Makes you feel unwell, but you're OK to carry on as normal (for example, you can normally go to work) | Makes you feel exhausted and too unwell to carry on as normal |\n\nHow you can treat a cold yourself\n---------------------------------\n\nYou can usually treat a cold at home without seeing a GP.\n\nThere are things you can do to help you get better more quickly.\n\n### Do\n\n*   get plenty of rest\n    \n*   drink lots of fluid, such as water, to avoid [dehydration](https://www.nhs.uk/conditions/dehydration/)\n    \n*   eat healthy food (it's common for small children to lose their appetite for a few days)\n    \n*   gargle salt water to soothe a [sore throat](https://www.nhs.uk/symptoms/sore-throat/)\n     (not suitable for children)\n    \n*   drink a hot lemon and honey drink to soothe a sore throat\n    \n*   breathe in steam to ease a blocked nose – try sitting in the bathroom with a hot shower running\n    \n\n### Don’t\n\n*   do not let children breathe in steam from a bowl of hot water because of the risk of scalding\n    \n*   do not give aspirin to children under the age of 16\n    \n*   do not smoke as it can make your symptoms worse\n    \n\nHow to make a hot lemon and honey drink\n\n1.  Squeeze half a lemon into a mug of boiled water\n2.  Add 1 to 2 teaspoons of honey\n3.  Drink while still warm\n\nDo not give hot drinks to small children.\n\nDo not give honey to children under 12 months old.\n\nIf you have a high temperature or do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better.\n\n### A pharmacist can help with cold medicines\n\nYou can buy cough and cold medicines from pharmacies or supermarkets.\n\nA pharmacist can advise you on the best medicine, such as:\n\n*   medicines like [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n     to ease aches or lower a temperature\n*   [decongestant nasal sprays, drops or tablets](https://www.nhs.uk/medicines/decongestants/)\n     to unblock your nose (decongestants should not be used by children under 6)\n*   vapour rubs to help ease chesty coughs in babies and small children\n\nYou can buy nasal sprays without a prescription, but they should not be used for more than a week as this can make you",
+  "entry": {
+    "icd10_code": "J06.9",
+    "icd10_alt": [],
+    "specialty": "ent_peds_fm",
+    "topic_key": "icd-j069-uri",
+    "ir": {
+      "topic_key": "icd-j069-uri",
+      "title": "感冒（急性上呼吸道感染）",
+      "keywords": [
+        "感冒",
+        "上呼吸道感染",
+        "鼻塞",
+        "喉嚨痛",
+        "流鼻水"
+      ],
+      "scenes": [
+        {
+          "blueprint": "pathology_mechanism",
+          "title": "感冒病毒的侵犯過程",
+          "caption": "病毒附著於鼻咽黏膜，引起局部發炎與鼻塞流涕，多數在一兩週內逐漸修復。",
+          "labels": [
+            {
+              "text": "鼻塞流涕",
+              "tone": "neutral"
+            },
+            {
+              "text": "多數自癒",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "organ_system": "respiratory_mucosa",
+            "organ_label": "鼻咽黏膜",
+            "lesion_label": "充血發炎區",
+            "trigger_label": "病毒入侵",
+            "defense_label": "纖毛排痰修復",
+            "severity_level": 3,
+            "accent_fill": "warn",
+            "step_labels": [
+              "病毒附著黏膜",
+              "免疫反應發炎",
+              "黏膜逐步修復"
+            ]
+          }
+        },
+        {
+          "blueprint": "contrast",
+          "title": "誘因與照護對照",
+          "caption": "淋雨受涼與熬夜過勞會削弱鼻咽防線，保暖休息並充分補充水分，有助於黏膜修復，實際變化請由醫師評估。",
+          "labels": [
+            {
+              "text": "受涼過勞",
+              "tone": "warning"
+            },
+            {
+              "text": "保暖補水",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "left": {
+              "title": "淋雨受涼",
+              "note": "病毒與寒冷刺激",
+              "mode": "mucosal_irritant_surge",
+              "core_effect": "none",
+              "core_label": "防線受損",
+              "footnote": "過勞熬夜，防線變弱",
+              "unit_fill": "warn"
+            },
+            "right": {
+              "title": "保暖補水",
+              "note": "充分休息與補水",
+              "mode": "barrier_hydration_shield",
+              "rows": 3,
+              "per_row": 5,
+              "footnote": "及時休養，屏障修復",
+              "unit_fill": "ok"
+            }
+          }
+        },
+        {
+          "blueprint": "timeline",
+          "title": "急性感染病程",
+          "caption": "感冒多數在數日內由急性發炎逐步轉為黏膜修復，病程長短因人而異，若未改善請由醫師評估。",
+          "labels": [
+            {
+              "text": "多數自癒",
+              "tone": "optimal"
+            },
+            {
+              "text": "持續評估",
+              "tone": "neutral"
+            }
+          ],
+          "params": {
+            "milestones": [
+              "鼻塞流涕",
+              "免疫清除",
+              "黏膜修復"
+            ],
+            "unit_effect": "steady",
+            "connectors": "mucosal_clearance",
+            "units": 3,
+            "unit_fill": "ok"
+          }
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "感冒一般多久會好？",
+        "answer": "一般感冒多由病毒引起，多數人在一到兩週內可逐漸緩解，期間可多休息、補充水分並注意保暖。若症狀持續超過兩週未改善，或出現持續高燒不退、呼吸困難等情形，請及時就醫評估。"
+      },
+      {
+        "question": "感冒期間應注意什麼？",
+        "answer": "建議充分休息、保持室內通風與適當濕度，並避免過度勞累。若出現高燒不退、呼吸急促或意識改變，請立即就醫或前往急診評估。"
+      }
+    ],
+    "clinical_summary": {
+      "pathophysiology": "感冒多由病毒感染上呼吸道黏膜引起，常見病毒侵犯鼻、咽喉與氣道，使黏膜發炎腫脹、分泌物增多，從而產生鼻塞、流鼻水與喉嚨痛等反應。",
+      "clinical_presentation": "症狀通常在兩至三天內逐漸出現，主要表現為鼻塞、流鼻水、打噴嚏、喉嚨痛、聲音沙啞與咳嗽，並可能伴隨發燒、肌肉痠痛與疲乏。幼兒症狀可能持續較久，且易躁動、影響進食與睡眠。",
+      "management_care": "多數感冒可在家自行照護，約一至兩週好轉。應多休息、補充充足水分、均衡飲食；可用溫鹽水漱口舒緩喉嚨痛，或吸入蒸汽改善鼻塞。避免吸菸，並注意幼兒勿因蒸汽造成燙傷。",
+      "red_flags_prevention": "若出現高燒不退、呼吸急促或困難、嘴唇發紺、症狀持續惡化或超過兩週未改善，應儘速就醫。日常應勤洗手、避免與呼吸道症狀者密切接觸，並遠離菸煙以減少刺激。"
+    }
+  }
+}

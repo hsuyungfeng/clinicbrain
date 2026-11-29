@@ -1,0 +1,329 @@
+{
+  "generated_at": "2026-11-29T18:49:02.053702",
+  "total_candidates": 7,
+  "metrics": {
+    "grounding_rate": 1.0,
+    "llm_grounding_rate": 1.0,
+    "consistency_rate": 1.0,
+    "safety_pass_rate": 1.0,
+    "grounded_count": 7,
+    "llm_grounded_count": 7,
+    "fallback_count": 0,
+    "consistent_count": 7,
+    "safety_pass_count": 7
+  },
+  "cross_source_summary": {
+    "source_metrics": {
+      "health99": {
+        "total": 1,
+        "llm": 1,
+        "offline_fallback": 0,
+        "safety_pass": 1,
+        "llm_grounding_rate": 1.0
+      },
+      "medlineplus": {
+        "total": 3,
+        "llm": 3,
+        "offline_fallback": 0,
+        "safety_pass": 3,
+        "llm_grounding_rate": 1.0
+      },
+      "nhs": {
+        "total": 3,
+        "llm": 3,
+        "offline_fallback": 0,
+        "safety_pass": 3,
+        "llm_grounding_rate": 1.0
+      }
+    },
+    "topics": [
+      {
+        "topic_key": "icd-h6690-otitis-media",
+        "icd10_code": "H66.90",
+        "sources": {
+          "medlineplus": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://medlineplus.gov/earinfections.html"
+          },
+          "nhs": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://www.nhs.uk/conditions/ear-infections/"
+          }
+        },
+        "contradictions": [],
+        "recommended_primary_source": "nhs",
+        "auto_merged": false
+      },
+      {
+        "topic_key": "icd-j069-uri",
+        "icd10_code": "J06.9",
+        "sources": {
+          "medlineplus": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://medlineplus.gov/commoncold.html"
+          },
+          "nhs": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://www.nhs.uk/conditions/common-cold/"
+          }
+        },
+        "contradictions": [],
+        "recommended_primary_source": "nhs",
+        "auto_merged": false
+      },
+      {
+        "topic_key": "icd-j45909-asthma",
+        "icd10_code": "J45.909",
+        "sources": {
+          "health99": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://health99.hpa.gov.tw/health99/Contents?nodeId=97"
+          },
+          "medlineplus": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://medlineplus.gov/asthma.html"
+          },
+          "nhs": {
+            "extraction_source": "llm",
+            "fallback_reason": null,
+            "grounded": true,
+            "consistent": true,
+            "safety_status": "PASS",
+            "source_url": "https://www.nhs.uk/conditions/asthma/"
+          }
+        },
+        "contradictions": [],
+        "recommended_primary_source": "health99",
+        "auto_merged": false
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "topic_key": "icd-h6690-otitis-media",
+      "source_name": "medlineplus",
+      "icd10_code": "H66.90",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://medlineplus.gov/earinfections.html",
+        "license": "NIH Public Domain"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-h6690-otitis-media",
+      "source_name": "nhs",
+      "icd10_code": "H66.90",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://www.nhs.uk/conditions/ear-infections/",
+        "license": "UK Open Government Licence v3.0 (OGL)"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j069-uri",
+      "source_name": "medlineplus",
+      "icd10_code": "J06.9",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://medlineplus.gov/commoncold.html",
+        "license": "NIH Public Domain"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j069-uri",
+      "source_name": "nhs",
+      "icd10_code": "J06.9",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://www.nhs.uk/conditions/common-cold/",
+        "license": "UK Open Government Licence v3.0 (OGL)"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j45909-asthma",
+      "source_name": "health99",
+      "icd10_code": "J45.909",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://health99.hpa.gov.tw/health99/Contents?nodeId=97",
+        "license": "Taiwan HPA Public Health Education"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j45909-asthma",
+      "source_name": "medlineplus",
+      "icd10_code": "J45.909",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://medlineplus.gov/asthma.html",
+        "license": "NIH Public Domain"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    },
+    {
+      "topic_key": "icd-j45909-asthma",
+      "source_name": "nhs",
+      "icd10_code": "J45.909",
+      "status": "candidate",
+      "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
+      "grounding": {
+        "grounded": true,
+        "missing_fields": [],
+        "scene_count": 3,
+        "source_url": "https://www.nhs.uk/conditions/asthma/",
+        "license": "UK Open Government Licence v3.0 (OGL)"
+      },
+      "consistency": {
+        "consistent": true,
+        "score": 1.0,
+        "issues": [],
+        "extraction_source": "llm"
+      },
+      "safety": {
+        "passed": true,
+        "status": "PASS",
+        "violations": [],
+        "has_disclaimer": true
+      }
+    }
+  ],
+  "t6_coverage_suggestions": {
+    "available": true,
+    "covered_catalog_codes": 43,
+    "top_queried": 0,
+    "uncovered": []
+  }
+}

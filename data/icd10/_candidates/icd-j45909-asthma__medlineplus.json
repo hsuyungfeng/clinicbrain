@@ -1,0 +1,150 @@
+{
+  "topic_key": "icd-j45909-asthma",
+  "icd10_code": "J45.909",
+  "code_system": "ICD-10-CM",
+  "status": "candidate",
+  "applied": false,
+  "extraction_source": "llm",
+  "fallback_reason": null,
+  "provenance": {
+    "source_url": "https://medlineplus.gov/asthma.html",
+    "fetched_at_utc": "2026-11-29T10:48:01.372991+00:00",
+    "markdown_sha256": "6cc1c7ccfaf02463c48a119285968b943fa976f6ed915372d8124b34bba5e3a7",
+    "license": "NIH Public Domain",
+    "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+    "language": "en",
+    "source_name": "medlineplus"
+  },
+  "validation": {
+    "summary_ok": true,
+    "summary_code": "ok",
+    "entry_ok": true,
+    "entry_code": "ok"
+  },
+  "source_markdown_excerpt": "[Skip navigation](https://medlineplus.gov/asthma.html#start)\n\n![](https://medlineplus.gov/uswds/img/icon-dot-gov.svg)\n\n**Official websites use .gov**  \nA **.gov** website belongs to an official government organization in the United States.\n\n![](https://medlineplus.gov/uswds/img/icon-https.svg)\n\n**Secure .gov websites use HTTPS**  \nA **lock** ( Lock Locked padlock icon ) or **https://** means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.\n\nURL of this page: https://medlineplus.gov/asthma.html\n\nAsthma\n======\n\n[![Email this page to a friend](https://medlineplus.gov/images/i_share_email.png)](mailto:?subject=Asthma%20%7C%20Asthma%20Attack%20%7C%20MedlinePlusLock&body=I%20found%20this%20information%20on%20MedlinePlus.gov%20and%20I'd%20like%20to%20share%20it%20with%20you%3A%0A%0Ahttps%3A%2F%2Fmedlineplus.gov%2Fasthma.html%3Futm_source%3Demail%26utm_medium%3Dshare%26utm_campaign%3Dmplus_share%0A%0AMedlinePlus%20(https%3A%2F%2Fmedlineplus.gov)%3A%20Trusted%20Health%20Information%20for%20you%0A%0ATo%20get%20updates%20by%20email%20when%20new%20information%20becomes%20available%20on%20MedlinePlus%2C%20sign%20up%20at%20https%3A%2F%2Fmedlineplus.gov%2Flistserv.html. \"Email this page to a friend\")\n [![Print](https://medlineplus.gov/images/i_share_print.png)](https://medlineplus.gov/asthma.html# \"Print\")\n [![Facebook](https://medlineplus.gov/images/i_share_fb.png)](https://medlineplus.gov/asthma.html# \"Facebook\")\n [![X](https://medlineplus.gov/images/i_share_twitter.png)](https://medlineplus.gov/asthma.html# \"X\")\n [![Pinterest](https://medlineplus.gov/images/i_share_pinterest.png)](https://medlineplus.gov/asthma.html# \"Pinterest\")\n [![Subscribe to RSS](https://medlineplus.gov/images/i_share_rss.png)](https://medlineplus.gov/feeds/topics/asthma.xml \"Subscribe to RSS\")\n\nOn this page\n\n### Basics\n\n*   [Summary](https://medlineplus.gov/asthma.html#summary \"Go to: Summary\")\n    \n*   [Start Here](https://medlineplus.gov/asthma.html#cat_51 \"Go to: Start Here\")\n    \n*   [Diagnosis and Tests](https://medlineplus.gov/asthma.html#cat_92 \"Go to: Diagnosis and Tests\")\n    \n*   [Prevention and Risk Factors](https://medlineplus.gov/asthma.html#cat_93 \"Go to: Prevention and Risk Factors\")\n    \n*   [Treatments and Therapies](https://medlineplus.gov/asthma.html#cat_78 \"Go to: Treatments and Therapies\")\n    \n\n### Learn More\n\n*   [Living With](https://medlineplus.gov/asthma.html#cat_77 \"Go to: Living With\")\n    \n*   [Related Issues](https://medlineplus.gov/asthma.html#cat_47 \"Go to: Related Issues\")\n    \n*   [Specifics](https://medlineplus.gov/asthma.html#cat_42 \"Go to: Specifics\")\n    \n*   [Genetics](https://medlineplus.gov/asthma.html#cat_46 \"Go to: Genetics\")\n    \n\n### See, Play and Learn\n\n*   [Images](https://medlineplus.gov/asthma.html#cat_80 \"Go to: Images\")\n    \n*   [Videos and Tutorials](https://medlineplus.gov/asthma.html#cat_94 \"Go to: Videos and Tutorials\")\n    \n*   [Test Your Knowledge](https://medlineplus.gov/asthma.html#cat_65 \"Go to: Test Your Knowledge\")\n    \n\n### Research\n\n*   [Statistics and Research](https://medlineplus.gov/asthma.html#cat_79 \"Go to: Statistics and Research\")\n    \n*   [Clinical Trials](https://medlineplus.gov/asthma.html#cat_27 \"Go to: Clinical Trials\")\n    \n*   [Journal Articles](https://medlineplus.gov/asthma.html#cat_59 \"Go to: Journal Articles\")\n    \n\n### Resources\n\n*   [Find an Expert](https://medlineplus.gov/asthma.html#cat_83 \"Go to: Find an Expert\")\n    \n\n### For You\n\n*   [Children](https://medlineplus.gov/asthma.html#cat_8 \"Go to: Children\")\n    \n*   [Women](https://medlineplus.gov/asthma.html#cat_7 \"Go to: Women\")\n    \n*   [Older Adults](https://medlineplus.gov/asthma.html#cat_23 \"Go to: Older Adults\")\n    \n*   [Patient Handouts](https://medlineplus.gov/asthma.html#cat_69 \"Go to: Patient Handouts\")\n    \n\nSummary\n-------\n\n### What is asthma?\n\nAsthma is a chronic (long-term) lung disease. It affects your airways, the tubes that carry air in and out of your lu",
+  "entry": {
+    "icd10_code": "J45.909",
+    "icd10_alt": [],
+    "specialty": "ent_peds_fm",
+    "topic_key": "icd-j45909-asthma",
+    "ir": {
+      "topic_key": "icd-j45909-asthma",
+      "title": "氣喘與慢性氣道發炎",
+      "keywords": [
+        "氣喘",
+        "喘鳴",
+        "呼吸喘",
+        "胸悶咳嗽",
+        "慢性氣道發炎"
+      ],
+      "scenes": [
+        {
+          "blueprint": "pathology_mechanism",
+          "title": "氣道收縮與平穩控制",
+          "caption": "過敏原或刺激物誘發氣道發炎與平滑肌收縮，造成喘鳴與胸悶，規律控制可降低發作。",
+          "labels": [
+            {
+              "text": "喘鳴胸悶",
+              "tone": "warning"
+            },
+            {
+              "text": "規律控制",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "organ_system": "respiratory_mucosa",
+            "organ_label": "氣道黏膜",
+            "lesion_label": "氣道收縮",
+            "trigger_label": "過敏刺激",
+            "defense_label": "規律控制",
+            "severity_level": 3,
+            "accent_fill": "warn",
+            "step_labels": [
+              "接觸誘發因子",
+              "氣道收縮發炎",
+              "控制後趨於平穩"
+            ]
+          }
+        },
+        {
+          "blueprint": "contrast",
+          "title": "誘因與控制對照",
+          "caption": "塵蟎、菸霧與寒冷空氣會誘發氣道收縮，避開誘因並保持空氣濕潤，配合醫師指示規律控制，有助減少發作，實際變化請由醫師評估。",
+          "labels": [
+            {
+              "text": "誘因誘發",
+              "tone": "warning"
+            },
+            {
+              "text": "避開控制",
+              "tone": "optimal"
+            }
+          ],
+          "params": {
+            "left": {
+              "title": "過敏與冷空氣",
+              "note": "塵蟎與寒冷空氣",
+              "mode": "mucosal_irritant_surge",
+              "core_effect": "none",
+              "core_label": "氣道持續發炎",
+              "footnote": "誘因反覆刺激氣道",
+              "unit_fill": "warn"
+            },
+            "right": {
+              "title": "避開誘因",
+              "note": "遠離塵蟎保持濕潤",
+              "mode": "barrier_hydration_shield",
+              "rows": 3,
+              "per_row": 5,
+              "footnote": "規律控制，減少發作",
+              "unit_fill": "ok"
+            }
+          }
+        },
+        {
+          "blueprint": "timeline",
+          "title": "長期控制病程",
+          "caption": "氣喘以長期控制為目標，發作頻率與症狀起伏因人而異，請依醫師評估調整長期控制計畫與追蹤肺功能。",
+          "labels": [
+            {
+              "text": "波動收斂",
+              "tone": "optimal"
+            },
+            {
+              "text": "定期追蹤",
+              "tone": "neutral"
+            }
+          ],
+          "params": {
+            "milestones": [
+              "急性發作",
+              "症狀控制",
+              "長期維持"
+            ],
+            "unit_effect": "steady",
+            "connectors": "homeostasis_control",
+            "units": 3,
+            "unit_fill": "ok"
+          }
+        }
+      ]
+    },
+    "faqs": [
+      {
+        "question": "氣喘可以根治嗎？",
+        "answer": "氣喘是慢性氣道發炎的疾病，目前多以長期控制為目標，讓症狀維持穩定並減少發作。請依醫師指示規律追蹤，不要自行停止治療。若出現呼吸困難、嘴唇發紫或喘鳴明顯加重，請立即就醫或前往急診。"
+      },
+      {
+        "question": "氣喘發作時該怎麼辦？",
+        "answer": "發作時應保持冷靜、採取舒適坐姿，並依醫師先前的指示處理。若症狀未緩解、說話困難或嘴唇發紫，請立即撥打119或前往急診。"
+      }
+    ],
+    "clinical_summary": {
+      "pathophysiology": "氣喘是一種慢性氣道發炎疾病。患者的氣道對刺激高度敏感，遇到過敏原或刺激物時，氣道會腫脹、分泌過多黏液，且周圍肌肉收緊，使氣道變窄，導致通氣受阻與呼吸困難。",
+      "clinical_presentation": "典型症狀包括喘鳴、呼吸喘、胸悶與咳嗽，常在夜間或清晨加重。部分患者在運動、接觸冷空氣或過敏原後發作，可能伴隨咳痰，嚴重時影響日常活動與睡眠品質。",
+      "management_care": "應避免接觸已知過敏原與煙霧等刺激物，保持居住環境清潔。依醫囑規律追蹤，學習正確吸入技巧，並記錄症狀變化。規律作息與適度活動有助於長期控制病情。",
+      "red_flags_prevention": "若出現嚴重呼吸困難、無法說完整句子、嘴唇或手指呈現青紫色、症狀快速惡化或緩解藥物無效，應立即前往急診就醫，切勿拖延，以免危及生命。"
+    }
+  }
+}
