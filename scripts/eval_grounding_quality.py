@@ -191,12 +191,16 @@ def evaluate_all_candidates(
     grounded_count = 0
     consistent_count = 0
     safety_pass_count = 0
+    llm_grounded_count = 0
+    fallback_count = 0
 
     for fpath in files:
         cand = json.loads(fpath.read_text(encoding="utf-8"))
         g_res = check_provenance_grounding(cand)
         c_res = check_rule_consistency(cand)
         s_res = check_clinical_safety_gate(cand)
+        ext_src = str(cand.get("extraction_source") or "unknown")
+        fb_reason = cand.get("fallback_reason")
 
         if g_res["grounded"]:
             grounded_count += 1
@@ -204,12 +208,18 @@ def evaluate_all_candidates(
             consistent_count += 1
         if s_res["passed"]:
             safety_pass_count += 1
+        if ext_src == "llm":
+            llm_grounded_count += 1
+        elif ext_src == "offline_fallback":
+            fallback_count += 1
 
         results.append({
             "topic_key": cand.get("topic_key", fpath.stem),
             "icd10_code": cand.get("icd10_code", ""),
             "status": cand.get("status", "candidate"),
             "applied": cand.get("applied", False),
+            "extraction_source": ext_src,
+            "fallback_reason": fb_reason,
             "grounding": g_res,
             "consistency": c_res,
             "safety": s_res,
@@ -227,9 +237,12 @@ def evaluate_all_candidates(
         "total_candidates": total,
         "metrics": {
             "grounding_rate": round(grounded_count / total, 4) if total else 0.0,
+            "llm_grounding_rate": round(llm_grounded_count / total, 4) if total else 0.0,
             "consistency_rate": round(consistent_count / total, 4) if total else 0.0,
             "safety_pass_rate": round(safety_pass_count / total, 4) if total else 0.0,
             "grounded_count": grounded_count,
+            "llm_grounded_count": llm_grounded_count,
+            "fallback_count": fallback_count,
             "consistent_count": consistent_count,
             "safety_pass_count": safety_pass_count,
         },
@@ -256,20 +269,24 @@ def _render_md(r: Dict[str, Any]) -> str:
         "## 1. 總體指標",
         f"- 候選總數：{r['total_candidates']} 筆（全數維持 `applied: false`，待人工醫師審核）",
         f"- **接地率（Grounding Rate）**：{m['grounding_rate']:.2%}（{m['grounded_count']}/{r['total_candidates']}）",
+        f"- **真·原文接地率（`llm`）**：{m['llm_grounding_rate']:.2%}（{m['llm_grounded_count']}/{r['total_candidates']}，離線備援 `offline_fallback`：{m['fallback_count']} 筆）",
         f"- **規則一致性（Rule Consistency）**：{m['consistency_rate']:.2%}（{m['consistent_count']}/{r['total_candidates']}）",
         f"- **臨床安全 Gate 通過率**：{m['safety_pass_rate']:.2%}（{m['safety_pass_count']}/{r['total_candidates']}）",
         "",
         "## 2. 候選明細",
         "",
-        "| `topic_key` | 接地 | 一致性 (score) | 安全 Gate | 來源 | 授權 |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| `topic_key` | 接地 | 萃取來源 (`fallback_reason`) | 一致性 (score) | 安全 Gate | 來源 | 授權 |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for c in r["candidates"]:
         g = "✅" if c["grounding"]["grounded"] else "❌"
         con = f"{'✅' if c['consistency']['consistent'] else '⚠️'} ({c['consistency']['score']})"
         saf = c["safety"]["status"]
+        ext = c.get("extraction_source", "unknown")
+        fb = c.get("fallback_reason")
+        ext_col = f"`{ext}`" + (f" ({fb})" if fb else "")
         lines.append(
-            f"| `{c['topic_key']}` | {g} | {con} | **{saf}** | {c['grounding']['source_url']} | {c['grounding']['license']} |"
+            f"| `{c['topic_key']}` | {g} | {ext_col} | {con} | **{saf}** | {c['grounding']['source_url']} | {c['grounding']['license']} |"
         )
 
     cov = r["t6_coverage_suggestions"]

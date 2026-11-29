@@ -1,11 +1,14 @@
 {
-  "generated_at": "2026-11-29T17:33:52.771160",
+  "generated_at": "2026-11-29T18:11:13.732065",
   "total_candidates": 3,
   "metrics": {
     "grounding_rate": 1.0,
+    "llm_grounding_rate": 1.0,
     "consistency_rate": 1.0,
     "safety_pass_rate": 1.0,
     "grounded_count": 3,
+    "llm_grounded_count": 3,
+    "fallback_count": 0,
     "consistent_count": 3,
     "safety_pass_count": 3
   },
@@ -15,6 +18,8 @@
       "icd10_code": "H66.90",
       "status": "candidate",
       "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
       "grounding": {
         "grounded": true,
         "missing_fields": [],
@@ -40,6 +45,8 @@
       "icd10_code": "J06.9",
       "status": "candidate",
       "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
       "grounding": {
         "grounded": true,
         "missing_fields": [],
@@ -65,6 +72,8 @@
       "icd10_code": "J45.909",
       "status": "candidate",
       "applied": false,
+      "extraction_source": "llm",
+      "fallback_reason": null,
       "grounding": {
         "grounded": true,
         "missing_fields": [],
@@ -76,7 +85,7 @@
         "consistent": true,
         "score": 1.0,
         "issues": [],
-        "extraction_source": "offline_fallback"
+        "extraction_source": "llm"
       },
       "safety": {
         "passed": true,

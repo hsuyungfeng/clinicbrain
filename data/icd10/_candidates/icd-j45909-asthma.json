@@ -4,11 +4,12 @@
   "code_system": "ICD-10-CM",
   "status": "candidate",
   "applied": false,
-  "extraction_source": "offline_fallback",
+  "extraction_source": "llm",
+  "fallback_reason": null,
   "provenance": {
     "source_url": "https://www.nhs.uk/conditions/asthma/",
-    "fetched_at_utc": "2026-11-29T09:32:24.689859+00:00",
-    "markdown_sha256": "3fec406c593826d8d77ab22910c955d01ee4f6eea81487309407719720338a77",
+    "fetched_at_utc": "2026-11-29T10:10:19.439362+00:00",
+    "markdown_sha256": "64a6e529c07c6e751ce995be72468700b0172642c35cc7f8fc6352b3204cfd54",
     "license": "UK Open Government Licence v3.0 (OGL)",
     "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
     "language": "en"
@@ -139,10 +140,10 @@
       }
     ],
     "clinical_summary": {
-      "pathophysiology": "過敏或刺激物誘發氣道慢性發炎，平滑肌收縮造成氣道狹窄。",
-      "clinical_presentation": "反覆喘鳴、胸悶與夜間咳嗽，接觸誘因或活動後較容易加重。",
-      "management_care": "依醫師指示進行長期規律控制，辨識誘發因子並定期追蹤肺功能。",
-      "red_flags_prevention": "若呼吸困難加重、嘴唇發紫或說話困難，應立即撥打緊急電話。"
+      "pathophysiology": "氣喘是一種慢性氣道發炎疾病，氣道對刺激過度敏感而狹窄。接觸過敏原、冷空氣或空氣汙染等誘因時，氣道黏膜腫脹、分泌物增多，導致通氣受阻。這種發炎常隨時間持續存在，使氣道反應性增高，反覆引發症狀。",
+      "clinical_presentation": "主要症狀包括喘鳴、咳嗽、呼吸喘與胸悶。症狀通常輕重不一，時好時壞，夜間與清晨常較嚴重。發作時呼吸困難，可能影響日常活動與睡眠。部分患者症狀由運動、過敏原或冷空氣觸發。",
+      "management_care": "應避免接觸誘因如過敏原、冷空氣與空氣汙染。保持規律生活與適當運動，並學習正確吸入器使用。定期回診追蹤症狀，記錄發作頻率，與醫師共同制定個人化治療計畫，以維持氣道穩定。",
+      "red_flags_prevention": "若出現嚴重呼吸困難、無法說完整句子、嘴唇或指甲發紫、使用緩解藥物後未改善，或症狀持續惡化，應立即撥打一一九呼叫救護車，切勿自行開車就醫，並保持坐姿協助呼吸。"
     }
   }
 }

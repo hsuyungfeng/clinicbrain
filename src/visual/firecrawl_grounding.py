@@ -172,7 +172,8 @@ def _build_grounded_prompt(entry: Dict[str, Any], markdown: str, max_chars: int 
     return (
         f"{base_prompt}\n\n"
         "【權威醫學參考原文（請僅依據下方內容翻譯並彙整為繁體中文，勿自行編造未提及之數據與藥名）】：\n"
-        f"{excerpt}"
+        f"{excerpt}\n\n"
+        "嚴禁出現「根治／保證／百分之」等療效保證字樣，數字一律用中文。"
     )
 
 
@@ -194,8 +195,9 @@ def extract_and_validate_candidate(
     robots_fn: Optional[Callable[[str], bool]] = None,
     http_post: Optional[Callable[..., Any]] = None,
     llm_call: Optional[Callable[[str], str]] = None,
+    max_attempts: int = 3,
 ) -> Dict[str, Any]:
-    """T3+T4: 兩段式擷取→本地萃取→驗證→輸出候選檔（絕不改寫 catalog）。"""
+    """T3+T4: 兩段式擷取→本地萃取（含重試與失敗原因記錄）→驗證→輸出候選檔（絕不改寫 catalog）。"""
     scraped = scrape_authoritative_markdown(
         source_url,
         base_url=base_url,
@@ -212,7 +214,16 @@ def extract_and_validate_candidate(
     def _grounded_caller(_unused_prompt: str) -> str:
         return caller(_build_grounded_prompt(entry, markdown))
 
-    enriched_entry, extraction_source = enrich_with_llm(entry, _grounded_caller)
+    fail_codes: List[str] = []
+    enriched_entry, extraction_source = enrich_with_llm(
+        entry,
+        _grounded_caller,
+        max_attempts=max_attempts,
+        on_attempt_fail=fail_codes.append,
+    )
+    fallback_reason: Optional[str] = (
+        fail_codes[-1] if extraction_source == "offline_fallback" and fail_codes else None
+    )
 
     # T4: 驗證 clinical_summary 與整筆 catalog entry 結構
     summary_ok, summary_code = validate_summary(enriched_entry.get("clinical_summary"))
@@ -227,6 +238,7 @@ def extract_and_validate_candidate(
         "status": "candidate",
         "applied": False,
         "extraction_source": extraction_source,
+        "fallback_reason": fallback_reason,
         "provenance": provenance,
         "validation": {
             "summary_ok": summary_ok,
@@ -248,6 +260,7 @@ def extract_and_validate_candidate(
         "topic_key": enriched_entry["topic_key"],
         "candidate_path": str(out_file),
         "extraction_source": extraction_source,
+        "fallback_reason": fallback_reason,
         "provenance": provenance,
     }
 

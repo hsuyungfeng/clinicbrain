@@ -12,8 +12,11 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
 import re
 from typing import Any, Callable, Optional
+
+logger = logging.getLogger(__name__)
 
 from src.ingestion.generate_faq import validate_single_faq
 
@@ -640,17 +643,54 @@ def parse_llm_summary(raw: str) -> dict[str, str]:
 def enrich_with_llm(
     entry: dict[str, Any],
     llm_call: Callable[[str], str],
+    max_attempts: int = 1,
+    on_attempt_fail: Optional[Callable[[str], None]] = None,
 ) -> tuple[dict[str, Any], str]:
-    """以本地 LLM 萃取摘要；任何失敗（呼叫、解析或檢驗）即退回離線知識庫。
+    """以本地 LLM 萃取摘要；失敗時記錄原因並依 max_attempts 重試，全失敗才退回離線知識庫。
 
     回傳 (條目, 來源)，來源為 "llm" 或 "offline_fallback"。
+    預設 max_attempts=1 與既有雙元組簽章維持完全向後相容。
     """
-    try:
-        summary = parse_llm_summary(llm_call(build_llm_prompt(entry)))
-        ok, _code = validate_summary(summary)
-        if not ok:
-            raise ValueError("llm_summary_invalid")
-    except Exception:  # noqa: BLE001 — 任何失敗都退回離線權威來源，且不洩漏原始輸出
+    attempts = max(1, min(int(max_attempts), 5))
+    prompt = build_llm_prompt(entry)
+    summary: Optional[dict[str, str]] = None
+
+    for attempt in range(1, attempts + 1):
+        fail_code: Optional[str] = None
+        try:
+            raw = llm_call(prompt)
+        except Exception:  # noqa: BLE001 — 不洩漏原始輸出
+            fail_code = "llm_call_error"
+            raw = ""
+
+        if fail_code is None:
+            try:
+                parsed = parse_llm_summary(raw)
+            except Exception:  # noqa: BLE001
+                fail_code = "parse_error"
+                parsed = {}
+
+        if fail_code is None:
+            ok, code = validate_summary(parsed)
+            if ok:
+                summary = parsed
+                break
+            fail_code = code
+
+        logger.warning(
+            "enrich_with_llm 萃取失敗 (topic=%s, attempt=%d/%d, code=%s)",
+            entry.get("topic_key"),
+            attempt,
+            attempts,
+            fail_code,
+        )
+        if on_attempt_fail is not None and fail_code is not None:
+            try:
+                on_attempt_fail(fail_code)
+            except Exception:  # noqa: BLE001
+                pass
+
+    if summary is None:
         return enrich_entry(entry), "offline_fallback"
 
     know = OFFLINE_KNOWLEDGE[entry["topic_key"]]

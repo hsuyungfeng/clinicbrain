@@ -210,3 +210,152 @@ def test_eval_grounding_quality_report_aggregation(tmp_path):
     assert m["grounding_rate"] == 1.0
     assert m["consistency_rate"] == 1.0
     assert m["safety_pass_rate"] == 1.0
+
+
+# ---------------------------------------------------------------------------
+# Phase 59 T4: 失敗原因記錄、重試、fallback_reason 與真·原文接地率測試
+# ---------------------------------------------------------------------------
+
+
+def test_enrich_with_llm_retry_succeeds_on_third_attempt():
+    """Phase 59 T4(b): max_attempts=3 下前兩次失敗、第三次成功回傳 llm，且記錄失敗 code。"""
+    from src.visual.icd10_enrichment import enrich_with_llm
+
+    catalog = load_icd10_catalog()
+    entry = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j45909-asthma"))
+
+    valid_json = json.dumps({
+        "pathophysiology": "氣道慢性發炎使黏膜腫脹與平滑肌收縮，造成氣流進出受阻。",
+        "clinical_presentation": "常見反覆喘鳴、胸悶、呼吸不順與夜間咳嗽等症狀。",
+        "management_care": "依醫囑規律進行長期控制並減少接觸過敏原與二手菸刺激。",
+        "red_flags_prevention": "若出現嚴重呼吸困難、嘴唇發紫或說話困難，請立即前往急診。",
+    }, ensure_ascii=False)
+    forbidden_json = json.dumps({
+        "pathophysiology": "氣道慢性發炎使黏膜腫脹與平滑肌收縮，造成氣流進出受阻。",
+        "clinical_presentation": "常見反覆喘鳴、胸悶、呼吸不順與夜間咳嗽等症狀。",
+        "management_care": "規律吸藥並配合生活調整就可以完全根治不再發作。",
+        "red_flags_prevention": "若出現嚴重呼吸困難、嘴唇發紫或說話困難，請立即前往急診。",
+    }, ensure_ascii=False)
+
+    responses = iter(["非 JSON 格式", forbidden_json, valid_json])
+    recorded_codes = []
+
+    out, source = enrich_with_llm(
+        entry,
+        lambda _p: next(responses),
+        max_attempts=3,
+        on_attempt_fail=recorded_codes.append,
+    )
+    assert source == "llm"
+    assert recorded_codes == ["parse_error", "forbidden_phrase"]
+    assert out["clinical_summary"]["management_care"].startswith("依醫囑規律")
+
+
+def test_enrich_with_llm_all_fail_records_reason_and_fallbacks():
+    """Phase 59 T4(c): max_attempts=3 全失敗回 offline_fallback，並收集 3 次失敗 code。"""
+    from src.visual.icd10_enrichment import enrich_with_llm
+
+    catalog = load_icd10_catalog()
+    entry = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j45909-asthma"))
+    digit_json = json.dumps({
+        "pathophysiology": "氣道慢性發炎使黏膜腫脹與平滑肌收縮，造成氣流進出受阻。",
+        "clinical_presentation": "常見反覆喘鳴、胸悶、呼吸不順與夜間咳嗽等症狀。",
+        "management_care": "每天配合醫師檢查 2 次並維持室內通風與清潔。",
+        "red_flags_prevention": "若出現嚴重呼吸困難、嘴唇發紫或說話困難，請立即前往急診。",
+    }, ensure_ascii=False)
+
+    recorded = []
+    _out, source = enrich_with_llm(
+        entry,
+        lambda _p: digit_json,
+        max_attempts=3,
+        on_attempt_fail=recorded.append,
+    )
+    assert source == "offline_fallback"
+    assert recorded == ["arabic_digit", "arabic_digit", "arabic_digit"]
+
+
+def test_candidate_writes_fallback_reason_on_failure(tmp_path):
+    """Phase 59 T4(d): 全失敗時候選檔寫入 fallback_reason，成功時為 None。"""
+    catalog = load_icd10_catalog()
+    entry = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j45909-asthma"))
+
+    fake_resp = MagicMock()
+    fake_resp.raise_for_status = MagicMock()
+    fake_resp.json.return_value = {
+        "success": True,
+        "data": {"markdown": "Asthma is a common long-term condition of the airways causing wheezing and coughing."},
+    }
+
+    res = extract_and_validate_candidate(
+        entry,
+        "https://www.nhs.uk/conditions/asthma/",
+        candidates_dir=tmp_path,
+        robots_fn=lambda _u: True,
+        http_post=lambda *_a, **_kw: fake_resp,
+        llm_call=lambda _p: "無法解析的非JSON輸出",
+        max_attempts=3,
+    )
+    assert res["extraction_source"] == "offline_fallback"
+    assert res["fallback_reason"] == "parse_error"
+
+    saved = json.loads(Path(res["candidate_path"]).read_text(encoding="utf-8"))
+    assert saved["fallback_reason"] == "parse_error"
+
+
+def test_eval_report_distinguishes_llm_and_fallback_counts(tmp_path):
+    """Phase 59 T4(e): 報告正確區分真·原文接地 (llm) 與 offline_fallback 計數。"""
+    cand_dir = tmp_path / "candidates"
+    rep_dir = tmp_path / "reports"
+    cand_dir.mkdir()
+
+    catalog = load_icd10_catalog()
+    e1 = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j069-uri"))
+    e2 = copy.deepcopy(next(item for item in catalog if item["topic_key"] == "icd-j45909-asthma"))
+
+    for fname, entry, src, fb in [
+        ("icd-j069-uri.json", e1, "llm", None),
+        ("icd-j45909-asthma.json", e2, "offline_fallback", "forbidden_phrase"),
+    ]:
+        (cand_dir / fname).write_text(json.dumps({
+            "topic_key": entry["topic_key"],
+            "icd10_code": entry.get("icd10_code", ""),
+            "status": "candidate",
+            "applied": False,
+            "extraction_source": src,
+            "fallback_reason": fb,
+            "provenance": {
+                "source_url": "https://www.nhs.uk/conditions/asthma/",
+                "fetched_at_utc": "2026-11-29T00:00:00+00:00",
+                "markdown_sha256": "c" * 64,
+                "license": "UK Open Government Licence v3.0 (OGL)",
+            },
+            "source_markdown_excerpt": "Long enough authoritative medical markdown excerpt for consistency validation check.",
+            "entry": entry,
+        }, ensure_ascii=False), encoding="utf-8")
+
+    out = evaluate_all_candidates(
+        candidates_dir=cand_dir,
+        reports_dir=rep_dir,
+        clinic_db_path=tmp_path / "missing_clinic.db",
+    )
+    m = out["report"]["metrics"]
+    assert m["llm_grounded_count"] == 1
+    assert m["fallback_count"] == 1
+    assert m["llm_grounding_rate"] == 0.5
+    md_text = Path(out["md_path"]).read_text(encoding="utf-8")
+    assert "真·原文接地率" in md_text
+    assert "forbidden_phrase" in md_text
+
+
+def test_grounded_prompt_reinforced_without_touching_shared_prompt():
+    """Phase 59 T3: 強化禁詞句僅加在 58 grounded prompt，不動共享 build_llm_prompt。"""
+    from src.visual.firecrawl_grounding import _build_grounded_prompt
+    from src.visual.icd10_enrichment import build_llm_prompt
+
+    catalog = load_icd10_catalog()
+    entry = catalog[0]
+    shared = build_llm_prompt(entry)
+    grounded = _build_grounded_prompt(entry, "Some authoritative medical text.")
+    assert "數字一律用中文" not in shared
+    assert "數字一律用中文" in grounded
