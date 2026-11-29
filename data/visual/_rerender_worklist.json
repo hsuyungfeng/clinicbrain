@@ -1,0 +1,253 @@
+{
+  "generated_at": "2026-11-29T20:31:58.717405",
+  "total_labeled_matched_in_db": 49,
+  "mismatch_count": 21,
+  "transition_distribution": {
+    "subdermal_curettage -> surgical_action": 4,
+    "skin_energy -> process_diagram": 3,
+    "cyst_excision -> surgical_action": 2,
+    "process_diagram -> surgical_action": 1,
+    "skin_energy -> deep_plane_facelift": 1,
+    "deep_plane_facelift -> surgical_action": 1,
+    "surgical_action -> process_diagram": 1,
+    "nail_matrix -> surgical_action": 2,
+    "laser_action -> surgical_action": 2,
+    "subdermal_curettage -> process_diagram": 1,
+    "skin_energy -> laser_action": 1,
+    "laser_action -> process_diagram": 1,
+    "subdermal_curettage -> laser_action": 1
+  },
+  "items": [
+    {
+      "topic_key": "tree-3503264627-bromhidrosis-rotary-cutter",
+      "doc_id": "3503264627-bromhidrosis-rotary-cutter",
+      "tree_id": 17,
+      "clinic_id": null,
+      "title": "微創螺旋刀頂漿腺狐臭手術原理圖解",
+      "current_blueprint": "subdermal_curettage",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-endolift-laser",
+      "doc_id": "3503264627-endolift-laser",
+      "tree_id": 18,
+      "clinic_id": null,
+      "title": "Endolift 光纖內提拉手術原理圖解",
+      "current_blueprint": "skin_energy",
+      "correct_blueprint": "process_diagram",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-epidermal-cyst-excision",
+      "doc_id": "3503264627-epidermal-cyst-excision",
+      "tree_id": 15,
+      "clinic_id": null,
+      "title": "未感染粉瘤微創旋轉吸引切除手術原理圖解",
+      "current_blueprint": "cyst_excision",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-fue-hair-transplantation",
+      "doc_id": "3503264627-fue-hair-transplantation",
+      "tree_id": 30,
+      "clinic_id": null,
+      "title": "FUE 微創毛囊單位精準植髮手術原理圖解",
+      "current_blueprint": "process_diagram",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-lipoma-aspiration",
+      "doc_id": "3503264627-lipoma-aspiration",
+      "tree_id": 21,
+      "clinic_id": null,
+      "title": "微創脂肪瘤抽吸切除手術原理圖解",
+      "current_blueprint": "subdermal_curettage",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-microneedle-rf",
+      "doc_id": "3503264627-microneedle-rf",
+      "tree_id": 19,
+      "clinic_id": null,
+      "title": "黃金微針電波拉提原理圖解",
+      "current_blueprint": "skin_energy",
+      "correct_blueprint": "deep_plane_facelift",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-mid-lower-smas-facelift",
+      "doc_id": "3503264627-mid-lower-smas-facelift",
+      "tree_id": 26,
+      "clinic_id": null,
+      "title": "中下臉 SMAS 筋膜深層拉皮手術原理圖解",
+      "current_blueprint": "deep_plane_facelift",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-mommy-makeover-reconstruction",
+      "doc_id": "3503264627-mommy-makeover-reconstruction",
+      "tree_id": 29,
+      "clinic_id": null,
+      "title": "產後媽媽身形修復手術原理圖解",
+      "current_blueprint": "surgical_action",
+      "correct_blueprint": "process_diagram",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-paronychia-matrixectomy",
+      "doc_id": "3503264627-paronychia-matrixectomy",
+      "tree_id": 16,
+      "clinic_id": null,
+      "title": "甲溝炎嵌甲甲床重整手術原理圖解",
+      "current_blueprint": "nail_matrix",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-plasma-pen-electrocautery",
+      "doc_id": "3503264627-plasma-pen-electrocautery",
+      "tree_id": 22,
+      "clinic_id": null,
+      "title": "等離子筆與電灼贅疣治療原理圖解",
+      "current_blueprint": "laser_action",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-3503264627-scar-subcision",
+      "doc_id": "3503264627-scar-subcision",
+      "tree_id": 20,
+      "clinic_id": null,
+      "title": "疤痕與蟹足腫光纖皮下切割治療原理圖解",
+      "current_blueprint": "subdermal_curettage",
+      "correct_blueprint": "process_diagram",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-bromhidrosis-rotary-cutter",
+      "doc_id": "bromhidrosis-rotary-cutter",
+      "tree_id": 9,
+      "clinic_id": null,
+      "title": "螺旋刀微創狐臭手術原理圖解",
+      "current_blueprint": "subdermal_curettage",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-electrowave-facelift",
+      "doc_id": "electrowave-facelift",
+      "tree_id": 3,
+      "clinic_id": null,
+      "title": "電波拉皮原理圖解",
+      "current_blueprint": "skin_energy",
+      "correct_blueprint": "process_diagram",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-endolift-laser",
+      "doc_id": "endolift-laser",
+      "tree_id": 10,
+      "clinic_id": null,
+      "title": "光纖內提拉微創原理圖解",
+      "current_blueprint": "skin_energy",
+      "correct_blueprint": "laser_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-epidermal-cyst-excision",
+      "doc_id": "epidermal-cyst-excision",
+      "tree_id": 7,
+      "clinic_id": null,
+      "title": "未感染粉瘤微創切除原理圖解",
+      "current_blueprint": "cyst_excision",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-fractional-laser",
+      "doc_id": "fractional-laser",
+      "tree_id": 5,
+      "clinic_id": null,
+      "title": "飛梭雷射原理圖解",
+      "current_blueprint": "laser_action",
+      "correct_blueprint": "process_diagram",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-hifu-lifting",
+      "doc_id": "hifu-lifting",
+      "tree_id": 6,
+      "clinic_id": null,
+      "title": "音波拉提原理圖解",
+      "current_blueprint": "skin_energy",
+      "correct_blueprint": "process_diagram",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-lipoma-aspiration",
+      "doc_id": "lipoma-aspiration",
+      "tree_id": 13,
+      "clinic_id": null,
+      "title": "微創脂肪瘤切除原理圖解",
+      "current_blueprint": "subdermal_curettage",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-paronychia-matrixectomy",
+      "doc_id": "paronychia-matrixectomy",
+      "tree_id": 8,
+      "clinic_id": null,
+      "title": "甲溝炎甲床重整原理圖解",
+      "current_blueprint": "nail_matrix",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-plasma-pen-electrocautery",
+      "doc_id": "plasma-pen-electrocautery",
+      "tree_id": 14,
+      "clinic_id": null,
+      "title": "等離子筆微氣化原理圖解",
+      "current_blueprint": "laser_action",
+      "correct_blueprint": "surgical_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    },
+    {
+      "topic_key": "tree-scar-subcision",
+      "doc_id": "scar-subcision",
+      "tree_id": 12,
+      "clinic_id": null,
+      "title": "疤痕皮下切割原理圖解",
+      "current_blueprint": "subdermal_curettage",
+      "correct_blueprint": "laser_action",
+      "label_source": "physician_labeling_sheet.xlsx",
+      "has_video": true
+    }
+  ]
+}
