@@ -1,0 +1,155 @@
+{
+  "topic_key": "nhi-w014-j45-909",
+  "icd10_code": "J45.909",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/asthma/",
+    "fetched_at_utc": "2026-11-30T06:34:06.244384+00:00",
+    "markdown_sha256": "d9690a03c711218870fdd06ccc59b643b1508aedf32e37187cab0cf448981caa",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/asthma/#maincontent)\n\nAsthma\n======\n\nAsthma is a common condition that affects your breathing. It cannot currently be cured, but if it's well treated you should not have problems with symptoms.\n\nSymptoms of asthma\n------------------\n\nThe main symptoms of asthma are problems with breathing, such as:\n\n*   wheezing\n*   coughing\n*   shortness of breath\n*   your chest feeling tight\n\nAsthma symptoms can be mild or severe. They usually come and go. They may be worse at night and early in the morning.\n\nAn asthma attack is when you have severe symptoms and it's difficult to breathe, which can be life-threatening.\n\nSymptoms can be triggered by different things including exercise, high levels of air pollution, cold air, or contact with something you're allergic to, such as pollen, dust, mould or animals.\n\nAsthma usually starts in children, but it can happen at any age.\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   you or your child have asthma symptoms\n*   you or your child have asthma and treatments are not helping, you're needing to use your inhaler more often, or you need advice about using your inhaler\n*   you or your child have asthma and your symptoms are not improving or are stopping you doing your usual activities or waking you up at night\n\nHow to treat an asthma attack\n-----------------------------\n\nIf you're having an asthma attack, sit up straight, to help your breathing. Try to stay calm.\n\nUse your asthma reliever inhaler if you have one:\n\n*   If you have a blue reliever inhaler, take 1 puff every 30 to 60 seconds until you feel better, up to a maximum of 10 puffs. Shake the inhaler between each puff and use a spacer with the inhaler if you have one.\n*   If you have an AIR or MART inhaler (used for both preventing and treating symptoms), take 1 puff every 1 to 3 minutes until you feel better, up to a maximum of 6 puffs.\n\nIf your personal asthma action plan has a different maximum dose for treating an asthma attack, follow the instructions in your plan.\n\nImmediate action required: Call 999 if:\n---------------------------------------\n\nYou or someone else is having an asthma attack and:\n\n*   start to feel worse at any time\n*   do not feel better after taking the maximum dose using an asthma reliever inhaler\n*   do not have an asthma inhaler\n\nIf symptoms are no better after 10 minutes and an ambulance has not arrived, use an asthma inhaler again if you have one, taking up to the same maximum dose.\n\nInformation:\n\nDo not drive yourself to A&E.\n\nThe person you speak to at 999 will give you advice about what to do.\n\nUrgent advice: Ask for an urgent GP appointment if:\n---------------------------------------------------\n\n*   you've had an asthma attack and have recovered\n\nEven if you feel better, it's important to see a GP within 2 days to discuss your treatment and get advice to help prevent another asthma attack.\n\nHow asthma is diagnosed\n-----------------------\n\nIf you or your child have symptoms of asthma a GP or nurse will ask you some questions and listen to your chest.\n\nYou may need a simple breathing test to check for signs of asthma, and sometimes a blood test.\n\nYou may also be given a handheld device called a peak flow meter to use at home for a few weeks, to check how well your lungs are working.\n\nAsthma can take some time to diagnose because the symptoms often vary over time and breathing problems can have different caus",
+  "edu_json": {
+    "topic_key": "nhi-w014-j45-909",
+    "title": "支氣管氣喘衛教圖解",
+    "definition": {
+      "summary": "支氣管氣喘是呼吸道的一種慢性發炎，讓呼吸道的肌肉收緊、管腔變窄，使空氣進出不順，因而感到呼吸困難。",
+      "anatomy_note": "支氣管是連線氣管與肺部的通氣管道，內層覆有黏膜，發炎時會腫脹、分泌物增多，使管腔縮小。",
+      "key_point": "氣喘是可控的慢性病，規律治療與避開誘因，多數人能維持正常生活。"
+    },
+    "comparison": {
+      "left_title": "正常支氣管",
+      "right_title": "氣喘發作時",
+      "rows": [
+        {
+          "aspect": "管腔寬度",
+          "left_value": "管道寬敞，空氣順暢進出。",
+          "right_value": "黏膜腫脹、肌肉收緊，管腔變窄。"
+        },
+        {
+          "aspect": "黏膜狀態",
+          "left_value": "黏膜平順，分泌物正常。",
+          "right_value": "黏膜發炎、分泌物增多，可能黏住管道。"
+        },
+        {
+          "aspect": "呼吸感受",
+          "left_value": "呼吸平順，無明顯不適。",
+          "right_value": "易出現喘鳴、咳嗽、胸悶與呼吸急促。"
+        },
+        {
+          "aspect": "日常影響",
+          "left_value": "活動與睡眠較少受影響。",
+          "right_value": "可能影響活動、夜間與清晨的休息。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "接觸誘因，如過敏原、冷空氣或運動。",
+        "呼吸道發炎、肌肉收緊、分泌物增多。",
+        "管腔變窄，產生喘鳴與呼吸困難。"
+      ],
+      "risk_factors": [
+        "有過敏或家族史者。",
+        "長期暴露於煙霧或空氣汙染者。",
+        "曾接觸花粉、塵蟎、黴菌或動物毛屑者。"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "喘鳴或呼吸時有咻咻聲。",
+        "持續咳嗽，夜間或清晨較明顯。",
+        "胸悶、感覺胸口壓緊。",
+        "呼吸急促、氣短。"
+      ],
+      "complications": [
+        {
+          "name": "氣喘持續狀態",
+          "description": "嚴重發作且藥物控制不佳，可能危及生命，需緊急醫療。"
+        },
+        {
+          "name": "肺氣腫或肺過度充氣",
+          "description": "長期通氣受阻，肺部空氣滯留，影響呼吸功能。"
+        },
+        {
+          "name": "日常活動受限",
+          "description": "症狀反覆可能影響睡眠、工作與運動品質。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "肺功能檢查",
+          "purpose": "測量呼吸流量與肺容量，評估管腔是否狹窄及可逆性。"
+        },
+        {
+          "method": "過敏原檢測",
+          "purpose": "協助找出可能誘發症狀的過敏因子，以利避免接觸。"
+        },
+        {
+          "method": "症狀與病史評估",
+          "purpose": "透過症狀頻率與誘因記錄，協助醫師綜合判斷。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "認識並避開個人誘因，保持環境清潔。",
+        "依醫師指示規律用藥，不自行停藥。",
+        "規律運動、充足休息，預防呼吸道感染。"
+      ],
+      "myth_buster": "氣喘並非只能忍著，規律治療多數人能良好控制，並非無法改善。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "呼吸極度困難、無法說完整句子。",
+        "嘴唇或指甲發紫、意識模糊。",
+        "急救吸入器使用後仍無改善。"
+      ],
+      "takeaway": "症狀突然加重別硬撐，立即就醫或撥打急救電話最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "誘因接觸",
+      "s1_lesion_label": "管腔變窄",
+      "s1_defense_label": "抗炎控制",
+      "s1_step_labels": [
+        "避開誘因",
+        "規律用藥",
+        "觀察症狀"
+      ],
+      "s1_caption": "支氣管氣喘源自呼吸道慢性發炎，當接觸誘因時，黏膜腫脹、肌肉收緊，使空氣進出不順，進而產生喘鳴與胸悶等不適。",
+      "s2_left_title": "正常支氣管",
+      "s2_left_note": "管腔寬敞，呼吸順暢無礙。",
+      "s2_right_title": "發作時支氣管",
+      "s2_right_note": "黏膜腫脹分泌物多，管腔縮小。",
+      "s2_caption": "透過左右對比可看見，正常支氣管管腔寬敞，氣喘發作時因發炎與肌肉收緊而變窄，說明為何會出現呼吸困難與喘鳴。",
+      "s3_care_items": [
+        "認識誘因並避免接觸",
+        "規律用藥不自行停",
+        "保持空氣清新",
+        "規律作息與運動"
+      ],
+      "s3_red_flags": [
+        "呼吸極度困難",
+        "嘴唇指甲發紫",
+        "急救藥無效"
+      ],
+      "s3_myth_note": "氣喘可控，並非只能忍受不適。",
+      "s3_takeaway": "規律治療加避開誘因，呼吸自然更順暢。",
+      "s3_caption": "掌握誘因、規律用藥並留意警訊，是管理支氣管氣喘的關鍵；若症狀突然加重，請盡及早就醫，讓醫師協助調整治療。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

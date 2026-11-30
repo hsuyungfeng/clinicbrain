@@ -1,0 +1,147 @@
+{
+  "topic_key": "nhi-w008-j20-9",
+  "icd10_code": "J20.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/bronchitis/",
+    "fetched_at_utc": "2026-11-30T04:20:01.436536+00:00",
+    "markdown_sha256": "b76732010036f85a7af33a7dd06c19f7b1a1b67f19ff766e8ac2c15610b8e9c6",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/bronchitis/#maincontent)\n\nBronchitis\n==========\n\nBronchitis is inflammation of the airways in the lungs that is usually caused by an infection. It often gets better without treatment in around 3 weeks.\n\nSome people have long-term inflammation of the airways in the lungs called chronic bronchitis. This is known as [chronic obstructive pulmonary disease (COPD)](https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/)\n.\n\nSymptoms of bronchitis\n----------------------\n\nThe symptoms of bronchitis can be similar to a cold or flu.\n\nSymptoms include:\n\n*   a cough – you may cough up mucus\n*   chest pain when coughing\n*   shortness of breath\n*   a sore throat\n*   a runny nose\n*   a high temperature\n\nThings you can do to help with bronchitis\n-----------------------------------------\n\nBronchitis is often caused by infections that can be easily spread through coughing and sneezing.\n\nThere are some things you can do to ease the symptoms of bronchitis and reduce the risk of spreading infections to other people.\n\n### Do\n\n*   get plenty of rest – try to stay at home and avoid contact with other people if you have a high temperature or do not feel well enough to do your normal activities\n    \n*   drink plenty of fluids\n    \n*   take painkillers like [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n     to help with pain and bring down a high temperature\n    \n*   try adding honey to a warm drink to help soothe your throat (do not give honey to babies under 1)\n    \n*   cover your mouth and nose with a tissue when you cough or sneeze – put used tissues in the bin as quickly as possible\n    \n*   wash your hands regularly with water and soap\n    \n\n### Don’t\n\n*   do not smoke\n    \n\nWhen and where to get medical help\n----------------------------------\n\nBronchitis usually gets better on its own, but you may need medical advice if your symptoms do not get any better.\n\nYou should also get advice if you have a health issue that makes you more vulnerable to bronchitis, like having diabetes.\n\nUrgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n----------------------------------------------------------------------------\n\n*   you've had a cough for more than 3 weeks and it is not getting better\n*   you cough up blood or blood-stained mucus\n*   you have chest pain that comes and goes, or when breathing or coughing\n*   you're over 65\n*   you're pregnant\n*   you have a long-term condition, such as diabetes, or a heart, lung or kidney condition\n*   you have a weakened immune system – for example, you have a condition that affects the immune system, or you're having chemotherapy\n*   you feel too unwell to do usual daily activities\n*   you're feeling short of breath\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n. Call 111 if you need advice for a child aged 4 years or under.\n\nImmediate action required: Call 999 if:\n---------------------------------------\n\n*   you are struggling to breathe – you are choking, gasping and unable to speak\n*   your lips or skin are turning very pale, blue or grey – on brown or black skin this may be easier to see on the palms of the hands, on the lips, tongue or gums, under the nails or around the eyes\n*   you suddenly feel confused – for example, you do not know where you are\n",
+  "edu_json": {
+    "topic_key": "nhi-w008-j20-9",
+    "title": "急性支氣管炎衛教圖解",
+    "definition": {
+      "summary": "急性支氣管炎是支氣管（通往肺部的通氣管道）黏膜因感染而發炎腫脹，分泌物增多，讓呼吸道變窄、刺激咳嗽，感覺就像呼吸道被黏液和發炎堵住的感覺。",
+      "anatomy_note": "支氣管是氣管向下分支、深入肺部的管道，內層覆蓋著呼吸道黏膜，負責加溫加濕空氣並藉由纖毛擺動排出分泌物與灰塵。",
+      "key_point": "多數由感染引起，通常休息與對症處理後約數週內自行好轉。"
+    },
+    "comparison": {
+      "left_title": "急性支氣管炎（短期）",
+      "right_title": "慢性支氣管炎（長期）",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "支氣管黏膜短期發炎，多由病毒感染引起，病程較短。",
+          "right_value": "支氣管黏膜長期發炎、氣道狹窄，屬於慢性阻塞性肺病的一種。"
+        },
+        {
+          "aspect": "症狀",
+          "left_value": "咳嗽、有痰、喉嚨痛、發燒等，類似感冒或流感。",
+          "right_value": "長期咳嗽、多痰，症狀反覆、持續時間較長。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多休息、多補充水分，對症緩解，多數可自行好轉。",
+          "right_value": "需長期醫療追蹤與管理，並需戒菸等生活調整。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "病毒等感染經飛沫在咳嗽、打噴嚏間傳播",
+        "病原進入支氣管，刺激黏膜引發發炎",
+        "黏膜腫脹、分泌物增多，造成咳嗽與呼吸不適"
+      ],
+      "risk_factors": [
+        "吸菸或長期暴露於菸煙環境者",
+        "患有糖尿病等慢性病、免疫力較弱者",
+        "年長者或患有心臟、肺臟、腎臟疾病者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "咳嗽，可能咳出黏液",
+        "咳嗽時胸痛",
+        "呼吸急促或氣短",
+        "喉嚨痛",
+        "流鼻水",
+        "發燒"
+      ],
+      "complications": [
+        {
+          "name": "支氣管炎併發",
+          "description": "發炎持續或加重時，可能向下影響，增加呼吸道感染的風險。"
+        },
+        {
+          "name": "症狀延誤就醫",
+          "description": "咳嗽超過數週未改善或出現血痰時，需警覺併發或延誤病情。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床症狀評估",
+          "purpose": "醫師依咳嗽、發燒、呼吸等症狀表現判斷病情。"
+        },
+        {
+          "method": "必要時附加檢查",
+          "purpose": "視情況安排檢查，用以排除其他疾病或評估嚴重程度。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "充分休息，感覺不適時盡量待在家中",
+        "多補充水分，幫助呼吸道舒適",
+        "咳嗽或打噴嚏時用紙巾遮住口鼻並妥善丟棄",
+        "規律洗手並戒菸"
+      ],
+      "myth_buster": "急性支氣管炎多由感染引起，並非只要服用藥物就能立即好轉，仍需時間與適當照顧。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "咳嗽超過數週仍未改善",
+        "咳出血或帶血的黏液",
+        "胸痛反覆或呼吸時加重",
+        "呼吸急促明顯"
+      ],
+      "takeaway": "多休息、多補水，咳嗽久不改善或咳血要盡快就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "感染誘因",
+      "s1_lesion_label": "支氣管發炎",
+      "s1_defense_label": "免疫防禦",
+      "s1_step_labels": [
+        "病原經飛沫傳播",
+        "刺激支氣管黏膜",
+        "引發發炎與咳嗽"
+      ],
+      "s1_caption": "當病毒等病原經咳嗽或打噴嚏的飛沫傳播，進入支氣管並刺激內層黏膜時，會引發發炎反應，使分泌物增多、氣道變窄，進而產生咳嗽與呼吸不適等表現。",
+      "s2_left_title": "急性支氣管炎",
+      "s2_left_note": "短期發炎，多可自行好轉。",
+      "s2_right_title": "慢性支氣管炎",
+      "s2_right_note": "長期發炎，需醫療追蹤。",
+      "s2_caption": "透過比較可看出，急性支氣管炎多為短期發炎，通常透過休息與對症處理，經過數週會逐漸改善；而慢性支氣管炎則屬長期發炎，需要持續的醫療追蹤與生活調整，兩者在病程與處理方式上有所不同。",
+      "s3_care_items": [
+        "充分休息",
+        "多補充水分",
+        "蜂蜜溫飲潤喉",
+        "戒菸避菸"
+      ],
+      "s3_red_flags": [
+        "咳嗽數週未改善",
+        "咳出血或血痰",
+        "胸痛或呼吸困難",
+        "高燒不退"
+      ],
+      "s3_myth_note": "並非吃藥就能立刻痊癒，仍需時間照顧。",
+      "s3_takeaway": "好好休息、多補水，警覺咳血與久咳，盡快就醫最安心。",
+      "s3_caption": "急性支氣管炎多數可透過充分休息、補充水分與對症處理而逐漸改善，同時應戒菸並做好個人衛生，降低傳播風險；若咳嗽長期未改善或咳血，應盡快就醫評估，避免延誤病情。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

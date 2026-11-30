@@ -1,0 +1,142 @@
+{
+  "topic_key": "nhi-w112-f32-9",
+  "icd10_code": "F32.9",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/depression/",
+    "fetched_at_utc": "2026-11-30T07:41:35.360500+00:00",
+    "markdown_sha256": "befbf43db1f27649c6640c9bd2f3a9e561270e959da27ec70a17aab7095f2348",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/depression/#maincontent)\n\nDepression in adults\n====================\n\nDepression is a low mood that lasts for weeks or months and affects your daily life.\n\n*   [Overview - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/overview/)\n    \n*   [Symptoms - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/)\n    \n*   [Causes - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/causes/)\n    \n*   [Diagnosis - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/diagnosis/)\n    \n*   [Treatment - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/treatment/)\n    \n*   [Living with - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/living-with/)\n    \n*   [Support groups - Depression in adults](https://www.nhs.uk/mental-health/conditions/depression-in-adults/support-groups/)\n    \n\nRelated information\n-------------------\n\n*   [Low mood, sadness and depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)\n    \n*   [Seasonal affective disorder (SAD)](https://www.nhs.uk/mental-health/conditions/seasonal-affective-disorder-sad/)\n    \n*   [Postnatal depression](https://www.nhs.uk/mental-health/conditions/postnatal-depression/)\n    \n*   [Types of depression](https://www.nhs.uk/mental-health/conditions/depression/types-of-depression/)",
+  "edu_json": {
+    "topic_key": "nhi-w112-f32-9",
+    "title": "輕至中度憂鬱症衛教圖解",
+    "definition": {
+      "summary": "憂鬱症不是「想開點」就能解決的暫時難過，而是一種持續數週乃至數月、影響日常生活的 mood（情緒）狀態。可以想像成內心那盞原本會發光的燈，被一層霧氣籠罩住，亮度變暗、續航變短。",
+      "anatomy_note": "憂鬱症涉及大腦中調節情緒的網路與相關神經傳導物質（如血清素、正腎上腺素等）的平衡變化，屬於全身性、可評估、可治療的健康狀況，而非單純「意志不堅」。",
+      "key_point": "情緒低落持續一段時間並影響生活時，就值得主動尋求專業協助。"
+    },
+    "comparison": {
+      "left_title": "一時低落",
+      "right_title": "憂鬱症",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "因特定事件而難過，情緒隨情境起伏。",
+          "right_value": "情緒低落持續數週至數月，較難自行回升。"
+        },
+        {
+          "aspect": "影響範圍",
+          "left_value": "通常仍能維持日常工作與社交。",
+          "right_value": "較易影響睡眠、食慾、專注與日常功能。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "多靠休息、支援與時間自我調適。",
+          "right_value": "建議由專業人員評估，並考慮心理或治療協助。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "生活壓力、創傷、生理變化或遺傳傾向等誘因",
+        "情緒調節網路與神經傳導物質平衡受到影響",
+        "出現持續情緒低落與相關身心症狀"
+      ],
+      "risk_factors": [
+        "曾歷重大壓力或創傷事件者",
+        "有憂鬱症家族史或遺傳傾曏者",
+        "長期患病、睡眠不足或社會支援較少者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "持續情緒低落、空虛或想哭",
+        "對平常感興趣的事物失去興趣",
+        "睡眠或食慾明顯改變",
+        "容易疲憊、專注力下降"
+      ],
+      "complications": [
+        {
+          "name": "症狀加重",
+          "description": "未獲適當協助時，情緒與身心症狀可能逐漸惡化，影響生活品質。"
+        },
+        {
+          "name": "並存其他問題",
+          "description": "可能伴隨焦慮、睡眠障礙或慢性疼痛，使恢復更複雜。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床問診與評估",
+          "purpose": "由專業人員瞭解情緒、症狀持續時間與生活影響，作為判斷依據。"
+        },
+        {
+          "method": "相關檢查",
+          "purpose": "必要時安排身體檢查，排除甲狀腺等其他可能造成類似症狀的生理因素。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "維持規律作息與充足睡眠",
+        "適度活動與日照，幫助情緒穩定",
+        "與信任的人分享感受，減少孤立",
+        "減少酒精，避免自行停用藥物"
+      ],
+      "myth_buster": "憂鬱不是「想太多」或「軟弱」，它是真實且可治療的健康狀況。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "出現傷害自己或不想活的念頭",
+        "完全無法處理日常生活或完全無法進食睡眠"
+      ],
+      "takeaway": "情緒長期低落別硬撐，專業協助讓恢復更有方向。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "壓力誘因",
+      "s1_lesion_label": "情緒調節失衡",
+      "s1_defense_label": "專業協助",
+      "s1_step_labels": [
+        "識別訊號",
+        "尋求評估",
+        "持續照護"
+      ],
+      "s1_caption": "當情緒低落持續數週並影響睡眠、食慾與日常活動時，代表內心那盞燈的亮度正在下降，這時主動尋求專業評估，是幫助情緒重新發光的重要第一步。",
+      "s2_left_title": "一時低落",
+      "s2_left_note": "隨情境起伏，多能自行調適。",
+      "s2_right_title": "憂鬱症",
+      "s2_right_note": "持續數週至數月，建議專業評估。",
+      "s2_caption": "左側是一時的情ason低落，通常隨情境起伏、較易自行回升；右側則是持續較久、影響生活的憂鬱狀態。兩者差異在於持續時間與對生活的影響程度，因此難受時值得讓專業人員協助釐清。",
+      "s3_care_items": [
+        "規律作息與睡眠",
+        "適度活動與日照",
+        "與信任的人分享",
+        "依指示接受治療"
+      ],
+      "s3_red_flags": [
+        "出現自傷念頭",
+        "完全無法自理生活"
+      ],
+      "s3_myth_note": "憂鬱不是軟弱，是真實且可治療的狀況。",
+      "s3_takeaway": "情緒長期低落別硬撐，主動求助是照顧自己的勇敢表現。",
+      "s3_caption": "輕至中度憂鬱症可以透過規律作息、適度活動、社會支援與專業治療來改善。若出現傷害自己的念頭或完全無法自理，請盡速就醫或聯絡緊急協助，別獨自承受。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

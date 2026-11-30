@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-w108-h25-9",
+  "icd10_code": "H25.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/cataracts/",
+    "fetched_at_utc": "2026-11-30T07:38:09.722125+00:00",
+    "markdown_sha256": "148fb52cf9e0f64343d5281a2c3706d8ce26a38fd7222fb61c51e2ebd1936a0f",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/cataracts/#maincontent)\n\nCataracts in adults\n===================\n\nCataracts is where the lens in your eye becomes cloudy, causing blurred vision and loss of sight. It usually affects older adults and can be treated with surgery.\n\nThis page is about cataracts in adults. [Find out about cataracts in children.](https://www.nhs.uk/conditions/childhood-cataracts-old/)\n\nSymptoms of cataracts in adults\n-------------------------------\n\nSymptoms of cataracts usually develop slowly.\n\nYou'll often have cataracts in both eyes but the symptoms may be different in each eye.\n\nSymptoms include:\n\n*   blurred vision\n*   difficulty seeing at night\n*   difficulty reading and watching television\n*   your eyes being uncomfortable in, or sensitive to, light and glare\n*   looking at 1 object but seeing 2 (double vision)\n*   seeing glowing rings (halos) around lights\n*   colours look faded, especially blue\n\nIf you wear glasses, you may notice that you need to change the prescription of your glasses more often than usual.\n\nNon-urgent advice: See an optician if:\n--------------------------------------\n\n*   you have symptoms of cataracts\n\nIf they think you have cataracts, they'll refer you to an eye specialist for more tests or treatment.\n\nCauses of cataracts in adults\n-----------------------------\n\nYou may be more likely to get cataracts if:\n\n*   you're aged 60 or over\n*   you've had an eye injury or eye surgery in the past\n*   you have another eye condition, such as [uveitis](https://www.nhs.uk/conditions/uveitis/)\n     or being very [short-sighted](https://www.nhs.uk/conditions/short-sightedness/)\n    \n*   you've taken [steroid medicines](https://www.nhs.uk/medicines/steroids/)\n     for long periods of time\n*   you smoke\n*   a parent, brother or sister has had cataracts\n*   you're a woman\n*   your eyes have been regularly exposed to a lot of sunlight without protection such as sunglasses\n\nSome long-term health conditions can also increase your risk of getting cataracts, such as [type 2 diabetes](https://www.nhs.uk/conditions/type-2-diabetes/)\n, severe dermatitis and [high blood pressure](https://www.nhs.uk/conditions/high-blood-pressure/)\n.\n\nTreatment for cataracts (cataract surgery)\n------------------------------------------\n\nCataracts do not usually need treatment straight away.\n\nOver time cataracts will get worse and you'll need [cataract surgery](https://www.nhs.uk/tests-and-treatments/cataract-surgery/)\n if you want to to improve your sight.\n\nA GP or eye specialist will talk to you about whether or not you want surgery. This may depend on:\n\n*   how cataracts are affecting your daily life\n*   if cataracts are in one or both eyes\n\nIf you decide to have surgery, there may be a wait for treatment. Ask your eye specialist how long you'll have to wait.\n\nCataract surgery is done under a local anaesthetic. This means you'll be awake but you will not feel any pain.\n\nThe cloudy lens is replaced with an artificial one. You should be able to go home on the same day.\n\nIf you have cataracts in both eyes, they'll be treated on separate days.\n\nInformation:\n\n### Find out more:\n\n*   [Cataract surgery](https://www.nhs.uk/tests-and-treatments/cataract-surgery/)\n    \n\nHow cataracts affect your life\n------------------------------\n\nCataracts affect your sight and without treatment will eventually cause sight loss.\n\nUsing stronger glasses and brighter light for reading may help for a while.",
+  "edu_json": {
+    "topic_key": "nhi-w108-h25-9",
+    "title": "老年性白內障（基層評估與追蹤）衛教圖解",
+    "definition": {
+      "summary": "白內障就像相機鏡頭蒙上了一層霧，眼睛裡的晶狀體原本透明，年紀大了逐漸混濁，讓看東西模糊不清。",
+      "anatomy_note": "晶狀體位於瞳孔後方，是眼睛負責聚焦的透明構造，負責把影像清楚投射在視網膜上。",
+      "key_point": "白內障多隨年齡增長慢慢形成，屬常見老化現象，嚴重時可透過治療改善視力。"
+    },
+    "comparison": {
+      "left_title": "老年性白內障",
+      "right_title": "其他眼疾引起的混濁",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "年紀增長導致晶狀體自然老化混濁，進展緩慢。",
+          "right_value": "可能因發炎、外傷、糖尿病等引起，有時進展較快。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "早期觀察追蹤，影響生活時再評估治療。",
+          "right_value": "需進一步檢查釐清成因，針對病因處理。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "年齡增長或危險因子累積",
+        "晶狀體蛋白質逐漸變性混濁",
+        "光線無法清晰通過，視力下降"
+      ],
+      "risk_factors": [
+        "年滿六十歲以上的高齡者",
+        "曾受外傷或接受眼科手術者",
+        "患有第二型糖尿病等慢性病者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "看東西模糊不清",
+        "夜間看東西困難",
+        "對光線或眩光敏感",
+        "感覺看一個東西卻變成兩個",
+        "色彩顯得黯淡"
+      ],
+      "complications": [
+        {
+          "name": "視力明顯受損",
+          "description": "混濁持續加重，影響閱讀、出門行走等日常活動。"
+        },
+        {
+          "name": "跌倒風險上升",
+          "description": "視力變差容易判斷距離與障礙出錯，增加意外機會。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "視力與驗光檢查",
+          "purpose": "評估看遠看近的清晰度，確認是否影響生活。"
+        },
+        {
+          "method": "裂隙燈與眼底檢查",
+          "purpose": "由眼科醫師直接觀察晶狀體混濁程度與視網膜狀況。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "外出戴太陽眼鏡遮陽",
+        "控制血糖與血壓",
+        "規律眼科追蹤檢查",
+        "避免抽菸"
+      ],
+      "myth_buster": "白內障不是滴眼藥水就能消除，真正影響視力時需由醫師評估治療。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "突發視力急劇下降",
+        "眼睛劇痛合併紅腫",
+        "突然看到大量飛蚊或閃光"
+      ],
+      "takeaway": "視力變化別硬撐，盡早就醫檢查最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "年紀增長",
+      "s1_lesion_label": "晶狀體混濁",
+      "s1_defense_label": "光線受阻",
+      "s1_step_labels": [
+        "晶狀體逐漸混濁",
+        "光線無法清晰通過",
+        "影像變得模糊"
+      ],
+      "s1_caption": "隨著年齡增長，眼睛裡的晶狀體慢慢失去透明，光線難以清晰通過，於是看東西愈來愈模糊，這就是常見的老年性白內障。",
+      "s2_left_title": "老年性白內障",
+      "s2_left_note": "老化造成，進展緩慢",
+      "s2_right_title": "其他眼疾混濁",
+      "s2_right_note": "發炎外傷引起，需查成因",
+      "s2_caption": "老年性白內障多隨年齡慢慢形成，與其他疾病引起的混濁不同，醫師會進一步釐清成因，決定是否治療與時機。",
+      "s3_care_items": [
+        "外出配戴太陽眼鏡",
+        "規律追蹤視力變化",
+        "控制慢性病",
+        "避免抽菸"
+      ],
+      "s3_red_flags": [
+        "視力急劇下降",
+        "眼睛劇痛紅腫",
+        "突發大量飛蚊閃光"
+      ],
+      "s3_myth_note": "白內障不是靠眼藥水消除，影響生活才需評估治療。",
+      "s3_takeaway": "視力慢慢變差別害羞，盡早就醫檢查才能守護清晰世界。",
+      "s3_caption": "發現看東西模糊、怕光或夜間視力變差時，儘快到眼科檢查，平時做好防護與追蹤，才能及早掌握眼睛健康。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

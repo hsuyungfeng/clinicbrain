@@ -1,0 +1,141 @@
+{
+  "topic_key": "nhi-w283-g50-0",
+  "icd10_code": "G50.0",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/trigeminal-neuralgia/",
+    "fetched_at_utc": "2026-11-30T08:18:13.947812+00:00",
+    "markdown_sha256": "042c9ccd289c24c111345bb8ca6c6bd6561a5ecfc13fbf5e71ec15823656cd8c",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/trigeminal-neuralgia/#maincontent)\n\nOverview \\- Trigeminal neuralgia\n================================\n\n**Trigeminal neuralgia is sudden, severe facial pain. It's often described** **as a sharp shooting pain or like having an electric shock in the jaw, teeth or gums.**\n\nIt usually happens in short, unpredictable attacks that can last from a few seconds to about 2 minutes. The attacks stop as suddenly as they start.\n\nIn most cases, trigeminal neuralgia affects just one side of the face, with the pain usually felt in the lower part of the face. Very occasionally the pain can affect both sides of the face, although not usually at the same time.\n\n![A medical diagram of the trigeminal nerve showing how it runs from the side of the skull, close to the ear, to the front of the face](https://assets.nhs.uk/nhsuk-cms/images/CTE7HK.original.width-1534.jpg)\n\nCredit:\n\nAlila Medical Images / Alamy Stock Photo https://www.alamy.com/stock-photo-the-trigeminal-nerve-49485791.html?pv=1&stamp=2&imageid=0A71DA61-4377-4785-9A7A-0037708E37D6&p=178046&n=0&orientation=0&pn=1&searchtype=0&IsFromSearch=1&srch=foo%3dbar%26st%3d0%26pn%3d1%26ps%3d100%26sortby%3d2%26resultview%3dsortbyPopular%26npgs%3d0%26qt%3dCTE7HK%26qt\\_raw%3dCTE7HK%26lic%3d3%26mr%3d0%26pr%3d0%26ot%3d0%26creative%3d%26ag%3d0%26hc%3d0%26pc%3d%26blackwhite%3d%26cutout%3d%26tbar%3d1%26et%3d0x000000000000000000000%26vp%3d0%26loc%3d0%26imgt%3d0%26dtfr%3d%26dtto%3d%26size%3d0xFF%26archive%3d1%26groupid%3d%26pseudoid%3d%26a%3d%26cdid%3d%26cdsrt%3d%26name%3d%26qn%3d%26apalib%3d%26apalic%3d%26lightbox%3d%26gname%3d%26gtype%3d%26xstx%3d0%26simid%3d%26saveQry%3d%26editorial%3d1%26nu%3d%26t%3d%26edoptin%3d%26customgeoip%3d%26cap%3d1%26cbstore%3d1%26vd%3d0%26lb%3d%26fi%3d2%26edrf%3d0%26ispremium%3d1%26flip%3d0%26pl%3d\n\nPeople with the condition may experience attacks of pain regularly for days, weeks or months at a time. In severe cases attacks may happen hundreds of times a day.\n\nIt's possible for the pain to improve or even disappear altogether for several months or years at a time (remission), although these periods tend to get shorter with time.\n\nSome people may then develop a more continuous aching, throbbing or burning sensation, sometimes accompanied by the sharp attacks.\n\nLiving with trigeminal neuralgia can be very difficult. It can have a significant impact on a person's quality of life, resulting in problems such as weight loss, isolation and [depression](https://www.nhs.uk/mental-health/conditions/depression-in-adults/overview/)\n.\n\nRead more about the [symptoms of trigeminal neuralgia](https://www.nhs.uk/conditions/trigeminal-neuralgia/symptoms/)\n.\n\nWhen to seek medical advice\n---------------------------\n\nSee a GP if you experience frequent or persistent facial pain, particularly if standard painkillers, such as [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n and [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n, do not help and a dentist has ruled out any dental causes.\n\nThe GP will try to identify the problem by asking about your symptoms and ruling out conditions that could be responsible for your pain.\n\nHowever, diagnosing trigeminal neuralgia can be difficult and it can take a few years for a diagnosis to be confirmed.\n\nRead more about [diagnosing trigeminal neuralgia](https://www.nhs.uk/conditions/trigeminal-neuralgia/diagnosis/)\n.\n\nWhat causes trigeminal neuralgia?\n",
+  "edu_json": {
+    "topic_key": "nhi-w283-g50-0",
+    "title": "三叉神經痛衛教圖解",
+    "definition": {
+      "summary": "三叉神經痛是突然發生的臉部劇痛，常被形容為電擊、刀割或尖銳的刺痛感，好發於下顎、牙齒或牙齦。",
+      "anatomy_note": "三叉神經從顱骨側邊、靠近耳朵處延伸至臉部前方，負責傳遞臉部的感覺。",
+      "key_point": "突發、劇烈、單側臉痛，來去突然。"
+    },
+    "comparison": {
+      "left_title": "典型三叉神經痛",
+      "right_title": "持續性疼痛型",
+      "rows": [
+        {
+          "aspect": "疼痛性質",
+          "left_value": "突發電擊、尖銳刺痛，每次數秒至兩分鐘",
+          "right_value": "較持續的痠痛、搏動或灼熱感，可能伴隨突發刺痛"
+        },
+        {
+          "aspect": "發作模式",
+          "left_value": "短促不可預測，突然開始也突然停止",
+          "right_value": "可能長期存在，發作間隔隨時間縮短"
+        },
+        {
+          "aspect": "影響範圍",
+          "left_value": "多為單側臉部下方",
+          "right_value": "少數可能涉及雙側，但通常不同時"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "血管壓迫或刺激三叉神經",
+        "神經傳導異常敏感化",
+        "觸發突發性臉部劇痛"
+      ],
+      "risk_factors": [
+        "年長者風險較高",
+        "女性較男性易發",
+        "曾有臉部外傷者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "單側臉部突發劇痛",
+        "下顎、牙齒或牙齦刺痛如電擊",
+        "發作數秒至兩分鐘後突然停止"
+      ],
+      "complications": [
+        {
+          "name": "體重下降",
+          "description": "因害怕觸發疼痛而不敢進食，導致營養不足"
+        },
+        {
+          "name": "情緒困擾",
+          "description": "長期疼痛可能引發孤立感與情緒低落"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床症狀評估",
+          "purpose": "醫師透過疼痛性質與分佈判斷是否符合典型特徵"
+        },
+        {
+          "method": "影像檢查",
+          "purpose": "以磁振造影觀察是否有血管壓迫神經的情形"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "記錄疼痛發作時間與誘因",
+        "避免已知會觸發疼痛的動作",
+        "遵照醫師指示規律回診"
+      ],
+      "myth_buster": "三叉神經痛不是蛀牙引起，單靠拔牙或看牙醫通常無法改善。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "疼痛性質突然改變或劇烈加重",
+        "合併視覺、聽覺或肢體無力等新症狀"
+      ],
+      "takeaway": "臉痛別硬撐，及早就醫找誘因。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "壓迫刺激",
+      "s1_lesion_label": "三叉神經",
+      "s1_defense_label": "突發劇痛",
+      "s1_step_labels": [
+        "血管靠近神經",
+        "長期摩擦刺激",
+        "神經過度敏感"
+      ],
+      "s1_caption": "三叉神經從顱骨側邊延伸至臉部，當附近血管壓迫或長期刺激神經時，可能使神經變得過度敏感，進而觸發突發性的臉部劇痛。",
+      "s2_left_title": "典型發作",
+      "s2_left_note": "短促尖銳，來去突然",
+      "s2_right_title": "持續型疼痛",
+      "s2_right_note": "痠痛灼熱，可能反覆",
+      "s2_caption": "多數患者為單側臉部下方的突發性刺痛，每次僅數秒至兩分鐘；少數人則可能出現較持續的痠痛或灼熱感，並偶伴隨突發性劇痛。",
+      "s3_care_items": [
+        "記錄疼痛日記",
+        "避免觸發動作",
+        "規律作息飲食",
+        "保持情緒穩定"
+      ],
+      "s3_red_flags": [
+        "疼痛突然加重",
+        "出現新症狀",
+        "影響進食睡眠"
+      ],
+      "s3_myth_note": "臉痛不一定來自牙痛，別急著拔牙。",
+      "s3_takeaway": "三叉神經痛可管理，及早就醫明原因，生活品質更安心。",
+      "s3_caption": "透過記錄疼痛模式、避免誘因並配合醫師治療，多數患者能改善生活品質。若疼痛性質改變或出現新症狀，請盡快就醫評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

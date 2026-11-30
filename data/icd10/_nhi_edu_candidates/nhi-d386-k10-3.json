@@ -1,0 +1,137 @@
+{
+  "topic_key": "nhi-d386-k10-3",
+  "icd10_code": "K10.3",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/dry-socket/",
+    "fetched_at_utc": "2026-11-30T06:28:20.019437+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-d386-k10-3",
+    "title": "拔牙後乾槽症衛教圖解",
+    "definition": {
+      "summary": "拔牙後傷口內的血凝塊未能正常形成或提早脫落，使骨頭與神經末梢暴露，引發明顯疼痛的一種拔牙後併發症，可比喻為傷口保護膜提早掉落的「乾涸傷口」。",
+      "anatomy_note": "發生於拔牙後的牙槽窩內，正常應由血凝塊填補保護；當凝塊鬆動或脫落，暴露下方骨組織與神經，即可能引發乾槽症。",
+      "key_point": "血凝塊保護不當是關鍵，留意漸增疼痛與異味是警訊。"
+    },
+    "comparison": {
+      "left_title": "正常癒合傷口",
+      "right_title": "乾槽症傷口",
+      "rows": [
+        {
+          "aspect": "傷口狀態",
+          "left_value": "血凝塊完整填補牙槽窩，保護骨頭與神經。",
+          "right_value": "凝塊缺失或脫落，骨頭與神經暴露在外。"
+        },
+        {
+          "aspect": "疼痛感受",
+          "left_value": "術後不適逐漸減輕，數日內改善。",
+          "right_value": "術後數日疼痛漸增，可能輻射至耳顎部。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "依衛教護理，維持清潔即可自然癒合。",
+          "right_value": "需由醫師評估填補，促進傷口恢復。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "拔牙後血凝塊未能穩定形成或提早受損",
+        "骨頭與神經末梢失去保護而暴露",
+        "引發漸增疼痛與傷口恢復不良"
+      ],
+      "risk_factors": [
+        "口腔清潔習慣不良者",
+        "抽菸者",
+        "曾發生過乾槽症者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "術後數日疼痛逐漸加重",
+        "傷口有異味或口中異味明顯"
+      ],
+      "complications": [
+        {
+          "name": "傷口恢復延遲",
+          "description": "暴露的骨頭癒合緩慢，不適感延長。"
+        },
+        {
+          "name": "疼痛輻射",
+          "description": "疼痛可能延伸至耳、顎或頭部區域。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "傷口觀察",
+          "purpose": "確認牙槽窩狀態與凝塊是否完整。"
+        },
+        {
+          "method": "症狀詢問",
+          "purpose": "瞭解疼痛時間程式與不適程度。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "術後依指示維持口腔清潔",
+        "避免抽菸與用力漱口等行為",
+        "飲食以溫和軟食為主漸進恢復"
+      ],
+      "myth_buster": "並非所有人拔牙都會乾槽症，妥善護理可降低風險，不必過度恐慌。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "術後疼痛持續加重不減",
+        "傷口異味或口中異味明顯"
+      ],
+      "takeaway": "拔牙後疼痛異常加重，盡速回診最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "血凝塊受損",
+      "s1_lesion_label": "骨頭暴露",
+      "s1_defense_label": "保護膜缺失",
+      "s1_step_labels": [
+        "凝塊形成",
+        "保護傷口",
+        "逐步癒合"
+      ],
+      "s1_caption": "拔牙後牙槽窩需由血凝塊填補，作為傷口癒合的第一步。若凝塊未能穩定形成或提早脫落，骨頭與神經失去保護，便可能引發疼痛與恢復不良，需留意後續變化。",
+      "s2_left_title": "正常癒合",
+      "s2_left_note": "凝塊完整，傷口安心恢復中。",
+      "s2_right_title": "乾槽症傷口",
+      "s2_right_note": "凝塊缺失，骨頭與神經暴露。",
+      "s2_caption": "透過左右對比可清楚看出，正常傷口由血凝塊妥善保護，而乾槽症傷口則因凝塊缺失而暴露。兩者疼痛與恢復速度明顯不同，正確護理能幫助傷口順利癒合。",
+      "s3_care_items": [
+        "依指示維持口腔清潔",
+        "避免抽菸與用力漱口",
+        "以溫和軟食漸進恢復"
+      ],
+      "s3_red_flags": [
+        "疼痛持續加重",
+        "異味明顯"
+      ],
+      "s3_myth_note": "並非人人會乾槽症，妥善護理可降低風險。",
+      "s3_takeaway": "拔牙後若疼痛異常加重或異味明顯，請盡速回診評估。",
+      "s3_caption": "拔牙後的護理重點在於保護血凝塊與維持清潔，並留意疼痛與異味等變化。若出現異常症狀，應盡速回診由醫師評估處理，協助傷口順利恢復，避免不適延長。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

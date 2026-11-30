@@ -1,0 +1,150 @@
+{
+  "topic_key": "nhi-w009-j21-9",
+  "icd10_code": "J21.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/bronchiolitis/",
+    "fetched_at_utc": "2026-11-30T06:32:19.729718+00:00",
+    "markdown_sha256": "2cdb9748ba9539ed00f2eb7dc61df5295dae7ff4e29a61c348e3963e7f57e2ee",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/bronchiolitis/#maincontent)\n\nBronchiolitis\n=============\n\nBronchiolitis is a common chest infection that affects babies and children under 2. It's usually mild and can be treated at home, but it can be serious.\n\nInformation:\n\nBronchiolitis is different from [bronchitis](https://www.nhs.uk/conditions/bronchitis/)\n, which causes a cough with lots of mucus and can affect people of all ages.\n\nSymptoms of bronchiolitis\n-------------------------\n\nThe early symptoms of bronchiolitis are similar to a cold, such as sneezing, a runny or blocked nose and a slightly [high temperature](https://www.nhs.uk/symptoms/fever-in-children/)\n.\n\nA child with bronchiolitis may then get other symptoms, such as:\n\n*   a cough\n*   breathing more quickly\n*   finding it difficult to feed or eat\n*   noisy breathing (wheezing or crackling sounds)\n*   becoming irritable\n\nSymptoms are usually worst between days 3 and 5, and the cough usually gets better in 3 weeks.\n\nImmediate action required: Call 999 if:\n---------------------------------------\n\n*   your child is having difficulty breathing – you may notice grunting noises, their tummy sucking under their ribs or they may be breathing quickly\n*   there are pauses when your child breathes\n*   your child's [skin, tongue or lips are blue or grey](https://www.nhs.uk/symptoms/blue-skin-or-lips-cyanosis/)\n     – on brown or black skin, this may be easier to see on the palms of the hands, soles of the feet, lips, gums and inside the eyelids\n*   your child is floppy and will not wake up or stay awake\n\nAs a parent, you may know if your child seems seriously unwell and should trust your own judgement.\n\nUrgent advice: Ask for an urgent GP appointment or call 111 if:\n---------------------------------------------------------------\n\n*   your child has had a cold and it's getting worse\n*   your child is feeding or eating much less than normal\n*   your child has had a dry nappy for 12 hours or more, or shows other [signs of dehydration](https://www.nhs.uk/conditions/dehydration/)\n    \n*   your baby is under 3 months and has a temperature of 38C, or is older than 3 months and has a temperature of 39C or higher\n*   your baby feels hotter than usual when you touch their back or chest, or feels sweaty\n*   your child has a very high or low temperature, feels hot or cold to the touch, or is shivering\n*   your child is very tired, irritable or does not seem themselves\n*   you're worried about your child\n\nTreatments for bronchiolitis\n----------------------------\n\nThere's no specific treatment for bronchiolitis. It usually gets better on its own and you can look after your child at home.\n\nBut it can be serious in some children, who may need to be treated in hospital.\n\n### Do\n\n*   give [children's paracetamol](https://www.nhs.uk/medicines/paracetamol-for-children/)\n     to babies and children over 2 months old or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-children/)\n     to babies and children over 3 months old if they're distressed or uncomfortable – do not give these medicines at the same time\n    \n*   keep your child upright as much as possible when they're awake – this will help them breathe more easily\n    \n*   check on your child regularly, including during the night\n    \n*   encourage your child to drink lots of fluids – try smaller feeds more often in babies, and give older children extra water or diluted fruit juice\n    \n\n### Don't\n\n*",
+  "edu_json": {
+    "topic_key": "nhi-w009-j21-9",
+    "title": "急性細支氣管炎衛教圖解",
+    "definition": {
+      "summary": "急性細支氣管炎是細小支氣管（呼吸道的最末端細支氣管）的發炎，多由病毒感染引起，常見於嬰幼兒，症狀類似感冒但往下發展到小氣道。",
+      "anatomy_note": "細支氣管是支氣管樹狀分支末端的最小氣道，負責將空氣輸送到肺泡；發炎時管壁腫脹、分泌物增多，使細小氣道變窄。",
+      "key_point": "細支氣管發炎讓小氣道變窄，容易引起咳嗽與呼吸急促，多數可在家護理自行好轉。"
+    },
+    "comparison": {
+      "left_title": "普通感冒",
+      "right_title": "細支氣管發炎",
+      "rows": [
+        {
+          "aspect": "發炎位置",
+          "left_value": "主要在上呼吸道，如鼻與咽喉。",
+          "right_value": "往下發展到細小支氣管，屬於下呼吸道。"
+        },
+        {
+          "aspect": "常見症狀",
+          "left_value": "打噴嚏、流鼻水、鼻塞為主。",
+          "right_value": "感冒症狀後出現咳嗽、呼吸變快、喘鳴或吞嚥進食困難。"
+        },
+        {
+          "aspect": "影響範圍",
+          "left_value": "各年齡層都可能發生。",
+          "right_value": "多見於兩歲以下嬰幼兒，年紀越小越需留意。"
+        },
+        {
+          "aspect": "恢復過程",
+          "left_value": "通常數日內改善。",
+          "right_value": "症狀常在第三至第五天較明顯，咳嗽可能拖上數週。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "病毒（尤以呼吸道合胞病毒為主）侵入上呼吸道",
+        "感染往下蔓延至細支氣管，引起管壁發炎腫脹",
+        "分泌物堆積使細小氣道變窄，導致咳嗽與呼吸困難"
+      ],
+      "risk_factors": [
+        "兩歲以下，尤其是六個月以下的嬰幼兒",
+        "早產或患有先天性心臟病、慢性肺病的幼兒",
+        "暴露於二手煙或空氣汙染環境"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "類似感冒：打噴嚏、流鼻水、鼻塞、輕微發燒",
+        "咳嗽",
+        "呼吸變快",
+        "進食或喝奶困難",
+        "呼吸時有喘鳴或噼啪聲",
+        "煩躁不安"
+      ],
+      "complications": [
+        {
+          "name": "呼吸困難",
+          "description": "細小氣道變窄使通氣受阻，嚴重時出現呼吸急促、肋骨間凹陷或口唇發紺。"
+        },
+        {
+          "name": "脫水",
+          "description": "進食喝奶減少伴隨發燒與呼吸快，可能導致水分攝取不足而脫水。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床症狀評估",
+          "purpose": "醫師依症狀與聽診呼吸音，判斷發炎程度與是否有呼吸困難。"
+        },
+        {
+          "method": "必要時輔助檢查",
+          "purpose": "在症狀不典型或較嚴重時，可能安排血液或影像檢查以排除其他問題。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "勤洗手並減少與感冒者的密切接觸",
+        "避免讓幼兒暴露於二手煙與空氣汙染",
+        "依醫師建議完成疫苗接種並妥善照顧有慢性病的孩子"
+      ],
+      "myth_buster": "細支氣管炎多由病毒引起，一般不建議自行使用抗生素，需由醫師評估決定治療方式。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "呼吸困難、呼吸急促或肋骨間凹陷",
+        "呼吸出現停頓或口唇、皮膚發藍發灰",
+        "精神差、嗜睡叫不醒或明顯脫水"
+      ],
+      "takeaway": "症狀加重或呼吸異常要盡快就醫，家長的直覺也很重要。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "病毒入侵",
+      "s1_lesion_label": "細支氣管發炎",
+      "s1_defense_label": "免疫防禦",
+      "s1_step_labels": [
+        "病毒侵入氣道",
+        "管壁發炎腫脹",
+        "分泌物阻塞窄道"
+      ],
+      "s1_caption": "圖解呈現病毒先侵犯上呼吸道，隨後蔓延至細小支氣管，使管壁發炎腫脹、分泌物堆積，讓原本細通的氣道逐漸變窄的過程。",
+      "s2_left_title": "普通感冒",
+      "s2_left_note": "炎症停留在上呼吸道，症狀較輕。",
+      "s2_right_title": "細支氣管發炎",
+      "s2_right_note": "往下影響小氣道，易咳嗽、呼吸快。",
+      "s2_caption": "左側顯示一般感冒主要影響鼻與咽喉，右側則呈現發炎延伸至細支氣管，造成咳嗽、呼吸急促與喘鳴等下呼吸道症狀的差異。",
+      "s3_care_items": [
+        "多補充水分",
+        "充分休息",
+        "保持空氣清新",
+        "密切觀察症狀"
+      ],
+      "s3_red_flags": [
+        "呼吸困難",
+        "口唇發紺",
+        "精神差嗜睡",
+        "明顯脫水"
+      ],
+      "s3_myth_note": "勿自行使用抗生素，治療方式應由醫師評估。",
+      "s3_takeaway": "細支氣管炎多能自行好轉，重點在觀察症狀與適當護理，異常時盡快就醫。",
+      "s3_caption": "本圖說明多數細支氣管炎可在家護理並逐漸康復，透過補充水分、充分休息與觀察症狀幫助恢復，同時提醒家長辨識呼吸困難等需立即就醫的警訊。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

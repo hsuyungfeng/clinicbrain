@@ -1,0 +1,141 @@
+{
+  "topic_key": "tree-blepharoplasty-eye-contouring",
+  "icd10_code": "",
+  "track": "B",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/",
+    "fetched_at_utc": "2026-11-30T08:39:58.597497+00:00",
+    "markdown_sha256": "6db567048487bdf3d563cdf317cd1d2b6dea7607974611fc649a14662796d21a",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": [],
+    "gate_type": "medispa_safety_gate"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/#maincontent)\n\nEyelid surgery\n==============\n\n**Eyelid surgery (blepharoplasty) is cosmetic surgery to remove excess skin or fat from the eyelids.**\n\nThe surgery changes the look of hooded or drooping eyelids or eye bags.\n\nBefore you go ahead, be sure about your reasons for wanting eyelid surgery. Bear in mind the cost, the risks, and the fact the results cannot be guaranteed. \n\nIt's a good idea to discuss your plans with a GP first. There might be a medical condition affecting your eyelids or a reason why the operation is not appropriate for you.\n\nBefore you make a decision, you can also read [Is cosmetic surgery right for me?](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/cosmetic-procedure-right-for-me/)\n\nHow much does it cost?\n----------------------\n\nIn the UK, blepharoplasty may cost anywhere between £2,000 and £6,000. You should also factor in the cost of any consultations, further surgery or follow-up care that may be needed.\n\nWhere do I go?\n--------------\n\nIf you're looking in England, check the [Care Quality Commission (CQC) website](https://www.cqc.org.uk/)\n for treatment centres that can perform eyelid surgery. \n\nAll independent clinics and hospitals that provide cosmetic surgery in England must be registered with the CQC. The CQC publishes inspection reports and performance ratings to help people choose care.\n\nAlso, research the surgeon or ophthalmologist who is going to do the surgery. All doctors must, as a minimum, be registered with the [General Medical Council (GMC)](https://www.gmc-uk.org/)\n.\n\nCheck the register to see the doctor's fitness to practise history. You may also want to find out:\n\n*   how many operations they've performed where there have been complications\n*   what sort of follow-up you should expect if things go wrong\n\n[Read more about choosing who will do your cosmetic procedure](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/)\n.\n\nWhat does it involve?\n---------------------\n\nA blepharoplasty can be done under [local anaesthetic](https://www.nhs.uk/tests-and-treatments/local-anaesthesia/)\n or under [general anaesthetic](https://www.nhs.uk/tests-and-treatments/general-anaesthesia/)\n.\n\nThe surgeon will need to know if you are taking any medicines to reduce your risk of blood clots, such aspirin, warfarin or apixaban.\n\nSurgery on the upper eyelids generally involves:\n\n*   making a cut (incision) along the eyelid crease in the natural skin fold of the eyelid\n*   removing excess skin, fat or muscle\n*   closing the incision – the scar will usually be hidden in the natural fold of the eyelid\n\nSurgery on the lower eyelids generally involves:\n\n*   making an incision either just below the lower eyelashes or on the inside of the lower eyelid\n*   repositioning or removing fat from the bags under the eyes, and sometimes also a small amount of skin\n*   supporting the muscles and tendon of the eyelid if necessary\n*   closing the incision\n\nThe surgeon will usually apply thin, sticky strips called suture strips to support the eyelids after surgery. These are usually removed up to 1 week later.\n\nEyelid surgery may take around 45 minutes to 2 and a half hours. Most people can go home the same day.\n\nRecovery\n--------\n\nMost people take about 2 weeks off work to recover from eyelid surgery, depending ",
+  "edu_json": {
+    "topic_key": "tree-blepharoplasty-eye-contouring",
+    "title": "全方位美眸眼整形手術原理圖解",
+    "definition": {
+      "summary": "眼整形手術又稱眼瞿整形術，是透過手術調整上、下眼瞿的醫療行為，主要用來改善鬆弛下垂的眼皮或明顯的眼袋，讓眼神看起來較精神。",
+      "anatomy_note": "眼瞿由皮膚、肌肉與脂肪層構成，眼瞿摺痕位於上眼瞿上方。隨年齡增長或體質因素，皮膚與脂肪可能鬆弛或堆積，形成下垂或眼袋外觀。",
+      "key_point": "透過去除或調整多餘組織來改善眼瞿外觀，實際效果因個人體質而異，須由專科醫師親自評估。"
+    },
+    "comparison": {
+      "left_title": "皮膚鬆弛型",
+      "right_title": "眼袋積脂型",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "以上眼瞿皮膚鬆弛、堆疊下垂為主，常見於年紀增長或皮膚彈性下降者。",
+          "right_value": "以下眼瞿脂肪突出形成眼袋為主，可能伴隨或獨立於皮膚鬆弛出現。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "醫師沿眼瞿摺痕規劃切口，調整多餘皮膚與組織。",
+          "right_value": "醫師評估脂肪分佈，透過切口調整或移除突出組織。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "皮膚老化或體質因素影響眼瞿構造",
+        "皮膚鬆弛或脂肪堆積改變眼瞿外觀",
+        "形成下垂或眼袋，影響眼神精神度"
+      ],
+      "risk_factors": [
+        "有凝血功能異常或正在服用抗凝血藥物者",
+        "患有未控制慢性病或眼疾者",
+        "對手術效果期待不切實際者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "上眼瞿皮膚堆疊下垂",
+        "下眼瞿有明顯眼袋",
+        "眼神顯現疲態"
+      ],
+      "complications": [
+        {
+          "name": "術後紅腫瘀青",
+          "description": "術後短期內可能出現紅腫、瘀青等反應，通常會逐漸緩解。"
+        },
+        {
+          "name": "切口疤痕明顯",
+          "description": "部分者疤痕恢復較明顯，需依醫師指示護理。"
+        },
+        {
+          "name": "雙眼不對稱",
+          "description": "恢復期間可能短暫不對稱，若持續應回診評估。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "門診醫師評估",
+          "purpose": "由專科醫師親自檢視眼瞿狀況，確認是否適合手術。"
+        },
+        {
+          "method": "健康與用藥史確認",
+          "purpose": "瞭解慢性病、用藥與凝血狀況，降低手術風險。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "術前與專科醫師充分溝通期待",
+        "主動告知在用藥與病史",
+        "術後依醫師指示護理與回診"
+      ],
+      "myth_buster": "眼整形並非一勞永逸，實際效果因個人體質而異，需專業評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "術後視力突然模糊或下降",
+        "眼部劇烈疼痛伴持續腫脹"
+      ],
+      "takeaway": "術後異常別忍耐，及時回診最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "眼瞿下垂",
+      "s1_lesion_label": "組織堆積",
+      "s1_defense_label": "醫師評估",
+      "s1_step_labels": [
+        "規劃切口位置",
+        "調整多餘組織",
+        "完成整形修飾"
+      ],
+      "s1_caption": "透過圖解說明眼整形手術的基本流程，從評估眼瞿構造、規劃切口，到調整多餘組織，協助民眾理解手術原理。實際做法須由專科醫師親自評估決定。",
+      "s2_left_title": "皮膚鬆弛型",
+      "s2_left_note": "上眼瞿皮膚堆疊下垂，常見於年紀增長者。",
+      "s2_right_title": "眼袋積脂型",
+      "s2_right_note": "下眼瞿脂肪突出形成眼袋，需醫師評估處理。",
+      "s2_caption": "左側為上眼瞿皮膚鬆弛下垂，右側為下眼瞿脂肪突出形成眼袋。兩種情形處理方式不同，須由醫師個別評估，實際效果因個人體質而異。",
+      "s3_care_items": [
+        "術後依指示冷敷",
+        "保持切口清潔",
+        "避免揉眼",
+        "按時回診"
+      ],
+      "s3_red_flags": [
+        "視力突然模糊",
+        "眼部劇烈疼痛",
+        "腫脹持續加重"
+      ],
+      "s3_myth_note": "並非人人適合，效果因個人體質而異。",
+      "s3_takeaway": "眼整形講求自然協調，選擇專科醫師、充分溝通、理性期待，才能安心變美。",
+      "s3_caption": "術後護理與警訊同樣重要，民眾應依醫師指示護理，並留意視力變化、劇烈疼痛等異常，及時回診。實際效果因個人體質而異，術後可能出現紅腫、瘀青等短期反應或併發症風險，須由專科醫師親自評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

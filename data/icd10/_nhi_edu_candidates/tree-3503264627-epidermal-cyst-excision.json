@@ -1,0 +1,142 @@
+{
+  "topic_key": "tree-3503264627-epidermal-cyst-excision",
+  "icd10_code": "",
+  "track": "B",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/skin-cyst/",
+    "fetched_at_utc": "2026-11-30T08:27:48.229592+00:00",
+    "markdown_sha256": "e201c84d9d3bdc8df10838b72fe9554086b46bb910923d2ef573b490f649885b",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": [],
+    "gate_type": "medispa_safety_gate"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/skin-cyst/#maincontent)\n\nSkin cyst\n=========\n\n**Skin cysts are round lumps, often filled with fluid or pus. They're usually harmless and often do not need treatment. But see a GP if you have an unexplained lump.**\n\nSymptoms of a skin cyst\n-----------------------\n\nSkin cysts:\n\n*   are round lumps just underneath the skin\n*   often contain fluid or pus\n*   sometimes have a small, dark spot in the middle\n*   grow slowly and vary in size from smaller than a pea to several centimetres across\n*   can get sore or red if they get infected – the redness may be harder to see on black or brown skin\n\n![A round lump on a person’s left cheek. The person has white skin and the lump is the same colour as their skin.](https://assets.nhs.uk/nhsuk-cms/images/C0549632-Sebaceous_cyst_copy.original.width-1534.jpg)\n\nCredit:\n\n[DR P. MARAZZI / SCIENCE PHOTO LIBRARY](https://www.sciencephoto.com/contributor/pma/)\n : https://www.sciencephoto.com/media/1233383/view\n\n![A dark brown lump (an infected skin cyst) on a person with medium brown skin. There is a small, black spot in the middle of the lump.](https://assets.nhs.uk/nhsuk-cms/images/RB8BMN_copy.original.width-1534.jpg)\n\nCredit:\n\n[BSIP SA](https://www.alamy.com/search/imageresults.aspx?cid=E846ENHUKLAZ2TXG92G4UBRFBAKVR42NMJ3FX5RVCM8FHQ9LV4P6LSKVB5VHN89L&name=BSIP%2bSA&st=12&mode=0&comp=1)\n / Alamy Stock Photo : https://www.alamy.com/sebaceous-cyst-image230680821.html?imageid=31844F2B-D323-413F-8416-7BB6DE7C5336&p=165781&pn=2&searchId=38448f8711d6d5b46a27f99c9c30b795&searchtype=0\n\nSkin cysts can form on most areas of the body, including the head, face, neck, chest and back. It's also possible to get them on the scrotum or inside the vagina.\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   you have a lump on your skin and you do not know what it is\n\nUrgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n----------------------------------------------------------------------------\n\n*   you have a sore or red lump on your skin\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n.\n\nTreatments for a skin cyst\n--------------------------\n\nSkin cysts do not need to be treated if they're not causing any problems.\n\nBut treatment may be recommended if you have:\n\n*   an infected skin cyst – you may be given [antibiotics](https://www.nhs.uk/medicines/antibiotics/)\n    \n*   a large, painful cyst which interferes with everyday life – for example, a cyst on your head that catches when you brush your hair\n\n### Skin cyst removal\n\nIf you have a large, painful skin cyst which is making everyday tasks difficult, you may be able to have it removed on the NHS.\n\nIf it's not causing any problems but is on a visible part of your body, such as on your face, you may choose to have it removed. But you'll probably have to pay for this privately.\n\n[Local anaesthetic](https://www.nhs.uk/tests-and-treatments/local-anaesthesia/)\n is used to numb the area around the cyst before it's cut out. You'll have a small scar after the wound has healed.\n\nYou may also get new skin cysts in the future.\n\n### Important\n\nDo not squeeze a skin cyst. If it bursts it could become infected, or if it's already infected you might spread the infection.\n\nTypes of skin cyst\n------------------\n\nThere are lots of different types of skin cyst. Here are some of the main types.\n\n|     |     |\n| --- ",
+  "edu_json": {
+    "topic_key": "tree-3503264627-epidermal-cyst-excision",
+    "title": "未感染粉瘤微創旋轉吸引切除手術原理圖解",
+    "definition": {
+      "summary": "粉瘤（又稱表皮囊腫）是長在皮膚下方、圓形、常含半固體物質的良性腫塊，通常無害，未必需要處理。可把它想成皮膚下的一個小氣球，外面有層囊壁包著內容物。",
+      "anatomy_note": "囊腫位於真皮與皮下組織之間，外有囊壁包膜，內容物多為角質或半液態物質，好發於頭部、臉部、頸部、胸部與背部。",
+      "key_point": "未感染的粉瘤多為良性、生長緩慢，是否處理應由專科醫師評估。"
+    },
+    "comparison": {
+      "left_title": "未感染粉瘤",
+      "right_title": "感染發炎粉瘤",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "皮膚下的圓形腫塊，內容物多為白色半固體，無紅腫疼痛。",
+          "right_value": "腫塊併發感染，出現紅、腫、熱、痛，可能積聚膿液。"
+        },
+        {
+          "aspect": "症狀",
+          "left_value": "緩慢變大，可能不痛不癢，中間偶見小黑點。",
+          "right_value": "區域性壓痛、發紅，腫塊變軟或明顯脹痛。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "若無困擾可觀察；若影響生活可評估移除。",
+          "right_value": "可能需要抗感染處理，並由醫師評估時機。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "毛囊或表皮細胞於皮膚下方聚集",
+        "角質或內容物逐漸累積形成囊腫",
+        "形成圓形腫塊，感染時可能紅腫疼痛"
+      ],
+      "risk_factors": [
+        "好發於頭臉頸胸背等皮脂較多區域",
+        "囊腫受摩擦或外傷後可能發炎",
+        "個人體質與皮膚代謝狀況"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "皮膚下方的圓形腫塊",
+        "緩慢變大，大小差異明顯",
+        "中間偶見小黑點"
+      ],
+      "complications": [
+        {
+          "name": "感染發炎",
+          "description": "腫塊變紅腫痛，可能積聚膿液，需醫師評估處理。"
+        },
+        {
+          "name": "囊壁殘留",
+          "description": "若移除不完整，日後有再復發的可能。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "皮膚視診觸診",
+          "purpose": "觀察腫塊形狀、大小與有無紅腫，判斷性質。"
+        },
+        {
+          "method": "必要時影像檢查",
+          "purpose": "對性質不明或特殊部位的腫塊進一步確認。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "發現不明腫塊應儘快就醫確認",
+        "勿自行擠壓或刺破腫塊",
+        "保持皮膚清潔、減少區域性摩擦"
+      ],
+      "myth_buster": "粉瘤不是擠出來就好，自行處理易感染且易復發。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "腫塊突然紅腫熱痛",
+        "合併化膿或發燒"
+      ],
+      "takeaway": "不明腫塊先就醫，紅腫疼痛莫拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "囊壁包膜",
+      "s1_lesion_label": "瘤體內容物",
+      "s1_defense_label": "皮膚表層",
+      "s1_step_labels": [
+        "小切口進入",
+        "旋轉鬆解囊壁",
+        "吸引取出內容物"
+      ],
+      "s1_caption": "圖解展示未感染粉瘤的微創旋轉吸引切除原理：透過小切口進入，以旋轉方式鬆解囊壁，再將內容物取出，協助減少組織傷害。實際效果因個人體質而異，術後可能出現紅腫、瘀青等短期反應或併發症風險，須由專科醫師親自評估。",
+      "s2_left_title": "未感染粉瘤",
+      "s2_left_note": "良性腫塊，多無紅腫疼痛。",
+      "s2_right_title": "感染發炎瘤",
+      "s2_right_note": "紅腫痛，需醫師評估時機。",
+      "s2_caption": "左側為未感染粉瘤，內容物多為半固體、無紅腫；右側為感染發炎的腫塊，伴隨紅腫痛與積聚膿液，兩者處理方式與時機不同，應由醫師判斷。",
+      "s3_care_items": [
+        "依指示傷口護理",
+        "保持清潔乾燥",
+        "觀察有無紅腫化膿",
+        "避免摩擦傷口"
+      ],
+      "s3_red_flags": [
+        "腫塊紅腫熱痛",
+        "傷口化膿",
+        "合併發燒"
+      ],
+      "s3_myth_note": "自行擠壓不僅無助，反而容易感染復發。",
+      "s3_takeaway": "粉瘤處理找專科，微創原理先了解，術後護理要確實。",
+      "s3_caption": "本圖解僅說明未感染粉瘤微創旋轉吸引切除的基本原理，供民眾認識參考。實際治療方式與效果，須由專科醫師親自評估決定，請勿自行處理或延誤就醫。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

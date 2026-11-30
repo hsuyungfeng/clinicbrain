@@ -1,0 +1,134 @@
+{
+  "topic_key": "nhi-w084-b00-9",
+  "icd10_code": "B00.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/cold-sores/",
+    "fetched_at_utc": "2026-11-30T07:20:36.991836+00:00",
+    "markdown_sha256": "d6b149192fb459b51062dccddd5f2b64d3419d6e847ddc1d83fcc98fb28cc026",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/cold-sores/#maincontent)\n\nCold sores\n==========\n\nCold sores are common and usually clear up on their own within 10 days. There are things you can do to help ease the pain.\n\nSymptoms of a cold sore\n-----------------------\n\nA cold sore usually starts with a tingling, itching or burning feeling.\n\nOver the next 48 hours one or more painful blisters will appear on your face.\n\n![Cold sore on the lower lip of someone with white skin.](https://assets.nhs.uk/nhsuk-cms/images/M1700345-Herpes_Cold_Sore-SPL.original_d25jfC.width-1534.jpg)\n\nCold sore blisters are usually small and filled with fluid.\n\nCredit:\n\nSCIENCE SOURCE/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/257566/view\n\n![Cold sore on face just below the nose on someone with white skin.](https://assets.nhs.uk/nhsuk-cms/images/C0144603-Cold_sore-SPL.width-1534.jpg)\n\nThe blisters can appear anywhere on the face.\n\nCredit:\n\nPAN XUNBIN/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/479137/view\n\n![Burst cold sore that has become a scab on the lower lip of someone with dark brown skin.](https://assets.nhs.uk/nhsuk-cms/images/C0473050-Cold_sore_on_lip_T2sUoVw.width-1534.jpg)\n\nThe blisters burst and crust over into a scab.\n\nCredit:\n\nC0473050, DR P. MARAZZI / SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/1051811/view/cold-sore-on-lip\n\nCold sores should start to heal within 10 days, but are contagious and may be irritating or painful while they heal.\n\nCertain things may trigger a cold sore, such as illness, sunshine or being on your period.\n\nWhen it's not a cold sore\n\n|     |     |\n| --- | --- |Other possible causes of your symptoms\n| Symptoms | Possible causes |\n| --- | --- |\n| Painful red spot on the face filled with pus | Spot or [boil](https://www.nhs.uk/conditions/boils/) |\n| Blister on the inside of the lip or mouth | [Mouth ulcer](https://www.nhs.uk/conditions/mouth-ulcers/) |\n| Red sores or blisters on the face that become crusty, golden-brown patches | [Impetigo](https://www.nhs.uk/conditions/impetigo/) |\n\nHow long cold sores are contagious\n----------------------------------\n\nCold sores are contagious from the moment you first feel tingling or other signs of a cold sore coming on to when the cold sore has completely healed.\n\nThey can easily spread to other people and other parts of your body.\n\nTo help stop cold sores spreading:\n\n*   wash your hands with soap and water whenever you touch your cold sore\n*   do not kiss anyone while you have a cold sore\n*   do not have oral sex until your cold sore completely heals as you could give your partner [genital herpes](https://www.nhs.uk/conditions/genital-herpes/)\n    \n\n### Important\n\nKissing a baby if you have a cold sore can lead to [neonatal herpes](https://www.nhs.uk/conditions/neonatal-herpes/)\n, which is very dangerous to newborn babies.\n\nA pharmacist can help with cold sores\n-------------------------------------\n\nA pharmacist can recommend:\n\n*   creams to ease pain and irritation\n*   antiviral creams to speed up healing time\n*   cold sore patches to protect the skin while it heals\n\nYou can buy electronic devices from pharmacies that treat cold sores with light or lasers.\n\nYou may find these helpful, but there's not much evidence to confirm they work.\n\nInformation:\n\nIf you regularly get cold sores, use antiviral creams as soon as you recognise the early tingling feeling. They do not always work after blisters appear.\n\n[F",
+  "edu_json": {
+    "topic_key": "nhi-w084-b00-9",
+    "title": "單純皰疹（唇皰疹）衛教圖解",
+    "definition": {
+      "summary": "單純皰疹是由單純皰疹病毒引起的皮膚黏膜感染，常在上唇或唇界線長出成群小水泡，會癢、會痛，大多約十天內自行結痂癒合。",
+      "anatomy_note": "病變多位於唇部與口腔周圍的黏膜皮膚交界處，病毒會潛伏在附近的神經節，待身體抵抗力下降時再被喚醒、沿著神經回到皮膚復發。",
+      "key_point": "會復發、有傳染性，但多數可自行好轉，重點在減緩不適與防止擴散。"
+    },
+    "comparison": {
+      "left_title": "唇皰疹",
+      "right_title": "易混淆的皮膚損傷",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "成群、含水的小水泡，多長在唇界線或嘴唇周圍，初期常有麻癢灼熱感。",
+          "right_value": "可能是痘痘、癤腫、口腔潰瘍或黃疸疹等，部位與外觀不同，成因也各異。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "以減緩疼痛、保持清潔、避免傳染為主，多能自行癒合。",
+          "right_value": "需依不同成因判斷，若持續惡化或反覆，應由醫師鑑別後處理。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "身體疲勞、感冒、日曬或生理期使抵抗力下降",
+        "潛伏的單純皰疹病毒被喚醒並沿著神經回到皮膚",
+        "區域性出現麻癢後長出成群水泡，隨後結痂癒合"
+      ],
+      "risk_factors": [
+        "近期感冒、發燒或身體疲勞者",
+        "長期日曬或曝曬於強烈陽光下者",
+        "抵抗力較弱或易反覆發作者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "唇部或嘴唇周圍先有麻癢、灼熱或刺痛感",
+        "數日內長出成群、含水的小水泡並伴隨疼痛",
+        "水泡破裂後結痂，癒合過程中可能刺癢"
+      ],
+      "complications": [
+        {
+          "name": "皮膚傳播",
+          "description": "水泡液體具傳染性，可能擴散到臉部其他部位或他人。"
+        },
+        {
+          "name": "眼部感染",
+          "description": "若病毒波及眼睛可能引起疼痛與紅腫，需盡快就醫。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床上觀察",
+          "purpose": "醫師依水泡外觀與分佈部位判斷是否為唇皰疹。"
+        },
+        {
+          "method": "病變取樣檢查",
+          "purpose": "對不易鑑別或反覆的病變取樣，確認是否為皰疹病毒。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "接觸病變後用肥皂與清水徹底洗手",
+        "發作期間避免親吻與口交等密切接觸",
+        "保持規律作息與良好作息以維持抵抗力"
+      ],
+      "myth_buster": "唇皰疹會傳染，不可用手擠破水泡或與他人共用杯皿毛巾。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "水泡靠近眼睛或伴隨眼睛疼痛紅腫",
+        "病變範圍擴大、化膿或超過兩週未癒合"
+      ],
+      "takeaway": "早早就醫減不適，不抓不擠防擴散。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "抵抗力下降",
+      "s1_lesion_label": "成群小水泡",
+      "s1_defense_label": "保持清潔",
+      "s1_step_labels": [
+        "識別誘因",
+        "減緩不適",
+        "防止傳染"
+      ],
+      "s1_caption": "單純皰疹多因疲勞、感冒或日曬使抵抗力下降而復發，唇部先有麻癢，隨後長出成群水泡並自行結痂癒合。",
+      "s2_left_title": "唇皰疹",
+      "s2_left_note": "成群水泡多長在唇界線，會痛會癢。",
+      "s2_right_title": "易混淆損傷",
+      "s2_right_note": "痘痘、潰瘍或黃疸疹外觀不同。",
+      "s2_caption": "唇皰疹與痘痘、口腔潰瘍或黃疸疹外觀相似，若部位異常、持續惡化或反覆出現，應由醫師鑑別處理。",
+      "s3_care_items": [
+        "用肥皂清水勤洗手",
+        "避免親吻與密切接觸",
+        "保持規律作息",
+        "避免日曬過久"
+      ],
+      "s3_red_flags": [
+        "眼睛疼痛紅腫",
+        "化膿或久不癒合"
+      ],
+      "s3_myth_note": "不可擠破水泡或與他人共用杯皿。",
+      "s3_takeaway": "規律作息護屏障，早就醫減不適，不抓不擠防傳染。",
+      "s3_caption": "唇皰疹多能自行好轉，重點在減緩不適與防止傳染；若波及眼睛或久不癒合，應盡快就醫評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-w081-b35-6",
+  "icd10_code": "B35.6",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/ringworm/",
+    "fetched_at_utc": "2026-11-30T07:18:53.159182+00:00",
+    "markdown_sha256": "9752ba23ab8420627fa29d225745639211710427c0ccab2ccc9895b4b35e149b",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/ringworm/#maincontent)\n\nRingworm\n========\n\n**Ringworm is a common fungal infection. It's not caused by worms. You can usually buy medicine from a pharmacy to treat it.**\n\nSymptoms of ringworm\n--------------------\n\nThe main symptom of ringworm is a rash. It may look red or darker than the surrounding skin, depending on your skin tone.\n\nThe rash may be scaly, dry, swollen or itchy.\n\nRingworm can appear anywhere on the body, including the scalp (tinea capitis) and groin (jock itch).\n\n![A large, circular rash on a person with white skin. There is a red outer ring and a paler inner circle that is slightly darker than their normal skin tone.](https://assets.nhs.uk/nhsuk-cms/images/M2700152-Close-up_of_ringworm_infection_on_gi.width-1534.jpg)\n\nThe rash is usually ring-shaped, but it may look different on your face, neck or scalp.\n\nCredit:\n\nSCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262831/view\n\n![An oval-shaped patch of scaly, reddish-brown skin on a child’s cheek, caused by ringworm. Shown on medium brown skin.](https://assets.nhs.uk/nhsuk-cms/images/CT07BH.width-1534.jpg)\n\nThe colour of the ringworm rash may be less noticeable on brown and black skin.\n\nCredit:\n\nBSIP SA / Alamy Stock Photo https://www.alamy.com/stock-photo-herpes-49178293.html?pv=1&stamp=2&imageid=6D4451FF-983E-41A0-91D1-7FA4B294D4D7&p=166014&n=465&orientation=0&pn=1&searchtype=0&IsFromSearch=1&srch=foo%3Dbar%26st%3D0%26sortby%3D3%26qt%3Dringworm%26qt\\_raw%3Dringworm%26qn%3D%26lic%3D3%26edrf%3D0%26mr%3D0%26pr%3D0%26aoa%3D1%26creative%3D%26videos%3D%26nu%3D%26ccc%3D%26bespoke%3D4%26apalib%3D%26ag%3D0%26hc%3D0%26et%3D0x000000000000000000000%26vp%3D0%26loc%3D0%26ot%3D0%26imgt%3D0%26dtfr%3D%26dtto%3D%26size%3D0xFF%26blackwhite%3D%26cutout%3D%26archive%3D1%26name%3D%26groupid%3D%26pseudoid%3D%26userid%3D%26id%3D%26a%3D%26xstx%3D0%26cbstore%3D0%26resultview%3DsortbyRelevant%26lightbox%3D%26gname%3D%26gtype%3D%26apalic%3D%26tbar%3D1%26pc%3D%26simid%3D%26cap%3D1%26customgeoip%3DGB%26vd%3D0%26cid%3D%26pe%3D%26so%3D%26lb%3D%26pl%3D0%26plno%3D%26fi%3D0%26langcode%3Den%26upl%3D0%26cufr%3D%26cuto%3D%26howler%3D%26cvrem%3D0%26cvtype%3D0%26cvloc%3D0%26cl%3D0%26upfr%3D%26upto%3D%26primcat%3D%26seccat%3D%26cvcategory%3D\\*%26restriction%3D%26random%3D%26ispremium%3D1%26flip%3D0%26contributorqt%3D%26plgalleryno%3D%26plpublic%3D0%26viewaspublic%3D0%26isplcurate%3D0%26imageurl%3D%26saveQry%3D%26editorial%3D%26t%3D0%26apaid%3D%7B18B189B6-6A83-41BD-8442-2448A6B7E281%7D%26custspecid%3D14369B5F-24B7-4344-B743-D5DE569A1F46%26filters%3D0\n\n![The upper back of a person with white skin. There is a large, pale pink patch of skin in the middle and several smaller patches around the outside.](https://assets.nhs.uk/nhsuk-cms/images/M2700313-Ringworm_fungal_infection-SPL.origin.width-1534.jpg)\n\nSometimes the rash grows, spreads, or there's more than 1 rash.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262986/view\n\n![Close-up of the top of a person’s head. They have brown hair and there is a patch of dark pink, scaly skin (a ringworm rash) on their scalp.](https://assets.nhs.uk/nhsuk-cms/images/M2700155-Tinea_capitis_ringworm_of_the_scalp_.width-1534.jpg)\n\nRingworm on the face or scalp may also cause patchy hair loss.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262834/view\n\nOther common fungal infections\n\n|     |     |\n| --- | --- |Com",
+  "edu_json": {
+    "topic_key": "nhi-w081-b35-6",
+    "title": "股癬與體癬衛教圖解",
+    "definition": {
+      "summary": "股癬與體癬都是常見的皮膚黴菌感染，聽起來像「癬」，但其實不是蟲造成的，而是黴菌在皮膚表層繁殖所引起的發炎反應。",
+      "anatomy_note": "黴菌偏好停留在皮膚最外層的角質層，喜歡潮濕、悶熱、摩擦多的部位，例如腹股溝、大腿內側、軀幹與四肢。",
+      "key_point": "這是皮膚表層黴菌感染，保持乾爽與清潔是改善關鍵。"
+    },
+    "comparison": {
+      "left_title": "體癬・軀幹四肢",
+      "right_title": "股癬・腹股溝",
+      "rows": [
+        {
+          "aspect": "好發位置",
+          "left_value": "多見於軀幹、手臂、腿部等皮膚較平整處。",
+          "right_value": "多見於腹股溝、大腿內側、會陰附近等摩擦較多處。"
+        },
+        {
+          "aspect": "外觀表現",
+          "left_value": "常見圓形或橢圓形紅斑，邊界較清楚，可能脫屑、微癢。",
+          "right_value": "常見紅斑、邊界清楚，可能伴隨紅癢、潮濕與摩擦不適。"
+        },
+        {
+          "aspect": "誘因傾向",
+          "left_value": "與接觸、流汗、皮膚微小破損有關。",
+          "right_value": "與悶熱、潮濕、衣物摩擦、區域性汗液積聚較相關。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "區域性潮濕悶熱或皮膚微小破損",
+        "皮膚表層黴菌趁機繁殖",
+        "引發紅斑、癢、脫屑等發炎反應"
+      ],
+      "risk_factors": [
+        "容易流汗、區域性常處於潮濕悶熱者",
+        "與感染者或患病動物密切接觸者",
+        "本身有足癬（香港腳）而擴散至他處者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "圓形或橢圓形紅斑，邊界較清楚",
+        "區域性脫屑、乾燥、微腫或發癢"
+      ],
+      "complications": [
+        {
+          "name": "搔抓後細菌感染",
+          "description": "因反覆抓癢造成皮膚破損，可能繼發細菌感染，出現紅腫痛或化膿。"
+        },
+        {
+          "name": "斑塊擴散或反覆",
+          "description": "未妥善處理時，病變可能逐漸擴大或反覆出現，影響皮膚外觀。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "皮膚檢查與病史詢問",
+          "purpose": "由醫師觀察病變外觀與分佈，評估是否符合黴菌感染特徵。"
+        },
+        {
+          "method": "皮膚刮屑檢查",
+          "purpose": "取少許皮屑在顯微鏡下觀察，協助確認是否有黴菌存在。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "保持患處乾爽，出汗後及時清潔並擦乾",
+        "衣物、毛巾、床單定期清洗並充分曬乾或燙熨",
+        "個人用品分開使用，避免與感染者或患病動物密切接觸"
+      ],
+      "myth_buster": "癬不是蟲子造成的，保持皮膚乾爽與清潔才是改善重點。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "病變處紅腫痛、化膿或發燒",
+        "症狀持續惡化或數週未改善"
+      ],
+      "takeaway": "保持乾爽別亂塗藥，持續加重就找醫師評估。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "黴菌繁殖",
+      "s1_lesion_label": "圓形紅斑",
+      "s1_defense_label": "角質屏障",
+      "s1_step_labels": [
+        "保持乾爽",
+        "清潔皮膚",
+        "避免摩擦"
+      ],
+      "s1_caption": "股癬與體癬是皮膚表層黴菌感染，喜歡停留在潮濕悶熱與摩擦較多的部位，容易出現圓形紅斑與發癢、脫屑等反應。",
+      "s2_left_title": "體癬・軀幹",
+      "s2_left_note": "常見於軀幹與四肢的圓形紅斑。",
+      "s2_right_title": "股癬・腹股溝",
+      "s2_right_note": "常見於腹股溝與大體內側的紅斑。",
+      "s2_caption": "體癬與股癬都是黴菌感染，主要差別在於好發部位與摩擦潮濕程度，外觀都可能是邊界清楚的紅斑。",
+      "s3_care_items": [
+        "出汗後及時清潔擦乾",
+        "衣物毛巾定期清洗曬乾",
+        "個人用品分開使用",
+        "避免過度摩擦患處"
+      ],
+      "s3_red_flags": [
+        "紅腫痛或化膿",
+        "持續惡化未改善",
+        "病變範圍擴大"
+      ],
+      "s3_myth_note": "癬不是蟲子造成，保持乾爽才是重點。",
+      "s3_takeaway": "乾爽清潔別亂塗藥，持續加重就找醫師評估。",
+      "s3_caption": "日常以乾爽清潔為主，個人用品分開使用並避免摩擦，若出現紅腫痛或持續未改善，應儘快就醫評估，避免延誤處理。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

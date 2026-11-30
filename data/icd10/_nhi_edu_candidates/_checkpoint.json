@@ -1,0 +1,2884 @@
+{
+  "updated_at_utc": "2026-11-30T08:48:13+00:00",
+  "total_topics": 391,
+  "summary": {
+    "no_source_tcm": 51,
+    "no_source": 87,
+    "done": 215,
+    "no_source_medispa": 38
+  },
+  "records": {
+    "nhi-c002-m542": {
+      "topic_key": "nhi-c002-m542",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c321-m26-62": {
+      "topic_key": "nhi-c321-m26-62",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c322-s20-20": {
+      "topic_key": "nhi-c322-s20-20",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c323-m65-4": {
+      "topic_key": "nhi-c323-m65-4",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c324-s39-9": {
+      "topic_key": "nhi-c324-s39-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c325-s93-401": {
+      "topic_key": "nhi-c325-s93-401",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c326-g51-0": {
+      "topic_key": "nhi-c326-g51-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c327-g50-0": {
+      "topic_key": "nhi-c327-g50-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c328-m53-0": {
+      "topic_key": "nhi-c328-m53-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c329-m43-10": {
+      "topic_key": "nhi-c329-m43-10",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c330-m99-02": {
+      "topic_key": "nhi-c330-m99-02",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c331-g57-30": {
+      "topic_key": "nhi-c331-g57-30",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c332-m79-7": {
+      "topic_key": "nhi-c332-m79-7",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c333-g57-10": {
+      "topic_key": "nhi-c333-g57-10",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c334-r62-5": {
+      "topic_key": "nhi-c334-r62-5",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c335-m72-0": {
+      "topic_key": "nhi-c335-m72-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c336-r53-82": {
+      "topic_key": "nhi-c336-r53-82",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c337-k21-9": {
+      "topic_key": "nhi-c337-k21-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c338-k59-00": {
+      "topic_key": "nhi-c338-k59-00",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c339-k58-0": {
+      "topic_key": "nhi-c339-k58-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c340-j45-9": {
+      "topic_key": "nhi-c340-j45-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c341-l30-9": {
+      "topic_key": "nhi-c341-l30-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c342-l21-9": {
+      "topic_key": "nhi-c342-l21-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c343-k29-7": {
+      "topic_key": "nhi-c343-k29-7",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c344-f45-8": {
+      "topic_key": "nhi-c344-f45-8",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c345-g44-1": {
+      "topic_key": "nhi-c345-g44-1",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c346-h81-0": {
+      "topic_key": "nhi-c346-h81-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c347-k81-1": {
+      "topic_key": "nhi-c347-k81-1",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c348-e04-1": {
+      "topic_key": "nhi-c348-e04-1",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c349-e88-81": {
+      "topic_key": "nhi-c349-e88-81",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c350-i86-8": {
+      "topic_key": "nhi-c350-i86-8",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c351-n97-9": {
+      "topic_key": "nhi-c351-n97-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c352-e28-2": {
+      "topic_key": "nhi-c352-e28-2",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c353-n93-8": {
+      "topic_key": "nhi-c353-n93-8",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c354-o72-2": {
+      "topic_key": "nhi-c354-o72-2",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c355-o92-5": {
+      "topic_key": "nhi-c355-o92-5",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c356-n60-2": {
+      "topic_key": "nhi-c356-n60-2",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c357-n73-9": {
+      "topic_key": "nhi-c357-n73-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c358-k30": {
+      "topic_key": "nhi-c358-k30",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c359-r68-1": {
+      "topic_key": "nhi-c359-r68-1",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c360-f95-2": {
+      "topic_key": "nhi-c360-f95-2",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c361-n41-1": {
+      "topic_key": "nhi-c361-n41-1",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c362-f52-2": {
+      "topic_key": "nhi-c362-f52-2",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c363-n18-9": {
+      "topic_key": "nhi-c363-n18-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c364-m10-9": {
+      "topic_key": "nhi-c364-m10-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c365-z51-0": {
+      "topic_key": "nhi-c365-z51-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c366-d70-9": {
+      "topic_key": "nhi-c366-d70-9",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c367-k91-3": {
+      "topic_key": "nhi-c367-k91-3",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c368-j31-0": {
+      "topic_key": "nhi-c368-j31-0",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c369-h93-1": {
+      "topic_key": "nhi-c369-h93-1",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-c370-e11-31": {
+      "topic_key": "nhi-c370-e11-31",
+      "status": "no_source_tcm",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d372-m26-69": {
+      "topic_key": "nhi-d372-m26-69",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d373-k03-3": {
+      "topic_key": "nhi-d373-k03-3",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d374-k04-8": {
+      "topic_key": "nhi-d374-k04-8",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d375-k04-99": {
+      "topic_key": "nhi-d375-k04-99",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d380-k06-8": {
+      "topic_key": "nhi-d380-k06-8",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d381-k05-31": {
+      "topic_key": "nhi-d381-k05-31",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d385-k11-6": {
+      "topic_key": "nhi-d385-k11-6",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d389-k11-6": {
+      "topic_key": "nhi-d389-k11-6",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d390-m26-69": {
+      "topic_key": "nhi-d390-m26-69",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d391-m26-2": {
+      "topic_key": "nhi-d391-m26-2",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d392-k00-6": {
+      "topic_key": "nhi-d392-k00-6",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d393-k00-1": {
+      "topic_key": "nhi-d393-k00-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d394-k00-6": {
+      "topic_key": "nhi-d394-k00-6",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d395-m26-62": {
+      "topic_key": "nhi-d395-m26-62",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d396-k08-23": {
+      "topic_key": "nhi-d396-k08-23",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d398-k06-8": {
+      "topic_key": "nhi-d398-k06-8",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d399-k05-32": {
+      "topic_key": "nhi-d399-k05-32",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w001-j06-9": {
+      "topic_key": "nhi-w001-j06-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/common-cold/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w002-j02-9": {
+      "topic_key": "nhi-w002-j02-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sore-throat/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w003-j0390": {
+      "topic_key": "nhi-w003-j0390",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tonsillitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w004-j01-90": {
+      "topic_key": "nhi-w004-j01-90",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w005-j11-1": {
+      "topic_key": "nhi-w005-j11-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/flu/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w008-j20-9": {
+      "topic_key": "nhi-w008-j20-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/bronchitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w010-j18-9": {
+      "topic_key": "nhi-w010-j18-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/pneumonia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w011-j30-9": {
+      "topic_key": "nhi-w011-j30-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w035-r80-9": {
+      "topic_key": "nhi-w035-r80-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w038-e04-1": {
+      "topic_key": "nhi-w038-e04-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w201-j05-0": {
+      "topic_key": "nhi-w201-j05-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/croup/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w202-j34-8": {
+      "topic_key": "nhi-w202-j34-8",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w203-j34-2": {
+      "topic_key": "nhi-w203-j34-2",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w207-h61-0": {
+      "topic_key": "nhi-w207-h61-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w208-b36-9": {
+      "topic_key": "nhi-w208-b36-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w210-k21-9": {
+      "topic_key": "nhi-w210-k21-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w213-g90-a": {
+      "topic_key": "nhi-w213-g90-a",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w214-i34-1": {
+      "topic_key": "nhi-w214-i34-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w215-i70-0": {
+      "topic_key": "nhi-w215-i70-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w216-i89-0": {
+      "topic_key": "nhi-w216-i89-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w220-e22-1": {
+      "topic_key": "nhi-w220-e22-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w222-d12-0": {
+      "topic_key": "nhi-w222-d12-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w227-k71-9": {
+      "topic_key": "nhi-w227-k71-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w234-m22-40": {
+      "topic_key": "nhi-w234-m22-40",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w235-m23-20": {
+      "topic_key": "nhi-w235-m23-20",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w236-m67-40": {
+      "topic_key": "nhi-w236-m67-40",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w238-m45-9": {
+      "topic_key": "nhi-w238-m45-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w241-m21-4": {
+      "topic_key": "nhi-w241-m21-4",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w242-r29-89": {
+      "topic_key": "nhi-w242-r29-89",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w243-m70-60": {
+      "topic_key": "nhi-w243-m70-60",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w245-m72-0": {
+      "topic_key": "nhi-w245-m72-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w247-l28-1": {
+      "topic_key": "nhi-w247-l28-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w248-l28-0": {
+      "topic_key": "nhi-w248-l28-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w251-l12-0": {
+      "topic_key": "nhi-w251-l12-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w252-d23-9": {
+      "topic_key": "nhi-w252-d23-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w253-l73-2": {
+      "topic_key": "nhi-w253-l73-2",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w254-r61-0": {
+      "topic_key": "nhi-w254-r61-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w255-d22-9": {
+      "topic_key": "nhi-w255-d22-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w256-l81-7": {
+      "topic_key": "nhi-w256-l81-7",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w257-l85-1": {
+      "topic_key": "nhi-w257-l85-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w258-q80-0": {
+      "topic_key": "nhi-w258-q80-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w259-d23-5": {
+      "topic_key": "nhi-w259-d23-5",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w260-l72-0": {
+      "topic_key": "nhi-w260-l72-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w264-n31-9": {
+      "topic_key": "nhi-w264-n31-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w266-n48-1": {
+      "topic_key": "nhi-w266-n48-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w269-n75-0": {
+      "topic_key": "nhi-w269-n75-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w270-n86": {
+      "topic_key": "nhi-w270-n86",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w272-n93-9": {
+      "topic_key": "nhi-w272-n93-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w273-n45-1": {
+      "topic_key": "nhi-w273-n45-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w280-g31-84": {
+      "topic_key": "nhi-w280-g31-84",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w281-g25-81": {
+      "topic_key": "nhi-w281-g25-81",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w288-h11-00": {
+      "topic_key": "nhi-w288-h11-00",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w289-h20-00": {
+      "topic_key": "nhi-w289-h20-00",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w290-h15-10": {
+      "topic_key": "nhi-w290-h15-10",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w291-r53-82": {
+      "topic_key": "nhi-w291-r53-82",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w293-n43-3": {
+      "topic_key": "nhi-w293-n43-3",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w294-n39-44": {
+      "topic_key": "nhi-w294-n39-44",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w295-r56-00": {
+      "topic_key": "nhi-w295-r56-00",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w299-n62": {
+      "topic_key": "nhi-w299-n62",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w300-m79-89": {
+      "topic_key": "nhi-w300-m79-89",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w301-s86-01": {
+      "topic_key": "nhi-w301-s86-01",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w302-g57-0": {
+      "topic_key": "nhi-w302-g57-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w304-g54-0": {
+      "topic_key": "nhi-w304-g54-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w306-m67-44": {
+      "topic_key": "nhi-w306-m67-44",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w307-g57-6": {
+      "topic_key": "nhi-w307-g57-6",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w308-m76-8": {
+      "topic_key": "nhi-w308-m76-8",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w309-m21-6x": {
+      "topic_key": "nhi-w309-m21-6x",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w311-k20-0": {
+      "topic_key": "nhi-w311-k20-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w312-l98-2": {
+      "topic_key": "nhi-w312-l98-2",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w313-l92-0": {
+      "topic_key": "nhi-w313-l92-0",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w314-l73-9": {
+      "topic_key": "nhi-w314-l73-9",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w316-z11-1": {
+      "topic_key": "nhi-w316-z11-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w319-k80-20": {
+      "topic_key": "nhi-w319-k80-20",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-w320-n41-1": {
+      "topic_key": "nhi-w320-n41-1",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:22:35+00:00"
+    },
+    "nhi-d001-k029": {
+      "topic_key": "nhi-d001-k029",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tooth-decay/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:23:12+00:00"
+    },
+    "nhi-d371-k03-2": {
+      "topic_key": "nhi-d371-k03-2",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:24:15+00:00"
+    },
+    "nhi-d376-k03-1": {
+      "topic_key": "nhi-d376-k03-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sensitive-teeth/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:24:49+00:00"
+    },
+    "nhi-d377-k00-5": {
+      "topic_key": "nhi-d377-k00-5",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tooth-decay/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:25:25+00:00"
+    },
+    "nhi-d378-k02-61": {
+      "topic_key": "nhi-d378-k02-61",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tooth-decay/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:26:02+00:00"
+    },
+    "nhi-d379-k06-1": {
+      "topic_key": "nhi-d379-k06-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/epilepsy/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:26:36+00:00"
+    },
+    "nhi-d382-l43-9": {
+      "topic_key": "nhi-d382-l43-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/vitiligo/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:27:08+00:00"
+    },
+    "nhi-d383-k13-21": {
+      "topic_key": "nhi-d383-k13-21",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/vitiligo/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:27:42+00:00"
+    },
+    "nhi-d384-b37-0": {
+      "topic_key": "nhi-d384-b37-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/vitiligo/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:28:17+00:00"
+    },
+    "nhi-d386-k10-3": {
+      "topic_key": "nhi-d386-k10-3",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/dry-socket/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:28:46+00:00"
+    },
+    "nhi-d387-m86-8x": {
+      "topic_key": "nhi-d387-m86-8x",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/osteomyelitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:29:22+00:00"
+    },
+    "nhi-d388-m26-69": {
+      "topic_key": "nhi-d388-m26-69",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/wisdom-tooth-removal/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:30:00+00:00"
+    },
+    "nhi-d397-t85-79": {
+      "topic_key": "nhi-d397-t85-79",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gum-disease/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:30:35+00:00"
+    },
+    "nhi-d400-k06-8": {
+      "topic_key": "nhi-d400-k06-8",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tooth-decay/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:31:13+00:00"
+    },
+    "nhi-w006-u07-1": {
+      "topic_key": "nhi-w006-u07-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/coronavirus-covid-19/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:31:47+00:00"
+    },
+    "nhi-w007-a49-3": {
+      "topic_key": "nhi-w007-a49-3",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/respiratory-tract-infections/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:32:14+00:00"
+    },
+    "nhi-w009-j21-9": {
+      "topic_key": "nhi-w009-j21-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/bronchiolitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:32:51+00:00"
+    },
+    "nhi-w012-j30-0": {
+      "topic_key": "nhi-w012-j30-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/non-allergic-rhinitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:33:26+00:00"
+    },
+    "nhi-w013-j32-9": {
+      "topic_key": "nhi-w013-j32-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sinusitis-sinus-infection/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:34:00+00:00"
+    },
+    "nhi-w014-j45-909": {
+      "topic_key": "nhi-w014-j45-909",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/asthma/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:34:37+00:00"
+    },
+    "nhi-w015-j44-9": {
+      "topic_key": "nhi-w015-j44-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:35:09+00:00"
+    },
+    "nhi-w016-h66-90": {
+      "topic_key": "nhi-w016-h66-90",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/ear-infections/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:35:45+00:00"
+    },
+    "nhi-w017-h65-9": {
+      "topic_key": "nhi-w017-h65-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/glue-ear/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:36:21+00:00"
+    },
+    "nhi-w018-h60-90": {
+      "topic_key": "nhi-w018-h60-90",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/otitis-externa/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:36:54+00:00"
+    },
+    "nhi-w019-h81-0": {
+      "topic_key": "nhi-w019-h81-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/menieres-disease/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:37:34+00:00"
+    },
+    "nhi-w020-h81-20": {
+      "topic_key": "nhi-w020-h81-20",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/labyrinthitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:38:09+00:00"
+    },
+    "nhi-w021-h93-19": {
+      "topic_key": "nhi-w021-h93-19",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tinnitus/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:38:41+00:00"
+    },
+    "nhi-w022-h81-10": {
+      "topic_key": "nhi-w022-h81-10",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/vertigo/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:39:18+00:00"
+    },
+    "nhi-w023-i10": {
+      "topic_key": "nhi-w023-i10",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:39:53+00:00"
+    },
+    "nhi-w024-i11-9": {
+      "topic_key": "nhi-w024-i11-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:40:29+00:00"
+    },
+    "nhi-w025-e11-9": {
+      "topic_key": "nhi-w025-e11-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/type-2-diabetes/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:41:05+00:00"
+    },
+    "nhi-w026-r73-03": {
+      "topic_key": "nhi-w026-r73-03",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/type-2-diabetes/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:41:40+00:00"
+    },
+    "nhi-w027-e78-00": {
+      "topic_key": "nhi-w027-e78-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-cholesterol/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:42:13+00:00"
+    },
+    "nhi-w028-e78-1": {
+      "topic_key": "nhi-w028-e78-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-cholesterol/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:42:45+00:00"
+    },
+    "nhi-w029-e88-81": {
+      "topic_key": "nhi-w029-e88-81",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-cholesterol/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:43:18+00:00"
+    },
+    "nhi-w030-e79-0": {
+      "topic_key": "nhi-w030-e79-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gout/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:43:54+00:00"
+    },
+    "nhi-w031-m10-9": {
+      "topic_key": "nhi-w031-m10-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gout/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:44:30+00:00"
+    },
+    "nhi-w032-i25-9": {
+      "topic_key": "nhi-w032-i25-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/coronary-heart-disease/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:45:11+00:00"
+    },
+    "nhi-w033-i48-91": {
+      "topic_key": "nhi-w033-i48-91",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/atrial-fibrillation/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:45:46+00:00"
+    },
+    "nhi-w034-n18-9": {
+      "topic_key": "nhi-w034-n18-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/chronic-kidney-disease/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:46:13+00:00"
+    },
+    "nhi-w036-e05-90": {
+      "topic_key": "nhi-w036-e05-90",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:46:44+00:00"
+    },
+    "nhi-w037-e03-9": {
+      "topic_key": "nhi-w037-e03-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:47:30+00:00"
+    },
+    "nhi-w039-a09": {
+      "topic_key": "nhi-w039-a09",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/diarrhoea/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:48:07+00:00"
+    },
+    "nhi-w040-k21-9": {
+      "topic_key": "nhi-w040-k21-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:48:41+00:00"
+    },
+    "nhi-w041-k30": {
+      "topic_key": "nhi-w041-k30",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/indigestion/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:49:16+00:00"
+    },
+    "nhi-w042-k25-9": {
+      "topic_key": "nhi-w042-k25-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:50:14+00:00"
+    },
+    "nhi-w043-k26-9": {
+      "topic_key": "nhi-w043-k26-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:50:46+00:00"
+    },
+    "nhi-w044-k29-70": {
+      "topic_key": "nhi-w044-k29-70",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gastritis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:51:20+00:00"
+    },
+    "nhi-w045-k58-9": {
+      "topic_key": "nhi-w045-k58-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:52:25+00:00"
+    },
+    "nhi-w046-k59-00": {
+      "topic_key": "nhi-w046-k59-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/constipation/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:53:27+00:00"
+    },
+    "nhi-w047-k76-0": {
+      "topic_key": "nhi-w047-k76-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/metabolic-syndrome/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:54:25+00:00"
+    },
+    "nhi-w048-b18-1": {
+      "topic_key": "nhi-w048-b18-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hepatitis-b/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:55:04+00:00"
+    },
+    "nhi-w049-b18-2": {
+      "topic_key": "nhi-w049-b18-2",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hepatitis-c/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:55:40+00:00"
+    },
+    "nhi-w050-k80-20": {
+      "topic_key": "nhi-w050-k80-20",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gallstones/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:56:14+00:00"
+    },
+    "nhi-w051-k64-9": {
+      "topic_key": "nhi-w051-k64-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/piles-haemorrhoids/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:56:48+00:00"
+    },
+    "nhi-w052-k60-2": {
+      "topic_key": "nhi-w052-k60-2",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/anal-fissure/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:57:21+00:00"
+    },
+    "nhi-w053-m17-9": {
+      "topic_key": "nhi-w053-m17-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/osteoarthritis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:57:54+00:00"
+    },
+    "nhi-w054-m16-9": {
+      "topic_key": "nhi-w054-m16-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/osteoarthritis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:58:28+00:00"
+    },
+    "nhi-w055-m51-26": {
+      "topic_key": "nhi-w055-m51-26",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sciatica/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:59:04+00:00"
+    },
+    "nhi-w056-m54-30": {
+      "topic_key": "nhi-w056-m54-30",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sciatica/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T06:59:40+00:00"
+    },
+    "nhi-w057-m50-20": {
+      "topic_key": "nhi-w057-m50-20",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:00:16+00:00"
+    },
+    "nhi-w058-s93-409": {
+      "topic_key": "nhi-w058-s93-409",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:00:51+00:00"
+    },
+    "nhi-w059-s93-401": {
+      "topic_key": "nhi-w059-s93-401",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:01:27+00:00"
+    },
+    "nhi-w060-m75-10": {
+      "topic_key": "nhi-w060-m75-10",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/rotator-cuff-disorders/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:02:27+00:00"
+    },
+    "nhi-w061-m75-00": {
+      "topic_key": "nhi-w061-m75-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/frozen-shoulder/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:03:04+00:00"
+    },
+    "nhi-w062-m77-10": {
+      "topic_key": "nhi-w062-m77-10",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tennis-elbow/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:03:42+00:00"
+    },
+    "nhi-w063-m77-00": {
+      "topic_key": "nhi-w063-m77-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tennis-elbow/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:14:07+00:00"
+    },
+    "nhi-w064-m72-2": {
+      "topic_key": "nhi-w064-m72-2",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/plantar-fasciitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:14:43+00:00"
+    },
+    "nhi-w065-m65-4": {
+      "topic_key": "nhi-w065-m65-4",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tendonitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:05:41+00:00"
+    },
+    "nhi-w066-g56-00": {
+      "topic_key": "nhi-w066-g56-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/carpal-tunnel-syndrome/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:15:15+00:00"
+    },
+    "nhi-w067-m81-0": {
+      "topic_key": "nhi-w067-m81-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/osteoporosis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:07:02+00:00"
+    },
+    "nhi-w069-g44-209": {
+      "topic_key": "nhi-w069-g44-209",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tension-headaches/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:15:47+00:00"
+    },
+    "nhi-w070-e11-40": {
+      "topic_key": "nhi-w070-e11-40",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/type-2-diabetes/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:16:21+00:00"
+    },
+    "nhi-w071-b02-29": {
+      "topic_key": "nhi-w071-b02-29",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/shingles/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:16:58+00:00"
+    },
+    "nhi-w072-l20-9": {
+      "topic_key": "nhi-w072-l20-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:08:59+00:00"
+    },
+    "nhi-w073-l25-9": {
+      "topic_key": "nhi-w073-l25-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/contact-dermatitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:09:33+00:00"
+    },
+    "nhi-w074-l21-9": {
+      "topic_key": "nhi-w074-l21-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/seborrhoeic-dermatitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:10:37+00:00"
+    },
+    "nhi-w075-l50-0": {
+      "topic_key": "nhi-w075-l50-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hives/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:17:36+00:00"
+    },
+    "nhi-w076-l50-1": {
+      "topic_key": "nhi-w076-l50-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hives/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:11:42+00:00"
+    },
+    "nhi-w077-l70-0": {
+      "topic_key": "nhi-w077-l70-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/acne/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:12:16+00:00"
+    },
+    "nhi-w078-l71-9": {
+      "topic_key": "nhi-w078-l71-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/acne/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:12:53+00:00"
+    },
+    "nhi-w079-b35-3": {
+      "topic_key": "nhi-w079-b35-3",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/athletes-foot/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:18:13+00:00"
+    },
+    "nhi-w080-b35-1": {
+      "topic_key": "nhi-w080-b35-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/fungal-nail-infection/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:18:44+00:00"
+    },
+    "nhi-w081-b35-6": {
+      "topic_key": "nhi-w081-b35-6",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/ringworm/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:19:24+00:00"
+    },
+    "nhi-w082-b36-0": {
+      "topic_key": "nhi-w082-b36-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/pityriasis-versicolor/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:19:57+00:00"
+    },
+    "nhi-w083-b02-9": {
+      "topic_key": "nhi-w083-b02-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/shingles/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:20:32+00:00"
+    },
+    "nhi-w084-b00-9": {
+      "topic_key": "nhi-w084-b00-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/cold-sores/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:21:06+00:00"
+    },
+    "nhi-w085-b07-9": {
+      "topic_key": "nhi-w085-b07-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/warts-and-verrucas/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:21:40+00:00"
+    },
+    "nhi-w086-l84": {
+      "topic_key": "nhi-w086-l84",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/corns-and-calluses/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:22:13+00:00"
+    },
+    "nhi-w087-b86": {
+      "topic_key": "nhi-w087-b86",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/scabies/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:22:47+00:00"
+    },
+    "nhi-w088-l57-8": {
+      "topic_key": "nhi-w088-l57-8",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:23:22+00:00"
+    },
+    "nhi-w089-l03-90": {
+      "topic_key": "nhi-w089-l03-90",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/cellulitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:23:55+00:00"
+    },
+    "nhi-w090-l02-92": {
+      "topic_key": "nhi-w090-l02-92",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/boils/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:24:33+00:00"
+    },
+    "nhi-w091-l40-9": {
+      "topic_key": "nhi-w091-l40-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/psoriasis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:25:06+00:00"
+    },
+    "nhi-w092-l80": {
+      "topic_key": "nhi-w092-l80",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/vitiligo/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:25:38+00:00"
+    },
+    "nhi-w093-l64-9": {
+      "topic_key": "nhi-w093-l64-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hair-loss/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:26:22+00:00"
+    },
+    "nhi-w094-l63-9": {
+      "topic_key": "nhi-w094-l63-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hair-loss/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:27:09+00:00"
+    },
+    "nhi-w095-n30-00": {
+      "topic_key": "nhi-w095-n30-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:27:45+00:00"
+    },
+    "nhi-w096-n40-0": {
+      "topic_key": "nhi-w096-n40-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/urinary-incontinence/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:28:19+00:00"
+    },
+    "nhi-w097-n41-1": {
+      "topic_key": "nhi-w097-n41-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/prostatitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:28:53+00:00"
+    },
+    "nhi-w098-n20-9": {
+      "topic_key": "nhi-w098-n20-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/kidney-stones/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:29:26+00:00"
+    },
+    "nhi-w099-b37-3": {
+      "topic_key": "nhi-w099-b37-3",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/thrush-in-women/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:29:56+00:00"
+    },
+    "nhi-w100-n76-0": {
+      "topic_key": "nhi-w100-n76-0",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/thrush-in-women/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:30:26+00:00"
+    },
+    "nhi-w101-n94-4": {
+      "topic_key": "nhi-w101-n94-4",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/period-pain/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:32:00+00:00"
+    },
+    "nhi-w102-n95-1": {
+      "topic_key": "nhi-w102-n95-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/menopause/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:33:10+00:00"
+    },
+    "nhi-w103-d25-9": {
+      "topic_key": "nhi-w103-d25-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/constipation/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:34:13+00:00"
+    },
+    "nhi-w104-n83-20": {
+      "topic_key": "nhi-w104-n83-20",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/ovarian-cyst/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:35:12+00:00"
+    },
+    "nhi-w105-b30-9": {
+      "topic_key": "nhi-w105-b30-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/conjunctivitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:36:10+00:00"
+    },
+    "nhi-w106-h10-45": {
+      "topic_key": "nhi-w106-h10-45",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/conjunctivitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:37:11+00:00"
+    },
+    "nhi-w107-h04-129": {
+      "topic_key": "nhi-w107-h04-129",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/dry-eyes/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:38:05+00:00"
+    },
+    "nhi-w108-h25-9": {
+      "topic_key": "nhi-w108-h25-9",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/cataracts/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:38:57+00:00"
+    },
+    "nhi-w109-h40-10": {
+      "topic_key": "nhi-w109-h40-10",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/glaucoma/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:39:56+00:00"
+    },
+    "nhi-w110-g47-00": {
+      "topic_key": "nhi-w110-g47-00",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/insomnia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:40:47+00:00"
+    },
+    "nhi-w111-f41-1": {
+      "topic_key": "nhi-w111-f41-1",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/generalised-anxiety-disorder/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:22+00:00"
+    },
+    "tree-laser-skin-resurfacing": {
+      "topic_key": "tree-laser-skin-resurfacing",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-botox-injection": {
+      "topic_key": "tree-botox-injection",
+      "track": "B",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-electrowave-facelift": {
+      "topic_key": "tree-electrowave-facelift",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-hyaluronic-acid-filler": {
+      "topic_key": "tree-hyaluronic-acid-filler",
+      "track": "B",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-fractional-laser": {
+      "topic_key": "tree-fractional-laser",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-hifu-lifting": {
+      "topic_key": "tree-hifu-lifting",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-endolift-laser": {
+      "topic_key": "tree-endolift-laser",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-microneedle-rf": {
+      "topic_key": "tree-microneedle-rf",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-thermage-flx-rf": {
+      "topic_key": "tree-3503264627-thermage-flx-rf",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-endolift-laser": {
+      "topic_key": "tree-3503264627-endolift-laser",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-microneedle-rf": {
+      "topic_key": "tree-3503264627-microneedle-rf",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-qray-frx-fractional-laser": {
+      "topic_key": "tree-3503264627-qray-frx-fractional-laser",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-facial-bone-contouring": {
+      "topic_key": "tree-3503264627-facial-bone-contouring",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-ultraformer-mpt-hifu": {
+      "topic_key": "tree-3503264627-ultraformer-mpt-hifu",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-triton-laser-hair-removal": {
+      "topic_key": "tree-3503264627-triton-laser-hair-removal",
+      "track": "B",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-nd-yag-laser-toning": {
+      "topic_key": "tree-3503264627-nd-yag-laser-toning",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-hyaluronic-acid-dermal-filler": {
+      "topic_key": "tree-3503264627-hyaluronic-acid-dermal-filler",
+      "track": "B",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-picosecond-laser-rejuvenation": {
+      "topic_key": "tree-3503264627-picosecond-laser-rejuvenation",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-ultherapy-focused-ultrasound": {
+      "topic_key": "tree-3503264627-ultherapy-focused-ultrasound",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-renuvion-helium-plasma": {
+      "topic_key": "tree-3503264627-renuvion-helium-plasma",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-bbl-broadband-light": {
+      "topic_key": "tree-3503264627-bbl-broadband-light",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-overfilled-face-syndrome-correction": {
+      "topic_key": "tree-3503264627-overfilled-face-syndrome-correction",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-rejuran-pdrn-skin-healer": {
+      "topic_key": "tree-3503264627-rejuran-pdrn-skin-healer",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-chin-augmentation-genioplasty": {
+      "topic_key": "tree-3503264627-chin-augmentation-genioplasty",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-orthognathic-surgery": {
+      "topic_key": "tree-3503264627-orthognathic-surgery",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-hydrafacial-deep-cleansing": {
+      "topic_key": "tree-3503264627-hydrafacial-deep-cleansing",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-3503264627-asce-rose-exosome-regeneration": {
+      "topic_key": "tree-3503264627-asce-rose-exosome-regeneration",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-asce-rose-exosome-regeneration": {
+      "topic_key": "tree-asce-rose-exosome-regeneration",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-hydrafacial-deep-cleansing": {
+      "topic_key": "tree-hydrafacial-deep-cleansing",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-orthognathic-surgery": {
+      "topic_key": "tree-orthognathic-surgery",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-chin-augmentation-genioplasty": {
+      "topic_key": "tree-chin-augmentation-genioplasty",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-rejuran-pdrn-skin-healer": {
+      "topic_key": "tree-rejuran-pdrn-skin-healer",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-overfilled-face-syndrome-correction": {
+      "topic_key": "tree-overfilled-face-syndrome-correction",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-bbl-broadband-light": {
+      "topic_key": "tree-bbl-broadband-light",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-renuvion-helium-plasma": {
+      "topic_key": "tree-renuvion-helium-plasma",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-ultherapy-focused-ultrasound": {
+      "topic_key": "tree-ultherapy-focused-ultrasound",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-picosecond-laser-rejuvenation": {
+      "topic_key": "tree-picosecond-laser-rejuvenation",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-hyaluronic-acid-dermal-filler": {
+      "topic_key": "tree-hyaluronic-acid-dermal-filler",
+      "track": "B",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-nd-yag-laser-toning": {
+      "topic_key": "tree-nd-yag-laser-toning",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-triton-laser-hair-removal": {
+      "topic_key": "tree-triton-laser-hair-removal",
+      "track": "B",
+      "status": "no_source",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-ultraformer-mpt-hifu": {
+      "topic_key": "tree-ultraformer-mpt-hifu",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-facial-bone-contouring": {
+      "topic_key": "tree-facial-bone-contouring",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-qray-frx-fractional-laser": {
+      "topic_key": "tree-qray-frx-fractional-laser",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "tree-thermage-flx-rf": {
+      "topic_key": "tree-thermage-flx-rf",
+      "track": "B",
+      "status": "no_source_medispa",
+      "source_url": null,
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:41:25+00:00"
+    },
+    "nhi-w112-f32-9": {
+      "topic_key": "nhi-w112-f32-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/depression/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:42:03+00:00"
+    },
+    "nhi-w113-g90-9": {
+      "topic_key": "nhi-w113-g90-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/generalised-anxiety-disorder/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:43:01+00:00"
+    },
+    "nhi-w204-j35-2": {
+      "topic_key": "nhi-w204-j35-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sleep-apnoea/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:43:58+00:00"
+    },
+    "nhi-w205-j38-2": {
+      "topic_key": "nhi-w205-j38-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/laryngitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:44:55+00:00"
+    },
+    "nhi-w206-h69-8": {
+      "topic_key": "nhi-w206-h69-8",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/eustachian-tube-dysfunction/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:45:51+00:00"
+    },
+    "nhi-w209-k12-0": {
+      "topic_key": "nhi-w209-k12-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/mouth-ulcers/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:46:53+00:00"
+    },
+    "nhi-w211-i15-0": {
+      "topic_key": "nhi-w211-i15-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:47:54+00:00"
+    },
+    "nhi-w212-e11-51": {
+      "topic_key": "nhi-w212-e11-51",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:48:50+00:00"
+    },
+    "nhi-w217-d50-9": {
+      "topic_key": "nhi-w217-d50-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:49:48+00:00"
+    },
+    "nhi-w218-d51-9": {
+      "topic_key": "nhi-w218-d51-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:50:17+00:00"
+    },
+    "nhi-w219-e21-0": {
+      "topic_key": "nhi-w219-e21-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:51:45+00:00"
+    },
+    "nhi-w221-k44-9": {
+      "topic_key": "nhi-w221-k44-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/inguinal-hernia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:52:40+00:00"
+    },
+    "nhi-w223-b96-81": {
+      "topic_key": "nhi-w223-b96-81",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/stomach-ulcer/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:54:02+00:00"
+    },
+    "nhi-w224-k82-4": {
+      "topic_key": "nhi-w224-k82-4",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/indigestion/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:55:01+00:00"
+    },
+    "nhi-w225-k57-30": {
+      "topic_key": "nhi-w225-k57-30",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/diverticular-disease-and-diverticulitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:55:54+00:00"
+    },
+    "nhi-w226-k61-0": {
+      "topic_key": "nhi-w226-k61-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/anal-fistula/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:56:50+00:00"
+    },
+    "nhi-w228-k40-90": {
+      "topic_key": "nhi-w228-k40-90",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/inguinal-hernia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:57:21+00:00"
+    },
+    "nhi-w229-k86-1": {
+      "topic_key": "nhi-w229-k86-1",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/acute-pancreatitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T07:59:08+00:00"
+    },
+    "nhi-w230-k90-0": {
+      "topic_key": "nhi-w230-k90-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/diarrhoea/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:00:36+00:00"
+    },
+    "nhi-w231-m75-30": {
+      "topic_key": "nhi-w231-m75-30",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tendonitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:01:39+00:00"
+    },
+    "nhi-w232-g57-0": {
+      "topic_key": "nhi-w232-g57-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/period-pain/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:02:38+00:00"
+    },
+    "nhi-w233-m79-7": {
+      "topic_key": "nhi-w233-m79-7",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/fibromyalgia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:03:38+00:00"
+    },
+    "nhi-w237-m05-9": {
+      "topic_key": "nhi-w237-m05-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/rheumatoid-arthritis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:04:34+00:00"
+    },
+    "nhi-w239-m11-20": {
+      "topic_key": "nhi-w239-m11-20",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gout/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:05:30+00:00"
+    },
+    "nhi-w240-m54-2": {
+      "topic_key": "nhi-w240-m54-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:06:35+00:00"
+    },
+    "nhi-w244-m70-50": {
+      "topic_key": "nhi-w244-m70-50",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/tendonitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:07:04+00:00"
+    },
+    "nhi-w246-l30-1": {
+      "topic_key": "nhi-w246-l30-1",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:08:49+00:00"
+    },
+    "nhi-w249-l85-3": {
+      "topic_key": "nhi-w249-l85-3",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:09:20+00:00"
+    },
+    "nhi-w250-l30-0": {
+      "topic_key": "nhi-w250-l30-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:09:45+00:00"
+    },
+    "nhi-w261-n39-3": {
+      "topic_key": "nhi-w261-n39-3",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/urinary-incontinence/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:10:21+00:00"
+    },
+    "nhi-w262-n32-81": {
+      "topic_key": "nhi-w262-n32-81",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/urinary-incontinence/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:10:51+00:00"
+    },
+    "nhi-w263-n30-10": {
+      "topic_key": "nhi-w263-n30-10",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:11:23+00:00"
+    },
+    "nhi-w265-i86-1": {
+      "topic_key": "nhi-w265-i86-1",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/varicose-veins/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:11:57+00:00"
+    },
+    "nhi-w267-f52-21": {
+      "topic_key": "nhi-w267-f52-21",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/erectile-dysfunction/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:12:29+00:00"
+    },
+    "nhi-w268-n73-9": {
+      "topic_key": "nhi-w268-n73-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/thrush-in-women/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:13:00+00:00"
+    },
+    "nhi-w271-e28-2": {
+      "topic_key": "nhi-w271-e28-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/obesity/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:14:23+00:00"
+    },
+    "nhi-w274-n94-89": {
+      "topic_key": "nhi-w274-n94-89",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/varicose-veins/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:14:53+00:00"
+    },
+    "nhi-w275-n95-2": {
+      "topic_key": "nhi-w275-n95-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/thrush-in-women/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:15:18+00:00"
+    },
+    "nhi-w276-f40-10": {
+      "topic_key": "nhi-w276-f40-10",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/generalised-anxiety-disorder/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:15:47+00:00"
+    },
+    "nhi-w277-f42-2": {
+      "topic_key": "nhi-w277-f42-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/obsessive-compulsive-disorder-ocd/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:16:23+00:00"
+    },
+    "nhi-w278-f43-10": {
+      "topic_key": "nhi-w278-f43-10",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/post-traumatic-stress-disorder-ptsd/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:17:02+00:00"
+    },
+    "nhi-w279-f90-0": {
+      "topic_key": "nhi-w279-f90-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/attention-deficit-hyperactivity-disorder-adhd/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:17:36+00:00"
+    },
+    "nhi-w282-m79-2": {
+      "topic_key": "nhi-w282-m79-2",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/shingles/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:18:09+00:00"
+    },
+    "nhi-w283-g50-0": {
+      "topic_key": "nhi-w283-g50-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/trigeminal-neuralgia/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:18:41+00:00"
+    },
+    "nhi-w284-h00-01": {
+      "topic_key": "nhi-w284-h00-01",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/stye/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:19:15+00:00"
+    },
+    "nhi-w285-h01-00": {
+      "topic_key": "nhi-w285-h01-00",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/blepharitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:19:51+00:00"
+    },
+    "nhi-w286-h43-39": {
+      "topic_key": "nhi-w286-h43-39",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/floaters/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:20:26+00:00"
+    },
+    "nhi-w287-h35-31": {
+      "topic_key": "nhi-w287-h35-31",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/age-related-macular-degeneration-amd/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:20:56+00:00"
+    },
+    "nhi-w292-g47-33": {
+      "topic_key": "nhi-w292-g47-33",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/sleep-apnoea/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:21:25+00:00"
+    },
+    "nhi-w296-b08-5": {
+      "topic_key": "nhi-w296-b08-5",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hand-foot-mouth-disease/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:21:58+00:00"
+    },
+    "nhi-w297-j32-9": {
+      "topic_key": "nhi-w297-j32-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/asthma/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:22:38+00:00"
+    },
+    "nhi-w298-d24-9": {
+      "topic_key": "nhi-w298-d24-9",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/breast-lumps/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:23:10+00:00"
+    },
+    "nhi-w303-m53-0": {
+      "topic_key": "nhi-w303-m53-0",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/period-pain/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:23:46+00:00"
+    },
+    "nhi-w305-m19-04": {
+      "topic_key": "nhi-w305-m19-04",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/osteoarthritis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:24:18+00:00"
+    },
+    "nhi-w310-m76-6": {
+      "topic_key": "nhi-w310-m76-6",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/bursitis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:25:23+00:00"
+    },
+    "nhi-w315-e78-01": {
+      "topic_key": "nhi-w315-e78-01",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/high-cholesterol/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:25:56+00:00"
+    },
+    "nhi-w317-l50-3": {
+      "topic_key": "nhi-w317-l50-3",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/hives/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:26:30+00:00"
+    },
+    "nhi-w318-k29-40": {
+      "topic_key": "nhi-w318-k29-40",
+      "track": "A",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/gastritis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:27:04+00:00"
+    },
+    "autologous-fat-grafting": {
+      "topic_key": "autologous-fat-grafting",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:27:43+00:00"
+    },
+    "tree-epidermal-cyst-excision": {
+      "topic_key": "tree-epidermal-cyst-excision",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/skin-cyst/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:28:20+00:00"
+    },
+    "tree-paronychia-matrixectomy": {
+      "topic_key": "tree-paronychia-matrixectomy",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/ingrown-toenail/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:28:55+00:00"
+    },
+    "tree-bromhidrosis-rotary-cutter": {
+      "topic_key": "tree-bromhidrosis-rotary-cutter",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/excessive-sweating-hyperhidrosis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:29:33+00:00"
+    },
+    "tree-scar-subcision": {
+      "topic_key": "tree-scar-subcision",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/scars/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:30:06+00:00"
+    },
+    "tree-lipoma-aspiration": {
+      "topic_key": "tree-lipoma-aspiration",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/lipoma/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:30:41+00:00"
+    },
+    "tree-plasma-pen-electrocautery": {
+      "topic_key": "tree-plasma-pen-electrocautery",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/warts-and-verrucas/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:31:19+00:00"
+    },
+    "tree-3503264627-mid-lower-smas-facelift": {
+      "topic_key": "tree-3503264627-mid-lower-smas-facelift",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:31:58+00:00"
+    },
+    "tree-3503264627-swan-neck-cervicoplasty": {
+      "topic_key": "tree-3503264627-swan-neck-cervicoplasty",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:32:53+00:00"
+    },
+    "tree-3503264627-epidermal-cyst-excision": {
+      "topic_key": "tree-3503264627-epidermal-cyst-excision",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/skin-cyst/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:33:38+00:00"
+    },
+    "tree-3503264627-paronychia-matrixectomy": {
+      "topic_key": "tree-3503264627-paronychia-matrixectomy",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/ingrown-toenail/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:34:11+00:00"
+    },
+    "tree-3503264627-bromhidrosis-rotary-cutter": {
+      "topic_key": "tree-3503264627-bromhidrosis-rotary-cutter",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/excessive-sweating-hyperhidrosis/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:34:43+00:00"
+    },
+    "tree-3503264627-scar-subcision": {
+      "topic_key": "tree-3503264627-scar-subcision",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/scars/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:35:16+00:00"
+    },
+    "tree-3503264627-lipoma-aspiration": {
+      "topic_key": "tree-3503264627-lipoma-aspiration",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/lipoma/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:35:47+00:00"
+    },
+    "tree-3503264627-plasma-pen-electrocautery": {
+      "topic_key": "tree-3503264627-plasma-pen-electrocautery",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/warts-and-verrucas/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:36:20+00:00"
+    },
+    "tree-3503264627-mommy-makeover-reconstruction": {
+      "topic_key": "tree-3503264627-mommy-makeover-reconstruction",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:36:53+00:00"
+    },
+    "tree-3503264627-full-deep-plane-facelift": {
+      "topic_key": "tree-3503264627-full-deep-plane-facelift",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:37:24+00:00"
+    },
+    "tree-3503264627-varicose-vein-evlt-sclerotherapy": {
+      "topic_key": "tree-3503264627-varicose-vein-evlt-sclerotherapy",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/varicose-veins/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:38:01+00:00"
+    },
+    "tree-3503264627-chronic-migraine-botox-decompression": {
+      "topic_key": "tree-3503264627-chronic-migraine-botox-decompression",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/migraine/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:38:42+00:00"
+    },
+    "tree-3503264627-bulbous-nose-rhinoplasty": {
+      "topic_key": "tree-3503264627-bulbous-nose-rhinoplasty",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:39:16+00:00"
+    },
+    "tree-3503264627-fue-hair-transplantation": {
+      "topic_key": "tree-3503264627-fue-hair-transplantation",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:39:53+00:00"
+    },
+    "tree-3503264627-blepharoplasty-eye-contouring": {
+      "topic_key": "tree-3503264627-blepharoplasty-eye-contouring",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:41:02+00:00"
+    },
+    "tree-3503264627-structural-autologous-rhinoplasty": {
+      "topic_key": "tree-3503264627-structural-autologous-rhinoplasty",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:41:35+00:00"
+    },
+    "tree-structural-autologous-rhinoplasty": {
+      "topic_key": "tree-structural-autologous-rhinoplasty",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:42:09+00:00"
+    },
+    "tree-blepharoplasty-eye-contouring": {
+      "topic_key": "tree-blepharoplasty-eye-contouring",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:42:39+00:00"
+    },
+    "tree-fue-hair-transplantation": {
+      "topic_key": "tree-fue-hair-transplantation",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:43:11+00:00"
+    },
+    "tree-bulbous-nose-rhinoplasty": {
+      "topic_key": "tree-bulbous-nose-rhinoplasty",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/nose-reshaping-rhinoplasty/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:43:44+00:00"
+    },
+    "tree-chronic-migraine-botox-decompression": {
+      "topic_key": "tree-chronic-migraine-botox-decompression",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/migraine/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:44:19+00:00"
+    },
+    "tree-varicose-vein-evlt-sclerotherapy": {
+      "topic_key": "tree-varicose-vein-evlt-sclerotherapy",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/conditions/varicose-veins/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:44:50+00:00"
+    },
+    "tree-full-deep-plane-facelift": {
+      "topic_key": "tree-full-deep-plane-facelift",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:45:51+00:00"
+    },
+    "tree-mommy-makeover-reconstruction": {
+      "topic_key": "tree-mommy-makeover-reconstruction",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/liposuction/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:46:22+00:00"
+    },
+    "tree-swan-neck-cervicoplasty": {
+      "topic_key": "tree-swan-neck-cervicoplasty",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:46:56+00:00"
+    },
+    "tree-mid-lower-smas-facelift": {
+      "topic_key": "tree-mid-lower-smas-facelift",
+      "track": "B",
+      "status": "done",
+      "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/facelift/",
+      "error": null,
+      "timestamp_utc": "2026-11-30T08:47:26+00:00"
+    }
+  }
+}

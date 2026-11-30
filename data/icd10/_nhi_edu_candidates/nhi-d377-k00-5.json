@@ -1,0 +1,140 @@
+{
+  "topic_key": "nhi-d377-k00-5",
+  "icd10_code": "K00.5",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/tooth-decay/",
+    "fetched_at_utc": "2026-11-30T06:24:54.444824+00:00",
+    "markdown_sha256": "120622be0be52a9b4714c477f82dfc59909cd7d56bf22635920f2224d60d772f",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/tooth-decay/#maincontent)\n\nTooth decay\n===========\n\nTooth decay is often caused by having too much sugary food and drink and not cleaning your teeth and gums regularly. See a dentist as soon as possible if you think you or your child has tooth decay.\n\nSymptoms of tooth decay\n-----------------------\n\nTooth decay may not cause any symptoms at first.\n\nBut if it gets worse it can lead to problems, such as a hole forming in the tooth (dental cavity).\n\nIf you have a hole in your tooth you may have:\n\n*   [toothache](https://www.nhs.uk/symptoms/toothache/)\n     (tooth pain)\n*   sharp pain in your tooth when eating or drinking hot, cold or sweet things (sensitive teeth)\n*   white, brown or black spots on your tooth\n\nSometimes the tooth or gum can become infected, leading to a painful build-up of pus ([dental abscess](https://www.nhs.uk/conditions/dental-abscess/)\n).\n\nNon-urgent advice: See a dentist if:\n------------------------------------\n\n*   you have problems with your teeth like toothache or a sharp pain in your tooth when eating or drinking\n*   your gums are painful, swollen, or bleed when you brush your teeth\n\n[Find a dentist](https://www.nhs.uk/service-search/find-a-dentist)\n\n### Important: Get regular dental check-ups\n\nYou should have regular dental check-ups even if you do not have any problems. See a dentist if you have not had a check-up for 2 years (or 1 year if you're under 18).\n\nTreatments for tooth decay\n--------------------------\n\nTreatment for tooth decay depends on how severe it is.\n\nA dentist can prescribe fluoride treatments like mouthwash or varnish to reverse early tooth decay.\n\nYou'll probably need a filling if you have a hole (cavity) in your tooth.\n\nIf tooth decay has reached the soft tissue (pulp) in the middle of your tooth, you may need [root canal treatment](https://www.nhs.uk/tests-and-treatments/root-canal-treatment/)\n.\n\nSometimes the affected tooth may need to be removed (extraction).\n\nCost of dental treatment\n\nNHS dental treatment is free for some people, including:\n\n*   children aged under 18, or under 19 and in full-time education\n*   if you're pregnant or have had a baby in the past 12 months\n*   if you're on some benefits, including Income Support\n\nIf you do not qualify for free dental care, you will usually have to pay for treatment.\n\n[Find out more about dental costs](https://www.nhs.uk/nhs-services/dentists/)\n\nPreventing tooth decay\n----------------------\n\nTooth decay happens when bacteria create a sticky layer called plaque over your teeth. This damages the surface of your teeth over time.\n\nTooth decay is common in children, so it's important to make sure they're looking after their teeth and gums from an early age.\n\nThere are some simple things you can do to keep your and your children's teeth and gums healthy and help prevent tooth decay.\n\n### Do\n\n*   brush your teeth at least twice a day with fluoride toothpaste – spit after brushing, do not rinse\n    \n*   clean in between your teeth every day using floss or interdental brushes\n    \n*   use sugar-free medicines\n    \n*   have regular dental check-ups (your dentist will be able to advise you about how often you need to go)\n    \n\n### Don’t\n\n*   do not have too much sugary food or drink\n    \n*   do not smoke\n    \n*   do not regularly drink more than 14 units of alcohol a week\n    \n\nInformation:\n\n### Find out more\n\n*   [Looking after your baby's teeth](https://www.nh",
+  "edu_json": {
+    "topic_key": "nhi-d377-k00-5",
+    "title": "牙齒發育不全與釉質發育不衛教圖解",
+    "definition": {
+      "summary": "牙齒發育不全與釉質發育不良，是指牙齒在長出來之前、還在發育階段的過程中，因為某些因素幹擾，讓牙齦裡的牙釉質（保護牙齒最外層、最堅硬的部分）長得不完整、品質較差。可以想像成蓋房子時，牆壁最外層的防水防風保護沒蓋好，稍微薄一點、鬆一點。",
+      "anatomy_note": "牙齒由外到內主要分為：最外層的牙釉質（無機質含量高、最堅硬）、中間的牙本質、最內層的牙髓（含血管與神經）。牙釉質是在牙齒萌出口腔前，由成釉細胞負責形成，這個階段最容易受影響而發育不良。",
+      "key_point": "釉質發育不良讓牙齒表面不完整、較脆弱，容易蛀、敏感，需要特別保養並定期看牙醫。"
+    },
+    "comparison": {
+      "left_title": "正常牙齒",
+      "right_title": "釉質發育不良的牙齒",
+      "rows": [
+        {
+          "aspect": "釉質狀態",
+          "left_value": "牙釉質厚實、完整、表面光滑，能良好保護內層構造。",
+          "right_value": "牙釉質較薄、有凹陷或斑塊，可能呈現白、黃或棕色，保護力較弱。"
+        },
+        {
+          "aspect": "敏感度",
+          "left_value": "對冷、熱、甜刺激反應正常，較少敏感不適。",
+          "right_value": "較容易對冷熱甜產生敏感或刺痛感，刷牙也可能不適。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "日常清潔保養即可，定期口腔檢查。",
+          "right_value": "需加強清潔、塗佈含氟產品，並依牙醫建議追蹤或治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "發育期間受到幹擾（如營養失衡、高燒、早產、區域性感染等）",
+        "成釉細胞功能受影響，牙釉質沉積不完整",
+        "牙齒萌出後表面較脆弱，容易斑駁、敏感或蛀牙"
+      ],
+      "risk_factors": [
+        "幼齡階段營養不均衡或缺乏",
+        "出生早產或體重過輕",
+        "發育期間曾患嚴重疾病或高燒"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "牙齒表面有白色、棕色或黃色斑塊",
+        "牙齦或牙齒對冷熱甜較為敏感",
+        "牙齒表面有凹陷或粗糙感"
+      ],
+      "complications": [
+        {
+          "name": "蛀牙（齲齒）",
+          "description": "釉質不完整時，牙齒較容易蛀蝕，久了可能形成蛀洞。"
+        },
+        {
+          "name": "牙齦或牙齒感染",
+          "description": "表面受損較容易積聚牙菌斑，嚴重時可能引發感染與不適。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "口腔檢查",
+          "purpose": "牙醫以肉眼觀察牙齒顏色、形狀與表面是否完整。"
+        },
+        {
+          "method": "影像檢查",
+          "purpose": "必要時拍攝牙齒Ｘ光，評估蛀牙程度與內層狀況。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "從小養成早晚刷牙、使用牙線清潔的習慣",
+        "飲食均衡，減少高糖飲食與頻繁進食",
+        "定期看牙醫，依建議塗氟與追蹤"
+      ],
+      "myth_buster": "釉質發育不良不是單靠刷牙就能完全修復，需要牙醫協助與長期保養。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "牙齒持續疼痛或敏感加重",
+        "牙齦腫脹、化膿或出血"
+      ],
+      "takeaway": "牙齒有異狀別硬撐，早就醫保養最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "發育幹擾",
+      "s1_lesion_label": "釉質不完整",
+      "s1_defense_label": "保護力下降",
+      "s1_step_labels": [
+        "發育受幹擾",
+        "釉質形成不良",
+        "萌出後較脆弱"
+      ],
+      "s1_caption": "牙齒在萌出口腔前的發育階段若受到幹擾，牙齦裡的成釉細胞可能無法形成完整的牙釉質，讓萌出後的牙齒表面較不完整、較脆弱，需要特別留意保養。",
+      "s2_left_title": "正常牙齒",
+      "s2_left_note": "牙釉質厚實完整，保護力佳。",
+      "s2_right_title": "發育不良",
+      "s2_right_note": "釉質較薄，易斑駁與敏感。",
+      "s2_caption": "透過左右比較可以清楚看出，正常牙齒的牙釉質厚實光滑，而釉質發育不良的牙齒表面較不完整，可能出現斑塊或凹陷，因此更需要細心清潔與追蹤。",
+      "s3_care_items": [
+        "早晚規律刷牙",
+        "使用牙線清潔",
+        "控制糖分攝取",
+        "定期看牙醫"
+      ],
+      "s3_red_flags": [
+        "牙齒持續疼痛",
+        "牙齦腫脹化膿",
+        "刷牙容易出血"
+      ],
+      "s3_myth_note": "不是刷牙就能完全修復，需牙醫協助。",
+      "s3_takeaway": "釉質發育不良別擔心，清潔加保養、定期追蹤，牙齒才能長長久久。",
+      "s3_caption": "釉質發育不良的牙齒雖然較脆弱，但透過規律清潔、飲食調整與定期口腔檢查，並留意疼痛或腫脹等警訊，盡早就醫評估，就能好好守護牙齒健康。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

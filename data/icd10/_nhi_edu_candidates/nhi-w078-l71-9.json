@@ -1,0 +1,140 @@
+{
+  "topic_key": "nhi-w078-l71-9",
+  "icd10_code": "L71.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/acne/",
+    "fetched_at_utc": "2026-11-30T07:12:23.585141+00:00",
+    "markdown_sha256": "622e090dc55d5281a8a7f76eaf8a29df30dbfb0c127ff33381efe542f7748cc9",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/acne/#maincontent)\n\nAcne\n====\n\nAcne is a common skin condition causing spots that can range from mild to severe. There are many treatment options and ways to manage acne.\n\nSymptoms of acne\n----------------\n\nAcne can range from mild, with a few spots, to severe, with deep, painful lumps under your skin. It usually affects your face, chest and back.\n\nSymptoms of acne can include:\n\n*   oily or greasy skin\n*   spots on your skin\n*   large, sometimes painful lumps under your skin\n*   changes to your skin colour and texture, or scars where you've had spots\n*   skin that may feel hot or painful to touch\n\nHaving acne can also affect your mental health, causing [anxiety](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/)\n, [depression](https://www.nhs.uk/mental-health/conditions/depression/)\n and low self-esteem.\n\n### Types of acne spots\n\nThere are different types of spots, and you may have more than 1 type.\n\n![The side of a person's face with dark brown skin who has acne. Their forehead and cheek are covered in small bumps (whiteheads).](https://assets.nhs.uk/nhsuk-cms/images/HAG_7457_C0604321-Acne_copy.width-1534.jpg)\n\nWhiteheads are small bumps that are the same colour as your skin.\n\nCredit:\n\nRichard Usatine MD / Science Photo Library: [https://www.sciencephoto.com/media/1399720/view](https://www.sciencephoto.com/media/1399720/view)\n\n![The forehead of a person with white skin affected by acne. There are many small brown and black dots (blackheads).](https://assets.nhs.uk/nhsuk-cms/images/HAG_7457_C0605717-Severe_acne_copy.width-1534.jpg)\n\nBlackheads are black and brown spots that are usually flat but may be raised.\n\nCredit:\n\nRichard Usatine MD / Science Photo Library: [https://www.sciencephoto.com/media/1401494/view](https://www.sciencephoto.com/media/1401494/view)\n\n![The lower face and neck of a person with white skin who has acne. There are many small raised red bumps (papules).](https://assets.nhs.uk/nhsuk-cms/images/HAG_7457_C0583955-Acne_vulgaris_on_a_man_s_fa.width-1534.jpg)\n\nPapules are raised bumps. On white skin they look pink or red, on brown and black skin they may look brown or purple.\n\nCredit:\n\nCID / Science Photo Library: [https://www.sciencephoto.com/media/1320347/view](https://www.sciencephoto.com/media/1320347/view)\n\n![Cheek of a person with white skin who has acne. There are many raised pink bumps filled with pus (pustules).](https://assets.nhs.uk/nhsuk-cms/images/HAG_7457_2X7PEP9_copy.width-1534.jpg)\n\nPustules are raised bumps filled with pus.\n\nCredit:\n\nAndreea Constantinescu: [https://www.alamy.com/caucasian-female-with-cystic-acne-from-clogged-pores-and-oily-skin-image607160017.html?imageid=817DD6E0-C7F1-4903-995E-F0914399DFB8&pn=1&searchId=f3dd700af58f2f8d47b18d4f40254606&searchtype=0](https://www.alamy.com/caucasian-female-with-cystic-acne-from-clogged-pores-and-oily-skin-image607160017.html?imageid=817DD6E0-C7F1-4903-995E-F0914399DFB8&pn=1&searchId=f3dd700af58f2f8d47b18d4f40254606&searchtype=0)\n\n![Cheek of a person with light brown skin who has acne. There are many raised bumpy patches along the jawline (nodules).](https://assets.nhs.uk/nhsuk-cms/images/HAG_7457_C0570641-Cystic_acne_copy.width-1534.jpg)\n\nNodules and cysts are larger lumps under your skin. They may join together and can be painful.\n\nCredit:\n\nRichard Usatine MD / Science Photo Library: [https://www.sciencephoto",
+  "edu_json": {
+    "topic_key": "nhi-w078-l71-9",
+    "title": "酒糟肌（玫瑰痤瘡）衛教圖解",
+    "definition": {
+      "summary": "酒糟肌是一種常見的慢性皮膚狀況，主要表現為臉頰、鼻子中間區域容易陣發性泛紅、發熱，並可能伴隨紅斑、紅血絲與小丘疹，症狀時好壞壞、反覆出現。",
+      "anatomy_note": "病變主要位於面部中央，包括臉頰、鼻子、額頭與下巴。此處微血管分佈密集且反應性較高，加上皮膚屏障功能較弱，遇刺激時容易擴張、發炎，形成泛紅與紅血絲。",
+      "key_point": "酒糟肌是屏障脆弱、微血管過度反應的慢性狀況，重點在於溫和保養與避開誘因。"
+    },
+    "comparison": {
+      "left_title": "健康屏障",
+      "right_title": "酒糟肌屏障",
+      "rows": [
+        {
+          "aspect": "屏障狀態",
+          "left_value": "角質層完整，能鎖水、抵禦外界刺激，皮膚穩定。",
+          "right_value": "屏障較脆弱，水分易流失，容易受刺激而泛紅、發熱。"
+        },
+        {
+          "aspect": "微血管反應",
+          "left_value": "遇熱或刺激時短暫擴張，之後恢復正常。",
+          "right_value": "微血管反應過度，容易突然擴張，泛紅與紅血絲較難消退。"
+        },
+        {
+          "aspect": "日常感受",
+          "left_value": "皮膚舒適，較少明顯不適。",
+          "right_value": "可能感覺緊繃、刺癢或輕微灼熱，需要耐心保養。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "遭遇誘因，如日曬、辛辣食物、高溫環境或情緒壓力",
+        "微血管過度反應而擴張，皮膚屏障受刺激",
+        "出現陣發性泛紅、發熱，長期可能留下紅斑與紅血絲"
+      ],
+      "risk_factors": [
+        "長期日曬、未做好防曬者",
+        "偏好辛辣或過熱飲食者",
+        "皮膚屏障脆弱、易敏感者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "臉頰、鼻子或額頭陣發性泛紅、發熱",
+        "持續或反覆的紅斑與細小紅血絲",
+        "小丘疹或伴隨輕微刺癢感"
+      ],
+      "complications": [
+        {
+          "name": "紅斑與紅血絲持續",
+          "description": "長期血管反應明顯，紅斑與紅血絲可能較難自行消退。"
+        },
+        {
+          "name": "皮膚屏障進一步受損",
+          "description": "反覆刺激下，皮膚易更乾燥敏感，保養難度提高。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "皮膚與病史評估",
+          "purpose": "由醫師觀察泛紅分佈與症狀型態，並瞭解誘因與生活習慣。"
+        },
+        {
+          "method": "必要時進一步檢查",
+          "purpose": "於症狀不典型時，協助排除其他皮膚狀況，確認合適的保養與處理方向。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "溫和清潔，避免過度搓揉與去角質",
+        "做好日常防曬，減少日曬刺激",
+        "留意並避開個人誘因，如辛辣、過熱飲食與過度熬夜"
+      ],
+      "myth_buster": "酒糟肌不是因為臉沒洗乾淨，過度清潔反而可能加重刺激。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "泛紅灼熱明顯且持續不退",
+        "症狀嚴重影響生活或情緒"
+      ],
+      "takeaway": "溫和保養、避開誘因，紅臉慢慢顧，別自己硬撐。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "誘因刺激",
+      "s1_lesion_label": "面部屏障",
+      "s1_defense_label": "血管反應",
+      "s1_step_labels": [
+        "遭遇誘因",
+        "血管擴張",
+        "泛紅出現"
+      ],
+      "s1_caption": "當日曬、辛辣或壓力等誘因出現，面部微血管容易過度反應而擴張，加上屏障較脆弱，因而產生陣發性泛紅與發熱感。",
+      "s2_left_title": "健康屏障",
+      "s2_left_note": "穩定抵禦刺激",
+      "s2_right_title": "酒糟肌屏障",
+      "s2_right_note": "易泛紅發熱",
+      "s2_caption": "左側屏障完整、反應穩定；右側屏障脆弱，遇刺激時微血管快速擴張，泛紅與紅血絲較難快速消退，需要耐心與溫和保養。",
+      "s3_care_items": [
+        "溫和清潔",
+        "持續保濕",
+        "每日防曬",
+        "避開誘因"
+      ],
+      "s3_red_flags": [
+        "泛紅不退",
+        "灼熱加重",
+        "影響情緒"
+      ],
+      "s3_myth_note": "酒糟肌不是沒洗乾淨，別過度清潔。",
+      "s3_takeaway": "溫和保養、避開誘因、做好防曬，紅臉慢慢顧，不適請找醫師。",
+      "s3_caption": "透過溫和清潔、持續保濕與每日防曬，並留意個人誘因，可幫助皮膚減少刺激。若泛紅灼熱持續或影響生活，建議儘快尋求專業醫師評估與照顧。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

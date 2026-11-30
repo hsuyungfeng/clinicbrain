@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-w087-b86",
+  "icd10_code": "B86",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/scabies/",
+    "fetched_at_utc": "2026-11-30T07:22:18.096162+00:00",
+    "markdown_sha256": "126e4a703371d27f7364d747533f8d176d22b1c886e4a0886fe15843ba4d4196",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/scabies/#maincontent)\n\nScabies\n=======\n\n**Scabies is an itchy rash caused by mites. It's spread through close skin contact, and anyone can get it. It should be treated quickly to stop it spreading.**\n\nSymptoms of scabies\n-------------------\n\nThe symptoms of scabies are:\n\n*   intense itching, especially at night\n*   a raised rash or spots\n\nThe spots may look red. They are more difficult to see on brown or black skin, but you should be able to feel them.\n\n![White skin with a line of tiny bumps and a dot at one end.](https://assets.nhs.uk/nhsuk-cms/images/M2600040-Scabies_rash_on_skin-SPL.original.width-1534.jpg)\n\nTiny mites lay eggs in the skin, leaving lines with a dot at one end.\n\nCredit:\n\nJOHN RADCLIFFE HOSPITAL/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262408/view\n\n![A hand with white skin, with a red rash in between the fingers and across the back of the hand.](https://assets.nhs.uk/nhsuk-cms/images/M2600159-Scabies_skin_infection_on_hand_knuck.width-1534.jpg)\n\nThe rash can appear anywhere, but is common between the fingers.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262479/view\n\n![A rash with many small red spots, on white skin.](https://assets.nhs.uk/nhsuk-cms/images/M2600127-Red_papules_on_the_skin_due_to_scabi.width-1534.jpg)\n\nThe rash may then spread and turn into tiny spots. This may look red on white skin.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262452/view\n\n![A rash with many small dark spots on a hand with brown skin.](https://assets.nhs.uk/nhsuk-cms/images/shutterstock_1410825806.width-1534.jpg)\n\nThe rash may leave dark spots on the skin. This may look darker than your usual skin colour on brown or black skin.\n\nCredit:\n\nZay Nyi Nyi https://www.shutterstock.com/image-photo/scabies-infestation-right-hand-southeast-asian-1410825806\n\nThe scabies rash usually spreads across the whole body, apart from the head and neck. It often affects skin between the fingers, around the wrists, under the arms, and around the waist, groin and bottom.\n\nHowever, older people and young children may develop a rash on their head, neck, palms and soles of their feet.\n\nPeople with a weakened immune system can sometimes get a rare and very contagious type of scabies called crusted scabies. The main symptom is a crusted, flaky rash that often affects the elbows, knees, hands and feet.\n\n### If you're not sure it's scabies\n\nMany other things can cause [itchy skin](https://www.nhs.uk/symptoms/itchy-skin/)\n and [rashes in babies and children](https://www.nhs.uk/symptoms/rashes-babies-and-children/)\n.\n\nA pharmacist can help with scabies\n----------------------------------\n\nScabies is not usually a serious condition, but it does need to be treated.\n\nA pharmacist will recommend a cream or lotion that you apply over your whole body, including your scalp and face (apart from the area around your eyes).\n\nLet the pharmacist know if you're breastfeeding or pregnant.\n\nYou'll need to repeat the treatment 7 days later.\n\nScabies is very infectious, but it can take up to 8 weeks for the rash to appear.\n\nEveryone in your home needs to be treated at the same time, even if they do not have symptoms. But do not use pharmacy treatments on children under 2 years old, they will need to see a GP.\n\nAnyone you've had sexual contact with in the past 8 weeks should also be treated.\n\n[Find a pharmacy]",
+  "edu_json": {
+    "topic_key": "nhi-w087-b86",
+    "title": "疥瘡衛教圖解",
+    "definition": {
+      "summary": "疥瘡是由疥蟎寄生在皮膚所引起的一種極癢的皮疹，透過密切皮膚接觸傳播，任何人都有可能感染，需要盡早處理以避免擴散。",
+      "anatomy_note": "疥蟎會鑽入皮膚角質層並產卵，留下細線狀軌跡，末端常伴隨一點。好發於手指縫、手腕、腋下、腰腹、腹股溝與臀部等皮膚較薄處。",
+      "key_point": "疥瘡會癢、會傳染，盡早處理最關鍵。"
+    },
+    "comparison": {
+      "left_title": "一般疥瘡",
+      "right_title": "結痂型疥瘡",
+      "rows": [
+        {
+          "aspect": "物件",
+          "left_value": "一般族群常見，好發於軀幹與手指縫等處",
+          "right_value": "多見於免疫力較低或長者，較罕見卻極具傳染性"
+        },
+        {
+          "aspect": "表現",
+          "left_value": "紅疹與細線軌跡，夜間癢感明顯",
+          "right_value": "結痂、脫屑型皮疹，常見於手肘、膝蓋、手與腳"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "儘快就醫評估並處理，減少傳播",
+          "right_value": "需更積極醫療照護，傳染風險較高"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "與感染者密切皮膚接觸或共用品項",
+        "疥蟎鑽入皮膚角質層並產卵",
+        "引發過敏反應，出現紅疹與強烈搔癢"
+      ],
+      "risk_factors": [
+        "與感染者密切接觸者",
+        "免疫力較低族群",
+        "群居或衛生條件受限環境"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "強烈搔癢，夜間尤甚",
+        "凸起紅疹或紅點",
+        "皮膚上可見細線軌跡末端帶點"
+      ],
+      "complications": [
+        {
+          "name": "皮膚感染",
+          "description": "因搔抓破壞皮膚，可能繼細菌感染"
+        },
+        {
+          "name": "結痂型疥瘡",
+          "description": "免疫力低下者可能出現極具傳染性的罕見型別"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "皮膚與病史檢查",
+          "purpose": "觀察皮疹分佈與軌跡，並瞭解接觸史"
+        },
+        {
+          "method": "皮膚鏡或病變取檢",
+          "purpose": "協助確認疥蟎或卵，提高診斷明確度"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "避免與感染者密切皮膚接觸",
+        "個人用品如衣物、床單分開清洗",
+        "同住或密切接觸者宜一併評估處理"
+      ],
+      "myth_buster": "疥瘡並非只發生在衛生不佳者身上，任何人都有可能感染，不必感到羞恥。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "皮疹迅速擴散或嚴重化膿感染",
+        "高燒或全身狀況明顯不佳"
+      ],
+      "takeaway": "癢得厲害又可能傳染，儘快就醫最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "疥蟎寄生",
+      "s1_lesion_label": "細線軌跡",
+      "s1_defense_label": "搔癢反應",
+      "s1_step_labels": [
+        "密切接觸傳播",
+        "鑽入角質層",
+        "產卵引發癢"
+      ],
+      "s1_caption": "疥瘡由疥蟎寄生皮膚引起，透過密切皮膚接觸傳播。疥蟎鑽入角質層產卵，留下細線軌跡，並引發過敏性紅疹與搔癢，需儘早處理以減少傳播。",
+      "s2_left_title": "一般疥瘡",
+      "s2_left_note": "好發於手指縫與軀幹",
+      "s2_right_title": "結痂型疥瘡",
+      "s2_right_note": "傳染性高需積極照護",
+      "s2_caption": "一般疥瘡好發於手指縫、手腕、腋下與腰腹；結痂型較罕見卻極具傳染性，常見於手肘、膝蓋與腳部，兩者都應盡快就醫評估處理。",
+      "s3_care_items": [
+        "儘快就醫評估治療",
+        "衣物床單清洗晾曬",
+        "密切接觸者一併處理",
+        "避免搔抓防感染"
+      ],
+      "s3_red_flags": [
+        "皮疹化膿擴散",
+        "高燒狀況不佳"
+      ],
+      "s3_myth_note": "任何人都有可能感染，不必羞恥。",
+      "s3_takeaway": "疥瘡會癢會傳染，儘快就醫處理最安心，同住者宜一併評估。",
+      "s3_caption": "疥瘡需儘快就醫評估，並做好衣物清洗、避免搔抓與密切接觸者一併處理。若皮疹化膿擴散或伴隨高燒，應盡快就醫，讓專業醫師協助判斷與照護。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

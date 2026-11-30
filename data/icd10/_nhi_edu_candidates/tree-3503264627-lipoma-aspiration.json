@@ -1,0 +1,145 @@
+{
+  "topic_key": "tree-3503264627-lipoma-aspiration",
+  "icd10_code": "",
+  "track": "B",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/lipoma/",
+    "fetched_at_utc": "2026-11-30T08:30:10.509428+00:00",
+    "markdown_sha256": "8fd6752160776ed284bd17e0a067484b796a4986f054d623d157e0bdb8d27a55",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": [],
+    "gate_type": "medispa_safety_gate"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/lipoma/#maincontent)\n\nLipoma\n======\n\n**Lipomas are soft, fatty lumps that grow under your skin. They're harmless and do not usually need any treatment, but it's important to get any lumps checked by a GP.**\n\nSymptoms of a lipoma\n--------------------\n\nLipomas are common.\n\nThey:\n\n*   feel soft and squishy\n*   can be anything from the size of a pea to a few centimetres across\n*   may move slightly under your skin if you press them\n*   are not usually painful\n*   grow slowly\n*   can appear anywhere on your body\n\n![A pea-sized lipoma under white skin.](https://assets.nhs.uk/nhsuk-cms/images/C0042432.original.width-1534.jpg)\n\nLipomas often appear on your shoulders, chest, arms, back, bottom or thighs.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/106645/view\n\n![A lipoma under the skin of the forehead of someone with white skin. The lipoma is a few centimetres wide.](https://assets.nhs.uk/nhsuk-cms/images/S_0817_Lipoma_M2000249.original.width-1534.jpg)\n\nYou can also get a lipoma in other places, such as your forehead.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/259388/view\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   you get a lump anywhere on your body\n*   a lump is painful, red or hot to touch\n*   a lump is hard and does not move\n*   a lump increases in size\n\nA GP will usually be able to tell if the lump is a lipoma.\n\nIf there's any doubt, they may refer you for a scan to check it.\n\nIn rare cases, lumps under your skin can be a sign of something more serious.\n\nGetting a lipoma removed\n------------------------\n\nLipomas are harmless and do not usually need to be removed. They would only be removed on the NHS if it was growing or causing symptoms because of where it is.\n\nIf you have it removed it may be sent to a laboratory to check it is a lipoma.\n\nYou can pay to have a lipoma removed at a private clinic, but it may be expensive.\n\nA GP can give you advice about where to get treatment.\n\nPage last reviewed: 25 July 2023  \nNext review due: 25 July 2026",
+  "edu_json": {
+    "topic_key": "tree-3503264627-lipoma-aspiration",
+    "title": "微創脂肪瘤抽吸切除手術原理圖解",
+    "definition": {
+      "summary": "脂肪瘤是長在皮膚下方的良性脂肪團塊，質地柔軟、生長緩慢，通常無害。微創抽吸切除是以細針經小切口將脂肪內容物抽出，減少傷口與恢復時間的一種處理方式。",
+      "anatomy_note": "脂肪瘤位於真皮層下方的皮下組織（脂肪層），與周圍組織邊界多較清楚，活動度良好，一般不侵犯深部肌肉或血管神經。",
+      "key_point": "先由醫師確認是脂肪瘤再處理，抽吸是以小切口柔和抽出脂肪，屬輕創方式而非大手術。"
+    },
+    "comparison": {
+      "left_title": "傳統開刀切除",
+      "right_title": "微創抽吸切除",
+      "rows": [
+        {
+          "aspect": "切口大小",
+          "left_value": "切口較長，需完整剝離並取出瘤體包膜。",
+          "right_value": "切口小，以細針或細管進入抽出脂肪內容。"
+        },
+        {
+          "aspect": "恢復狀況",
+          "left_value": "傷口較大，恢復與護理時間相對較長。",
+          "right_value": "傷口較小，日常活動影響通常較少。"
+        },
+        {
+          "aspect": "適用情境",
+          "left_value": "適合體積較大或醫師判斷需完整移除者。",
+          "right_value": "適合內容為軟質脂肪、希望傷口較小者。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "脂肪細胞在皮下異常聚集形成團塊",
+        "團塊隨時間緩慢增大，壓迫周圍組織",
+        "形成可觸及的柔軟腫塊，可能影響外觀或造成不適"
+      ],
+      "risk_factors": [
+        "有家族史者較常見",
+        "中年以後族群發生率較高",
+        "區域性長期摩擦或壓迫可能使腫塊更明顯"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "皮膚下柔軟、可輕微推動的腫塊",
+        "生長緩慢，通常不痛"
+      ],
+      "complications": [
+        {
+          "name": "復發或殘留",
+          "description": "抽吸若未完整移除包膜，日後有可能再次長大。"
+        },
+        {
+          "name": "術後瘀青紅腫",
+          "description": "傷口周圍可能出現短期瘀青、腫脹或輕微疼痛。"
+        },
+        {
+          "name": "區域性感染",
+          "description": "術後護理不當可能引發紅腫熱痛等感染徵兆。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "醫師觸診評估",
+          "purpose": "透過質地、活動度與邊界判斷是否為脂肪瘤。"
+        },
+        {
+          "method": "超音波檢查",
+          "purpose": "確認腫塊位置、大小與性質，排除其他疑慮。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "發現腫塊應盡早就醫確認性質",
+        "術後依指示護理傷口，保持清潔乾燥",
+        "避免自行擠壓或針刺腫塊"
+      ],
+      "myth_buster": "脂肪瘤不是靠按摩或外敷藥膏就能消除，是否處理應由醫師評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "腫塊快速變大或變硬、固定不動",
+        "腫塊紅腫熱痛或影響活動功能"
+      ],
+      "takeaway": "腫塊先確認，抽吸看適性，護理跟復健，異常快回診。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "皮下脂肪團塊",
+      "s1_lesion_label": "脂肪瘤位置",
+      "s1_defense_label": "皮膚屏障",
+      "s1_step_labels": [
+        "小切口進入",
+        "柔和抽出脂肪",
+        "完成護理包紮"
+      ],
+      "s1_caption": "圖解展示脂肪瘤位於皮下脂肪層，醫師以細針經小切口進入，將柔軟脂肪內容物柔和抽出，減少傷口並降低對周圍組織的影響，圖中標示切口、抽吸路徑與完成後包紮等階段。",
+      "s2_left_title": "傳統開刀切除",
+      "s2_left_note": "切口較長，完整剝離瘤體包膜。",
+      "s2_right_title": "微創抽吸切除",
+      "s2_right_note": "切口小，細管抽出脂肪內容。",
+      "s2_caption": "左側為傳統開刀切除，需較長切口並完整取出瘤體；右側為微創抽吸切除，以細管經小切口抽出脂肪內容，傷口較小、恢復較輕鬆，實際方式須由醫師依腫塊性質決定。",
+      "s3_care_items": [
+        "保持傷口清潔乾燥",
+        "依指示定期換藥",
+        "避免摩擦或劇烈活動",
+        "觀察有無異常徵兆"
+      ],
+      "s3_red_flags": [
+        "傷口紅腫熱痛加劇",
+        "持續出血或化膿",
+        "腫塊再度快速變大"
+      ],
+      "s3_myth_note": "抽吸後仍可能復發，並非一勞永逸。",
+      "s3_takeaway": "先確認性質再處理，術後護理與追蹤同樣重要，實際效果因個人體質而異。",
+      "s3_caption": "術後應保持傷口清潔、依指示換藥與休息，並留意紅腫熱痛、出血化膿或腫塊復發等狀況；實際效果因個人體質而異，術後可能出現紅腫、瘀青等短期反應或併發症風險，須由專科醫師親自評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

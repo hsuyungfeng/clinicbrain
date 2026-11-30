@@ -1,0 +1,143 @@
+{
+  "topic_key": "nhi-w027-e78-00",
+  "icd10_code": "E78.00",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/high-cholesterol/",
+    "fetched_at_utc": "2026-11-30T06:41:45.613853+00:00",
+    "markdown_sha256": "cff1023a719c2cf917cc7f4676cae3cbd0de4018eff31ca1cc2914870a599679",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/high-cholesterol/#maincontent)\n\nWhat is high cholesterol? \\- High cholesterol\n=============================================\n\n*   High cholesterol is when you have too much of a fatty substance called cholesterol in your blood.\n*   You're more likely to get high cholesterol if you're over 50, a man, you've been through the menopause, or you're of South Asian or sub-Saharan African origin. It can also run in families.\n*   It can also be caused by eating fatty food, not exercising enough, being overweight, smoking and drinking alcohol.\n*   You can lower your cholesterol by eating healthily and getting more exercise. Some people also need to take medicine.\n*   Too much cholesterol can block your blood vessels. It makes you more likely to have heart problems or a stroke.\n*   High cholesterol does not usually cause symptoms. You can only find out if you have it from a blood test.\n\nInformation:\n\nHEART UK has information about inherited high cholesterol that starts at a young age (familial hypercholesterolaemia).\n\n[Find out about familial hypercholesterolaemia on the HEART UK website](https://www.heartuk.org.uk/cholesterol/what-is-fh)\n\nPage last reviewed: 13 March 2026  \nNext review due: 13 March 2029",
+  "edu_json": {
+    "topic_key": "nhi-w027-e78-00",
+    "title": "高膽固醇血症衛教圖解",
+    "definition": {
+      "summary": "高膽固醇血症是指血液中一種稱為膽固醇的脂肪類物質過多。膽固醇是身體細胞運作所需的物質，但過多時會堆積在血管內壁，如同水管內的水垢，逐漸讓血管變窄、變硬。",
+      "anatomy_note": "膽固醇由肝臟合成並經血液運輸，過剩時易沉積於動脈內膜下，形成粥狀硬化斑塊，影響血管彈性與血流。",
+      "key_point": "高膽固醇本身通常無症狀，唯有透過抽血檢查才能發現，是預防心血管疾病的關鍵第一步。"
+    },
+    "comparison": {
+      "left_title": "膽固醇平衡狀態",
+      "right_title": "膽固醇偏高狀態",
+      "rows": [
+        {
+          "aspect": "狀態",
+          "left_value": "血液中膽固醇濃度正常，血管通暢。",
+          "right_value": "膽固醇過多，易堆積於動脈壁。"
+        },
+        {
+          "aspect": "血管變化",
+          "left_value": "血管壁光滑，血流順暢。",
+          "right_value": "逐漸形成斑塊，血管變窄變硬。"
+        },
+        {
+          "aspect": "風險",
+          "left_value": "心血管事件風險較低。",
+          "right_value": "心臟病、中風風險相對提高。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "維持健康飲食與規律運動。",
+          "right_value": "調整生活型態，必要時配合治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "攝取過多飽和脂肪、缺乏運動、抽菸飲酒等誘因",
+        "過剩膽固醇沉積於動脈內壁，逐步形成粥狀硬化斑塊",
+        "血管狹窄或斑塊破裂，增加心臟病與中風機率"
+      ],
+      "risk_factors": [
+        "五十歲以上或已更年期的女性",
+        "有家族高膽固醇遺傳史者",
+        "飲食油膩、缺乏運動、抽菸或過量飲酒者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "多數無明顯症狀",
+        "僅借抽血檢查發現異常"
+      ],
+      "complications": [
+        {
+          "name": "冠狀動脈硬化",
+          "description": "心臟血管狹窄，可能引發胸痛或心肌梗塞。"
+        },
+        {
+          "name": "腦血管病變",
+          "description": "腦部血流受阻，提高中風風險。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血脂血液檢查",
+          "purpose": "測量總膽固醇、低密度與高密度脂蛋白等數值。"
+        },
+        {
+          "method": "醫師綜合評估",
+          "purpose": "結閤家族史與生活型態，判斷整體心血管風險。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "減少油炸與高脂肪食物攝取",
+        "規律運動並維持健康體重",
+        "戒菸並控制飲酒量"
+      ],
+      "myth_buster": "迷思：不油不膩就不會高膽固醇。其實遺傳與肝臟合成也是重要因素，即使飲食清淡仍應定期檢查。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "突發性胸痛或呼吸困難",
+        "單側肢體無力或言語不清"
+      ],
+      "takeaway": "高膽固醇靜默無聲，定期抽血把關，健康生活護心腦。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "脂肪攝取過量",
+      "s1_lesion_label": "斑塊堆積變窄",
+      "s1_defense_label": "健康生活防護",
+      "s1_step_labels": [
+        "飲食均衡少油",
+        "規律運動減重",
+        "戒菸限酒檢查"
+      ],
+      "s1_caption": "本圖解呈現膽固醇如何在誘因下堆積於動脈壁，並透過飲食、運動與檢查等步驟，協助民眾掌握自我照護方向，降低心血管風險。",
+      "s2_left_title": "血管通暢狀態",
+      "s2_left_note": "膽固醇正常，血流順暢無負擔。",
+      "s2_right_title": "血管狹窄狀態",
+      "s2_right_note": "斑塊積累，血流受阻風險增。",
+      "s2_caption": "透過左右對照，清楚顯示正常與偏高狀態下血管的差異，幫助民眾理解長期控制膽固醇的重要性。",
+      "s3_care_items": [
+        "減少飽和脂肪攝取",
+        "每週規律運動",
+        "維持健康體重",
+        "定期抽血追蹤"
+      ],
+      "s3_red_flags": [
+        "突發性胸痛",
+        "言語不清或肢體無力"
+      ],
+      "s3_myth_note": "飲食清淡不代表安全，遺傳因素同樣重要。",
+      "s3_takeaway": "高膽固醇多無症狀，定期檢查加健康生活，才能及早守護心腦健康。",
+      "s3_caption": "衛教內容強調生活型態調整與定期檢查的關鍵性，並提醒民眾留意胸痛或言語異常等警訊，必要時應盡快就醫評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

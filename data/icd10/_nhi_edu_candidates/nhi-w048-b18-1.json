@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-w048-b18-1",
+  "icd10_code": "B18.1",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/hepatitis-b/",
+    "fetched_at_utc": "2026-11-30T06:54:30.447504+00:00",
+    "markdown_sha256": "264ce53bb13cc09e9754e509a794de94a9a3ae809d9de1a8ff4185441cdcfd15",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/hepatitis-b/#maincontent)\n\nHepatitis B\n===========\n\nHepatitis B is a liver infection spread through blood and body fluids. You can be vaccinated against hepatitis B and the chance of getting it in the UK is low. The infection usually only lasts for a few months, but some people can have it long term.\n\nHow you can get hepatitis B\n---------------------------\n\nHepatitis B is caused by a virus spread through blood and body fluids.\n\nYou can get hepatitis B from:\n\n*   having vaginal, anal or oral sex without using a condom or dam\n*   injecting drugs using shared needles\n*   being injured by a used needle\n*   having a tattoo, piercing, or medical or dental procedure with unsterilised equipment\n*   having a blood transfusion in a country that does not check blood for hepatitis B (blood transfusions in the UK are checked for hepatitis B)\n\nIf you're pregnant and have hepatitis B, you can also pass it onto your baby when giving birth.\n\n### Hepatitis B from infected blood\n\nSince 1972, donated blood has been tested for hepatitis B to make sure it's as safe as possible. This means the risk of getting an infection from a blood transfusion or blood products is extremely low.\n\n[You can get support if you've been affected by infected blood](https://www.nhs.uk/tests-and-treatments/support-for-people-who-may-have-been-affected-by-infected-blood/)\n.\n\n### Higher risk areas\n\nThe risk of getting hepatitis B is higher in some parts of the world, including:\n\n*   sub-Saharan Africa\n*   Asia and the Pacific islands\n*   the Middle East\n*   parts of South America\n*   southern parts of central and eastern Europe\n\nInformation:\n\n[You can check the risks of a country you're travelling to on the TravelHealthPro website](https://travelhealthpro.org.uk/countries)\n\nHow to prevent hepatitis B\n--------------------------\n\n### Hepatitis B vaccination\n\nVaccination is the best way to prevent hepatitis B. In the UK, the hepatitis B vaccine is given to babies as part of the [6-in-1 vaccine](https://www.nhs.uk/vaccinations/6-in-1-vaccine/)\n.\n\nBabies born to mothers with hepatitis B are given additional vaccinations to reduce the risk of them getting the infection.\n\nAdults only need to get the [hepatitis B vaccine](https://www.nhs.uk/vaccinations/hepatitis-b-vaccine/)\n if they're at high risk, for example:\n\n*   you're travelling to a high-risk country – you may have to pay for a hepatitis B vaccine for travel\n*   you have liver or kidney disease\n*   you have HIV\n*   you inject drugs or are a close contact of someone who does\n*   you have multiple sexual partners\n*   you're a man who has sex with men\n*   your job puts you at risk of infection – for example, you're a healthcare worker or work in a prison\n\nYour employer should organise your vaccination if your job puts you at risk.\n\nIf you're travelling abroad, get advice from a travel clinic, GP, nurse or pharmacist before you go.\n\n### Other ways to reduce your risk\n\nTo help protect yourself from hepatitis B you should also:\n\n*   use a condom or dam when having vaginal, anal or oral sex\n*   avoid sharing razors, toothbrushes and needles with others\n\nSymptoms of hepatitis B\n-----------------------\n\nMost people with hepatitis B either have no symptoms or mild symptoms.\n\nIf you do get symptoms, they can include:\n\n*   a high temperature\n*   tiredness\n*   pain in your upper tummy\n*   feeling sick or being sick\n*   a raised rash that may be itchy ([hi",
+  "edu_json": {
+    "topic_key": "nhi-w048-b18-1",
+    "title": "慢性B型肝炎（穩定追蹤）衛教圖解",
+    "definition": {
+      "summary": "慢性B型肝炎是B型肝炎病毒感染肝臟後，持續半年以上仍未清除的狀態，病毒與身體和平共處，屬於長期的狀態。",
+      "anatomy_note": "肝臟位於右上腹，是人體最大的代謝器官，負責解毒、製造膽鹼與凝血因子等。B型肝炎病毒主要侵犯肝細胞，長期可能影響肝臟功能。",
+      "key_point": "穩定追蹤的重點在於定期監測，及早發現病毒變化，保護肝臟。"
+    },
+    "comparison": {
+      "left_title": "穩定帶病毒",
+      "right_title": "發炎活動期",
+      "rows": [
+        {
+          "aspect": "病毒狀態",
+          "left_value": "病毒量低或偵測不到，與身體和平共處",
+          "right_value": "病毒活躍複製，正攻擊肝細胞"
+        },
+        {
+          "aspect": "肝臟發炎",
+          "left_value": "發炎指標大致正常，肝臟未明顯受損",
+          "right_value": "發炎指數升高，肝臟正承受損傷"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "定期追蹤觀察，暫時不需用藥",
+          "right_value": "需由醫師評估是否開始治療"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "B型肝炎病毒透過血液或體液進入身體",
+        "病毒在肝細胞內複製，身體免疫系統與病毒互動",
+        "若病毒持續存在半年以上，可能形成慢性感染"
+      ],
+      "risk_factors": [
+        "出生時由母親垂直傳染者",
+        "長期與感染者密切接觸者",
+        "曾接觸未消毒的針具或醫療器械者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "多數人沒有明顯症狀",
+        "偶有疲勞或體力較差"
+      ],
+      "complications": [
+        {
+          "name": "肝硬化",
+          "description": "長期發炎可能使肝臟組織纖維化，功能下降"
+        },
+        {
+          "name": "肝癌",
+          "description": "慢性感染族群罹患肝癌風險較高，需定期篩檢"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液病毒與抗原檢查",
+          "purpose": "確認是否感染B型肝炎病毒及病毒量高低"
+        },
+        {
+          "method": "肝指數與超音波檢查",
+          "purpose": "觀察肝臟發炎狀況與結構變化"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律回診追蹤，不要自行中斷",
+        "保持良好作息與均衡飲食",
+        "避免過量飲酒以減少肝臟負擔"
+      ],
+      "myth_buster": "並非所有B型肝炎患者都需要用藥，穩定期定期追蹤同樣重要，不必過度恐慌。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "皮膚或眼白明顯泛黃",
+        "腹部異常脹痛或腫大"
+      ],
+      "takeaway": "穩定追蹤是守護肝臟的關鍵，定期檢查才能及早掌握變化。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "肝炎病毒",
+      "s1_lesion_label": "肝臟",
+      "s1_defense_label": "免疫防禦",
+      "s1_step_labels": [
+        "病毒進入身體",
+        "與免疫系統互動",
+        "穩定追蹤觀察"
+      ],
+      "s1_caption": "本圖解說明白話的B型肝炎病毒如何影響肝臟。當病毒進入身體後，會與免疫系統產生互動，若持續存在半年以上，可能形成慢性感染，因此穩定追蹤十分重要。",
+      "s2_left_title": "穩定帶病毒",
+      "s2_left_note": "病毒量低，肝臟大致平安",
+      "s2_right_title": "發炎活動期",
+      "s2_right_note": "病毒活躍，需醫師評估治療",
+      "s2_caption": "左側為穩定帶病毒狀態，病毒量低且肝發炎大致正常，通常定期追蹤即可。右側為發炎活動期，病毒活躍攻擊肝臟，需由醫師評估是否開始治療，兩者處理方式不同。",
+      "s3_care_items": [
+        "規律回診追蹤",
+        "均衡飲食作息",
+        "避免過量飲酒",
+        "維持良好心情"
+      ],
+      "s3_red_flags": [
+        "眼白或皮膚泛黃",
+        "腹部異常脹痛",
+        "體力明顯變差"
+      ],
+      "s3_myth_note": "穩定期不一定需要用藥，定期追蹤才是重點。",
+      "s3_takeaway": "與病毒和平共處，定期檢查及早掌握，才能長期守護你的肝臟健康。",
+      "s3_caption": "慢性B型肝炎穩定追蹤的重點在於規律回診與生活調整。透過定期檢查掌握病毒與肝臟變化，並保持均衡飲食、充足休息與良好心情，才能長期安心。若出現異常警訊，應儘快就醫評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

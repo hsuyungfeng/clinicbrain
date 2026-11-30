@@ -1,0 +1,146 @@
+{
+  "topic_key": "nhi-w033-i48-91",
+  "icd10_code": "I48.91",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/atrial-fibrillation/",
+    "fetched_at_utc": "2026-11-30T06:45:17.834190+00:00",
+    "markdown_sha256": "c9ea75c0189f42d02158ae3d2081b3b98203bf27d5ebb89569bd7c7852ae90fa",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/atrial-fibrillation/#maincontent)\n\nAtrial fibrillation\n===================\n\nAtrial fibrillation (sometimes called afib or AF) is a type of heart rhythm problem where your heartbeat is not steady. See a GP if you think you may have it.\n\nSymptoms of atrial fibrillation\n-------------------------------\n\nThe main symptoms of atrial fibrillation are:\n\n*   an irregular heartbeat, where your pulse is not steady\n*   suddenly feeling like your heart is pounding, racing, fluttering, skipping or missing a beat ([heart palpitations](https://www.nhs.uk/symptoms/heart-palpitations/)\n    ) – this may last for a few seconds up to a few minutes\n*   a heartbeat faster than 100 beats per minute\n*   feeling very tired\n*   finding it harder to exercise\n*   chest pain or tightness\n*   feeling short of breath, lightheaded, dizzy or like you might faint\n\nSometimes there are no symptoms, and atrial fibrillation is found as part of a routine check-up or when you're having tests for something else.\n\nIf you do get symptoms, they may start and stop on their own (paroxysmal atrial fibrillation) or stop after treatment (persistent atrial fibrillation).\n\nOver time, you may always have symptoms (permanent atrial fibrillation).\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   you think you may have symptoms of atrial fibrillation\n*   you have heart palpitations that keep happening or are getting worse\n*   you have been diagnosed with atrial fibrillation and treatment is not helping your symptoms\n\nImmediate action required: Call 999 if:\n---------------------------------------\n\nYou currently have a fast or irregular heartbeat, and any of these symptoms:\n\n*   chest pain\n*   shortness of breath\n*   sweating\n*   feeling or being sick\n*   fainting, feeling dizzy or falling over\n*   a severe headache\n*   weakness or numbness on one side of your face or body\n*   blurred vision or loss of sight\n*   confusion or difficulty speaking\n\nInformation:\n\nDo not drive yourself to A&E.\n\nThe person you speak to at 999 will give you advice about what to do.\n\nTests for atrial fibrillation\n-----------------------------\n\nIf a GP thinks you could have atrial fibrillation, they will refer you to a heart specialist (cardiologist).\n\nAt your appointment, they will ask about your symptoms and check your heart rate.\n\nYou will also have tests to see if anything else could be causing your symptoms and to check your heart rhythm. Tests may include:\n\n*   an [electrocardiogram (ECG)](https://www.nhs.uk/tests-and-treatments/electrocardiogram/)\n    \n*   an [echocardiogram (echo)](https://www.nhs.uk/tests-and-treatments/echocardiogram/)\n    \n*   a chest X-ray\n*   blood tests\n\nTreatment for atrial fibrillation\n---------------------------------\n\nIf you have been diagnosed with atrial fibrillation, you will have regular check-ups to make sure your symptoms are under control.\n\nYou may be given medicine to:\n\n*   control the rate and rhythm of your heart, such as [beta blockers](https://www.nhs.uk/medicines/beta-blockers/)\n    \n*   lower the risk of blood clots or stroke ([anticoagulants](https://www.nhs.uk/medicines/anticoagulants/)\n    )\n\nOther possible treatments for atrial fibrillation include:\n\n*   burning, freezing or using high-energy electrical pulses to destroy a section of your heart (ablation)\n*   using electricity to reset your heart rhythm (electrical cardioversion)\n*   having a [pacemaker](h",
+  "edu_json": {
+    "topic_key": "nhi-w033-i48-91",
+    "title": "心房顫動（門診穩定處方）衛教圖解",
+    "definition": {
+      "summary": "心房顫動是一種心跳不規律的心律異常，心房不再是穩定地收縮，而是快速、混亂地顫動，讓心跳忽快忽慢、忽整忽亂。",
+      "anatomy_note": "心臟分為上心房與下心室，正常由電訊規律引導收縮；心房顫動時，心房上方的電訊變得雜亂，傳導到心室的節奏也因此不整。",
+      "key_point": "核心在於心跳不整、節律不穩，需要醫師評估與長期追蹤管理。"
+    },
+    "comparison": {
+      "left_title": "節律整齊心跳",
+      "right_title": "心房顫動心跳",
+      "rows": [
+        {
+          "aspect": "節律",
+          "left_value": "心跳規律、快慢穩定，脈搏整齊。",
+          "right_value": "心跳不規律、忽快忽慢，脈搏不整。"
+        },
+        {
+          "aspect": "收縮",
+          "left_value": "心房與心室協調有序地收縮。",
+          "right_value": "心房快速顫動，心室收縮節奏受影響。"
+        },
+        {
+          "aspect": "感受",
+          "left_value": "多數無不適感，運作平穩。",
+          "right_value": "可能心悸、乏力、氣短，或完全無症狀。"
+        },
+        {
+          "aspect": "管理",
+          "left_value": "健康生活習慣維持心臟節律。",
+          "right_value": "需醫師評估，採藥物或節律控制等處置。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "高血壓、心臟病、甲狀腺功能異常等誘因",
+        "心房電訊變得雜亂、失去規律",
+        "心跳不整並可能影響血液迴圈與增加血栓風險"
+      ],
+      "risk_factors": [
+        "高血壓與心臟疾病患者",
+        "年長族群",
+        "甲狀腺功能異常者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "心悸、感覺心跳撲通或漏跳",
+        "容易疲累、活動耐力下降",
+        "氣短、頭暈或近乎昏倒",
+        "胸痛或胸部緊束感"
+      ],
+      "complications": [
+        {
+          "name": "中風",
+          "description": "心房血流不順，血液易瘀滯形成血栓，血栓脫落可能阻塞腦血管。"
+        },
+        {
+          "name": "心臟功能下降",
+          "description": "長期心跳不規律可能讓心臟負擔加重，影響泵血功能。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "心電圖（ECG）",
+          "purpose": "記錄心臟電氣活動，判斷心跳節律是否規律。"
+        },
+        {
+          "method": "心臟超音波（Echo）",
+          "purpose": "觀察心臟結構與收縮狀況，找出可能成因。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "依醫師指示規律服藥，不自行停藥",
+        "控制高血壓，維持規律作息",
+        "減少咖啡因與酒精、避免過度疲勞"
+      ],
+      "myth_buster": "沒有症狀不代表可以自行停藥，節律仍需醫師評估追蹤。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "胸痛伴隨呼吸困難",
+        "突然單側無力或麻木、言語不清"
+      ],
+      "takeaway": "心跳不整加這些症狀，盡速就醫別拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "誘因",
+      "s1_lesion_label": "電訊雜亂",
+      "s1_defense_label": "規律心跳",
+      "s1_step_labels": [
+        "辨識誘因",
+        "節律評估",
+        "長期管理"
+      ],
+      "s1_caption": "本圖以心臟節律為主題，說明心房顫動如何讓心跳由整齊變得雜亂，並帶出日常觀察與就醫管理的重點，協助民眾理解與自我照護。",
+      "s2_left_title": "規律心跳",
+      "s2_left_note": "心跳整齊、節律穩定。",
+      "s2_right_title": "心房顫動",
+      "s2_right_note": "心跳不整、忽快忽慢。",
+      "s2_caption": "透過左右對比，呈現正常心跳與心房顫動在節律、感受與管理上的差異，幫助民眾快速掌握兩者不同。",
+      "s3_care_items": [
+        "規律服藥",
+        "監測心跳",
+        "充足休息",
+        "定期回診"
+      ],
+      "s3_red_flags": [
+        "胸痛",
+        "呼吸困難",
+        "突然無力"
+      ],
+      "s3_myth_note": "無症狀不代表可自行停藥。",
+      "s3_takeaway": "心跳不整別大意，依醫囧規律追蹤最安心。",
+      "s3_caption": "提醒民眾門診穩定期的自我照護重點，包括規律服藥、監測心跳與充足休息，並留意急診警訊，發現異常盡速尋求醫療協助。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

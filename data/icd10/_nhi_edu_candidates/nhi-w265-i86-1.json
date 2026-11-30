@@ -1,0 +1,141 @@
+{
+  "topic_key": "nhi-w265-i86-1",
+  "icd10_code": "I86.1",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/varicose-veins/",
+    "fetched_at_utc": "2026-11-30T08:11:28.713198+00:00",
+    "markdown_sha256": "00dc039bd433f87ce399be7e5b7af67764a2c97ab47cd6e6d9c7ec705e5e509f",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/varicose-veins/#maincontent)\n\nVaricose veins\n==============\n\nVaricose veins are swollen, twisted veins under the skin, usually on the legs. They're common and are not usually serious, but there are treatments that can help if they're causing problems.\n\nCheck if you have varicose veins\n--------------------------------\n\nVaricose veins are widened veins that look swollen and twisted under the skin. They may feel lumpy and bulge out.\n\nThey're most common on the legs, but you can get them on other parts of your body.\n\n![The lower legs of a person with white skin. The inner side of their left leg has varicose veins which look like raised lumps under the skin.](https://assets.nhs.uk/nhsuk-cms/images/C0370877-Varicose_veins.width-1534.jpg)\n\nCredit:\n\nDr P. Marazzi/Science Photo Library: [https://www.sciencephoto.com/media/875518/view](https://www.sciencephoto.com/media/875518/view)\n\n![The lower legs of a person with brown skin. Both legs have varicose veins which look like raised, twisted cords and lumps under the skin.](https://assets.nhs.uk/nhsuk-cms/images/M2900055-Varicose_veins_on_a_woman_s_legs_bel.width-1534.jpg)\n\nCredit:\n\nAlex Bartel/Science Photo Library: [https://www.sciencephoto.com/media/263294/view](https://www.sciencephoto.com/media/263294/view)\n\nThey sometimes cause other symptoms that affect your legs, such as:\n\n*   pain, aching or a feeling of heaviness\n*   skin changes, such as itching, colour changes or dry, scaly skin\n*   swollen ankles or legs\n\nThe symptoms may be worse after standing for a long time, and may get better when you rest with your legs up.\n\nVaricose veins may get worse without treatment, but this usually happens very slowly over several years.\n\nThey are different from spider veins or thread veins – small red, blue or purple veins that are usually harmless.\n\nThings you can do to help with varicose veins\n---------------------------------------------\n\nIf you have varicose veins, there are things you can do to help with the symptoms.\n\n### Do\n\n*   try to keep to a [healthy weight](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/)\n    \n*   put your legs up when possible – for example, lie down with your legs on cushions\n    \n*   [exercise](https://www.nhs.uk/live-well/exercise/)\n     regularly, such as running or walking, to improve blood flow\n    \n*   use a moisturising cream or lotion if you have dry, flaky or itchy skin\n    \n*   try not to injure your legs, to help prevent bleeding\n    \n\n### Don’t\n\n*   do not stand for long periods\n    \n*   do not sit for long periods, unless your feet are raised\n    \n*   do not smoke, as it damages your veins – get help to [quit smoking](https://www.nhs.uk/live-well/quit-smoking/)\n    \n\nWhen and where to get medical help\n----------------------------------\n\nVaricose veins are not usually serious, but sometimes you may need medical help.\n\n### Non-urgent advice: See a GP if:\n\nYou have varicose veins and:\n\n*   you have symptoms such as pain, itching or swelling in your legs\n*   you get a sore on your leg that has not healed after 2 weeks\n*   they are getting worse\n\n### Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n\n*   you have varicose veins that are bleeding\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n.\n\nTreatment for varicose veins\n----------------------------\n\nVaricose veins do not always need",
+  "edu_json": {
+    "topic_key": "nhi-w265-i86-1",
+    "title": "精索靜脈曲張衛教圖解",
+    "definition": {
+      "summary": "精索靜脈曲張，就是陰囊裡負責降溫的靜脈像扭曲的蚯蚓一樣擴張、變長，讓血液迴流不順而堆積在區域性。",
+      "anatomy_note": "精索內有許許多多細小的靜脈，負責把睪丸的熱量帶走、維持較體溫略低的環境以利精子生成。當靜脈瓣膜關不緊，血液逆流堆積，靜脈就會慢慢變粗、成團。",
+      "key_point": "多數進展緩慢、不嚴重，但若影響生育或疼痛，就該找泌尿科醫師評估。"
+    },
+    "comparison": {
+      "left_title": "靜脈正常",
+      "right_title": "靜脈曲張",
+      "rows": [
+        {
+          "aspect": "狀態",
+          "left_value": "靜脈細長、血流順暢，瓣膜能正常關閉，防止血液逆流。",
+          "right_value": "靜脈擴張、扭曲成團，瓣膜關不緊，血液堆積在陰囊內。"
+        },
+        {
+          "aspect": "感受",
+          "left_value": "通常沒有任何不適，屬於健康狀態。",
+          "right_value": "可能有下垂、沉脹感，久站後較明顯，平躺休息會較舒服。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "不需特別治療，維持健康生活型態即可。",
+          "right_value": "視症狀與生育需求決定，可觀察、藥物緩解或評估治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "靜脈瓣膜先天較弱或長期壓力增加",
+        "瓣膜關不緊，血液逆流堆積",
+        "靜脈慢慢擴張、扭曲成團"
+      ],
+      "risk_factors": [
+        "好發於青春期後的年輕男性",
+        "多見於左側",
+        "家族有類似狀況者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "陰囊有下垂、沉脹或痠痛感",
+        "久站或長時間站立後較明顯",
+        "平躺休息後會較舒服"
+      ],
+      "complications": [
+        {
+          "name": "睪萎縮",
+          "description": "血液堆積可能影響睪丸環境，使睪丸體積變小。"
+        },
+        {
+          "name": "影響生育",
+          "description": "區域性環境改變可能影響精子品質，造成男性生育困難。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "醫師觸診檢查",
+          "purpose": "透過站立等姿勢，由醫師評估靜脈是否成團、有無腫大。"
+        },
+        {
+          "method": "超音波檢查",
+          "purpose": "以影像確認靜脈是否擴張、血液有無逆流，是最常用的確認工具。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "避免長時間站立或久坐",
+        "規律運動促進血液迴圈",
+        "維持健康體重，減少區域性壓力"
+      ],
+      "myth_buster": "靜脈曲張不是因為一時受寒或擦藥膏就能消除，真正原因在於靜脈瓣膜功能，需由醫師評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "陰囊突然劇痛或明顯腫大",
+        "症狀持續加重影響生活"
+      ],
+      "takeaway": "陰囊沉脹別硬撐，持續不適找醫師，早評估早安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "瓣膜關不緊",
+      "s1_lesion_label": "血液堆積",
+      "s1_defense_label": "靜脈擴張",
+      "s1_step_labels": [
+        "血流順暢",
+        "血液逆流",
+        "靜脈成團"
+      ],
+      "s1_caption": "精索裡的靜脈負責為睪丸降溫，當瓣膜關不緊，血液會逆流堆積，讓靜脈慢慢擴張、扭曲，形成像蚯蚓一樣的曲張。",
+      "s2_left_title": "靜脈正常",
+      "s2_left_note": "血流順暢，瓣膜正常關閉。",
+      "s2_right_title": "靜脈曲張",
+      "s2_right_note": "血液堆積，靜脈扭曲成團。",
+      "s2_caption": "左邊是健康的靜脈，血流順暢；右邊靜脈瓣膜關不緊，血液堆積，靜脈因而擴張扭曲，這就是精索靜脈曲張。",
+      "s3_care_items": [
+        "避免久站久坐",
+        "規律運動",
+        "維持健康體重",
+        "平躺抬高休息"
+      ],
+      "s3_red_flags": [
+        "陰囊突然劇痛",
+        "持續腫大",
+        "症狀加重"
+      ],
+      "s3_myth_note": "擦藥膏或受寒不是真正原因，瓣膜功能才是關鍵。",
+      "s3_takeaway": "沉脹痠痛別硬撐，找泌尿科醫師早評估，守護生育與舒適。",
+      "s3_caption": "多數精索靜脈曲張進展緩慢，可透過避免久站久坐、規律運動與維持健康體重來改善不適；若出現劇痛、腫大或症狀持續，應盡快就醫評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

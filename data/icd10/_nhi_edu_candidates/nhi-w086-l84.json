@@ -1,0 +1,134 @@
+{
+  "topic_key": "nhi-w086-l84",
+  "icd10_code": "L84",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/corns-and-calluses/",
+    "fetched_at_utc": "2026-11-30T07:21:45.181332+00:00",
+    "markdown_sha256": "4722c69a98c475bc7e9aef26f7a2394cff13f27b401358228d47d170a7a9ba9e",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/corns-and-calluses/#maincontent)\n\nCorns and calluses\n==================\n\nCorns and calluses are hard or thick areas of skin that can be painful. They're not often serious. There are things you can try to ease them yourself.\n\nSymptoms of corns and calluses\n------------------------------\n\nYou mostly get corns and calluses on your feet, toes and hands.\n\n![A corn on the toe of a person with white skin. There's a small, round, pink lump of hard skin with dry skin in the middle.](https://assets.nhs.uk/nhsuk-cms/images/2F66NY0_copy.original.width-1534.jpg)\n\nCorns are small lumps of hard skin.\n\nCredit:\n\n[Alexander Korzh](https://www.alamy.com/search/imageresults.aspx?pseudoid=%7bEB20B054-6CCB-485A-829F-7F690CA90224%7d&name=Alexander%2bKorzh&st=11&mode=0&comp=1)\n / Alamy Stock Photo : https://www.alamy.com/2F66NY0\n\n![Calluses on the feet of a person with white skin. There are rough, yellow patches of skin on the balls of both feet.](https://assets.nhs.uk/nhsuk-cms/images/A_1218_Callus_on_plantar_feet_D6WMJA.width-1534.jpg)\n\nCalluses are larger patches of rough, thick skin.\n\nCredit:\n\nAleksandr Volkov / Alamy Stock Photo https://www.alamy.com/stock-photo-the-underside-of-the-foot-of-an-old-woman-with-calluses-on-black-background-55884034.html?pv=1&stamp=2&imageid=34BCF1D5-59B7-4D10-A6EC-8554185F4399&p=153313&n=0&orientation=0&pn=1&searchtype=0&IsFromSearch=1&srch=foo%3dbar%26st%3d0%26pn%3d1%26ps%3d100%26sortby%3d2%26resultview%3dsortbyPopular%26npgs%3d0%26qt%3dD6WMJA%26qt\\_raw%3dD6WMJA%26lic%3d3%26mr%3d0%26pr%3d0%26ot%3d0%26creative%3d%26ag%3d0%26hc%3d0%26pc%3d%26blackwhite%3d%26cutout%3d%26tbar%3d1%26et%3d0x000000000000000000000%26vp%3d0%26loc%3d0%26imgt%3d0%26dtfr%3d%26dtto%3d%26size%3d0xFF%26archive%3d1%26groupid%3d%26pseudoid%3d32846%26a%3d%26cdid%3d%26cdsrt%3d%26name%3d%26qn%3d%26apalib%3d%26apalic%3d%26lightbox%3d%26gname%3d%26gtype%3d%26xstx%3d0%26simid%3d%26saveQry%3d%26editorial%3d1%26nu%3d%26t%3d%26edoptin%3d%26customgeoip%3d%26cap%3d1%26cbstore%3d1%26vd%3d0%26lb%3d%26fi%3d2%26edrf%3d1%26ispremium%3d1%26flip%3d0%26pl%3d\n\n![A corn on the toe of a person with dark brown skin. There's a small, round, skin-coloured lump with darker skin around it.](https://assets.nhs.uk/nhsuk-cms/images/VID_1400.original.width-1534.jpg)\n\nCorns can be tender or painful.\n\nCredit:\n\nDr James K. DeOrio, MD/WebMD Medical Reference in collaboration with The Cleveland Clinic\n\nhttps://emedicine.medscape.com/article/1089807-overview?reg=1\n\nWhat you can do about corns and calluses\n----------------------------------------\n\nInformation:\n\nIf you have diabetes, problems with your circulation, a weakened immune system, or are an older person, do not try to treat corns and calluses yourself.\n\nThese conditions can make foot problems more serious. See a GP or foot specialist.\n\nCorns and calluses are not often serious.\n\nThere are some things you can try to get rid of them yourself and stop them coming back.\n\n### Do\n\n*   wear thick, cushioned socks\n    \n*   wear wide, well-fitting, supportive shoes with a low heel and soft sole that do not rub\n    \n*   use soft insoles or heel pads in your shoes\n    \n*   soak corns and calluses in warm water to soften them\n    \n*   regularly use a pumice stone or foot file to remove hard skin\n    \n*   moisturise to help keep skin soft\n    \n\n### Don’t\n\n*   do not try to cut off corns or calluses yourself\n    \n*   do not walk long distances or stand for lon",
+  "edu_json": {
+    "topic_key": "nhi-w086-l84",
+    "title": "雞眼衛教圖解",
+    "definition": {
+      "summary": "雞眼是皮膚因長期摩擦或壓迫，區域性角質增厚形成的小塊硬塊，常見於腳部與手指。",
+      "anatomy_note": "好發於腳趾、腳掌受力處與手指，因反覆摩擦使表皮角質層增厚保護深部組織。",
+      "key_point": "雞眼是皮膚的自我保護反應，多不嚴重，但摩擦源不除容易反覆。"
+    },
+    "comparison": {
+      "left_title": "雞眼",
+      "right_title": "繭（老繭）",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "小塊圓形、邊界清楚的角質硬塊，中央可能偏硬。",
+          "right_value": "較大面積、較粗糙的增厚皮膚，邊界較不分明。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "減少摩擦與壓迫，溫和去除過厚角質，觀察變化。",
+          "right_value": "同樣以減壓減摩擦為主，配合保濕與溫和去角質。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "長期摩擦或壓迫（如鞋不合腳、姿勢或重複動作）",
+        "皮膚啟動保護機制，角質層逐漸增厚",
+        "形成區域性硬塊，可能伴隨壓痛或觸痛"
+      ],
+      "risk_factors": [
+        "穿著不合腳或過緊的鞋",
+        "糖尿病或血液迴圈不良者",
+        "皮膚乾燥、易產生過厚角質者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "區域性小塊硬實皮膚",
+        "壓迫或走路時可能疼痛、有觸痛感"
+      ],
+      "complications": [
+        {
+          "name": "皮膚破損",
+          "description": "硬塊摩擦過度可能破皮，增加感染機會。"
+        },
+        {
+          "name": "細菌感染",
+          "description": "破損後若未妥善護理，可能引發紅腫熱痛等感染徵兆。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "皮膚視診檢查",
+          "purpose": "觀察硬塊大小、位置與外觀，評估是否為雞眼。"
+        },
+        {
+          "method": "病史與生活型態評估",
+          "purpose": "瞭解摩擦來源與潛在風險，如鞋類與基礎疾病。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "選擇寬鬆舒適、合腳的鞋",
+        "保持皮膚清潔與保濕",
+        "避免長期重複摩擦或壓迫同一部位"
+      ],
+      "myth_buster": "雞眼不是黴菌引起，不會因接觸而傳染給他人。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "硬塊周圍紅腫熱痛、流膿",
+        "糖尿病患者出現破損或疼痛加重"
+      ],
+      "takeaway": "反覆摩擦先減壓，紅腫破損快就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "長期摩擦",
+      "s1_lesion_label": "角質增厚",
+      "s1_defense_label": "保護機制",
+      "s1_step_labels": [
+        "摩擦壓迫",
+        "角質增厚",
+        "形成硬塊"
+      ],
+      "s1_caption": "當皮膚長期受到摩擦或壓迫，例如鞋太緊或姿勢不當，表皮會啟動保護機制，讓角質層逐漸增厚，久而久之便形成區域性硬塊，可能伴隨壓痛感。",
+      "s2_left_title": "雞眼",
+      "s2_left_note": "小塊圓形硬實角質",
+      "s2_right_title": "繭（老繭）",
+      "s2_right_note": "較大面積粗糙增厚",
+      "s2_caption": "雞眼與繭都是皮膚摩擦後的保護反應，差異在於大小與邊界。雞眼較小、邊界較清楚；繭面積較大、較粗糙，兩者處理原則都以減壓減摩擦為主。",
+      "s3_care_items": [
+        "穿合腳舒適合鞋",
+        "溫和去除過厚角質",
+        "做好皮膚保濕",
+        "觀察變化勿強行剪除"
+      ],
+      "s3_red_flags": [
+        "紅腫熱痛",
+        "流膿破損",
+        "疼痛加重"
+      ],
+      "s3_myth_note": "雞眼非黴菌引起，不會傳染。",
+      "s3_takeaway": "減壓減摩擦是關鍵，紅腫破損或糖尿病患應盡快就醫評估。",
+      "s3_caption": "多數雞眼可透過合適鞋類、保濕與溫和護理改善，但若出現紅腫、破損流膿或疼痛加劇，尤其糖尿病患者，建議儘快就醫，由專業人員評估處理，避免自行強行切除。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

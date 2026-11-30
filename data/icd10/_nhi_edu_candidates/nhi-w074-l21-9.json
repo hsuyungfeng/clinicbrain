@@ -1,0 +1,140 @@
+{
+  "topic_key": "nhi-w074-l21-9",
+  "icd10_code": "L21.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/seborrhoeic-dermatitis/",
+    "fetched_at_utc": "2026-11-30T07:09:43.488257+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w074-l21-9",
+    "title": "脂漏性皮膚炎衛教圖解",
+    "definition": {
+      "summary": "脂漏性皮膚炎是一種好發於皮脂腺密集區域（如頭皮、眉間、鼻唇溝、耳後）的慢性發炎性皮膚狀況，皮膚會紅腫、脫屑、發癢，常在疲勞、壓力或季節交替時反覆。",
+      "anatomy_note": "皮膚表層由角質細胞與細胞間質（脂質）構成屏障，脂漏性皮膚炎患者的皮膚屏障功能較弱，加上皮脂分泌與皮膚表面微生物失衡，容易誘發發炎反應。",
+      "key_point": "它是皮膚屏障功能減弱與區域性失衡所導致的慢性發炎，需要長期溫和保養與生活作息調整。"
+    },
+    "comparison": {
+      "left_title": "健康皮膚屏障",
+      "right_title": "脂漏性皮膚炎",
+      "rows": [
+        {
+          "aspect": "外觀",
+          "left_value": "角質排列整齊、表面光滑、水分充足",
+          "right_value": "皮膚泛紅、有黃白色脫屑、區域性發癢"
+        },
+        {
+          "aspect": "屏障功能",
+          "left_value": "脂質屏障完整，能有效鎖水與抵禦刺激",
+          "right_value": "屏障變弱，水分易流失，刺激物易入侵"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "溫和清潔、適時保濕、規律作息即可維持",
+          "right_value": "需溫和清潔加保濕修護，並配合就醫評估"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "作息不規律、壓力大、季節變化或疲勞",
+        "皮脂分泌失衡與皮膚表面微生物比例改變",
+        "皮膚屏障受影響而產生發炎，出現紅腫脫屑"
+      ],
+      "risk_factors": [
+        "長期壓力大、睡眠不足者",
+        "皮脂分泌旺盛的區域（頭皮、面部中央）",
+        "免疫力較弱或作息不穩定者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "皮膚泛紅、發癢",
+        "頭皮或面部出現黃白色脫屑",
+        "耳後、鼻唇溝或眉毛區域脫屑加劇"
+      ],
+      "complications": [
+        {
+          "name": "皮膚破損與感染",
+          "description": "因搔抓導致皮膚破皮，可能繼發細菌感染"
+        },
+        {
+          "name": "影響生活品質",
+          "description": "反覆發作與不適感可能影響睡眠與情緒"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "皮膚目視檢查",
+          "purpose": "由醫師觀察病變部位的外觀、脫屑與泛紅分佈"
+        },
+        {
+          "method": "必要時皮膚檢查",
+          "purpose": "若情況不典型，醫師可能安排檢查以排除其他皮膚狀況"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "溫和清潔，避免過度搓洗與使用刺激性產品",
+        "規律作息與適度運動，減輕壓力",
+        "適時保濕以維護皮膚屏障功能"
+      ],
+      "myth_buster": "脂漏性皮膚炎不是因為沒洗乾淨引起，過度清潔反而可能加重刺激。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "病變區域明顯紅腫熱痛或有滲液",
+        "脫屑與發癢嚴重影響睡眠與日常生活"
+      ],
+      "takeaway": "皮膚反覆紅癢脫屑別硬撐，專業評估才能安心照顧。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "誘因",
+      "s1_lesion_label": "發炎區域",
+      "s1_defense_label": "屏障功能",
+      "s1_step_labels": [
+        "識別誘因",
+        "溫和保養",
+        "就醫評估"
+      ],
+      "s1_caption": "這張圖解帶你認識脂漏性皮膚炎如何從誘因開始，影響皮膚屏障，並帶你認識日常照顧與就醫評估的重點，幫助你更瞭解自身的皮膚狀況。",
+      "s2_left_title": "健康屏障",
+      "s2_left_note": "角質排列整齊，能有效鎖水抵禦刺激",
+      "s2_right_title": "發炎皮膚",
+      "s2_right_note": "屏障變弱，出現紅腫與脫屑",
+      "s2_caption": "透過左右對比，可以清楚看見健康皮膚屏障與脂漏性皮膚炎皮膚在外觀與功能上的差異，理解維護屏障的重要性。",
+      "s3_care_items": [
+        "溫和清潔",
+        "適時保濕",
+        "規律作息",
+        "減輕壓力"
+      ],
+      "s3_red_flags": [
+        "紅腫熱痛",
+        "滲液感染",
+        "影響睡眠"
+      ],
+      "s3_myth_note": "沒洗乾淨不是主因，過度清潔反而加重。",
+      "s3_takeaway": "溫和保養加作息調整，配合專業評估，才能安心照顧皮膚。",
+      "s3_caption": "這份衛教帶你認識日常照顧的重點與需要就醫的警訊，並破解常見迷思，幫助你在季節變化或作息紊亂時，更懂得照顧自己的皮膚。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

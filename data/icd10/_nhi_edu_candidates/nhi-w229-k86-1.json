@@ -1,0 +1,142 @@
+{
+  "topic_key": "nhi-w229-k86-1",
+  "icd10_code": "K86.1",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/acute-pancreatitis/",
+    "fetched_at_utc": "2026-11-30T07:58:23.274765+00:00",
+    "markdown_sha256": "07ac534b5a0d0c3a71a1502c3f4118dd25984645ea77226568ca9a80ca16bc9f",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/acute-pancreatitis/#maincontent)\n\nAcute pancreatitis\n==================\n\nAcute pancreatitis is a serious condition where your pancreas suddenly becomes swollen and painful (inflamed). It needs urgent treatment in hospital.\n\n![Diagram of the stomach area with labels showing the liver, stomach, gallbladder and pancreas. The pancreas is highlighted just below the stomach.](https://assets.nhs.uk/nhsuk-cms/images/Pancreatic_Cancer_NEW_copy.width-1534.jpg)\n\nThe pancreas is an organ in the middle of your tummy. It helps you digest food and makes hormones such as insulin.\n\nCredit:\n\nMultimedia team - nhs.uk\n\nInformation:\n\nAcute pancreatitis is different to [chronic pancreatitis](https://www.nhs.uk/conditions/chronic-pancreatitis/)\n, a long-term condition where the pancreas has become permanently damaged.\n\nSymptoms of acute pancreatitis\n------------------------------\n\nThe main symptom of acute pancreatitis is pain in your tummy (abdomen). You may also have a high temperature and feel sick or be sick (nausea and vomiting).\n\nTummy pain may:\n\n*   start suddenly and not go away\n*   be severe, sharp or knife-like\n*   affect the upper part of your tummy (between your ribs), one side of your tummy or your whole tummy\n*   spread to your sides and back\n*   feel worse after you eat, move around or lie down\n*   feel better when you lean forward or bring your knees to your chest (fetal position)\n\nInformation:\n\nAcute pancreatitis symptoms can be similar to other conditions such as [appendicitis](https://www.nhs.uk/conditions/appendicitis/)\n or [stomach ulcer](https://www.nhs.uk/conditions/stomach-ulcer/)\n. Find out about what else can cause [stomach ache.](https://www.nhs.uk/symptoms/stomach-ache/)\n\nUrgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n----------------------------------------------------------------------------\n\nYou get sudden, severe pain in your tummy and:\n\n*   it does not go away or keeps coming back\n*   you have a high temperature, or you feel hot, cold or shivery\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n.\n\nIf a GP thinks you have acute pancreatitis they will refer you to hospital for tests straight away.\n\nImmediate action required: Call 999 or go to A&E if:\n----------------------------------------------------\n\nYou get sudden, severe pain in your tummy and:\n\n*   the pain is spreading to your back\n*   you have bloating that does not go away or keeps coming back\n*   you have a fast heartbeat or difficulty breathing\n*   the skin around your belly button, waist or upper outer thigh appears blue or bruised – this may be more difficult to see on black or brown skin\n\n[Find your nearest A&E](https://www.nhs.uk/service-search/find-an-accident-and-emergency-service/)\n\nInformation:\n\nDo not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance.\n\nBring any medicines you take with you.\n\nTreatment for acute pancreatitis\n--------------------------------\n\nAcute pancreatitis is usually diagnosed using blood tests and sometimes a CT scan. It's a serious condition that needs treatment in hospital straight away.\n\nYou'll be monitored to see how serious your condition is and if it's causing any other problems, such as an infection.\n\nHospital treatment may include:\n\n*   fluids and nutrients – given through a tube into a vein\n*   painkillers\n*   antibiotics – if you have an i",
+  "edu_json": {
+    "topic_key": "nhi-w229-k86-1",
+    "title": "慢性胰臟炎外分泌功能不全衛教圖解",
+    "definition": {
+      "summary": "慢性胰發炎久了，分泌消化酶的細胞逐漸被破壞，像廚房工廠慢慢停產，消化食物的酵素變少，食物難以吸收。",
+      "anatomy_note": "胰臟位於上腹部、胃的後方，是同時負責分泌消化酶與激素的重要腺體。",
+      "key_point": "胰臟長期發炎會損傷外分泌功能，讓消化與吸收變差。"
+    },
+    "comparison": {
+      "left_title": "健康胰臟",
+      "right_title": "慢性胰發炎",
+      "rows": [
+        {
+          "aspect": "狀態",
+          "left_value": "胰臟結構正常，分泌消化酶順暢。",
+          "right_value": "胰臟長期發炎，組織逐漸受損硬化。"
+        },
+        {
+          "aspect": "消化功能",
+          "left_value": "酵素充足，能良好分解食物營養。",
+          "right_value": "酵素分泌不足，消化吸收能力下降。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "維持健康作息與均衡飲食。",
+          "right_value": "需追蹤治療並調整飲食與營養。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "長期酗酒、膽結石或其他誘因反覆刺激",
+        "胰臟持續發炎，正常組織逐漸受損",
+        "外分泌酵素分泌不足，影響消化吸收"
+      ],
+      "risk_factors": [
+        "長期大量飲酒者",
+        "反覆急性胰發炎患者",
+        "有膽道疾病或家族史者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "腹部不適或疼痛",
+        "排便變稀、油膩或易浮於水面",
+        "體重減輕、容易疲倦",
+        "吃了油膩食物後脹氣"
+      ],
+      "complications": [
+        {
+          "name": "營養不良",
+          "description": "消化吸收差，身體難以取得足夠營養。"
+        },
+        {
+          "name": "體重明顯下降",
+          "description": "長期吸收不良，容易消瘦、體力變差。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液與糞便檢查",
+          "purpose": "評估消化功能與營養狀況。"
+        },
+        {
+          "method": "影像學檢查",
+          "purpose": "觀察胰臟結構與變化。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "限制飲酒，減少胰臟負擔",
+        "均衡飲食，避免過量油膩",
+        "規律追蹤，配合醫師指示"
+      ],
+      "myth_buster": "並非所有腹部不適都是小問題，長期不適應由醫師評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "突然且嚴重的腹部疼痛",
+        "疼痛輻射至背部並持續不改善"
+      ],
+      "takeaway": "腹部持續疼痛別硬撐，及時就醫最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "長期發炎誘因",
+      "s1_lesion_label": "胰臟組織受損",
+      "s1_defense_label": "酵素分泌不足",
+      "s1_step_labels": [
+        "反覆誘因刺激",
+        "胰臟持續發炎",
+        "功能逐漸下降"
+      ],
+      "s1_caption": "當誘因反覆刺激胰臟，長期發炎會使正常組織逐漸受損，導致分泌消化酶的能力下降，進而影響食物的消化與營養吸收。",
+      "s2_left_title": "健康胰臟",
+      "s2_left_note": "酵素充足，消化順暢。",
+      "s2_right_title": "慢性胰發炎",
+      "s2_right_note": "組織受損，吸收變差。",
+      "s2_caption": "左側為健康胰臟，酵素充足、消化順暢；右側為慢性胰發炎，組織長期受損，外分泌功能下降，消化吸收跟著變差。",
+      "s3_care_items": [
+        "限制飲酒",
+        "清淡均衡飲食",
+        "規律追蹤檢查",
+        "觀察身體變化"
+      ],
+      "s3_red_flags": [
+        "嚴重腹部疼痛",
+        "疼痛輻射背部",
+        "體重急降"
+      ],
+      "s3_myth_note": "腹部不適拖很久才就醫，可能延誤評估。",
+      "s3_takeaway": "保護胰臟從良好生活習慣開始，不適及時就醫最安心。",
+      "s3_caption": "透過限制飲酒、均衡飲食與規律追蹤，並留意持續腹痛等警訊，能協助維護胰臟健康，必要時請儘快尋求醫師協助評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

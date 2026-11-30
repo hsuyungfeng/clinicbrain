@@ -1,0 +1,154 @@
+{
+  "topic_key": "tree-3503264627-blepharoplasty-eye-contouring",
+  "icd10_code": "",
+  "track": "B",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/",
+    "fetched_at_utc": "2026-11-30T08:39:58.597497+00:00",
+    "markdown_sha256": "6db567048487bdf3d563cdf317cd1d2b6dea7607974611fc649a14662796d21a",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": [],
+    "gate_type": "medispa_safety_gate"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/#maincontent)\n\nEyelid surgery\n==============\n\n**Eyelid surgery (blepharoplasty) is cosmetic surgery to remove excess skin or fat from the eyelids.**\n\nThe surgery changes the look of hooded or drooping eyelids or eye bags.\n\nBefore you go ahead, be sure about your reasons for wanting eyelid surgery. Bear in mind the cost, the risks, and the fact the results cannot be guaranteed. \n\nIt's a good idea to discuss your plans with a GP first. There might be a medical condition affecting your eyelids or a reason why the operation is not appropriate for you.\n\nBefore you make a decision, you can also read [Is cosmetic surgery right for me?](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/cosmetic-procedure-right-for-me/)\n\nHow much does it cost?\n----------------------\n\nIn the UK, blepharoplasty may cost anywhere between £2,000 and £6,000. You should also factor in the cost of any consultations, further surgery or follow-up care that may be needed.\n\nWhere do I go?\n--------------\n\nIf you're looking in England, check the [Care Quality Commission (CQC) website](https://www.cqc.org.uk/)\n for treatment centres that can perform eyelid surgery. \n\nAll independent clinics and hospitals that provide cosmetic surgery in England must be registered with the CQC. The CQC publishes inspection reports and performance ratings to help people choose care.\n\nAlso, research the surgeon or ophthalmologist who is going to do the surgery. All doctors must, as a minimum, be registered with the [General Medical Council (GMC)](https://www.gmc-uk.org/)\n.\n\nCheck the register to see the doctor's fitness to practise history. You may also want to find out:\n\n*   how many operations they've performed where there have been complications\n*   what sort of follow-up you should expect if things go wrong\n\n[Read more about choosing who will do your cosmetic procedure](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/choosing-who-will-do-your-procedure/)\n.\n\nWhat does it involve?\n---------------------\n\nA blepharoplasty can be done under [local anaesthetic](https://www.nhs.uk/tests-and-treatments/local-anaesthesia/)\n or under [general anaesthetic](https://www.nhs.uk/tests-and-treatments/general-anaesthesia/)\n.\n\nThe surgeon will need to know if you are taking any medicines to reduce your risk of blood clots, such aspirin, warfarin or apixaban.\n\nSurgery on the upper eyelids generally involves:\n\n*   making a cut (incision) along the eyelid crease in the natural skin fold of the eyelid\n*   removing excess skin, fat or muscle\n*   closing the incision – the scar will usually be hidden in the natural fold of the eyelid\n\nSurgery on the lower eyelids generally involves:\n\n*   making an incision either just below the lower eyelashes or on the inside of the lower eyelid\n*   repositioning or removing fat from the bags under the eyes, and sometimes also a small amount of skin\n*   supporting the muscles and tendon of the eyelid if necessary\n*   closing the incision\n\nThe surgeon will usually apply thin, sticky strips called suture strips to support the eyelids after surgery. These are usually removed up to 1 week later.\n\nEyelid surgery may take around 45 minutes to 2 and a half hours. Most people can go home the same day.\n\nRecovery\n--------\n\nMost people take about 2 weeks off work to recover from eyelid surgery, depending ",
+  "edu_json": {
+    "topic_key": "tree-3503264627-blepharoplasty-eye-contouring",
+    "title": "全方位美眸眼整形手術原理圖解",
+    "definition": {
+      "summary": "眼整形手術（又稱眼瞞整形術）是一種透過手術調整眼瞞外觀的美容治療，主要用來改善上眼瞞鬆弛下垂、眼皮浮腫或眼袋等狀況。",
+      "anatomy_note": "眼瞞由皮膚、肌肉與脂肪層構成，上眼瞞沿著自然眼皮摺痕排列，下眼瞞則位於睫毛下方。手術通常沿著這些天然摺痕操作，有助於術後疤痕隱藏。",
+      "key_point": "透過去除多餘的皮膚、脂肪或肌肉，改善眼瞞外觀，但實際效果因個人體質而異，須由專科醫師親自評估。"
+    },
+    "comparison": {
+      "left_title": "上眼瞞整形",
+      "right_title": "下眼瞞整形",
+      "rows": [
+        {
+          "aspect": "針對部位",
+          "left_value": "上眼瞞皮膚鬆弛、下垂或浮腫",
+          "right_value": "下眼瞞眼袋、皮膚鬆弛"
+        },
+        {
+          "aspect": "常見做法",
+          "left_value": "沿著自然眼皮摺痕切口，去除多餘皮膚、脂肪或肌肉",
+          "right_value": "於眼瞞內側或睫毛下方切口，調整或去除脂肪"
+        },
+        {
+          "aspect": "麻醉方式",
+          "left_value": "區域性麻醉或全身麻醉皆可",
+          "right_value": "區域性麻醉或全身麻醉皆可"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "年齡增長、遺傳或長期用眼習慣",
+        "眼瞞皮膚與肌肉漸趨鬆弛，脂肪可能外凸",
+        "出現上眼瞞下垂、眼袋或精神不佳的外觀"
+      ],
+      "risk_factors": [
+        "有凝血功能異常或正在服用抗凝血藥物者",
+        "患有嚴重全身性疾病或眼疾者",
+        "術前未充分與醫師溝通期望者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "上眼瞞下垂遮眼或顯精神不佳",
+        "下眼瞞浮腫形成眼袋",
+        "眼皮鬆弛影響外觀或視野"
+      ],
+      "complications": [
+        {
+          "name": "術後紅腫瘀青",
+          "description": "屬短期常見反應，通常會隨時間逐漸改善"
+        },
+        {
+          "name": "疤痕明顯",
+          "description": "切口處可能留下疤痕，個人癒合狀況不同而異"
+        },
+        {
+          "name": "雙眼不對稱",
+          "description": "術後可能出現輕微不對稱，需時間觀察恢復"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "門診評估",
+          "purpose": "醫師觀察眼瞞狀態、皮膚鬆弛程度與脂肪分佈"
+        },
+        {
+          "method": "健康史確認",
+          "purpose": "瞭解是否患有影響手術的疾病或正在服用的藥物"
+        },
+        {
+          "method": "期望溝通",
+          "purpose": "確認患者對手術結果的合理期待與心理準備"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "術前務必與專科醫師充分溝通",
+        "主動告知正在服用的藥物與病史",
+        "選擇具資質的醫師與合格機構",
+        "術後依醫師指示妥善照顧"
+      ],
+      "myth_buster": "眼整形並非一勞永逸，實際效果因個人體質而異，需由專科醫師親自評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "術後視力突然模糊或下降",
+        "眼部劇烈疼痛或腫脹異常",
+        "傷口紅熱化膿或發燒",
+        "雙眼嚴重不對稱或閉合困難"
+      ],
+      "takeaway": "術後有任何不適，儘快回診最安心，別自己觀察拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "眼瞞下垂",
+      "s1_lesion_label": "多餘皮膚脂肪",
+      "s1_defense_label": "天然摺痕切口",
+      "s1_step_labels": [
+        "沿摺痕切口",
+        "調整多餘組織",
+        "精緻縫合"
+      ],
+      "s1_caption": "眼整形手術沿著眼瞞的自然摺痕進行切口，醫師會評估並調整多餘的皮膚、脂肪或肌肉，再依個人狀況精細縫合，協助改善眼瞞外觀。實際效果因個人體質而異，須由專科醫師親自評估。",
+      "s2_left_title": "上眼瞞整形",
+      "s2_left_note": "沿自然眼皮摺痕操作，改善下垂與浮腫",
+      "s2_right_title": "下眼瞞整形",
+      "s2_right_note": "調整眼袋脂肪，改善下眼瞞鬆弛",
+      "s2_caption": "上眼瞞整形多沿著天然摺痕去除多餘組織，下眼瞞整形則針對眼袋脂肪調整。兩種方式皆可考慮區域性或全身麻醉，術前應與醫師充分溝通，瞭解自身是否適合以及可能的短期反應。",
+      "s3_care_items": [
+        "術後依指示冷敷",
+        "保持傷口清潔",
+        "避免揉眼",
+        "充足休息"
+      ],
+      "s3_red_flags": [
+        "視力模糊",
+        "劇烈疼痛",
+        "傷口化膿",
+        "發燒"
+      ],
+      "s3_myth_note": "並非一勞永逸，效果因體質而異，需專業評估。",
+      "s3_takeaway": "美眸整形講求安全與合適，選擇專科醫師、充分溝通，術後細心照顧，才能安心迎接新氣象。",
+      "s3_caption": "術後照顧需耐心，依醫師指示做好傷口護理與休息，並留意紅腫瘀青等短期反應。若出現視力變化、劇烈疼痛或傷口感染跡象，應儘快回診。實際效果因個人體質而異，請務必由專科醫師親自評估與追蹤。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,140 @@
+{
+  "topic_key": "nhi-w284-h00-01",
+  "icd10_code": "H00.01",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/stye/",
+    "fetched_at_utc": "2026-11-30T08:18:46.290078+00:00",
+    "markdown_sha256": "e35c838dbaeff728760df6bc7717a913976bae0788fc64d2da6eb4764185606b",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/stye/#maincontent)\n\nStye\n====\n\nA stye is a small, painful lump on the eyelid. They're common and should go away within a week. Styes are rarely a sign of anything serious, but may be painful until they heal.\n\nSymptoms of a stye\n------------------\n\n![The stye is a round, slightly red lump on the upper lid by the eyelashes. The rest of the eye looks normal.](https://assets.nhs.uk/nhsuk-cms/images/AJP0EY.width-1534.jpg)\n\nA stye is a small, painful lump on or inside the eyelid or around the eye.\n\nCredit:\n\nCn Boon / Alamy Stock Photo https://www.alamy.com/stock-photo-eye-stye-14783282.html?pv=1&stamp=2&imageid=9AEC8DFF-2B63-49E1-95E3-559FC938EDC2&p=14162&n=0&orientation=0&pn=1&searchtype=0&IsFromSearch=1&srch=foo%3dbar%26st%3d0%26pn%3d1%26ps%3d100%26sortby%3d3%26resultview%3dsortbyRelevant%26npgs%3d0%26qt%3dstye%26qt\\_raw%3dstye%26lic%3d3%26mr%3d0%26pr%3d0%26ot%3d0%26creative%3d%26ag%3d0%26hc%3d0%26pc%3d%26blackwhite%3d%26cutout%3d%26tbar%3d1%26et%3d0x000000000000000000000%26vp%3d0%26loc%3d0%26imgt%3d0%26dtfr%3d%26dtto%3d%26size%3d0xFF%26archive%3d1%26groupid%3d%26pseudoid%3d%26a%3d%26cdid%3d%26cdsrt%3d%26name%3d%26qn%3d%26apalib%3d%26apalic%3d%26lightbox%3d%26gname%3d%26gtype%3d%26xstx%3d0%26simid%3d%26saveQry%3d%26editorial%3d%26nu%3d%26t%3d%26edoptin%3d%26bespoke%3d4%26customgeoip%3dGB%26apaid%3d%7b18B189B6-6A83-41BD-8442-2448A6B7E281%7d%26custspecid%3d14369B5F-24B7-4344-B743-D5DE569A1F46%26cap%3d1%26cbstore%3d1%26vd%3d0%26lb%3d%26fi%3d2%26edrf%3d0%26ispremium%3d1%26flip%3d0%26pl%3d\n\n![The stye is a yellow lump on the upper lid by the eyelashes. The upper eyelid is very swollen and red.](https://assets.nhs.uk/nhsuk-cms/images/M1300093-Stye_on_upper_eyelid-SPL_4vWKLZx.width-1534.jpg)\n\nThe skin around the stye may be swollen and red and the stye may be filled with yellow pus. The redness may be harder to see on brown and black skin.\n\nCredit:\n\nWESTERN OPHTHALMIC HOSPITAL/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/252333/view\n\n![Stye on lower eyelid. It is a round, red lump by the lower eyelashes. The rest of the eye looks normal.](https://assets.nhs.uk/nhsuk-cms/images/M1300563-Stye-SPL.original.width-1534.jpg)\n\nYour eye may be red and watery but your vision should not be affected.\n\nCredit:\n\nFRANCOISE SAUZE/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/252669/view\n\nA stye usually only affects 1 eye, but it's possible to have more than 1 at a time and on both eyes.\n\nIt's probably not a stye if:\n\n*   there's no lump – if your eye or eyelid is swollen, red and watery it's more likely to be [conjunctivitis](https://www.nhs.uk/conditions/conjunctivitis/)\n     or [blepharitis](https://www.nhs.uk/conditions/blepharitis/)\n    \n*   the lump is hard but not very painful – this is more likely to be a [chalazion](http://www.moorfields.nhs.uk/condition/chalazion-0)\n    \n\n[Find out more about chalazions on the Moorfields Eye Hospital website](https://www.moorfields.nhs.uk/condition/chalazion-0)\n\nHow you can treat a stye yourself\n---------------------------------\n\nTo reduce swelling and help the stye heal:\n\n1.  Soak a clean flannel in warm water.\n2.  Hold it against your eye for 5 to 10 minutes.\n3.  Repeat this 2 to 4 times a day.\n\nTo relieve the pain, take painkillers such as [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n. Do not give aspirin to childr",
+  "edu_json": {
+    "topic_key": "nhi-w284-h00-01",
+    "title": "麥粒腫與霰粒腫衛教圖解",
+    "definition": {
+      "summary": "麥粒腫就像是長在眼瞼上的小痘痘，是紅腫疼痛的小硬塊；霰粒腫則是眼瞼內較不痛的硬塊，屬於腺體導管阻塞後形成的囊腫。",
+      "anatomy_note": "兩者都發生在眼瞼，涉及瞼板腺與睫毛毛囊周邊的腺體構造。麥粒腫多因腺體感染發炎，霰粒腫則因腺體分泌物排出受阻而堆積。",
+      "key_point": "麥粒腫紅腫痛、多會自行好；霰粒腫較不痛、可能較久才消退。"
+    },
+    "comparison": {
+      "left_title": "霰粒腫",
+      "right_title": "麥粒腫",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "瞼板腺導管阻塞，分泌物堆積形成的囊腫，通常不太痛。",
+          "right_value": "瞼腺或睫毛毛囊感染發炎，形成紅腫疼痛的小硬塊。"
+        },
+        {
+          "aspect": "症狀",
+          "left_value": "硬塊較明顯，疼痛感輕微或無痛。",
+          "right_value": "紅、腫、痛明顯，可能見黃白色膿頭。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多以溫敷觀察為主，較久才消退。",
+          "right_value": "溫敷協助，通常約一週內會自行好。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "眼瞼腺體導管或毛囊被堵塞",
+        "分泌物或細菌堆積",
+        "形成腫塊或發炎"
+      ],
+      "risk_factors": [
+        "眼瞼清潔不當",
+        "長期用眼疲勞",
+        "體質易腺體阻塞"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "眼瞼上有紅腫疼痛的小硬塊",
+        "區域性壓痛，可能伴隨分泌物增多"
+      ],
+      "complications": [
+        {
+          "name": "腫塊持續不退",
+          "description": "硬塊長期未消退或逐漸變大，需由醫師評估處理。"
+        },
+        {
+          "name": "發炎擴散",
+          "description": "周圍眼瞼紅腫加劇，可能影響視力或睜眼。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "醫師目視與觸診",
+          "purpose": "觀察腫塊位置、大小與有無壓痛，初步判斷性質。"
+        },
+        {
+          "method": "眼瞼與視力檢查",
+          "purpose": "確認是否影響視力，並排除其他眼疾。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "保持眼瞼與手部清潔",
+        "規律休息，減少用眼疲勞",
+        "避免揉眼或自行擠壓腫塊"
+      ],
+      "myth_buster": "麥粒腫不建議自行擠破，以免加重發炎或造成感染擴散。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "視力明顯下降",
+        "眼瞼紅腫劇烈加重"
+      ],
+      "takeaway": "腫塊痛紅腫加劇，別硬撐快就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "腺體阻塞",
+      "s1_lesion_label": "腫塊形成",
+      "s1_defense_label": "發炎反應",
+      "s1_step_labels": [
+        "腺體導管堵塞",
+        "堆積引發發炎",
+        "溫敷協助改善"
+      ],
+      "s1_caption": "本圖解帶您認識長在眼瞼上的小腫塊。當瞼腺或毛囊被堵塞時，可能出現紅腫疼痛的麥粒腫，或較不痛的霰粒腫，瞭解差異有助於正確照顧。",
+      "s2_left_title": "霰粒腫",
+      "s2_left_note": "導管阻塞堆積，痛感較輕。",
+      "s2_right_title": "麥粒腫",
+      "s2_right_note": "感染發炎，紅腫痛明顯。",
+      "s2_caption": "左側為霰粒腫，多因瞼板腺導管阻塞、分泌物堆積而成，通常不太痛；右側為麥粒腫，因腺體感染發炎而紅腫疼痛，兩者處理方式略有不同。",
+      "s3_care_items": [
+        "以溫熱毛巾輕敷",
+        "保持眼瞼清潔",
+        "避免揉眼與擠壓",
+        "規律休息用眼"
+      ],
+      "s3_red_flags": [
+        "視力下降",
+        "紅腫劇烈加重",
+        "腫塊持續變大"
+      ],
+      "s3_myth_note": "別自行擠破腫塊，恐加重感染。",
+      "s3_takeaway": "正確溫敷講清潔，腫塊不退及早就醫。",
+      "s3_caption": "多數麥粒腫會自行改善，正確溫敷與清潔有助於舒緩。若腫塊久不消退或伴隨視力變化，請盡快尋求眼科醫師評估，勿自行處理。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

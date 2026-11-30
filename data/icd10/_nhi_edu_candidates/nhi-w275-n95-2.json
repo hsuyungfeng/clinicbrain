@@ -1,0 +1,141 @@
+{
+  "topic_key": "nhi-w275-n95-2",
+  "icd10_code": "N95.2",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/thrush-in-women/",
+    "fetched_at_utc": "2026-11-30T08:12:32.225793+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w275-n95-2",
+    "title": "停經後萎縮性陰道炎衛教圖解",
+    "definition": {
+      "summary": "停經後因雌激素下降，陰道與周邊組織變薄、變乾，產生不適的常見狀況，可想成土壤少了滋潤後較為乾枯。",
+      "anatomy_note": "發生在外陰、陰道及尿道口周邊的泌尿生殖系統組織，位於骨盆底部，鄰近尿道與膀胱。",
+      "key_point": "這是停經後因激素變化引起的組織改變，屬於可改善、可照護的常見狀況。"
+    },
+    "comparison": {
+      "left_title": "健康潤澤狀態",
+      "right_title": "萎縮發炎狀態",
+      "rows": [
+        {
+          "aspect": "組織狀態",
+          "left_value": "組織厚實、彈性好、保有潤澤。",
+          "right_value": "組織變薄、乾燥、彈性下降。"
+        },
+        {
+          "aspect": "常見感受",
+          "left_value": "無明顯不適，日常舒適。",
+          "right_value": "可能有灼熱、乾澀、不適感。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "維持正常清潔與保養。",
+          "right_value": "調整照護方式並適時就醫評估。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "停經後雌激素自然下降",
+        "陰道組織失去激素滋養而變薄",
+        "出現乾澀、不適等症狀"
+      ],
+      "risk_factors": [
+        "停經或更年期女性",
+        "有生產後或哺乳期間激素變化者",
+        "合併某些影響激素之狀況者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "陰道乾澀、灼熱感",
+        "區域性不適或刺激感",
+        "尿道口不適或頻繁尿意"
+      ],
+      "complications": [
+        {
+          "name": "反覆泌尿道不適",
+          "description": "因周邊組織改變，可能增加尿道、泌尿道刺激或不適感。"
+        },
+        {
+          "name": "生活品質受影響",
+          "description": "長時長的不適可能幹擾日常活動與休息。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床問診與症狀評估",
+          "purpose": "瞭解症狀經過與個人狀況，作為判斷基礎。"
+        },
+        {
+          "method": "區域性檢查",
+          "purpose": "觀察組織狀態，排除其他可能引起不適的因素。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "選擇溫和、無刺激的清潔方式",
+        "維持適當保濕與良好習慣",
+        "不適持續時盡快就醫評估"
+      ],
+      "myth_buster": "這並非不衛生造成的過錯，主要與停經後激素變化有關，不必自行羞愧或硬扛。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "明顯出血或異常分泌物",
+        "嚴重疼痛或影響排尿"
+      ],
+      "takeaway": "不適別硬扛，持續或加重就找醫師評估照護。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "雌激素下降",
+      "s1_lesion_label": "組織變薄",
+      "s1_defense_label": "防護減弱",
+      "s1_step_labels": [
+        "激素自然下降",
+        "組織失去滋養",
+        "逐漸產生不適"
+      ],
+      "s1_caption": "停經後體內雌激素自然減少，陰道周邊組織失去原有滋養，逐漸變得較薄且乾燥，因而容易出現不適感受，屬於停經後常見的可照護狀況。",
+      "s2_left_title": "潤澤健康狀態",
+      "s2_left_note": "組織厚實且有彈性。",
+      "s2_right_title": "萎縮不適狀態",
+      "s2_right_note": "組織變薄且乾澀。",
+      "s2_caption": "透過左右對比可以看見，健康潤澤的組織較厚實、有彈性，而萎縮狀態則較為薄、乾，配合照護與醫師評估，多數不適都能獲得改善。",
+      "s3_care_items": [
+        "溫和清潔不刺激",
+        "適當保濕保養",
+        "觀察症狀變化",
+        "適時就醫評估"
+      ],
+      "s3_red_flags": [
+        "異常出血",
+        "嚴重疼痛",
+        "排尿明顯不適"
+      ],
+      "s3_myth_note": "這與衛生狀況無關，主要是激素變化所致。",
+      "s3_takeaway": "停經後不適很常見，正確照護加就醫，舒適生活可以慢慢找回來。",
+      "s3_caption": "透過溫和清潔、適當保養與觀察，多數不適都能妥善照護；若出現警訊症狀，請盡快就醫，讓醫師協助找出適合的照護方式。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

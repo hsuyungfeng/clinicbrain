@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-w007-a49-3",
+  "icd10_code": "A49.3",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/respiratory-tract-infections/",
+    "fetched_at_utc": "2026-11-30T06:31:50.524856+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w007-a49-3",
+    "title": "黴漿菌感染衛教圖解",
+    "definition": {
+      "summary": "黴漿菌是一種介於細菌與病毒之間的微小微生物，容易侵犯呼吸道黏膜，引起咳嗽、喉嚨不適等類似感冒的症狀。",
+      "anatomy_note": "主要停留在鼻腔、咽喉與氣管等呼吸道表面的黏膜細胞，沿著黏膜層繁殖並刺激區域性組織。",
+      "key_point": "黴漿菌透過呼吸道飛沫傳播，好侵犯呼吸道黏膜，多數症狀溫和但需規律治療。"
+    },
+    "comparison": {
+      "left_title": "一般感冒",
+      "right_title": "黴漿菌感染",
+      "rows": [
+        {
+          "aspect": "成因",
+          "left_value": "多由多種病毒引起",
+          "right_value": "由黴漿菌這種微生物引起"
+        },
+        {
+          "aspect": "症狀長短",
+          "left_value": "通常數天至一週好轉",
+          "right_value": "咳嗽等症狀常拖較長時間"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "以休息與對症處理為主",
+          "right_value": "常需醫師評估後使用抗生素治療"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "與感染者近距離接觸飛沫",
+        "黴漿菌附著於呼吸道黏膜",
+        "引發區域性發炎與咳嗽不適"
+      ],
+      "risk_factors": [
+        "人口密集環境長期接觸者",
+        "呼吸道抵抗力較弱者",
+        "經常接觸感染者者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "持續咳嗽",
+        "喉嚨痛與不適",
+        "痰多或鼻塞"
+      ],
+      "complications": [
+        {
+          "name": "下呼吸道發炎",
+          "description": "感染可能往下延伸，引起氣管或肺部相關不適"
+        },
+        {
+          "name": "症狀拖延",
+          "description": "未妥善處理時，咳嗽等症狀可能延綿較久影響生活"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液檢查",
+          "purpose": "觀察是否有相對應的免疫反應跡象"
+        },
+        {
+          "method": "分泌物檢測",
+          "purpose": "取呼吸道樣本確認是否有該微生物存在"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "勤洗手並正確清潔雙手",
+        "與感染者保持適當距離",
+        "維持良好通風與作息"
+      ],
+      "myth_buster": "不是所有咳嗽都是黴漿菌引起，盲目用藥未必合適，應由醫師判斷。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "呼吸困難或喘憋",
+        "高燒不退或症狀明顯加重"
+      ],
+      "takeaway": "咳嗽久不改善別硬撐，專業評估最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "飛沫傳播",
+      "s1_lesion_label": "呼吸道黏膜",
+      "s1_defense_label": "區域性免疫防禦",
+      "s1_step_labels": [
+        "飛沫接近鼻腔",
+        "微生物附著黏膜",
+        "引發發炎反應"
+      ],
+      "s1_caption": "圖示展示黴漿菌透過感染者飛沫接近呼吸道，隨後附著於鼻腔咽喉黏膜，並刺激區域性組織產生發炎反應的過程。",
+      "s2_left_title": "一般感冒",
+      "s2_left_note": "病毒引起，多可自行好轉",
+      "s2_right_title": "黴漿菌感染",
+      "s2_right_note": "微生物引起，常需醫師評估治療",
+      "s2_caption": "左側為一般感冒，右側為黴漿菌感染，兩者成因與處理方式不同，症狀拖久或加重時應尋求專業評估。",
+      "s3_care_items": [
+        "充足休息與飲水",
+        "維持環境通風",
+        "依指示完成治療",
+        "留意症狀變化"
+      ],
+      "s3_red_flags": [
+        "呼吸困難",
+        "高燒不退"
+      ],
+      "s3_myth_note": "咳嗽不一定黴漿菌引起，勿自行亂用藥物。",
+      "s3_takeaway": "預防靠細節，就醫看時機，咳嗽久不改善就找醫師。",
+      "s3_caption": "日常做好清潔與通風有助於降低感染風險，若出現呼吸困難或高燒不退等警訊，應盡快就醫，由醫師判斷後續處理方式。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

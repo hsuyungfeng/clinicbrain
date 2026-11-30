@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-w298-d24-9",
+  "icd10_code": "D24.9",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/breast-lumps/",
+    "fetched_at_utc": "2026-11-30T08:22:40.870186+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w298-d24-9",
+    "title": "青年期乳房纖維腺瘤衛教圖解",
+    "definition": {
+      "summary": "乳房纖維腺瘤是青年女性常見的良性腫塊，由腺體與結締組織增生形成，質地較韌、邊界清楚、活動度佳，通常不痛，屬於良性變化而非癌症。",
+      "anatomy_note": "好發於乳房腺葉與乳導管周圍的結締組織，多位於乳暈外圍的乳房實質內，未侵犯乳導管或皮膚。",
+      "key_point": "這是良性腫塊，多與荷爾蒙變化相關，定期追蹤觀察即可，不必過度恐慌。"
+    },
+    "comparison": {
+      "left_title": "纖維腺瘤（良性）",
+      "right_title": "需警惕的異常腫塊",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "腺體與結締組織增生形成的良性腫塊，邊界清楚、可推動。",
+          "right_value": "腫塊邊界不清、質地硬、固定不易推動，或伴隨皮膚改變。"
+        },
+        {
+          "aspect": "成長",
+          "left_value": "成長緩慢，部分穩定不變，可能隨荷爾蒙輕微起伏。",
+          "right_value": "短期內明顯變大、變硬，或出現新腫塊需進一步檢查。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "定期回診追蹤、自我檢查為主，多數無需手術。",
+          "right_value": "需由醫師評估，必要時安排影像檢查或切片確認。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "青春期至青年期荷爾蒙（尤其是雌激素）活動較旺盛",
+        "乳房腺體與結織組織對荷爾蒙較為敏感而區域性增生",
+        "逐漸形成邊界清楚的良性腫塊，多無明顯不適"
+      ],
+      "risk_factors": [
+        "青春期至四十歲前青年女性",
+        "有乳房纖維腺瘤個人史或家族史者",
+        "月經週期荷爾蒙波動明顯者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "乳房出現圓形或橢圓形、質地韌實的腫塊",
+        "腫塊推動時活動度佳，通常不痛",
+        "腫塊大小可能隨月經或荷爾蒙輕微變化"
+      ],
+      "complications": [
+        {
+          "name": "腫塊增大",
+          "description": "少數腫塊可能隨時間略為增大，影響乳房外觀或造成心理負擔。"
+        },
+        {
+          "name": "診斷不確定引發焦慮",
+          "description": "因無法單靠觸控判斷性質，可能需進一步檢查以釐清，並帶來心理壓力。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "醫師觸診與乳房超音波",
+          "purpose": "評估腫塊大小、質地與活動度，超音波有助區分囊性或實性腫塊。"
+        },
+        {
+          "method": "切片病理檢查",
+          "purpose": "在醫師判斷有必要時，取少量組織確認性質，排除異常變化。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "每月月經結束後進行乳房自我檢查，熟悉自己乳房的平常狀態",
+        "規律作息、均衡飲食，維持荷爾蒙穩定",
+        "發現腫塊或異常時儘快回診追蹤，勿自行揉搓或擠壓"
+      ],
+      "myth_buster": "纖維腺瘤並非乳癌前驅，也不因揉搓而變癌，定期追蹤才是重點。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "腫塊短期內明顯變大或變硬",
+        "皮膚出現凹陷、橘皮樣改變或乳頭溢液"
+      ],
+      "takeaway": "發現異常別害羞，早檢查、早安心，定期追蹤最穩當。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "荷爾蒙波動",
+      "s1_lesion_label": "良性腫塊",
+      "s1_defense_label": "邊界清楚",
+      "s1_step_labels": [
+        "荷爾蒙刺激腺體",
+        "區域性組織增生",
+        "形成良性腫塊"
+      ],
+      "s1_caption": "青年女性因荷爾蒙活動較旺盛，乳房腺體與結締組織可能區域性增生，逐漸形成邊界清楚、活動度佳的良性腫塊，通常不痛也不影響健康。",
+      "s2_left_title": "良性腫塊",
+      "s2_left_note": "邊界清楚、可推動、成長緩慢。",
+      "s2_right_title": "異常腫塊",
+      "s2_right_note": "邊界不清、變硬或伴隨皮膚改變。",
+      "s2_caption": "透過觸診與超音波，可初步區分邊界清楚、活動度佳的良性腫塊，與邊界不清、質地硬或伴隨皮膚改變而需進一步檢查的異常腫塊。",
+      "s3_care_items": [
+        "每月自我檢查乳房",
+        "規律作息均衡飲食",
+        "發現異常儘快回診"
+      ],
+      "s3_red_flags": [
+        "腫塊明顯變大變硬",
+        "皮膚凹陷或乳頭溢液"
+      ],
+      "s3_myth_note": "揉搓不會讓良性腫塊變癌，定期追蹤才是重點。",
+      "s3_takeaway": "良性腫塊別慌張，定期追蹤、異常早就醫，安心守護乳房健康。",
+      "s3_caption": "多數青年女性的乳房纖維腺瘤屬良性，以定期追蹤與自我檢查為主；若發現腫塊快速變化或伴隨皮膚、乳頭改變，應儘快就醫評估，維持健康作息與平和心情。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

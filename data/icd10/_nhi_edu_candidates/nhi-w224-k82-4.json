@@ -1,0 +1,146 @@
+{
+  "topic_key": "nhi-w224-k82-4",
+  "icd10_code": "K82.4",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/indigestion/",
+    "fetched_at_utc": "2026-11-30T07:54:35.034952+00:00",
+    "markdown_sha256": "5ec1a6e0eed5860a5c7d7c318ec73f977f84cce6c1a1cadd5142fc9eaf82aebb",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/indigestion/#maincontent)\n\nIndigestion\n===========\n\n**Most people have indigestion (dyspepsia) at some point. Usually, it's not a sign of anything more serious and you can treat it yourself.**\n\nSymptoms of indigestion\n-----------------------\n\nIndigestion can be felt in different ways.\n\nYou can have the following symptoms after eating or drinking:\n\n*   heartburn – a painful burning feeling in the chest, often after eating\n*   feeling full and bloated\n*   feeling sick\n*   burping and farting\n*   bringing up food or bitter-tasting fluids into your mouth\n\n### When it's not indigestion\n\nStomach ache or back pain are usually not symptoms of indigestion. If you have those you might be [constipated](https://www.nhs.uk/conditions/constipation/)\n.\n\nHow you can treat indigestion yourself\n--------------------------------------\n\nThere's usually no need to see a GP about indigestion. There are some things you can do at home.\n\n### Do\n\n*   cut down on tea, coffee, cola or alcohol\n    \n*   raise your head and shoulders up when in bed – this can stop stomach acid coming up while you sleep\n    \n*   lose weight if you're overweight\n    \n\n### Don’t\n\n*   do not eat 3 to 4 hours before going to bed\n    \n*   do not have rich, spicy or fatty foods\n    \n*   do not take [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n     or [aspirin](https://www.nhs.uk/medicines/aspirin/)\n     unless it has been prescribed for you (speak to a pharmacist or GP if you take these medicines, as they can make indigestion worse)\n    \n*   do not smoke\n    \n\n### A pharmacist can help with indigestion\n\nA pharmacist can recommend medicines to ease the burning feeling or pain that can come with indigestion.\n\nMedicines that can help with indigestion include:\n\n*   [antacids](https://www.nhs.uk/medicines/antacids/)\n    \n*   alginates\n*   proton pump inhibitors\n\nSome indigestion medicines are best to take after eating as their effects last longer. Check the information leaflet that comes with the medicines for more information.\n\n[Find a pharmacy](https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy)\n\nPregnant women: treating indigestion\n------------------------------------\n\nPregnant women often get indigestion. It's very common from 27 weeks onwards.\n\nIt can be caused by hormonal changes and the growing baby pressing against the stomach.\n\nA pharmacist can help with uncomfortable feelings or pain. They can recommend the best medicines to use when you're pregnant.\n\nNon-urgent advice: See a GP if you:\n-----------------------------------\n\n*   keep getting indigestion\n*   are in severe pain\n*   have lost a lot of weight without meaning to\n*   have difficulty swallowing (dysphagia)\n*   keep being sick\n*   have [iron deficiency anaemia](https://www.nhs.uk/conditions/iron-deficiency-anaemia/)\n    \n*   feel like you have a lump in your stomach\n*   have bloody vomit or poo\n\nThese symptoms can be a sign of something more serious.\n\nWhat causes indigestion\n-----------------------\n\nIndigestion is often caused by acid from your stomach irritating your stomach lining or throat. This is called acid reflux.\n\nThis can be caused or made worse by:\n\n*   certain food and drink – such as coffee, tomatoes, alcohol, chocolate and fatty or spicy foods\n*   being overweight\n*   smoking\n*   pregnancy\n*   stress and anxiety\n*   some medicines, including anti-inflammatory painkillers like [ibuprofen](https://www.",
+  "edu_json": {
+    "topic_key": "nhi-w224-k82-4",
+    "title": "膽囊息肉與慢性無石性膽囊衛教圖解",
+    "definition": {
+      "summary": "膽囊是肝臟下方儲存膽汁的小氣囊。膽囊息肉是長在內壁上的小突起肉塊，多半良性；慢性無石性膽囊炎則是沒有膽結石、卻反覆發炎變薄的膽囊。",
+      "anatomy_note": "膽囊位於右上腹、肝臟正下方，透過膽管與小腸相連，負責濃縮與排放膽汁協助消化脂肪。",
+      "key_point": "息肉多為良性、定期追蹤即可；無石性發炎則需調整飲食並追蹤發炎。"
+    },
+    "comparison": {
+      "left_title": "膽囊息肉",
+      "right_title": "慢性無石性膽囊炎",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "長在膽囊內壁上的小突起，多數為良性增生。",
+          "right_value": "沒有結石卻反覆發炎，膽囊壁可能變厚或變薄。"
+        },
+        {
+          "aspect": "成因",
+          "left_value": "多與膽固醇沉積或黏膜增生有關。",
+          "right_value": "常與膽囊排空不良、膽汁淤積或輕度感染有關。"
+        },
+        {
+          "aspect": "症狀",
+          "left_value": "多數無症狀，偶有右上腹悶脹。",
+          "right_value": "進食後右上腹悶痛、脹氣、噁心、怕油膩。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "小息肉定期超音波追蹤即可。",
+          "right_value": "調整飲食、改善排空，必要時評估治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "高脂飲食或排空不良",
+        "膽淤積或長期刺激",
+        "發炎或息肉逐漸形成"
+      ],
+      "risk_factors": [
+        "長期高脂高熱量飲食者",
+        "中年以上與代謝異常者",
+        "有膽囊問題家族史者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "進食後右上腹悶痛或脹痛",
+        "噁心、脹氣、怕油膩",
+        "打嗝、飽脹感明顯"
+      ],
+      "complications": [
+        {
+          "name": "急性發炎",
+          "description": "慢性發炎急性發作，右上腹劇痛伴噁心發燒。"
+        },
+        {
+          "name": "息肉增大",
+          "description": "息肉隨時間增大時，需評估進一步處理。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "超音波檢查",
+          "purpose": "最常用，可觀察息肉大小與膽囊壁狀態。"
+        },
+        {
+          "method": "血液檢查",
+          "purpose": "評估發炎與肝膽酵素是否異常。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "清淡飲食、少油膩煎炸",
+        "規律進食、避免過度進補",
+        "控制體重、規律運動",
+        "減少酒精與含糖飲料"
+      ],
+      "myth_buster": "息肉不是一長出來就要開刀，多數只需定期追蹤。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "右上腹劇痛持續不改善",
+        "發燒合併皮膚或眼睛泛黃"
+      ],
+      "takeaway": "右上腹疼痛加發燒黃疸，盡速就醫別拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "高脂飲食",
+      "s1_lesion_label": "息肉突起",
+      "s1_defense_label": "發炎膽囊壁",
+      "s1_step_labels": [
+        "進食後排空不良",
+        "膽汁淤積刺激",
+        "反覆發炎形成"
+      ],
+      "s1_caption": "圖示右上腹膽囊位置，當進食油膩後排空不良，膽囊內壁可能逐漸出現小息肉或反覆發炎，長期刺激需留意變化。",
+      "s2_left_title": "膽囊息肉",
+      "s2_left_note": "良性突起，定期超音波追蹤。",
+      "s2_right_title": "無石性發炎",
+      "s2_right_note": "無結石卻反覆發炎悶痛。",
+      "s2_caption": "左側為長在內壁的小息肉，多數良性只需追蹤；右側為無結石卻反覆發炎的膽囊，兩者成因與處理方式不同，需由醫師評估。",
+      "s3_care_items": [
+        "清淡少油飲食",
+        "規律進食",
+        "控制體重",
+        "規律運動"
+      ],
+      "s3_red_flags": [
+        "右上腹劇痛",
+        "發燒黃疸"
+      ],
+      "s3_myth_note": "息肉不一定需要開刀，追蹤最重要。",
+      "s3_takeaway": "清淡規律飲食加定期追蹤，膽囊健康更安心。",
+      "s3_caption": "透過清淡飲食、規律作息與定期超音波追蹤，多數膽囊息肉與無石性發炎都能穩定控制；若出現劇痛、發燒或黃疸，請盡速就醫評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

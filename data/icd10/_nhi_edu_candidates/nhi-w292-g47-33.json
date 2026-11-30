@@ -1,0 +1,134 @@
+{
+  "topic_key": "nhi-w292-g47-33",
+  "icd10_code": "G47.33",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/sleep-apnoea/",
+    "fetched_at_utc": "2026-11-30T08:21:01.011056+00:00",
+    "markdown_sha256": "c710ece6871ff35d3c52d72930ed05365a4d9d73bce8ac637fd733c9c016d37f",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/sleep-apnoea/#maincontent)\n\nSleep apnoea\n============\n\nSleep apnoea is when your breathing stops and starts while you sleep. The most common type is called obstructive sleep apnoea (OSA). Sleep apnoea needs to be treated because it can lead to more serious problems.\n\nSymptoms of sleep apnoea\n------------------------\n\nSymptoms of sleep apnoea mainly happen while you sleep.\n\nThey include:\n\n*   your breathing stopping and starting\n*   making gasping, snorting or choking noises\n*   waking up a lot\n*   loud snoring\n\nDuring the day, you may also:\n\n*   feel very tired\n*   find it hard to concentrate\n*   have mood swings\n*   have a headache when you wake up\n\nInformation:\n\nIt can be hard to tell if you have sleep apnoea. It may help to ask someone to stay with you while you sleep so they can check for the symptoms.\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\nYou have any of the main symptoms of sleep apnoea, such as:\n\n*   your breathing stops and starts while you sleep\n*   you make gasping, snorting or choking noises while you sleep\n*   you always feel very tired during the day\n\nIf someone else has seen you have the symptoms, it can help to bring them with you to the GP.\n\nSleep apnoea can be serious if it's not diagnosed and treated.\n\nGetting tested for sleep apnoea\n-------------------------------\n\nIf a GP thinks you might have sleep apnoea, they may refer you to a specialist sleep clinic for tests.\n\nAt the clinic, you may be given devices that check things like your breathing and heartbeat while you sleep.\n\nYou'll be asked to wear these overnight so doctors can check for signs of sleep apnoea.\n\nYou can usually do this at home, but sometimes you may need to stay in the clinic overnight.\n\nThese tests can show if you have sleep apnoea and how severe it is. This is based on how often your breathing stops while you sleep (AHI score).\n\nUnderstanding your AHI score\n\nYour AHI (apnoea–hypopnoea index) score shows how severe your sleep apnoea is:\n\n*   AHI of 5 to 14 = mild\n*   AHI of 15 to 30 = moderate\n*   AHI over 30 = severe\n\nTreatments for sleep apnoea\n---------------------------\n\nSleep apnoea can sometimes be treated by making lifestyle changes like losing weight, giving up smoking and reducing how much alcohol you drink.\n\nBut many people need to use a device called a CPAP machine. You'll be given this for free on the NHS if you need it.\n\n### CPAP machine\n\nA CPAP machine gently pumps air into a mask you wear over your nose, or nose and mouth, while you sleep.\n\nIt can help:\n\n*   improve your breathing while you sleep by stopping your airways getting too narrow\n*   improve the quality of your sleep and help you feel less tired\n*   reduce the risk of problems linked to sleep apnoea, such as high blood pressure\n\nUsing a CPAP machine may feel strange or awkward at first, but try to keep using it. It works best if you use it every night.\n\nTell your doctor if you find it uncomfortable or hard to use.\n\n#### Easy Read\n\n[A guide to your CPAP (NHS England website, PDF only, 7.37MB)](http://www.england.nhs.uk/wp-content/uploads/2023/11/A-guide-to-your-CPAP-easy-read.pdf)\n\n### Other treatments\n\nOther treatments sometimes used for sleep apnoea include:\n\n*   a device like a gum shield that holds your airways open while you sleep (mandibular advancement device)\n*   surgery to help your breathing, such as removing large tonsils\n*   exercises for your mou",
+  "edu_json": {
+    "topic_key": "nhi-w292-g47-33",
+    "title": "輕度阻塞性睡眠呼吸中止症衛教圖解",
+    "definition": {
+      "summary": "睡眠中呼吸會反覆停頓、再開始的一種狀況，輕度代表停頓次數較少、程度較輕。",
+      "anatomy_note": "主要發生在上呼吸道，咽喉部肌肉放鬆時氣道變窄，空氣流通因而受阻。",
+      "key_point": "輕度不代表不用理會，規律評估與生活調整仍很重要。"
+    },
+    "comparison": {
+      "left_title": "輕度呼吸中止",
+      "right_title": "較嚴重呼吸中止",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "睡眠中呼吸停頓次數較少，程度較輕。",
+          "right_value": "呼吸停頓次數較多、程度較明顯。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多以生活型態調整為主，並追蹤變化。",
+          "right_value": "常需搭配器械治療，並由醫師評估。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "睡眠時咽喉肌肉放鬆",
+        "氣道變窄、通過順暢度下降",
+        "呼吸反覆停頓、品質受影響"
+      ],
+      "risk_factors": [
+        "頸圍較粗或體重過高者",
+        "長期吸菸、飲酒者",
+        "有家族史或年長者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "白天容易疲倦、沒精神",
+        "專注力下降、情緒起伏",
+        "晨起頭痛、打鼾明顯"
+      ],
+      "complications": [
+        {
+          "name": "心血管負擔",
+          "description": "長期品質不佳可能增加血壓與心臟壓力。"
+        },
+        {
+          "name": "日間安全風險",
+          "description": "精神不濟可能影響開車或工作專注。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "睡眠監測檢查",
+          "purpose": "記錄睡眠中呼吸與心跳，評估停頓情形。"
+        },
+        {
+          "method": "嚴重度分級評估",
+          "purpose": "依呼吸停頓頻率判斷輕重程度。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "維持適中體重",
+        "減少吸菸與飲酒",
+        "規律作息與運動"
+      ],
+      "myth_buster": "輕度不代表不會影響健康，仍需留意與追蹤。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "白天極度嗜睡影響活動",
+        "晨起嚴重頭痛或胸悶"
+      ],
+      "takeaway": "睡眠呼吸別硬撐，症狀明顯早就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "肌肉放鬆",
+      "s1_lesion_label": "氣道變窄",
+      "s1_defense_label": "呼吸停頓",
+      "s1_step_labels": [
+        "咽喉肌肉放鬆",
+        "氣道變窄受阻",
+        "呼吸反覆停頓"
+      ],
+      "s1_caption": "圖示睡眠時咽喉部肌肉放鬆，使氣道變窄，空氣流通受阻，呼吸因而反覆停頓再開始的過程。",
+      "s2_left_title": "輕度中止",
+      "s2_left_note": "停頓次數較少，程度較輕。",
+      "s2_right_title": "較嚴重中止",
+      "s2_right_note": "停頓次數較多，程度較明顯。",
+      "s2_caption": "左側為輕度、右側為較嚴重的呼吸中止比較，兩者停頓頻率與程度不同，處理方式也有所差異。",
+      "s3_care_items": [
+        "維持適中體重",
+        "減少吸菸飲酒",
+        "規律作息運動"
+      ],
+      "s3_red_flags": [
+        "白天極度嗜睡",
+        "晨起嚴重頭痛胸悶"
+      ],
+      "s3_myth_note": "輕度不代表不用理會，仍需追蹤。",
+      "s3_takeaway": "睡眠呼吸別硬撐，明顯症狀早就醫，生活調整最實在。",
+      "s3_caption": "透過生活型態調整與規律追蹤，協助改善睡眠品質；若出現明顯警訊，應儘快就醫評估，勿自行判斷輕重。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

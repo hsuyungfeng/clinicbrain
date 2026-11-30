@@ -1,0 +1,142 @@
+{
+  "topic_key": "nhi-w006-u07-1",
+  "icd10_code": "U07.1",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/coronavirus-covid-19/",
+    "fetched_at_utc": "2026-11-30T06:31:19.919830+00:00",
+    "markdown_sha256": "4bbe3f5a1fa1eacc015df3f1b5817e69580f4c83425ccc0df47a6a22626e0a23",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/coronavirus-covid-19/#maincontent)\n\nCOVID-19\n========\n\nGet NHS advice about COVID-19, including its symptoms and what to do, how to avoid catching and spreading it, treatments, vaccinations and long-term effects.\n\n*   [Symptoms and what to do](https://www.nhs.uk/conditions/covid-19/covid-19-symptoms-and-what-to-do/)\n    \n*   [How to avoid catching and spreading](https://www.nhs.uk/conditions/covid-19/how-to-avoid-catching-and-spreading-covid-19/)\n    \n*   [Treatments](https://www.nhs.uk/conditions/covid-19/treatments-for-covid-19/)\n    \n\nRelated information about COVID-19\n----------------------------------\n\n*   [Long COVID](https://www.nhs.uk/conditions/long-covid/)\n    \n*   [COVID-19 vaccination](https://www.nhs.uk/vaccinations/covid-19-vaccine/)\n    \n*   [COVID-19 rapid lateral flow test](https://www.nhs.uk/tests-and-treatments/covid-19-rapid-lateral-flow-test/)\n    \n\nAdvice in other parts of the UK\n-------------------------------\n\n*   [Scotland – NHS Inform: COVID-19](https://www.nhsinform.scot/illnesses-and-conditions/infections-and-poisoning/coronavirus-covid-19)\n    \n    www.nhsinform.scot\n    \n*   [Wales – Welsh Government: COVID-19](https://www.gov.wales/coronavirus)\n    \n    www.gov.wales\n    \n*   [Northern Ireland – nidirect: COVID-19](https://www.nidirect.gov.uk/information-and-services/health-and-wellbeing/coronavirus-covid-19)\n    \n    www.nidirect.gov.uk",
+  "edu_json": {
+    "topic_key": "nhi-w006-u07-1",
+    "title": "新冠肺炎（COVID-19）輕症衛教圖解",
+    "definition": {
+      "summary": "新冠肺炎是由新型冠狀病毒引起的呼吸道傳染病，輕症患者多表現為發燒、咳嗽、喉嚨痛等類似感冒的症狀，通常不會迅速惡化，透過充分休息與補水多能逐漸恢復。",
+      "anatomy_note": "病毒主要侵犯呼吸道黏膜，尤其是鼻腔與咽喉部位的黏膜細胞，並在此複製，引發區域性發炎反應，進而出現咳嗽、喉痛等症狀。",
+      "key_point": "輕症以症狀處理與充分休息為主，密切觀察變化，出現警訊時盡及早就醫。"
+    },
+    "comparison": {
+      "left_title": "輕症表現",
+      "right_title": "重症傾向",
+      "rows": [
+        {
+          "aspect": "症狀",
+          "left_value": "發燒、咳嗽、喉痛、輕微呼吸不適，多能自行緩解",
+          "right_value": "持續高燒、明顯呼吸困難、嘴唇或指甲發紺"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "充分休息、補足水分、監測體溫與血氧，必要時就醫",
+          "right_value": "需密切醫療照護，可能需住院或氧氣治療"
+        },
+        {
+          "aspect": "觀察重點",
+          "left_value": "症狀是否逐漸改善，無惡化跡象",
+          "right_value": "症狀持續加重，呼吸狀況明顯變差"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "與感染者近距離接觸或吸入含有病毒的飛沫與氣溶膠",
+        "病毒附著於呼吸道黏膜並進入細胞複製",
+        "引發區域性發炎與免疫反應，產生發燒、咳嗽等症狀"
+      ],
+      "risk_factors": [
+        "高齡及有慢性病者",
+        "免疫功能較低族群",
+        "未接種疫苗者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "發燒或畏寒",
+        "乾咳、喉嚨痛",
+        "疲勞、肌肉痠痛",
+        "鼻塞、流鼻水"
+      ],
+      "complications": [
+        {
+          "name": "肺炎",
+          "description": "發炎向下延伸至肺部，可能出現呼吸困難，需醫療評估。"
+        },
+        {
+          "name": "呼吸功能下降",
+          "description": "嚴重時影響氧氣交換，需密切觀察並及時就醫。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "病毒抗原快測",
+          "purpose": "快速偵測是否感染，適合有症狀者初步評估。"
+        },
+        {
+          "method": "分子生物學檢測",
+          "purpose": "偵測病毒基因片段，為較精確的確診方式。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "勤洗手並正確戴口罩，減少飛沫傳播風險",
+        "人多或密閉場所保持通風與社交距離",
+        "符合資格者依建議接種疫苗，降低重症風險"
+      ],
+      "myth_buster": "輕症不等於不用防護，感染者仍可能傳播病毒，做好個人防護才能保護自己也保護他人。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "呼吸困難或呼吸明顯急促",
+        "意識不清或持續胸痛",
+        "嘴唇或指甲發紺"
+      ],
+      "takeaway": "輕症別掉以輕心，警訊出現快就醫，充分休息補水分。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "病毒飛沫",
+      "s1_lesion_label": "呼吸道黏膜",
+      "s1_defense_label": "免疫反應",
+      "s1_step_labels": [
+        "飛沫吸入呼吸道",
+        "病毒侵犯黏膜",
+        "引發發炎症狀"
+      ],
+      "s1_caption": "圖示展示新型冠狀病毒透過飛沫進入人體後，首先接觸並侵犯呼吸道黏膜，隨後引發區域性發炎反應的過程，幫助民眾理解輕症症狀的由來。",
+      "s2_left_title": "輕症表現",
+      "s2_left_note": "症狀較輕，多能自行緩解",
+      "s2_right_title": "重症傾向",
+      "s2_right_note": "需密切醫療照護",
+      "s2_caption": "左側呈現輕症患者的常見症狀與居家觀察重點，右側標示可能轉為重症的警訊跡象，透過對比提醒民眾正確評估自身狀況。",
+      "s3_care_items": [
+        "充分休息",
+        "補足水分",
+        "監測體溫血氧",
+        "依指示就醫"
+      ],
+      "s3_red_flags": [
+        "呼吸困難",
+        "持續胸痛",
+        "意識不清"
+      ],
+      "s3_myth_note": "輕症仍具傳播可能，防護不可鬆懈。",
+      "s3_takeaway": "輕症多能透過休息與補水改善，密切觀察變化，出現警訊盡及早就醫最安心。",
+      "s3_caption": "圖結尾整理輕症患者的居家照護重點與需盡及早就醫的急診警訊，並破解輕症不需防護的迷思，提醒民眾在照顧自己的同時也要兼顧公共衛生。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,149 @@
+{
+  "topic_key": "nhi-w039-a09",
+  "icd10_code": "A09",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/diarrhoea/",
+    "fetched_at_utc": "2026-11-30T06:47:36.109661+00:00",
+    "markdown_sha256": "fc69165bc840de8726f395d72b2a01a8e2c5a282f234053b24bc94590f4d5d30",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/diarrhoea/#maincontent)\n\nDiarrhoea and vomiting\n======================\n\n**Diarrhoea and vomiting are common in adults, children and babies. They're often caused by a stomach bug and should stop in a few days.**\n\nThe advice is the same if you have diarrhoea and vomiting together or separately.\n\nHow to treat diarrhoea and vomiting yourself\n--------------------------------------------\n\nDiarrhoea and vomiting can usually be treated at home. The most important thing is to have lots of fluids to avoid dehydration.\n\n### Do\n\n*   stay at home and get plenty of rest\n    \n*   drink lots of fluids, such as water or squash – take small sips if you feel sick\n    \n*   carry on breast or bottle feeding your baby – if they're being sick, try giving small feeds more often than usual\n    \n*   give babies on formula or solid foods small sips of water between feeds\n    \n*   eat when you feel able to – it may help to avoid foods that are fatty or spicy\n    \n*   take [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     if you're in discomfort – check the leaflet before giving it to your child\n    \n\n### Don’t\n\n*   do not have fruit juice or fizzy drinks – they can make diarrhoea worse\n    \n*   do not make baby formula weaker – use it at its usual strength\n    \n*   do not give children under 12 medicine to stop diarrhoea\n    \n*   do not give aspirin to children under 16\n    \n\nHow long diarrhoea and vomiting last\n------------------------------------\n\nIn adults and children:\n\n*   diarrhoea usually stops within 5 to 7 days\n*   vomiting usually stops in 1 or 2 days\n\nDiarrhoea and vomiting can spread easily\n----------------------------------------\n\nStay off school or work until you've not been sick or had diarrhoea for at least 2 days.\n\nIf you have a high temperature or do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better.\n\nTo help avoid spreading an infection:\n\n*   [wash your hands](https://www.nhs.uk/live-well/best-way-to-wash-your-hands/)\n     with soap and water frequently\n*   wash any clothing or bedding that has poo or vomit on it separately on a hot wash\n*   clean toilet seats, flush handles, taps, surfaces and door handles every day\n*   do not prepare food for other people, if possible\n*   do not share towels, flannels, cutlery or utensils\n*   do not use a swimming pool until at least 48 hours after your symptoms stop\n\nA pharmacist can help with diarrhoea and vomiting\n-------------------------------------------------\n\nSpeak to a pharmacist if:\n\n*   you or your child (over 5 years) have signs of [dehydration](https://www.nhs.uk/conditions/dehydration/)\n    , such as dark, smelly pee or peeing less than usual\n*   you're an older person, have a weakened immune system, or have other health conditions that increase your risk of dehydration\n*   you need to stop diarrhoea for a few hours\n\nThey may recommend:\n\n*   oral rehydration powder that you mix with water to make a drink\n*   medicine to stop diarrhoea for a few hours, like [loperamide](https://www.nhs.uk/medicines/loperamide/)\n     (not suitable for children under 12)\n\n[Find a pharmacy](https://www.nhs.uk/service-search/find-a-pharmacy)\n\nUrgent advice: Call 111 now if:\n-------------------------------\n\n*   you're worried about a baby under 12 months\n*   your child stops breast or bottle feeding while they're ill\n*   a child",
+  "edu_json": {
+    "topic_key": "nhi-w039-a09",
+    "title": "急性感染性胃腸炎衛教圖解",
+    "definition": {
+      "summary": "俗稱「 stomach bug」，是胃與小腸因病毒或細菌感染而發炎的急性狀況，腸道像被刺激到的水管，快速蠕動、分泌增多，因而腹瀉、嘔吐。",
+      "anatomy_note": "病變主要位於胃部與小腸黏膜，感染後腸道上皮細胞受刺激，水分與電解質分泌增加、吸收減少，進而產生腹瀉與嘔吐。",
+      "key_point": "多為自限性，重點在於補足水分、預防脫水，並留意警訊及時就醫。"
+    },
+    "comparison": {
+      "left_title": "一般腸胃不適",
+      "right_title": "急性感染性胃腸炎",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "短暫、輕微的腹脹或排便改變，多與飲食過量或輕微刺激有關。",
+          "right_value": "腸道受病原感染而發炎，常見腹瀉、嘔吐，症狀較明顯。"
+        },
+        {
+          "aspect": "成因",
+          "left_value": "多與進食習慣、壓力或輕微刺激有關。",
+          "right_value": "多由病毒或細菌感染引起，具傳染性。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "調整飲食、休息後多能自行改善。",
+          "right_value": "以補水為主，並觀察症狀，必要時就醫評估。"
+        },
+        {
+          "aspect": "病程",
+          "left_value": "通常數小時至一兩日內緩解。",
+          "right_value": "腹瀉約五至七日、嘔吐約一至兩日。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "病原經口進入（汙染食物或水、手口接觸）",
+        "病原在胃與小腸繁殖並刺激黏膜",
+        "腸道分泌增加、吸收減少，產生腹瀉嘔吐"
+      ],
+      "risk_factors": [
+        "五歲以下幼兒與年長長者",
+        "免疫功能較弱族群",
+        "飲食或水源衛生條件不佳"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "腹瀉、排便次數增多且稀薄",
+        "嘔吐或作噁",
+        "腹部絞痛或痙攣",
+        "發燒、全身乏力"
+      ],
+      "complications": [
+        {
+          "name": "脫水",
+          "description": "腹瀉嘔吐導致水分與電解質流失過多，為最常見併發症。"
+        },
+        {
+          "name": "電解質失衡",
+          "description": "鈉、鉀等電解質流失，可能引起乏力、心悸或肌肉痙攣。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床問診與身體檢查",
+          "purpose": "評估症狀嚴重度、脫水情形與病程，作為主要判斷依據。"
+        },
+        {
+          "method": "糞便檢查",
+          "purpose": "必要時辨識病原種類，協助判斷是否為細菌感染。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "勤洗手，尤其餐前便後與處理食物前",
+        "食物煮熟、飲水乾淨，生熟分開處理",
+        "症狀消失後至少兩日內注意衛生，降低傳染風險"
+      ],
+      "myth_buster": "腹瀉時不宜靠禁食或只喝含糖飲料改善，補足水分與電解質才是重點。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "明顯脫水跡象（口乾、尿少、頭暈）",
+        "腹瀉嘔吐嚴重或超過數日未改善",
+        "高燒或糞便帶血",
+        "精神萎靡或意識異常"
+      ],
+      "takeaway": "補足水分多休息，警訊出現早就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "病原經口進入",
+      "s1_lesion_label": "腸道黏膜發炎",
+      "s1_defense_label": "補水防脫水",
+      "s1_step_labels": [
+        "充足休息",
+        "少量多次補水",
+        "清淡飲食"
+      ],
+      "s1_caption": "當病毒或細菌經汙染食物或水進入消化道，腸道黏膜受刺激後分泌增加、吸收減少，便會出現腹瀉與嘔吐，此時最重要的是補足水分。",
+      "s2_left_title": "一般腸胃不適",
+      "s2_left_note": "症狀輕短，休息與飲食調整多能改善。",
+      "s2_right_title": "急性感染性胃腸炎",
+      "s2_right_note": "腸道發炎引起腹瀉嘔吐，需補水並觀察。",
+      "s2_caption": "透過對比可看出，一般腸胃不適多為短暫輕微，而急性感染性胃腸炎則由感染引起、症狀較明顯，處理上更強調補水與衛生。",
+      "s3_care_items": [
+        "在家多休息",
+        "少量多次喝水",
+        "清淡易消化飲食",
+        "注意個人衛生"
+      ],
+      "s3_red_flags": [
+        "明顯脫水跡象",
+        "症狀持續未改善",
+        "高燒或糞便帶血",
+        "精神萎靡"
+      ],
+      "s3_myth_note": "腹瀉時不宜只喝含糖飲料或盲目禁食。",
+      "s3_takeaway": "急性感染性胃腸炎多能自行緩解，補足水分、充分休息，並留意警訊及時就醫最安心。",
+      "s3_caption": "多數患者在充分休息與補水下數日內改善，過程中應避免含糖與碳酸飲料，並留意脫水等警訊，必要時尋求專業醫療協助。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

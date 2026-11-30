@@ -1,0 +1,148 @@
+{
+  "topic_key": "nhi-w230-k90-0",
+  "icd10_code": "K90.0",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/diarrhoea/",
+    "fetched_at_utc": "2026-11-30T07:59:49.290224+00:00",
+    "markdown_sha256": "fc69165bc840de8726f395d72b2a01a8e2c5a282f234053b24bc94590f4d5d30",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/diarrhoea/#maincontent)\n\nDiarrhoea and vomiting\n======================\n\n**Diarrhoea and vomiting are common in adults, children and babies. They're often caused by a stomach bug and should stop in a few days.**\n\nThe advice is the same if you have diarrhoea and vomiting together or separately.\n\nHow to treat diarrhoea and vomiting yourself\n--------------------------------------------\n\nDiarrhoea and vomiting can usually be treated at home. The most important thing is to have lots of fluids to avoid dehydration.\n\n### Do\n\n*   stay at home and get plenty of rest\n    \n*   drink lots of fluids, such as water or squash – take small sips if you feel sick\n    \n*   carry on breast or bottle feeding your baby – if they're being sick, try giving small feeds more often than usual\n    \n*   give babies on formula or solid foods small sips of water between feeds\n    \n*   eat when you feel able to – it may help to avoid foods that are fatty or spicy\n    \n*   take [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     if you're in discomfort – check the leaflet before giving it to your child\n    \n\n### Don’t\n\n*   do not have fruit juice or fizzy drinks – they can make diarrhoea worse\n    \n*   do not make baby formula weaker – use it at its usual strength\n    \n*   do not give children under 12 medicine to stop diarrhoea\n    \n*   do not give aspirin to children under 16\n    \n\nHow long diarrhoea and vomiting last\n------------------------------------\n\nIn adults and children:\n\n*   diarrhoea usually stops within 5 to 7 days\n*   vomiting usually stops in 1 or 2 days\n\nDiarrhoea and vomiting can spread easily\n----------------------------------------\n\nStay off school or work until you've not been sick or had diarrhoea for at least 2 days.\n\nIf you have a high temperature or do not feel well enough to do your normal activities, try to stay at home and avoid contact with other people until you feel better.\n\nTo help avoid spreading an infection:\n\n*   [wash your hands](https://www.nhs.uk/live-well/best-way-to-wash-your-hands/)\n     with soap and water frequently\n*   wash any clothing or bedding that has poo or vomit on it separately on a hot wash\n*   clean toilet seats, flush handles, taps, surfaces and door handles every day\n*   do not prepare food for other people, if possible\n*   do not share towels, flannels, cutlery or utensils\n*   do not use a swimming pool until at least 48 hours after your symptoms stop\n\nA pharmacist can help with diarrhoea and vomiting\n-------------------------------------------------\n\nSpeak to a pharmacist if:\n\n*   you or your child (over 5 years) have signs of [dehydration](https://www.nhs.uk/conditions/dehydration/)\n    , such as dark, smelly pee or peeing less than usual\n*   you're an older person, have a weakened immune system, or have other health conditions that increase your risk of dehydration\n*   you need to stop diarrhoea for a few hours\n\nThey may recommend:\n\n*   oral rehydration powder that you mix with water to make a drink\n*   medicine to stop diarrhoea for a few hours, like [loperamide](https://www.nhs.uk/medicines/loperamide/)\n     (not suitable for children under 12)\n\n[Find a pharmacy](https://www.nhs.uk/service-search/find-a-pharmacy)\n\nUrgent advice: Call 111 now if:\n-------------------------------\n\n*   you're worried about a baby under 12 months\n*   your child stops breast or bottle feeding while they're ill\n*   a child",
+  "edu_json": {
+    "topic_key": "nhi-w230-k90-0",
+    "title": "小腸黏膜吸收不良症候群衛教圖解",
+    "definition": {
+      "summary": "小腸黏膜吸收不良，就像腸道的吸收表面受損，讓營養無法順利進入血液，身體容易出現營養不足與腹脹、腹瀉等狀況。",
+      "anatomy_note": "小腸內壁佈滿細密的絨毛與微絨毛，能大幅增加吸收面積；當這些黏膜構造受損時，吸收能力便會下降。",
+      "key_point": "小腸黏膜吸收表面受損，導致營養吸收不良，進而引發腸道與全身性症狀。"
+    },
+    "comparison": {
+      "left_title": "正常黏膜",
+      "right_title": "吸收不良黏膜",
+      "rows": [
+        {
+          "aspect": "構造",
+          "left_value": "絨毛細密完整，吸收面積充足。",
+          "right_value": "絨毛變平或萎縮，吸收面積減少。"
+        },
+        {
+          "aspect": "吸收",
+          "left_value": "營養能順利進入血液。",
+          "right_value": "營養吸收受阻，容易流失。"
+        },
+        {
+          "aspect": "表現",
+          "left_value": "消化與吸收運作順暢。",
+          "right_value": "易有腹脹、腹瀉與營養不足。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "腸道感染、麩質不耐受或其他損傷因素",
+        "小腸黏膜絨毛受損、吸收面積減少",
+        "營養吸收不良，引發腹瀉與營養不足"
+      ],
+      "risk_factors": [
+        "有自體免疫或腸道疾病史者",
+        "長期腸道感染或消化吸收異常者",
+        "高齡或營養狀態較差者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "持續或反覆腹瀉",
+        "腹脹、排氣增多",
+        "體重下降、容易疲乏",
+        "糞便油膩或漂浮"
+      ],
+      "complications": [
+        {
+          "name": "營養缺乏",
+          "description": "鐵、鈣、維生素等吸收不足，可能導致貧血或骨質疏鬆。"
+        },
+        {
+          "name": "脫水與電解質失衡",
+          "description": "長期腹瀉可能使水分與電解質流失過多。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液檢查",
+          "purpose": "評估是否有貧血或營養缺乏等異常。"
+        },
+        {
+          "method": "糞便檢查",
+          "purpose": "觀察糞便性狀與是否有吸收不良跡象。"
+        },
+        {
+          "method": "內視鏡與活體檢查",
+          "purpose": "直接觀察小腸黏膜並取樣確認損傷情形。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律飲食、均衡攝取營養",
+        "腹瀉期間充足補充水分",
+        "有持續症狀時儘早就醫檢查",
+        "避免自行長期服用止腹藥物"
+      ],
+      "myth_buster": "腹瀉不一定只是腸胃感冒，持續不愈需檢查是否為吸收不良。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "腹瀉持續或反覆超過數日",
+        "明顯體重下降或嚴重疲乏",
+        "糞便帶血或伴隨高燒"
+      ],
+      "takeaway": "腹瀉久不愈別硬扛，檢查詢原因才安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "損傷誘因",
+      "s1_lesion_label": "絨毛受損",
+      "s1_defense_label": "吸收下降",
+      "s1_step_labels": [
+        "誘因損傷黏膜",
+        "絨毛變平縮短",
+        "吸收不良成因"
+      ],
+      "s1_caption": "小腸內壁的絨毛是吸收營養的重要構造，當受到感染或不耐受等因素損傷時，絨毛會變平，吸收面積減少，營養因而無法順利進入血液。",
+      "s2_left_title": "正常黏膜",
+      "s2_left_note": "絨毛細密完整，吸收充足。",
+      "s2_right_title": "不良黏膜",
+      "s2_right_note": "絨毛縮短，吸收受阻。",
+      "s2_caption": "透過左右對比可清楚看出，正常黏膜絨毛密集、吸收面積大，而不良黏膜的絨毛則明顯變平縮短，使營養吸收能力大幅下降。",
+      "s3_care_items": [
+        "均衡規律飲食",
+        "腹瀉時多補水分",
+        "避免油辣刺激食物",
+        "定期追蹤檢查"
+      ],
+      "s3_red_flags": [
+        "腹瀉持續不愈",
+        "體重明顯下降",
+        "糞便帶血或高燒"
+      ],
+      "s3_myth_note": "腹瀉久不愈，別只當腸胃感冒。",
+      "s3_takeaway": "腸道吸收要顧好，症狀持續快檢查，營養均衡最重要。",
+      "s3_caption": "多數消化吸收問題可透過飲食調整與生活照顧改善，但若腹瀉持續、體重下降或有其他警訊，應儘快就醫檢查，找出真正原因並妥善照顧。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

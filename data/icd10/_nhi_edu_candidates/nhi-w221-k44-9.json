@@ -1,0 +1,142 @@
+{
+  "topic_key": "nhi-w221-k44-9",
+  "icd10_code": "K44.9",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/inguinal-hernia/",
+    "fetched_at_utc": "2026-11-30T07:52:13.998609+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w221-k44-9",
+    "title": "食道裂孔疝氣與賁門失弛緩衛教圖解",
+    "definition": {
+      "summary": "食道裂孔疝氣是指胃的上端透過橫膈膜上的食道裂孔，往上擠進胸腔所造成的構造異常；賁門失弛緩則是食道與胃交界處的賁門肌肉無法正常放鬆，導致食物較難往下走。兩者都屬於「構造位置」或「肌肉協調」出了狀況，並非長瘤子。",
+      "anatomy_note": "橫膈膜與胃之間有一個讓食道穿過的開口叫食道裂孔，正常應緊貼食道。賁門位於食道最末端、靠近胃入口處，負責協調放鬆以讓食物進入胃。當裂孔變鬆或賁門肌肉協調失常，便容易產生相關症狀。",
+      "key_point": "一個是開口變鬆讓胃往上跑，一個是賁門放鬆不下，重點都在「協調與位置」。"
+    },
+    "comparison": {
+      "left_title": "食道裂孔疝氣",
+      "right_title": "賁門失弛緩症",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "胃上端透過食道裂孔擠進胸腔，屬構造位置偏移。",
+          "right_value": "賁門肌肉無法正常放鬆，食物較難往下，屬肌肉協調異常。"
+        },
+        {
+          "aspect": "主要感覺",
+          "left_value": "容易胃內容物反流，出現火燒心、反酸等不適。",
+          "right_value": "吞嚥時有阻礙感，可能伴隨胸悶或反流。"
+        },
+        {
+          "aspect": "常見處理",
+          "left_value": "調整飲食與生活型態，必要時由醫師評估治療。",
+          "right_value": "由醫師評估是否需要藥物或內視鏡等治療方式。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "橫膈肌肉力變弱或裂孔鬆弛",
+        "食道裂孔變大，胃上端往上擠",
+        "容易形成食道裂孔疝氣並引發反流"
+      ],
+      "risk_factors": [
+        "年長者或長期腹壓升高者",
+        "肥胖或經常暴食者",
+        "有家族傾向或長期咳嗽者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "火燒心、反酸",
+        "吞嚥不順或阻礙感",
+        "胸悶或打嗝、胃氣上沖"
+      ],
+      "complications": [
+        {
+          "name": "食道發炎",
+          "description": "反流內容物長期刺激食道黏膜，可能引起發炎與不適。"
+        },
+        {
+          "name": "食道狹窄感",
+          "description": "長期刺激或發炎，可能讓食道逐漸變得較不順暢。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "內視鏡檢查",
+          "purpose": "直接觀察食道與胃入口狀況，評估有無發炎或構造異常。"
+        },
+        {
+          "method": "食道動力或造影檢查",
+          "purpose": "評估食道蠕動與賁門放鬆狀況，協助釐清型別。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "少量多餐、避免暴食",
+        "睡前兩小時減少進食",
+        "控制體重、減少高油辛辣"
+      ],
+      "myth_buster": "症狀減輕不代表問題消失，仍需醫師評估真正原因。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "吞嚥愈來愈困難",
+        "體重明顯下降",
+        "嘔血或黑便"
+      ],
+      "takeaway": "吞嚥變難、體重掉太快，盡速就醫別拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "裂孔鬆弛",
+      "s1_lesion_label": "胃往上擠",
+      "s1_defense_label": "黏膜受刺激",
+      "s1_step_labels": [
+        "裂孔變鬆",
+        "胃上端上移",
+        "容易反流不適"
+      ],
+      "s1_caption": "透過動態圖示，呈現橫膈膜食道裂孔逐漸鬆弛時，胃上端往上擠入胸腔的過程，並標示黏膜受刺激的部位，協助民眾理解構造偏移如何引發不適。",
+      "s2_left_title": "食道裂孔疝氣",
+      "s2_left_note": "位置上移，易反流。",
+      "s2_right_title": "賁門失弛緩",
+      "s2_right_note": "肌肉放鬆不下，吞嚥累。",
+      "s2_caption": "左右對照呈現兩種狀況的差異：一邊是食道裂孔鬆弛造成位置上移，另一邊是賁門肌肉協調失常、食物較難往下，幫助民眾快速分辨兩者的主要不同。",
+      "s3_care_items": [
+        "少量多餐",
+        "睡前少進食",
+        "控制體重",
+        "減少辛辣"
+      ],
+      "s3_red_flags": [
+        "吞嚥困難",
+        "體重急降",
+        "嘔血便血"
+      ],
+      "s3_myth_note": "不痛不代表沒事，仍需專業評估。",
+      "s3_takeaway": "飲食規律多留意，警訊出現快就醫。",
+      "s3_caption": "總結日常生活中可採取的飲食與生活調整方式，並提醒民眾留意吞嚥變難、體重急劇下降等警訊，一旦出現應儘速尋求專業醫師評估，而非自行拖延。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

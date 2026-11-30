@@ -1,0 +1,146 @@
+{
+  "topic_key": "nhi-w113-g90-9",
+  "icd10_code": "G90.9",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/generalised-anxiety-disorder/",
+    "fetched_at_utc": "2026-11-30T07:42:37.024522+00:00",
+    "markdown_sha256": "a65c22325621d15a01d11d223a1571670cec9a4a544d6c00406c79633e9d79cd",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/generalised-anxiety-disorder/#maincontent)\n\nGeneralised anxiety disorder (GAD)\n==================================\n\nGeneralised anxiety disorder (GAD) is a common mental health condition where you often feel very anxious about lots of different things.\n\nThis page is about adults aged 18 and over with GAD. Find out about [anxiety disorders in children](https://www.nhs.uk/mental-health/children-and-young-adults/advice-for-parents/anxiety-disorders-in-children/)\n.\n\nImportant: Get urgent help\n--------------------------\n\nSupport is available if you or someone you know are having a mental health crisis or emergency, no matter what you're going through.\n\n[Find out where to get urgent help for mental health](https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/)\n\nSymptoms of generalised anxiety disorder (GAD)\n----------------------------------------------\n\nThe main symptom of generalised anxiety disorder (GAD) is feelings of stress or worry that affect your daily life and are difficult to control.\n\nOther symptoms of GAD may include:\n\n*   difficulty sleeping\n*   feeling restless, irritable or finding it difficult to concentrate\n*   getting tired easily\n*   feeling tense\n*   stomach problems\n*   a more noticeable or unusual heartbeat (palpitations)\n*   feeling lightheaded or dizzy\n*   [low mood or depression](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/)\n    \n\nThere are also other types of anxiety disorder and it's common to have more than one at the same time. For example:\n\n*   sudden attacks of anxiety and panic ([panic disorder](https://www.nhs.uk/mental-health/conditions/panic-disorder/)\n    )\n*   an overwhelming fear of something specific ([phobias](https://www.nhs.uk/mental-health/conditions/phobias/)\n    )\n\nInformation:\n\n### If you're not sure it's GAD\n\nMost people feel anxious sometimes. It does not always mean you have GAD.\n\nIt's more likely to be GAD if you feel anxious most of the time and it affects your everyday life.\n\nIf you're not sure you have GAD, [see our general advice about getting help with anxiety, fear and panic](https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/)\n.\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   you think you might have generalised anxiety disorder (GAD)\n*   you've been diagnosed with GAD and treatments are not helping\n\n### Other ways to get help\n\nIf you're 18 years old or over, you can also refer yourself directly to an NHS talking therapies service without a referral from a GP.\n\n[Find NHS talking therapies for anxiety and depression](https://www.nhs.uk/nhs-services/mental-health-services/find-nhs-talking-therapies-for-anxiety-and-depression/)\n\nIf you're pregnant or have given birth within the last 12 months, your midwife, doctor or health visitor can also help you get support.\n\nHow generalised anxiety disorder (GAD) is diagnosed\n---------------------------------------------------\n\nIf you see a GP about symptoms of generalised anxiety disorder (GAD), they'll ask you some questions about your worries and physical symptoms.\n\nIt's important to try and be honest with them, even if it may be difficult to talk about your emotions. This will help them to diagnose or rule out an anxiety disorder.\n\nA GP may diagnose GAD if you have the typi",
+  "edu_json": {
+    "topic_key": "nhi-w113-g90-9",
+    "title": "自律神經失調症衛教圖解",
+    "definition": {
+      "summary": "自律神經失調是指控制心跳、血壓、消化、出汗等自動運作的神經系統失去平衡，讓身體各系統「步調不一致」，產生多種不舒服卻查不出明確病因的感覺。",
+      "anatomy_note": "自律神經分交感神經與副交感神經兩支，沿著脊椎兩側分佈，支配心臟、血管、胃腸、汗腺等臟器，負責維持體內的動態平衡。",
+      "key_point": "自律神經失調不是單一器官壞掉，而是整條自動控制系統失去協調。"
+    },
+    "comparison": {
+      "left_title": "平衡狀態",
+      "right_title": "失衡狀態",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "交感與副交感神經協調運作，身體節奏穩定。",
+          "right_value": "兩支神經失去平衡，出現心跳快、出汗、腸胃不適等多樣症狀。"
+        },
+        {
+          "aspect": "感受",
+          "left_value": "精神與體力較穩定，較不易疲憊。",
+          "right_value": "容易心悸、頭暈、失眠、緊張或腸胃不適，且檢查未必有異常。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "規律作息與情緒管理，維持自律神經穩定。",
+          "right_value": "調整生活型態，必要時配合醫師評估與衛教。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "長期壓力、作息紊亂或情緒緊繃",
+        "交感神經過度活化，副交感相對不足",
+        "身體出現心悸、失眠、腸胃不適等多樣症狀"
+      ],
+      "risk_factors": [
+        "長期承受壓力者",
+        "作息不規律、睡眠不足者",
+        "情緒緊繃或容易焦慮者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "心悸或心跳明顯",
+        "睡眠困難或易醒",
+        "容易疲憊、肌肉緊繃",
+        "頭暈或頭重",
+        "腸胃不適",
+        "緊張焦慮、情緒低落"
+      ],
+      "complications": [
+        {
+          "name": "情緒困擾",
+          "description": "長期不適可能伴隨焦慮、情緒低落，影響生活品質。"
+        },
+        {
+          "name": "睡眠障礙",
+          "description": "睡眠品質下降，使疲憊與症狀形成惡性迴圈。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "醫師問診與症狀評估",
+          "purpose": "瞭解症狀型態、持續時間與生活影響。"
+        },
+        {
+          "method": "基本身體檢查與驗血",
+          "purpose": "排除甲狀腺、貧血等其他可能造成類似症狀的疾病。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律作息與充足睡眠",
+        "適度運動與放鬆呼吸",
+        "減少咖啡因與酒精攝取",
+        "學習壓力管理與情緒調適"
+      ],
+      "myth_buster": "自律神經失調並非想像出來，也不是查無此病，而是可以透過調整與治療改善的常見狀況。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "突發胸痛或呼吸困難",
+        "心跳極快且不緩解伴隨頭暈昏厥",
+        "情緒極度痛苦有傷害自己念頭"
+      ],
+      "takeaway": "身體不舒服別硬撐，警訊來時盡速就醫最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "壓力與疲憊",
+      "s1_lesion_label": "神經失衡",
+      "s1_defense_label": "身體警訊",
+      "s1_step_labels": [
+        "壓力累積",
+        "神經失調",
+        "症狀浮現"
+      ],
+      "s1_caption": "當長期壓力與作息紊亂累積，交感神經過度活化，自律神經失去協調，身體便會透過心悸、失眠、腸胃不適等方式發出訊號，提醒你需要休息與調整。",
+      "s2_left_title": "平衡狀態",
+      "s2_left_note": "兩支神經協調，節奏穩定。",
+      "s2_right_title": "失衡狀態",
+      "s2_right_note": "交感過盛，症狀多樣。",
+      "s2_caption": "圖中並列自律神經的平衡與失衡兩種狀態，左邊協調時身體節奏穩定，右邊失衡時則出現心跳、睡眠與腸胃等多樣不適，幫助理解症狀來源。",
+      "s3_care_items": [
+        "規律作息",
+        "適度運動",
+        "深呼吸放鬆",
+        "均衡飲食"
+      ],
+      "s3_red_flags": [
+        "突發胸痛",
+        "頭暈昏厥",
+        "情緒崩潰"
+      ],
+      "s3_myth_note": "症狀真實存在，別懷疑是自己裝病。",
+      "s3_takeaway": "自律神經可調養，作息與心情都要顧，不舒服就找醫師。",
+      "s3_caption": "透過生活型態調整與情緒管理，自律神經多可逐步改善；若出現胸痛、頭暈昏厥或情緒崩潰等警訊，請盡速就醫，別因害羞而延誤評估與治療。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

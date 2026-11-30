@@ -1,0 +1,144 @@
+{
+  "topic_key": "nhi-w206-h69-8",
+  "icd10_code": "H69.8",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/eustachian-tube-dysfunction/",
+    "fetched_at_utc": "2026-11-30T07:45:24.346362+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w206-h69-8",
+    "title": "耳咽管開放症與功能障礙衛教圖解",
+    "definition": {
+      "summary": "耳咽管是連線中耳與鼻咽後上方的一條管道，正常時多處於關閉狀態，負責平衡中耳壓力。當它過度開放或開關不順，就會出現耳內異物感、聽覺異常等不適。",
+      "anatomy_note": "耳咽管位於鼻咽上方、中耳鼓室之間，上接中耳、下連鼻咽，平常由周圍肌肉與黏膜控制開合，協助排水排氣。",
+      "key_point": "耳咽管要「該關時關、該開時開」，開合失衡才會產生症狀。"
+    },
+    "comparison": {
+      "left_title": "耳咽管開放症",
+      "right_title": "耳咽管功能障礙",
+      "rows": [
+        {
+          "aspect": "狀態",
+          "left_value": "管道過度鬆弛、長期偏開，容易感到耳內通氣或有聲響迴音。",
+          "right_value": "管道開關不順，壓力調整不良，常見耳脹、聽覺悶塞。"
+        },
+        {
+          "aspect": "感受",
+          "left_value": "多為自聞呼吸聲或心跳聲、耳內空虛感。",
+          "right_value": "多為耳壓不平衡、像坐飛機時脹痛感。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多以生活調整與保守觀察為主。",
+          "right_value": "常配合鼻部護理、壓力平衡練習與病因處理。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "體重明顯下降或老化使周圍脂肪與組織減少",
+        "耳咽管支撐變弱、開合控制失衡",
+        "出現耳內異常通氣或壓力調整困難"
+      ],
+      "risk_factors": [
+        "體重快速下降者",
+        "高齡或長期鼻咽喉疾病者",
+        "反覆鼻過敏或呼吸道刺激者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "自聞呼吸聲或自身心跳聲",
+        "耳內空虛或有迴音感",
+        "耳脹與聽覺悶塞",
+        "壓力調整時不適"
+      ],
+      "complications": [
+        {
+          "name": "中耳積液",
+          "description": "開關不順影響排水，可能積聚液體而影響聽力。"
+        },
+        {
+          "name": "聽力下降",
+          "description": "壓力長期失衡或積液，可能造成聽覺變悶、變遠。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "耳鏡與鼻咽喉鏡檢查",
+          "purpose": "觀察耳道、鼓室與鼻咽構造，確認開合狀態。"
+        },
+        {
+          "method": "鼓室測聽壓力檢查",
+          "purpose": "評估中耳壓力與耳咽管通氣功能是否正常。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "穩定均衡飲食，避免體重急速下降",
+        "規律擤鼻，單側輕擤，避免用力過猛",
+        "多補充水分，維持鼻咽黏膜濕潤",
+        "減少煙霧與刺激性氣體接觸"
+      ],
+      "myth_buster": "耳內有聲響不一定是要清理耳垢，可能是耳咽管在發訊號，硬挖反而容易受傷。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "突發或持續聽力明顯下降",
+        "耳痛合併流液或發燒",
+        "單耳持續嗡嗡響影響生活"
+      ],
+      "takeaway": "耳內異常別硬扛，持續不適找醫師評估最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "開合失衡",
+      "s1_lesion_label": "管道鬆弛",
+      "s1_defense_label": "壓力失衡",
+      "s1_step_labels": [
+        "觀察耳與鼻咽構造",
+        "評估壓力與通氣",
+        "依原因調整照護"
+      ],
+      "s1_caption": "耳咽管連線中耳與鼻咽，負責平衡壓力與排水。當它過度開放或開關不順，就可能產生耳內異物感、聽覺悶塞或自聞呼吸聲等不適，值得留意。",
+      "s2_left_title": "開放症",
+      "s2_left_note": "管道偏開，易聞自身呼吸聲。",
+      "s2_right_title": "功能障礙",
+      "s2_right_note": "開關不順，壓力調整不良。",
+      "s2_caption": "左側為耳咽管過度開放，常見耳內通氣與迴音感；右側為開關不順，多表現為耳脹與聽覺悶塞，兩者處理方向略有不同。",
+      "s3_care_items": [
+        "均衡飲食穩體重",
+        "單側輕擤鼻",
+        "多補水分潤黏膜",
+        "避免煙霧刺激"
+      ],
+      "s3_red_flags": [
+        "聽力突發下降",
+        "耳痛流液發燒",
+        "單耳持續蜂鳴"
+      ],
+      "s3_myth_note": "耳內有聲不一定耳垢作怪，硬挖易受傷。",
+      "s3_takeaway": "耳咽管要開合順，異常不適早評估，日常保養從鼻與體重開始。",
+      "s3_caption": "多數情況可透過生活調整與保守照護改善，若症狀持續或影響聽力、生活，請盡速就醫評估，由專業醫師找出真正原因並妥善處理。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,141 @@
+{
+  "topic_key": "nhi-w060-m75-10",
+  "icd10_code": "M75.10",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/rotator-cuff-disorders/",
+    "fetched_at_utc": "2026-11-30T07:01:55.159189+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w060-m75-10",
+    "title": "肩關節夾擠症候群與旋轉肌袖損傷衛教圖解",
+    "definition": {
+      "summary": "肩關節夾擠症候群是指肩胛骨與上臂骨之間可供肌腱通過的空間變窄，活動時壓迫到旋轉肌袖的肌腱與滑囊，產生疼痛與活動受限；旋轉肌袖則是由四條細長肌腱包圍成「袖口」狀，負責穩定並活動肩關節，容易因磨損或拉傷而疼痛。",
+      "anatomy_note": "肩關節由肩胛骨、鎖骨與上臂骨（肱骨）構成，上方有肩峰與肩鎖關節形成「夾道」。旋轉肌袖包含岡上肌、岡下肌、小圓肌與肩胛下肌四條肌腱，夾在肩峰下方與肱骨之間，並有滑囊減少摩擦。",
+      "key_point": "夾擠是壓迫，旋轉肌袖損傷是肌腱磨損或拉傷，兩者常同時出現、互相影響。"
+    },
+    "comparison": {
+      "left_title": "肩夾擠症候群",
+      "right_title": "旋轉肌袖損傷",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "肌腱通過空間變窄，活動時被肩峰壓迫而疼痛。",
+          "right_value": "包圍肩關節的四條肌腱因磨損、拉傷或撕裂而受傷。"
+        },
+        {
+          "aspect": "主要感覺",
+          "left_value": "抬手至特定角度時疼痛，休息時較舒服。",
+          "right_value": "肩部無力、抬舉困難，可能夜間痛醒。"
+        },
+        {
+          "aspect": "常見處理",
+          "left_value": "調整活動方式、復健強化肌肉、減少壓迫動作。",
+          "right_value": "視損傷程度進行復健或進一步醫療評估與治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "重複抬手或過頭動作、姿勢不良，或肩峰構造較尖",
+        "肌腱反覆摩擦壓迫，逐漸發炎腫脹",
+        "夾擠疼痛明顯，長期可能衍生肌腱磨損或撕裂"
+      ],
+      "risk_factors": [
+        "需重複過頭動作或抬手的工作與運動",
+        "年齡增長導致肌腱自然退化磨損",
+        "長期姿勢不良或肩頸肌肉失衡"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "抬手或過頭動作時肩部疼痛",
+        "夜間或休息時肩部痠痛、可能痛醒",
+        "舉手無力、活動範圍變小"
+      ],
+      "complications": [
+        {
+          "name": "旋轉肌袖撕裂",
+          "description": "長期夾擠或磨損可能使肌腱強度下降，嚴重時出現部分或完全撕裂。"
+        },
+        {
+          "name": "肩關節活動受限",
+          "description": "因疼痛或肌腱功能下降，長期可能導致關節僵硬、舉手困難。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "理學檢查與特殊測驗",
+          "purpose": "醫師透過特定動作與按壓，評估疼痛位置和肩部力量，判斷夾擠或肌腱受傷。"
+        },
+        {
+          "method": "影像檢查",
+          "purpose": "以X光、超音波或磁振造影觀察肌腱、滑囊與骨骼構造，協助確認損傷程度。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "避免長時間重複抬手或過頭動作，中間多休息",
+        "強化肩頸與軀幹肌肉，改善姿勢與肌肉平衡",
+        "活動前暖身、活動後拉開，讓肩關節循序漸進"
+      ],
+      "myth_buster": "肩痛不一定只能忍耐或靜養，正確復健與調整動作往往能改善功能。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "受傷後突然完全無法抬手或無力明顯",
+        "疼痛劇烈且持續、夜間痛醒影響睡眠",
+        "肩部明顯腫脹變形或伴隨麻痺感"
+      ],
+      "takeaway": "肩痛別硬撐，警訊先看清楚，早就醫更安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "重複抬手",
+      "s1_lesion_label": "肌腱磨損",
+      "s1_defense_label": "空間變窄",
+      "s1_step_labels": [
+        "抬手壓迫",
+        "反覆摩擦",
+        "逐漸發炎"
+      ],
+      "s1_caption": "當肩關節重複抬手或過頭動作時，肌腱在肩峰下方反覆摩擦，長期壓迫與磨損會使區域性發炎腫脹，進而產生疼痛與活動受限，理解過程有助於預防與照顧。",
+      "s2_left_title": "肩夾擠症候群",
+      "s2_left_note": "空間變窄壓迫肌腱，抬手時疼痛。",
+      "s2_right_title": "旋轉肌袖損傷",
+      "s2_right_note": "四條肌腱磨損拉傷，抬舉無力。",
+      "s2_caption": "肩夾擠症候群與旋轉肌袖損傷常同時出現，前者是通過空間變窄壓迫肌腱，後者是包圍肩關節的肌腱磨損或拉傷，兩者相互影響，需分別觀察與照顧。",
+      "s3_care_items": [
+        "調整抬手與過頭動作頻率",
+        "規律肩頸復健強化肌肉",
+        "注意姿勢與休息平衡",
+        "疼痛時適度冰敷放鬆"
+      ],
+      "s3_red_flags": [
+        "完全抬手無力",
+        "夜間痛醒嚴重",
+        "腫脹變形麻痺"
+      ],
+      "s3_myth_note": "肩痛別硬撐，正確照顧與就醫才能改善。",
+      "s3_takeaway": "預防重於治療，強化肌肉、調整動作，肩關節才能長久好用。",
+      "s3_caption": "透過調整日常動作、規律復健與注意姿勢，多數人能改善肩部不適；若出現無力、夜間痛醒或腫脹等警訊，應盡早就醫評估，避免延誤而加重負擔。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

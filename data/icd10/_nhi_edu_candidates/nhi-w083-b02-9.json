@@ -1,0 +1,145 @@
+{
+  "topic_key": "nhi-w083-b02-9",
+  "icd10_code": "B02.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/shingles/",
+    "fetched_at_utc": "2026-11-30T07:20:02.265823+00:00",
+    "markdown_sha256": "417cb320e06702b7eca9b193512f37a480df93ac00fad51de5cf8322e3747176",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/shingles/#maincontent)\n\nShingles\n========\n\nShingles is an infection that causes a painful rash. Get advice from a pharmacist or NHS 111 as soon as possible if you think you have it.\n\nSymptoms of shingles\n--------------------\n\nThe first signs of shingles can be:\n\n*   a tingling or painful feeling in an area of skin\n*   a headache or feeling generally unwell\n\nA rash will usually appear a few days later. In rare cases shingles can cause pain without a rash.\n\nUsually you get the shingles rash on your chest and tummy, but it can appear anywhere on your body including on your face, eyes and genitals.\n\nThe rash appears as blotches on your skin, on 1 side of your body only. A rash on both the left and right of your body is unlikely to be shingles.\n\n![Shingles rash shown on white skin. Close up of patches of small red blisters oozing fluid. The skin around the blisters is pink.](https://assets.nhs.uk/nhsuk-cms/images/A02G43.original.width-1534.jpg)\n\nThe blotches become itchy blisters that ooze fluid. A few days later, the blisters dry out and scab.\n\nCredit:\n\nScott Camazine / Alamy Stock Photo https://www.alamy.com/herpes-zoster-shingles-rash-image3217474.html?pv=1&stamp=2&imageid=04C48F81-4F80-4503-BEE8-E369C12FA659&p=9949&n=0&orientation=0&pn=1&searchtype=0&IsFromSearch=1&srch=foo%3dbar%26st%3d0%26pn%3d1%26ps%3d100%26sortby%3d2%26resultview%3dsortbyPopular%26npgs%3d0%26qt%3dA02G43%26qt\\_raw%3dA02G43%26lic%3d3%26mr%3d0%26pr%3d0%26ot%3d0%26creative%3d%26ag%3d0%26hc%3d0%26pc%3d%26blackwhite%3d%26cutout%3d%26tbar%3d1%26et%3d0x000000000000000000000%26vp%3d0%26loc%3d0%26imgt%3d0%26dtfr%3d%26dtto%3d%26size%3d0xFF%26archive%3d1%26groupid%3d%26pseudoid%3d%26a%3d%26cdid%3d%26cdsrt%3d%26name%3d%26qn%3d%26apalib%3d%26apalic%3d%26lightbox%3d%26gname%3d%26gtype%3d%26xstx%3d0%26simid%3d%26saveQry%3d%26editorial%3d1%26nu%3d%26t%3d%26edoptin%3d%26customgeoip%3d%26cap%3d1%26cbstore%3d1%26vd%3d0%26lb%3d%26fi%3d2%26edrf%3d0%26ispremium%3d1%26flip%3d0%26pl%3d\n\n![Shingles rash shown on medium brown skin. Pink rash with many small brown blisters on one side of a person’s lower back.](https://assets.nhs.uk/nhsuk-cms/images/C0372222-Shingles_rash.width-1534.jpg)\n\nThe rash can be red, but this can be harder to see on brown and black skin.\n\nCredit:\n\nScience Photo Library https://www.sciencephoto.com/media/877219/view\n\n![Shingles rash shown on dark brown skin. Blisters are grey and in a cluster on 1 side of a person’s chest.](https://assets.nhs.uk/nhsuk-cms/images/M2600272-Shingles_skin_rash.width-1534.jpg)\n\nThe rash can form a cluster that only appears on 1 side of your body. The skin remains painful until after the rash has gone.\n\nCredit:\n\nDR M.A. ANSARY / SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262592/view\n\n![Shingles shown on white skin. Close up of a person's face with a red, swollen eyelid and a red rash on surrounding skin.](https://assets.nhs.uk/nhsuk-cms/images/S_0618_Shingles_Rash_M2600324.original.width-1534.jpg)\n\nThe rash may be in and around your eye, making it sore and red. It can affect your sight or hearing and make it hard to move 1 side of your face.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/262644/view\n\nNon-urgent advice: See a pharmacist if:\n---------------------------------------\n\n*   you have symptoms of shingles and you're 18 years old or older\n\nTry to see a pharmacist within 3 days of the rash appearing",
+  "edu_json": {
+    "topic_key": "nhi-w083-b02-9",
+    "title": "帶狀皰疹（皮蛇）衛教圖解",
+    "definition": {
+      "summary": "帶狀皰疹是水痘病毒在體內冬眠多年後再度復發，沿著單側神經跑出來的一種疼痛性皮疹，民間俗稱「皮蛇」或「蛇纏身」。",
+      "anatomy_note": "病毒藏匿於脊椎旁的背根神經節，復發時沿著單一皮節神經前進至對應皮膚，因此病變多侷限於身體單側、不跨越中線。",
+      "key_point": "單側沿神經分佈的疼痛皮疹，越早治療越好。"
+    },
+    "comparison": {
+      "left_title": "水痘（初次感染）",
+      "right_title": "帶狀皰疹（病毒復發）",
+      "rows": [
+        {
+          "aspect": "成因",
+          "left_value": "初次感染水痘病毒引起，多發生在兒童。",
+          "right_value": "水痘病毒冬眠後再度復發，多見於成人或免疫力下降者。"
+        },
+        {
+          "aspect": "分佈",
+          "left_value": "皮疹散在全身，四處可見。",
+          "right_value": "侷限於身體單側、沿單一神經分佈，通常不跨越中線。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多為自限性，以緩解症狀為主。",
+          "right_value": "需盡早就醫，必要時使用抗病毒治療並追蹤併發症。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "曾患水痘，病毒長期潛伏於背根神經節",
+        "免疫力下降時病毒再度活躍繁殖",
+        "沿神經到達皮膚，引發單側疼痛皮疹與皰疹"
+      ],
+      "risk_factors": [
+        "五十年齡以上長者",
+        "長期壓力、過度疲勞者",
+        "免疫力低下族群"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "患處皮膚麻癢或疼痛感",
+        "頭痛或全身不舒服",
+        "數日後單側出現紅斑與皰疹",
+        "皰疹結痂前可能發癢"
+      ],
+      "complications": [
+        {
+          "name": "後遺神經痛",
+          "description": "皮疹好轉後疼痛仍可能持續，長者較常見。"
+        },
+        {
+          "name": "皮膚感染",
+          "description": "皰破裂後護理不當可能繼發細菌感染。"
+        },
+        {
+          "name": "眼部受累",
+          "description": "皮疹靠近眼睛時可能影響視力，需緊急評估。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床視診",
+          "purpose": "依單側沿神經分佈的皮疹型態作出判斷。"
+        },
+        {
+          "method": "皰液檢查",
+          "purpose": "必要時取樣檢測以確認病毒。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "盡早就醫評估，把握治療時機",
+        "保持規律作息與良好免疫力",
+        "皮疹處保持清潔乾燥避免抓破"
+      ],
+      "myth_buster": "皮蛇不是被蛇纏到，也不會因靠近而直接傳染，它是體內水痘病毒復發所致。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "皮疹靠近眼睛或臉部上方",
+        "疼痛劇烈或症狀明顯加重"
+      ],
+      "takeaway": "單側疼痛皮疹要早診早治，靠近眼睛別拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "免疫力下降",
+      "s1_lesion_label": "病毒復發",
+      "s1_defense_label": "沿神經前進",
+      "s1_step_labels": [
+        "病毒潛伏於神經",
+        "免疫力降低復發",
+        "沿神經出現皮疹"
+      ],
+      "s1_caption": "帶狀皰疹源自體內潛伏的水痘病毒，當免疫力下降時再度活躍，沿著單側神經前進至皮膚，形成疼痛性皮疹，因此病變侷限於身體單側。",
+      "s2_left_title": "水痘",
+      "s2_left_note": "初次感染，皮疹散在全身。",
+      "s2_right_title": "帶狀皰疹",
+      "s2_right_note": "病毒復發，侷限單側分佈。",
+      "s2_caption": "水痘是初次感染水痘病毒所致，皮疹四處可見；帶狀皰疹則是潛伏病毒復發，侷限於單側沿神經分佈，兩者成因與型態皆有明顯差異。",
+      "s3_care_items": [
+        "盡早就醫評估治療",
+        "保持皮疹清潔乾燥",
+        "避免抓破皰疹",
+        "規律作息提免疫力"
+      ],
+      "s3_red_flags": [
+        "皮疹靠近眼睛",
+        "疼痛明顯加重",
+        "疑似皮膚感染"
+      ],
+      "s3_myth_note": "皮蛇非被蛇纏到，也不會直接傳染。",
+      "s3_takeaway": "單側疼痛皮疹要早診早治，靠近眼睛別拖延，盡快就醫最安心。",
+      "s3_caption": "帶狀皰疹應盡快就醫評估，並保持皮疹清潔、避免抓破；若皮疹靠近眼睛或疼痛明顯加重，請盡速就醫，由專業醫師評估後續處理方式。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

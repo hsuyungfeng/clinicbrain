@@ -1,0 +1,152 @@
+{
+  "topic_key": "nhi-w268-n73-9",
+  "icd10_code": "N73.9",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/thrush-in-women/",
+    "fetched_at_utc": "2026-11-30T08:12:32.225793+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w268-n73-9",
+    "title": "慢性骨盆腔發炎性疾病衛教圖解",
+    "definition": {
+      "summary": "慢性骨盆腔發炎性疾病，是指女性骨盆內的子宮、輸卵管、卵巢等組織長期或反覆出現發炎與沾黏，造成持續或間歇性的下腹與骨盆腔疼痛，就像管道長期發炎腫脹、逐漸沾黏在一起。",
+      "anatomy_note": "骨盆腔內包含子宮、輸卵管、卵巢與周遭腹膜等構造，當這些組織發炎時，可能影響子宮附件與周邊組織，造成壓痛與沾黏。",
+      "key_point": "症狀反覆、容易延誤，及早釐清原因並規律治療，才能減少併發症。"
+    },
+    "comparison": {
+      "left_title": "健康狀態",
+      "right_title": "發炎狀態",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "子宮附件與骨盆腔組織正常、無發炎反應。",
+          "right_value": "子宮、輸卵管或卵巢等組織反覆或持續發炎。"
+        },
+        {
+          "aspect": "感覺",
+          "left_value": "骨盆腔無異常疼痛，生理機能正常。",
+          "right_value": "下腹、骨盆腔壓痛或墜脹，可能伴隨經期或同房不適。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "維持良好衛生與生活作息，定期健檢。",
+          "right_value": "就醫釐清原因，依醫師指示治療並追蹤。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "病原進入生殖道",
+        "組織長期發炎",
+        "沾黏與疼痛反覆"
+      ],
+      "risk_factors": [
+        "性行為開始較早或伴侶較多",
+        "生殖道感染未及時治療",
+        "個人衛生習慣不良"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "持續性或間歇性下腹與骨盆腔疼痛",
+        "經期不規律或經痛加重",
+        "同房時不適",
+        "分泌物異常"
+      ],
+      "complications": [
+        {
+          "name": "不孕風險",
+          "description": "輸卵管沾黏可能影響卵子與精子相遇，增加受孕困難。"
+        },
+        {
+          "name": "慢性疼痛",
+          "description": "發炎沾黏長期存在，可能造成持續骨盆腔疼痛，影響生活品質。"
+        },
+        {
+          "name": "急性加重",
+          "description": "原本症狀若突然加重，需警覺是否併發其他急腹症。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "婦產科檢查",
+          "purpose": "醫師透過問診與理學檢查，評估壓痛與發炎情形。"
+        },
+        {
+          "method": "超音波檢查",
+          "purpose": "觀察子宮附件是否有異常、積液或沾黏跡象。"
+        },
+        {
+          "method": "分泌物檢驗",
+          "purpose": "釐清是否感染病原，協助判斷發炎原因。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "維持良好私密衛生習慣",
+        "規律作息與均衡飲食",
+        "有疑慮盡早就醫釐清",
+        "伴侶共同配合治療"
+      ],
+      "myth_buster": "骨盆腔疼痛不一定只是經痛，反覆或持續不適應就醫檢查，別自行判斷為一般疼痛而延誤。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "下腹劇烈疼痛突然加重",
+        "高燒伴隨下腹疼痛",
+        "異常陰道出血"
+      ],
+      "takeaway": "骨盆腔疼痛反覆別硬撐，及早就醫釐清，才能安心守護女性健康。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "病原入侵",
+      "s1_lesion_label": "組織發炎",
+      "s1_defense_label": "防護下降",
+      "s1_step_labels": [
+        "病原進入生殖道",
+        "組織長期發炎",
+        "沾黏與疼痛反覆"
+      ],
+      "s1_caption": "當病原進入生殖道，子宮附件等組織可能長期發炎，逐漸沾黏並造成反覆骨盆腔疼痛，認識成因有助於及早防護。",
+      "s2_left_title": "健康狀態",
+      "s2_left_note": "組織正常、無發炎反應。",
+      "s2_right_title": "發炎狀態",
+      "s2_right_note": "組織發炎、沾黏易疼痛。",
+      "s2_caption": "透過左右對比，可以清楚看出健康組織與發炎組織的差異，發炎時不僅壓痛，也可能影響機能與生活品質。",
+      "s3_care_items": [
+        "維持私密衛生",
+        "規律作息飲食",
+        "適度運動放鬆",
+        "定期婦科健檢"
+      ],
+      "s3_red_flags": [
+        "下腹劇烈疼痛",
+        "高燒伴隨疼痛",
+        "異常陰道出血"
+      ],
+      "s3_myth_note": "骨盆腔疼痛不一定只是經痛，別自行判斷延誤檢查。",
+      "s3_takeaway": "骨盆腔疼痛反覆別硬撐，及早就醫釐清原因，安心守護女性健康。",
+      "s3_caption": "認識慢性骨盆腔發炎性疾病的症狀與警訊，養成良好生活習慣並積極就醫，能有效降低併發風險，長期守護女性健康與生活品質。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

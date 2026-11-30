@@ -1,0 +1,142 @@
+{
+  "topic_key": "tree-3503264627-paronychia-matrixectomy",
+  "icd10_code": "",
+  "track": "B",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/ingrown-toenail/",
+    "fetched_at_utc": "2026-11-30T08:28:24.779941+00:00",
+    "markdown_sha256": "9d5eebb1b0328fd36a254b99ca7e78a0d5a29c2eaa8e841cc66cbbba61c5877a",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": [],
+    "gate_type": "medispa_safety_gate"
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/ingrown-toenail/#maincontent)\n\nIngrown toenail\n===============\n\nAn ingrown toenail is a common problem where the nail grows into the toe. It can be painful, but there are things you can do to ease the pain.\n\nSymptoms of an ingrown toenail\n------------------------------\n\nYou usually get an ingrown toenail on your big toe. But you can get them on any toe.\n\n![A person's big toe that looks red and swollen around their toenail. The side of the toenail has grown into the toe.](https://assets.nhs.uk/nhsuk-cms/images/C0166703-Ingrowing_toenail-SPL.original.width-1534.jpg)\n\nYour toe may be red, painful and swollen.\n\nCredit:\n\nISM/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/520431/view\n\n![A person's big toe seen from the front. Their toenail has curved round into their toe.](https://assets.nhs.uk/nhsuk-cms/images/S_0918_ingrown_toenail_M3500218.width-1534.jpg)\n\nYour toenail may curve into your toe.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/266548/view\n\nYour toe can also get infected.\n\nSigns of an infected toe include:\n\n*   pus coming out of it\n*   you feel hot or shivery\n\nHow to treat an ingrown toenail at home\n---------------------------------------\n\nIf you go to a GP with an ingrown toenail, they'll usually suggest you try these things first.\n\n### Do\n\n*   soak your foot in warm, salty water to help soften the skin around your toe and reduce the chances of infection\n    \n*   keep your foot dry for the rest of the day\n    \n*   wear wide, comfortable shoes or sandals\n    \n*   take [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n     to ease the pain\n    \n\n### Don’t\n\n*   do not cut your toenail – leave it to grow out\n    \n*   do not pick at your toe or toenail\n    \n*   do not wear tight, pointy shoes\n    \n\nA pharmacist can help with an ingrown toenail\n---------------------------------------------\n\nYou can ask a pharmacist about:\n\n*   treatments to help ease the pain and prevent an infection\n*   whether you need to see a GP\n\n[Find a pharmacy](https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy)\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   treating your ingrown toenail at home is not helping\n*   your toe is painful and swollen with pus coming out of it\n*   you have a very high temperature, or you feel hot, cold or shivery\n*   you have diabetes and an ingrown toenail – foot problems can be more serious if you have diabetes\n\nTreatments for an ingrown toenail\n---------------------------------\n\nA GP can:\n\n*   check to see if you have an ingrown toenail\n*   give you antibiotics if your toenail is infected\n\nIf you have a badly ingrown toenail, they may refer you to a foot specialist (podiatrist).\n\n### Treatment from a foot specialist\n\nA podiatrist may offer further treatments, such as:\n\n*   cutting away part of the nail\n*   removing the whole nail\n\nYou may have an injection of local anaesthetic to numb your toe when this is done.\n\nReferral to a podiatrist on the NHS may not be available to everyone and waiting times can be long. You can pay to see a podiatrist privately.\n\n[Find a podiatrist](https://www.nhs.uk/service-search/other-health-services/podiatrists-and-chiropodists)\n\nInformation:\n\n### Self-refer to a podiatrist\n\nIf you have an ingrown toenail, you might be able to refer yourself direc",
+  "edu_json": {
+    "topic_key": "tree-3503264627-paronychia-matrixectomy",
+    "title": "甲溝炎嵌甲甲床重整手術原理圖解",
+    "definition": {
+      "summary": "把嵌進肉裡的指甲邊想成一根刺進軟墊的小刺，手術就是把這小段「刺肉指甲」連同它生長的根一起移除，讓那側指甲不再往肉裡鑽。",
+      "anatomy_note": "指甲生長點（甲床後方甲根）負責產生新指甲；嵌甲多發生在大拇趾兩側甲溝，指甲緣與旁邊甲襞軟組織相互擠壓摩擦。",
+      "key_point": "手術目的不是把整片指甲削掉，而是隻處理「長歪的那一小段」及其根，從源頭減少往肉裡生長的空間。"
+    },
+    "comparison": {
+      "left_title": "輕症嵌甲保守處理",
+      "right_title": "反覆發作進階手術",
+      "rows": [
+        {
+          "aspect": "症狀表現",
+          "left_value": "單側甲溝紅腫疼痛，可能輕度發炎，尚未反覆復發。",
+          "right_value": "反覆紅腫、疼痛、流膿，指甲緣長期刺入肉中，影響穿鞋與走路。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "泡溫鹽水、保持乾燥、穿寬鬆鞋、口服止痛藥，觀察改善。",
+          "right_value": "保守治療無效時，由醫師評估區域性麻醉下移除部分指甲與甲床生成組織。"
+        },
+        {
+          "aspect": "恢復與注意",
+          "left_value": "居家護理多可緩解，仍需留意感染跡象。",
+          "right_value": "術後需傷口護理與覆包，並調整剪指甲與穿鞋習慣以防再長歪。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "剪得過短或穿緊窄鞋擠壓大拇趾",
+        "指甲緣長期刺入甲襞軟組織，摩擦紅腫",
+        "繼發感染形成甲溝炎，反覆發作"
+      ],
+      "risk_factors": [
+        "指甲常剪得太短或邊緣修得太深",
+        "長期穿頭部尖窄或過高跟鞋",
+        "糖尿病患者足部問題風險較高"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "大拇趾單側紅腫疼痛",
+        "指甲緣往肉裡生長",
+        "嚴重時有分泌物或流膿"
+      ],
+      "complications": [
+        {
+          "name": "反覆甲溝炎",
+          "description": "發炎反覆出現，腫痛影響行走與穿鞋。"
+        },
+        {
+          "name": "肉芽組織增生",
+          "description": "長期刺激下甲溝旁長出多餘軟組織，增加處理難度。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "視診與觸診檢查",
+          "purpose": "觀察指甲生長方向與甲溝紅腫程度，評估是否刺入肉中。"
+        },
+        {
+          "method": "感染跡象評估",
+          "purpose": "確認是否有流膿、體溫升高等感染徵兆，決定後續處理。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "指甲平剪、保留邊緣勿剪太短",
+        "穿頭部寬鬆、支撐良好的鞋",
+        "足部清潔後保持乾燥，減少刺激"
+      ],
+      "myth_buster": "剪指甲不是越短越好，剪得太深反而更容易長進肉裡。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "紅腫劇烈且有流膿",
+        "高燒或畏寒發冷"
+      ],
+      "takeaway": "紅腫流膿別硬撐，發燒畏寒快就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "擠壓誘因",
+      "s1_lesion_label": "指甲刺入",
+      "s1_defense_label": "甲溝紅腫",
+      "s1_step_labels": [
+        "區域性麻醉",
+        "移除部分指甲",
+        "處理生成組織"
+      ],
+      "s1_caption": "圖解展示嵌甲如何因擠壓而長入甲溝，進而引發紅腫發炎，並標示手術處理的三個主要步驟與相關構造位置。",
+      "s2_left_title": "保守處理",
+      "s2_left_note": "泡溫鹽水、保持乾燥、穿寬鬆鞋，觀察改善。",
+      "s2_right_title": "甲床重整",
+      "s2_right_note": "區域性麻醉下移除長歪的一小段指甲與其根。",
+      "s2_caption": "左側為輕症保守護理，右側為反覆發作時由醫師評估的區域性麻醉手術，兩者依症狀嚴重程度與否選擇合適處理方式。",
+      "s3_care_items": [
+        "術後依指示覆包傷口",
+        "保持傷口清潔乾燥",
+        "按時換藥並觀察",
+        "穿寬鬆鞋減少摩擦"
+      ],
+      "s3_red_flags": [
+        "紅腫持續加重",
+        "流膿或異味",
+        "發燒畏寒"
+      ],
+      "s3_myth_note": "手術並非一勞永逸，習慣調整仍重要。",
+      "s3_takeaway": "正確剪甲與穿鞋，才是長久安心的關鍵。",
+      "s3_caption": "術後護理與日常習慣調整同樣重要，實際效果因個人體質而異，術後可能出現紅腫、瘀青等短期反應或併發症風險，須由專科醫師親自評估。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

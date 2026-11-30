@@ -1,0 +1,145 @@
+{
+  "topic_key": "nhi-w101-n94-4",
+  "icd10_code": "N94.4",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/period-pain/",
+    "fetched_at_utc": "2026-11-30T07:30:35.859494+00:00",
+    "markdown_sha256": "76bd6440b7a37302b71ce301521aaec1f50c415fc89271f2853819e6723a5a45",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/period-pain/#maincontent)\n\nPeriod pain\n===========\n\nIt's common to have pain or discomfort before or during your period. There are things you can do to help ease the pain.\n\nSymptoms of period pain\n-----------------------\n\nPeriod pain usually happens to women and girls around the start of their period. It can affect anyone who has periods.\n\nYou may have period pain if:\n\n*   you have pain in your tummy at the start of your period, or just before your period\n*   you have painful cramps in your tummy that spread to your back and thighs\n*   you have a sharp pain or a dull ache in your tummy\n\nPeriod pain usually lasts for up to 3 days and can affect your daily activities.\n\nHow you can ease period pain\n----------------------------\n\nThere are some things you can do to help ease period pain.\n\n### Do\n\n*   have a warm bath or shower\n    \n*   use a heat pad or hot water bottle wrapped in a tea towel on your tummy\n    \n*   try massaging your tummy and back\n    \n*   try some gentle exercise like yoga, swimming, walking or cycling\n    \n*   use painkillers like [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n    \n\nInformation:\n\n[Cutting down on alcohol](https://www.nhs.uk/live-well/alcohol-advice/)\n and [not smoking](https://www.nhs.uk/live-well/quit-smoking/)\n may also help ease period pain.\n\nCauses of period pain\n---------------------\n\nPeriod pain happens when your womb tightens during your period. It's often a normal part of the menstrual cycle.\n\nSometimes painful periods can be caused by a condition such as:\n\n*   womb-like tissue growing in other places ([endometriosis](https://www.nhs.uk/conditions/endometriosis/)\n     and [adenomyosis](https://www.nhs.uk/conditions/adenomyosis/)\n    )\n*   growths in and around the womb ([fibroids](https://www.nhs.uk/conditions/fibroids/)\n    )\n*   an infection of the womb, fallopian tubes and ovaries ([pelvic inflammatory disease](https://www.nhs.uk/conditions/pelvic-inflammatory-disease-pid/)\n    )\n\nAn [intrauterine device (IUD)](https://www.nhs.uk/contraception/methods-of-contraception/iud-coil/)\n can also cause period pain, particularly during the first 3 to 6 months after it's put in.\n\nUrgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n----------------------------------------------------------------------------\n\n*   your pelvic pain or period pain is severe or worse than usual, and painkillers have not helped\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n.\n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   your periods become more painful, heavier or irregular\n*   your period pain is stopping you doing your usual daily activities\n*   you have pain during sex, or when peeing or pooing\n*   you're bleeding between periods\n*   you've noticed a change in how much you are peeing or pooing\n*   you have a swollen tummy\n*   you have loss of appetite\n*   you're losing weight without trying\n\nTreatments for period pain\n--------------------------\n\nIf you have severe period pain, a GP may recommend:\n\n*   anti-inflammatory medicines like [naproxen](https://www.nhs.uk/medicines/naproxen/)\n    , flurbiprofen or mefenamic acid\n*   a [TENS machine](https://www.nhs.uk/tests-and-treatments/transcutaneous-electrical-nerve-stimulation-tens/)\n     – a small de",
+  "edu_json": {
+    "topic_key": "nhi-w101-n94-4",
+    "title": "原發性經痛與月經不順衛教圖解",
+    "definition": {
+      "summary": "原發性經痛是指沒有其他疾病引起，純粹因為月經期間子宮收縮而產生的下腹痛，是許多女性每月都會遇到的常見狀況。",
+      "anatomy_note": "子宮位於骨盆腔中央，月經時子宮肌肉會收縮，幫助排出子宮內膜。這種收縮可能壓迫周邊血管，造成短暫缺血，進而引發痠痛。",
+      "key_point": "原發性經痛多因子宮正常收縮所致，通常無潛在疾病，可透過日常護理改善。"
+    },
+    "comparison": {
+      "left_title": "原發性經痛",
+      "right_title": "繼發性經痛",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "無其他疾病引起，因子宮正常收縮造成的疼痛。",
+          "right_value": "由內異症、子宮肌瘤等疾病引發的疼痛。"
+        },
+        {
+          "aspect": "症狀特徵",
+          "left_value": "月經開始前後出現痠痠、下墜感，通常不嚴重。",
+          "right_value": "痛感可能較劇烈，或伴隨月經週期明顯紊亂。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "透過熱敷、輕運動、休息多能緩解。",
+          "right_value": "需進一步檢查，針對潛在病因治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "月經來潮，荷爾蒙變化",
+        "子宮內膜剝落，攝護腺素升高",
+        "子宮肌肉強烈收縮壓迫血管",
+        "區域性短暫缺血產生痠痛感"
+      ],
+      "risk_factors": [
+        "月經來潮前後的荷爾蒙波動",
+        "精神壓力較大或作息不穩",
+        "吸菸或過量飲酒習慣"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "月經開始前後下腹痠痛",
+        "痠痛輻射至腰背與大腿",
+        "下腹有sharp刺痛或沉痠感"
+      ],
+      "complications": [
+        {
+          "name": "內異症",
+          "description": "類似子宮內膜組織長在子宮以外部位，可能引起較嚴重疼痛。"
+        },
+        {
+          "name": "子宮肌瘤",
+          "description": "子宮內的良性腫塊，可能伴隨月經異常或疼痛。"
+        },
+        {
+          "name": "骨盆發炎",
+          "description": "子宮、輸卵管或卵巢感染，可能導致下腹持續疼痛。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "婦科檢查",
+          "purpose": "評估下腹與骨盆狀況，找出是否有異常。"
+        },
+        {
+          "method": "超音波檢查",
+          "purpose": "觀察子宮與卵巢結構，排除疾病引起的疼痛。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "月經期間可熱敷下腹或泡溫暖澡",
+        "選擇輕柔運動如瑜伽、散步幫助放鬆",
+        "減少吸菸與飲酒，維持作息穩定"
+      ],
+      "myth_buster": "經痛不是必須硬撐的事，痛得影響生活就該就醫檢查，別以為只是正常現象。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "下腹或經痛劇烈且 usual 平常更嚴重",
+        "止痛方式無法舒緩，影響日常活動"
+      ],
+      "takeaway": "經痛嚴重別硬撐，及時檢查更安心，日常護理助舒緩。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "月經來潮",
+      "s1_lesion_label": "子宮收縮",
+      "s1_defense_label": "短暫缺血",
+      "s1_step_labels": [
+        "荷爾蒙變化",
+        "內膜剝落",
+        "子宮收縮"
+      ],
+      "s1_caption": "月經期間，子宮為了排出內膜會產生收縮。當收縮壓迫周邊血管時，可能造成區域性短暫缺血，進而引發下腹痠痛，這是一般經痛的常見成因。",
+      "s2_left_title": "原發性經痛",
+      "s2_left_note": "無潛在疾病，因子宮正常收縮引起。",
+      "s2_right_title": "繼發性經痛",
+      "s2_right_note": "可能由內異症、肌瘤等疾病引起。",
+      "s2_caption": "原發性經痛多為正常生理反應，透過熱敷與休息即可改善；若痛感特別嚴重或伴隨月經紊亂，則要留意是否為疾病所引起，必要時應就醫檢查。",
+      "s3_care_items": [
+        "熱敷下腹放鬆",
+        "輕柔運動舒展",
+        "泡溫暖澡",
+        "規律作息"
+      ],
+      "s3_red_flags": [
+        "劇烈下腹疼痛",
+        "止痛無效",
+        "影響生活"
+      ],
+      "s3_myth_note": "經痛不必硬撐，嚴重就應就醫。",
+      "s3_takeaway": "日常護理舒經痛，嚴重疼痛快就醫，照顧自己最實在。",
+      "s3_caption": "透過熱敷、輕柔運動與規律作息，多數原發性經痛都能獲得改善。若疼痛特別嚴重或伴隨月經明顯紊亂，請盡快就醫檢查，確認是否為其他疾病所引起。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,143 @@
+{
+  "topic_key": "nhi-d400-k06-8",
+  "icd10_code": "K06.8",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/tooth-decay/",
+    "fetched_at_utc": "2026-11-30T06:30:42.364879+00:00",
+    "markdown_sha256": "120622be0be52a9b4714c477f82dfc59909cd7d56bf22635920f2224d60d772f",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/tooth-decay/#maincontent)\n\nTooth decay\n===========\n\nTooth decay is often caused by having too much sugary food and drink and not cleaning your teeth and gums regularly. See a dentist as soon as possible if you think you or your child has tooth decay.\n\nSymptoms of tooth decay\n-----------------------\n\nTooth decay may not cause any symptoms at first.\n\nBut if it gets worse it can lead to problems, such as a hole forming in the tooth (dental cavity).\n\nIf you have a hole in your tooth you may have:\n\n*   [toothache](https://www.nhs.uk/symptoms/toothache/)\n     (tooth pain)\n*   sharp pain in your tooth when eating or drinking hot, cold or sweet things (sensitive teeth)\n*   white, brown or black spots on your tooth\n\nSometimes the tooth or gum can become infected, leading to a painful build-up of pus ([dental abscess](https://www.nhs.uk/conditions/dental-abscess/)\n).\n\nNon-urgent advice: See a dentist if:\n------------------------------------\n\n*   you have problems with your teeth like toothache or a sharp pain in your tooth when eating or drinking\n*   your gums are painful, swollen, or bleed when you brush your teeth\n\n[Find a dentist](https://www.nhs.uk/service-search/find-a-dentist)\n\n### Important: Get regular dental check-ups\n\nYou should have regular dental check-ups even if you do not have any problems. See a dentist if you have not had a check-up for 2 years (or 1 year if you're under 18).\n\nTreatments for tooth decay\n--------------------------\n\nTreatment for tooth decay depends on how severe it is.\n\nA dentist can prescribe fluoride treatments like mouthwash or varnish to reverse early tooth decay.\n\nYou'll probably need a filling if you have a hole (cavity) in your tooth.\n\nIf tooth decay has reached the soft tissue (pulp) in the middle of your tooth, you may need [root canal treatment](https://www.nhs.uk/tests-and-treatments/root-canal-treatment/)\n.\n\nSometimes the affected tooth may need to be removed (extraction).\n\nCost of dental treatment\n\nNHS dental treatment is free for some people, including:\n\n*   children aged under 18, or under 19 and in full-time education\n*   if you're pregnant or have had a baby in the past 12 months\n*   if you're on some benefits, including Income Support\n\nIf you do not qualify for free dental care, you will usually have to pay for treatment.\n\n[Find out more about dental costs](https://www.nhs.uk/nhs-services/dentists/)\n\nPreventing tooth decay\n----------------------\n\nTooth decay happens when bacteria create a sticky layer called plaque over your teeth. This damages the surface of your teeth over time.\n\nTooth decay is common in children, so it's important to make sure they're looking after their teeth and gums from an early age.\n\nThere are some simple things you can do to keep your and your children's teeth and gums healthy and help prevent tooth decay.\n\n### Do\n\n*   brush your teeth at least twice a day with fluoride toothpaste – spit after brushing, do not rinse\n    \n*   clean in between your teeth every day using floss or interdental brushes\n    \n*   use sugar-free medicines\n    \n*   have regular dental check-ups (your dentist will be able to advise you about how often you need to go)\n    \n\n### Don’t\n\n*   do not have too much sugary food or drink\n    \n*   do not smoke\n    \n*   do not regularly drink more than 14 units of alcohol a week\n    \n\nInformation:\n\n### Find out more\n\n*   [Looking after your baby's teeth](https://www.nh",
+  "edu_json": {
+    "topic_key": "nhi-d400-k06-8",
+    "title": "牙冠增長術衛教圖解",
+    "definition": {
+      "summary": "牙冠增長術是一種牙周小手術，透過修整牙齦與部分牙槽骨，讓原本被遮蓋的牙冠露出較多，改善「 gummy smile（露齦笑）」或牙齒過短的外觀。",
+      "anatomy_note": "手術部位位於牙齒與牙齦交界處，涉及牙齦軟組織及下方的牙槽骨，屬於牙周系統的區域性處理。",
+      "key_point": "以手術方式調整牙齦與骨的位置，讓牙冠長度更均衡，便於後續修復並改善美觀。"
+    },
+    "comparison": {
+      "left_title": "牙齦覆蓋過多",
+      "right_title": "正常牙冠長度",
+      "rows": [
+        {
+          "aspect": "外觀",
+          "left_value": "笑時露出較多牙齦，牙齒看起來偏短、不均勻。",
+          "right_value": "牙冠充分露出，牙齒長度與比例較為協調。"
+        },
+        {
+          "aspect": "成因",
+          "left_value": "牙齦過度生長、牙槽骨位置偏低，或牙齒磨損導致冠部變短。",
+          "right_value": "牙齦邊緣與骨位置處於相對平衡狀態。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "可能需牙冠增長術調整軟組織與骨量，再進行冠部修復。",
+          "right_value": "通常無需手術，維持日常清潔與定期檢查即可。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "牙齒磨損、牙齦過度生長或骨位置偏低",
+        "牙冠被軟組織與骨遮蔽，露出長度不足",
+        "影響美觀或不利於冠部修復，需手術調整"
+      ],
+      "risk_factors": [
+        "明顯露齦笑或牙齦覆蓋過多者",
+        "牙齒因磨損或修復而過短者",
+        "牙周狀況需先控制穩定者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "笑時露齦明顯，牙齒顯得過短",
+        "前牙長度不均，影響美觀與自信"
+      ],
+      "complications": [
+        {
+          "name": "術後不適與腫脹",
+          "description": "手術部位可能出現疼痛、腫脹或輕微出血，通常可透過衛教護理改善。"
+        },
+        {
+          "name": "牙齒敏感",
+          "description": "牙冠露出較多後，牙齒對冷熱可能短暫敏感，需留意清潔與保護。"
+        },
+        {
+          "name": "牙周感染風險",
+          "description": "術後清潔不當可能增加傷口感染或牙周發炎機率，應遵照指示護理。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "口腔與牙齦檢查",
+          "purpose": "觀察牙齦邊緣位置、露齦程度與牙冠長度比例。"
+        },
+        {
+          "method": "影像檢查",
+          "purpose": "透過牙科X光評估牙槽骨高度與牙齒結構，作為手術規劃參考。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "維持規律口腔清潔，正確刷牙與使用牙間刷",
+        "定期口腔檢查與洗牙，控制牙周狀況",
+        "減少高糖飲食與頻繁進食含糖飲品"
+      ],
+      "myth_buster": "牙冠增長術並非一勞永逸，術後仍需良好清潔與定期追蹤才能維持效果。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "術後出血持續、不易停止",
+        "腫脹疼痛加劇或出現化膿、發燒"
+      ],
+      "takeaway": "術後警訊別拖延，異常狀況盡速回診最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "露齦原因",
+      "s1_lesion_label": "牙齦覆蓋過多",
+      "s1_defense_label": "牙周防護",
+      "s1_step_labels": [
+        "評估牙齦與骨位置",
+        "調整軟組織與骨量",
+        "重塑均衡牙冠長度"
+      ],
+      "s1_caption": "透過圖解展示牙齦與牙槽骨遮蔽牙冠的過程，說明牙冠增長術如何調整軟組織與骨量，讓牙冠長度恢復均衡，並呈現手術的基本步驟與區域性處理概念。",
+      "s2_left_title": "牙齦覆蓋過多",
+      "s2_left_note": "牙齦與骨遮蔽牙冠，露齦明顯、長度不均。",
+      "s2_right_title": "正常牙冠長度",
+      "s2_right_note": "牙冠充分露出，長度與比例較為協調。",
+      "s2_caption": "左右對照呈現牙齦覆蓋過多與正常牙冠長度的差異，協助民眾理解何種狀況可能需要牙冠增長術調整，並認識手術欲改善的外觀目標。",
+      "s3_care_items": [
+        "遵照指示清潔傷口",
+        "避免刺激手術部位",
+        "規律口腔衛生",
+        "定期回診追蹤"
+      ],
+      "s3_red_flags": [
+        "持續出血不止",
+        "腫脹疼痛加劇",
+        "化發燒熱"
+      ],
+      "s3_myth_note": "手術效果需配合清潔與追蹤，並非一勞永逸。",
+      "s3_takeaway": "露齦困擾可評估，術後護理與追蹤是長久關鍵。",
+      "s3_caption": "總結術後居家護理重點與回診重要性，提醒民眾留意異常警訊並盡速回診，同時破除效果一勞永逸的迷思，強調良好口腔習慣對維持結果的關鍵作用。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

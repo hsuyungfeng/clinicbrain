@@ -1,0 +1,159 @@
+{
+  "topic_key": "nhi-w209-k12-0",
+  "icd10_code": "K12.0",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/mouth-ulcers/",
+    "fetched_at_utc": "2026-11-30T07:46:24.270930+00:00",
+    "markdown_sha256": "52f5ccc38b80f418b8f76140829cd3c312ead42d015d05aa92e5c89fe81e59fc",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/mouth-ulcers/#maincontent)\n\nMouth ulcers\n============\n\n**Mouth ulcers are common and should clear up on their own within a week or 2. But see a GP or dentist if you have a mouth ulcer that lasts longer than 3 weeks.**\n\nHow you can treat mouth ulcers yourself\n---------------------------------------\n\nMouth ulcers are rarely a sign of anything serious, but may be uncomfortable to live with.\n\nThey need time to heal and there's no quick fix.\n\nAvoiding things that irritate your mouth ulcer should help:\n\n*   speed up the healing process\n*   reduce pain\n*   reduce the chance of it returning\n\n### Do\n\n*   use a soft-bristled toothbrush\n    \n*   drink cool drinks through a straw\n    \n*   eat softer foods\n    \n*   get regular dental check-ups\n    \n*   eat a healthy, balanced diet\n    \n\n### Don’t\n\n*   do not eat very spicy, salty or acidic food\n    \n*   do not eat rough, crunchy food, such as toast or crisps\n    \n*   do not drink very hot or acidic drinks, such as fruit juice\n    \n*   do not use toothpaste containing sodium lauryl sulphate\n    \n\n### A pharmacist can help with mouth ulcers\n\nA pharmacist can recommend a treatment to speed up healing, prevent infection or reduce pain, such as:\n\n*   antimicrobial mouthwash\n*   a painkilling tablet, mouthwash, gel or spray\n*   corticosteroid lozenges\n*   a salt (saline) mouthwash\n\nYou can buy these without a prescription.\n\nHow to rinse with salt mouthwash\n\n1.  Dissolve half a teaspoon of salt in a glass of warm water – warm water helps salt dissolve.\n2.  Rinse your mouth with the solution, then spit it out – do not swallow it.\n3.  Repeat as often as you like.\n\n[Find a pharmacy](https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy)\n\nNon-urgent advice: See a dentist or GP if your mouth ulcer:\n-----------------------------------------------------------\n\n*   lasts longer than 3 weeks\n*   is different to other mouth ulcers you've had before, for example if it's bigger than usual or near the back of your throat\n*   bleeds or becomes more painful and red – this may be a sign of an infection\n\nAlthough most mouth ulcers are harmless, a long-lasting mouth ulcer is sometimes a sign of mouth cancer. It's best to get it checked.\n\nYou should also see a GP if you have other symptoms such as:\n\n*   ulcers anywhere else on your body, such as your skin or genitals\n*   painful, red or swollen joints\n\nTreatment from a dentist or GP\n------------------------------\n\nA GP or dentist may prescribe stronger medicine to treat severe, persistent or infected mouth ulcers.\n\nPossible treatments include:\n\n*   steroids given as either a mouth spray, tablets that dissolve in your mouth or tablets that can be dissolved in water\n*   painkilling gels, ointments, sprays or tablets\n*   mouthwashes to kill or remove any germs in your mouth\n\nCheck if you have a mouth ulcer\n-------------------------------\n\n![A large, white, circular mouth ulcer on the inside of the bottom lip.](https://assets.nhs.uk/nhsuk-cms/images/S_0118_mouth-ulcer_C0345376.original.width-1534.jpg)\n\nMouth ulcers usually appear inside the mouth on the cheeks or lips.\n\nCredit:\n\nDR P. MARAZZI/SCIENCE PHOTO LIBRARY https://www.sciencephoto.com/media/832116/view\n\n![A large, white, circular mouth ulcer on the underside of the tongue.](https://assets.nhs.uk/nhsuk-cms/images/C0051857-Aphthous_ulcer_on_the_tongue-SPL_1.o.width-1534.jpg)\n\nUlcers can also appear on the tongue.\n\nCredit:\n\nDR P",
+  "edu_json": {
+    "topic_key": "nhi-w209-k12-0",
+    "title": "反覆性口瘡性口炎衛教圖解",
+    "definition": {
+      "summary": "口瘡就是口腔黏膜上出現的小傷口，俗稱「口瘡」「舌瘡」，通常又白又圓、周圍泛紅，碰到的時候會痛，吃飯說話都受影響。它就像皮膚擦傷後結痂前的樣子，只是長在口腔裡看不見，卻讓人感覺特別難受。",
+      "anatomy_note": "口瘡好發於口腔內活動性高的部位，例如內側嘴唇、舌頭、牙齦與臉頰內側黏膜。這些地方在咀嚼或刷牙時容易被輕微碰傷，加上黏膜薄、常接觸食物刺激，因而形成區域性的小潰瘍。",
+      "key_point": "多數口瘡會在兩週內自行痊癒，但若同一處超過三週未癒合，就應儘快就醫檢查。"
+    },
+    "comparison": {
+      "left_title": "一般口瘡",
+      "right_title": "需警覺口瘡",
+      "rows": [
+        {
+          "aspect": "外觀",
+          "left_value": "圓形或橢圓形，邊界清楚，周圍輕度泛紅，中間偏白黃。",
+          "right_value": "形狀不規則、體積較大、位置偏深或靠近咽喉，與以往口瘡不同。"
+        },
+        {
+          "aspect": "感覺",
+          "left_value": "輕至中度疼痛，進食或說話時較明顯，影響有限。",
+          "right_value": "疼痛持續加重，可能伴隨出血、紅腫或長期不癒。"
+        },
+        {
+          "aspect": "癒合",
+          "left_value": "通常一至兩週內會自行好轉。",
+          "right_value": "超過三仍未癒合，甚至反覆在同一處出現。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "調整飲食與口腔護理，多能自行改善。",
+          "right_value": "應儘快看牙醫或醫師評估，必要時進一步檢查。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "誘因出現：壓力大、熬夜、輕微外傷、激素變化或營養不均。",
+        "黏膜受損：口腔黏膜防禦力下降，區域性細胞出現小破口。",
+        "潰瘍形成：發炎反應讓區域性形成又白又圓的疼痛潰瘍。",
+        "影響生活：進食、說話受影響，通常數週後自行癒合。"
+      ],
+      "risk_factors": [
+        "長期壓力大或睡眠不足者",
+        "容易咬傷口腔或戴假牙摩擦者",
+        "營養不均、缺乏部分維生素與鐵質者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "口腔內出現又白又圓、周圍泛紅的潰瘍",
+        "進食、說話或刷牙時區域性疼痛",
+        "潰瘍處對辛辣、酸性食物較敏感"
+      ],
+      "complications": [
+        {
+          "name": "反覆發作",
+          "description": "瘡疤型或反覆出現者，可能影響進食與生活品質。"
+        },
+        {
+          "name": "續發感染",
+          "description": "潰瘍處若變得更紅更痛或出血，可能是續發感染的徵兆。"
+        },
+        {
+          "name": "延誤警訊",
+          "description": "長期不癒合的瘡疤偶有可能是嚴重疾病的表現，需儘快檢查。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "口腔檢查",
+          "purpose": "醫師觀察瘡疤的大小、形狀與位置，判斷是否為常見口瘡。"
+        },
+        {
+          "method": "病史詢問",
+          "purpose": "瞭解發作頻率、誘因與伴隨症狀，協助找出可能因素。"
+        },
+        {
+          "method": "必要時進一步檢查",
+          "purpose": "對長期不癒合或情況特殊者，可能安排檢查以排除其他問題。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "改用軟毛牙刷，刷牙動作輕柔。",
+        "避免辛辣、過鹹、酸性或粗糙堅硬食物。",
+        "選擇無硫酸鹽成分的牙膏，減少刺激。",
+        "規律作息、均衡飲食，並定期口腔檢查。"
+      ],
+      "myth_buster": "口瘡不是單純「上火」，也不是抹了藥就一定好，給它時間並減少刺激才是重點。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "同一處瘡疤超過三仍未癒合",
+        "瘡疤變大、變深或靠近咽喉",
+        "持續出血、紅腫或疼痛加劇",
+        "身體其他部位也出現潰瘍或關節疼痛"
+      ],
+      "takeaway": "口瘡多會自己好，超過三週不癒合，別拖延，快找醫師看看。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "誘因",
+      "s1_lesion_label": "潰瘍",
+      "s1_defense_label": "黏膜",
+      "s1_step_labels": [
+        "找出誘因",
+        "減少刺激",
+        "靜待癒合"
+      ],
+      "s1_caption": "當壓力、熬夜或輕微外傷讓口腔黏膜變脆弱，區域性就會出現又白又圓、周圍泛紅的潰瘍，碰到就痛，影響進食與說話。",
+      "s2_left_title": "一般口瘡",
+      "s2_left_note": "圓而小，一至兩週會好。",
+      "s2_right_title": "需警覺瘡疤",
+      "s2_right_note": "形狀異常、超過三未癒。",
+      "s2_caption": "左邊是一般口瘡，圓形、邊界清楚，通常一至兩週會自行好轉；右邊是需要警覺的瘡疤，形狀不規則、體積較大或位置特殊，超過三仍未癒合時應儘快就醫。",
+      "s3_care_items": [
+        "改用軟毛牙刷",
+        "避免辛辣酸性食物",
+        "選擇無鹽分牙膏",
+        "規律作息均衡飲食"
+      ],
+      "s3_red_flags": [
+        "超過三未癒合",
+        "瘡疤變大變深",
+        "持續紅腫出血",
+        "身體其他部位潰瘍"
+      ],
+      "s3_myth_note": "口瘡不是抹藥就好，減少刺激、給它時間才是重點。",
+      "s3_takeaway": "口瘡多會自己好，超過三週不癒，別拖延，快找醫師看看。",
+      "s3_caption": "多數口瘡透過調整飲食與口腔護理，能在一至兩週內自行改善；但若瘡疤超過三仍未癒合，或伴隨出血、紅腫與其他部位症狀，就應儘快看牙醫或醫師評估，別自行拖延。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

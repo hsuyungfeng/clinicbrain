@@ -1,0 +1,141 @@
+{
+  "topic_key": "nhi-w219-e21-0",
+  "icd10_code": "E21.0",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+    "fetched_at_utc": "2026-11-30T07:51:20.283501+00:00",
+    "markdown_sha256": "d1d05371503d18a40e3edc39d2219282e79a808161d384ed56db1144608832da",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/#maincontent)\n\nOverview \\- Overactive thyroid (hyperthyroidism)\n================================================\n\n**An overactive thyroid, also known as hyperthyroidism or thyrotoxicosis, is where the thyroid gland produces too much of the thyroid hormones.**\n\nThe thyroid is a small butterfly-shaped gland in the neck, just in front of the windpipe (trachea). It produces hormones that affect things such as your heart rate and body temperature.\n\nHaving too much of these hormones can cause unpleasant and potentially serious problems that may need treatment.\n\nAn overactive thyroid can affect anyone, but it's about 10 times more common in women than men, and typically happens between 20 and 40 years of age.\n\nSymptoms of an overactive thyroid\n---------------------------------\n\nAn overactive thyroid can cause a wide range of symptoms, including:\n\n*   nervousness, anxiety and irritability\n*   mood swings\n*   [difficulty sleeping](https://www.nhs.uk/conditions/insomnia/)\n    \n*   persistent tiredness and weakness\n*   sensitivity to heat\n*   swelling in your neck from an [enlarged thyroid gland (goitre)](https://www.nhs.uk/conditions/goitre/)\n    \n*   an irregular and/or unusually fast heart rate [(palpitations)](https://www.nhs.uk/symptoms/heart-palpitations/)\n    \n*   twitching or [trembling](https://www.nhs.uk/symptoms/tremor-or-shaking-hands/)\n    \n*   [weight loss](https://www.nhs.uk/symptoms/unintentional-weight-loss/)\n    \n\n[Find out more about the symptoms of an overactive thyroid](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/)\n\nWhen to see a GP\n----------------\n\nSee a GP if you have symptoms of an overactive thyroid.\n\nThey'll ask about your symptoms and if they think you might have a thyroid problem, they can arrange for a [blood test](https://www.nhs.uk/tests-and-treatments/blood-tests/)\n to check how well your thyroid is working.\n\nIf the blood test shows that you have an overactive thyroid, you may be referred for further tests to identify the cause.\n\n[Find out more about how an overactive thyroid is diagnosed](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/diagnosis/)\n\nTreatments for an overactive thyroid\n------------------------------------\n\nAn overactive thyroid is usually treatable.\n\nThe main treatments are:\n\n*   medicine that stops your thyroid producing too much of the thyroid hormones\n*   radioiodine treatment – where a type of [radiotherapy](https://www.nhs.uk/tests-and-treatments/radiotherapy/)\n     is used to destroy cells in the thyroid, reducing its ability to produce thyroid hormones\n*   surgery to remove some or all of your thyroid, so that it no longer produces thyroid hormones\n\nEach of these treatments has benefits and drawbacks. You'll usually see a specialist in hormonal conditions (endocrinologist) to discuss which treatment is best for you.\n\n[Find out more about how an overactive thyroid is treated](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/treatment/)\n\nCauses of an overactive thyroid\n-------------------------------\n\nThere are several reasons why your thyroid can become overactive.\n\nThese include:\n\n*   Graves' disease – an autoimmune condition where the immune system produces antibodies that cause the thyroid to produce too much thyroid hormone (about 4 in every 5 people with an overactive thyroid have Graves' disease)\n*  ",
+  "edu_json": {
+    "topic_key": "nhi-w219-e21-0",
+    "title": "原發性副甲狀腺功能亢進衛教圖解",
+    "definition": {
+      "summary": "副甲狀腺是四顆芝麻大小的腺體，藏在甲狀腺後方，負責調節血鈣。原發性副甲狀腺功能亢進，就是其中一顆或幾顆過度活躍，分泌過多副甲狀腺激素，讓血鈣偏高。",
+      "anatomy_note": "副甲狀腺位於頸部甲狀腺後側，通常有四顆，分左右兩葉各一，體積約如芝麻，緊貼甲狀腺背面。",
+      "key_point": "副甲狀腺分泌過多激素，使血鈣升高，可能影響骨骼與腎臟。"
+    },
+    "comparison": {
+      "left_title": "副甲狀腺功能正常",
+      "right_title": "副甲狀腺功能亢進",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "激素分泌適中，血鈣維持穩定平衡。",
+          "right_value": "腺體過度活躍，激素分泌過多，血鈣偏高。"
+        },
+        {
+          "aspect": "影響",
+          "left_value": "骨骼、肌肉、腎臟運作順暢。",
+          "right_value": "鈣質易從骨頭釋出，可能傷骨、傷腎。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "日常觀察，定期健康檢查即可。",
+          "right_value": "需就醫評估，必要時安排治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "副甲狀腺細胞發生良性腫塊或增生",
+        "激素分泌失去調節，過多分泌",
+        "血鈣升高，影響骨骼與腎臟健康"
+      ],
+      "risk_factors": [
+        "五十年以上的高齡族群",
+        "女性族群相對較多見",
+        "有副甲狀腺疾病家族史者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "容易疲倦、力氣變小",
+        "口渴多尿、食慾下降",
+        "骨頭或肌肉痠痛無力",
+        "情緒煩躁、腸道不順"
+      ],
+      "complications": [
+        {
+          "name": "骨骼變脆",
+          "description": "鈣質持續流失，骨質密度下降，較容易骨折。"
+        },
+        {
+          "name": "腎臟負擔",
+          "description": "血鈣過高可能形成腎結石，並增加腎臟壓力。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液檢查",
+          "purpose": "測定鈣質與副甲狀腺激素濃度，評估是否偏高。"
+        },
+        {
+          "method": "影像檢查",
+          "purpose": "透過超音波或顯影檢查，定位過度活躍的腺體。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律抽血追蹤鈣質與腺體功能",
+        "均衡飲食，維持適量鈣質攝取",
+        "適度曬太陽並規律運動強健骨骼"
+      ],
+      "myth_buster": "不是所有血鈣偏高都要開刀，需由醫師評估是否真正需要治療。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "嚴重嘔吐、持續腹痛",
+        "意識模糊、極度虛弱"
+      ],
+      "takeaway": "血鈣過高別輕忽，警訊來時快就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "腺體過度活躍",
+      "s1_lesion_label": "副甲狀腺增生",
+      "s1_defense_label": "血鈣失衡",
+      "s1_step_labels": [
+        "腺體分泌過多激素",
+        "鈣質從骨頭釋出",
+        "血鈣升高傷骨傷腎"
+      ],
+      "s1_caption": "副甲狀腺藏在甲狀腺後方，一旦過度活躍會分泌過多激素，使血鈣升高，長期可能影響骨骼與腎臟健康，需及早發現與追蹤。",
+      "s2_left_title": "功能正常",
+      "s2_left_note": "分泌適中，血鈣穩定。",
+      "s2_right_title": "功能亢進",
+      "s2_right_note": "分泌過多，血鈣偏高。",
+      "s2_caption": "左側為正常的副甲狀腺，分泌激素維持血鈣平衡；右側為功能亢進狀態，激素分泌失控，讓鈣質過度釋出，逐漸影響全身。",
+      "s3_care_items": [
+        "規律抽血追蹤鈣質",
+        "均衡攝取鈣質與維生素D",
+        "適度運動強健骨骼",
+        "避免長期脫水"
+      ],
+      "s3_red_flags": [
+        "嚴重嘔吐腹痛",
+        "意識模糊虛弱"
+      ],
+      "s3_myth_note": "血鈣偏高不一定需要開刀，須由醫師評估。",
+      "s3_takeaway": "副甲狀腺亢進別輕忽，定期追蹤、警訊就醫最穩妥。",
+      "s3_caption": "原發性副甲狀腺功能亢進多可透過檢查發現，並由醫師評估治療方式。平時規律追蹤、均衡飲食與適度運動，有助於保護骨骼與腎臟健康。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

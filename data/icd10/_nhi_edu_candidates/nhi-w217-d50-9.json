@@ -1,0 +1,135 @@
+{
+  "topic_key": "nhi-w217-d50-9",
+  "icd10_code": "D50.9",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+    "fetched_at_utc": "2026-11-30T07:49:23.463598+00:00",
+    "markdown_sha256": "eac33114f7310c62e0eda58dc021a7d36b734381cdbcfb3bada5f00ac80ffece",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/iron-deficiency-anaemia/#maincontent)\n\nIron deficiency anaemia\n=======================\n\nIron deficiency anaemia is caused by lack of iron, often because of blood loss or pregnancy. It's treated with iron tablets and by eating iron-rich foods.\n\nSymptoms of iron deficiency anaemia\n-----------------------------------\n\nSymptoms of iron deficiency anaemia can include:\n\n*   tiredness and lack of energy\n*   shortness of breath\n*   noticeable heartbeats (heart palpitations)\n*   paler than usual skin\n*   headaches\n\nLess common symptoms of iron deficiency anaemia\n\nLess common symptoms of iron deficiency anaemia (that are not usually connected to pregnancy) include:\n\n*   hearing ringing, buzzing or hissing noises inside your head (tinnitus)\n*   food tasting strange\n*   feeling itchy\n*   a sore tongue\n*   hair loss – you notice more hair coming out when brushing or washing it\n*   wanting to eat non-food items, such as paper or ice (pica)\n*   finding it hard to swallow (dysphagia)\n*   painful open sores (ulcers) in the corners of your mouth\n*   nail changes, such as [spoon-shaped nails](https://www.nhs.uk/symptoms/nail-problems/)\n    \n*   [restless legs syndrome](https://www.nhs.uk/conditions/restless-legs-syndrome/)\n    \n\nNon-urgent advice: See a GP if:\n-------------------------------\n\n*   you think you might have iron deficiency anaemia\n\nWhat happens at your appointment\n--------------------------------\n\nTo check if you have iron deficiency anaemia, your GP will ask you about your lifestyle and medical history.\n\nThe GP will usually do a blood test to find out if the number of red blood cells you have is normal. This is called a full blood count (FBC) test, which also looks at other types of cells in your blood.\n\nYou do not need to do anything to prepare for this test.\n\nInformation:\n\nIron deficiency anaemia is the most common type of anaemia. There are other types of anaemia, like [vitamin B12 or folate deficiency anaemia](https://www.nhs.uk/conditions/vitamin-b12-or-folate-deficiency-anaemia/)\n, that the blood test will also check for.\n\nIf the reason for the anaemia is not clear, the GP may do other tests to find out what might be causing your symptoms. This might include having a faecal immunochemical test (FIT) to look for blood in a sample of your poo.\n\nThey might also refer you to a specialist for further checks.\n\nTreatment for iron deficiency anaemia\n-------------------------------------\n\nOnce the reason you have iron deficiency anaemia has been found (for example, an ulcer or heavy periods) the GP will recommend treatment.\n\nIf the blood test shows your red blood cell count is low, iron tablets will be recommended to replace the iron that's missing from your body.\n\nYou'll need to take them for about 6 months. Drinking orange juice after you've taken a tablet may help your body absorb the iron.\n\nFollow the GP's advice about how to take iron tablets.\n\nSome people get side effects when taking iron tablets like:\n\n*   constipation or diarrhoea\n*   tummy pain\n*   heartburn\n*   feeling sick\n*   darker than usual poo\n\nTry taking the tablets with or soon after food to reduce the chance of side effects.\n\nIt's important to keep taking the tablets, even if you get side effects.\n\nYour GP may carry out repeat blood tests over the next few months to check that your iron level is getting back to normal.\n\n### Important\n\nKeep iron supplement tablets out of the reach of c",
+  "edu_json": {
+    "topic_key": "nhi-w217-d50-9",
+    "title": "缺鐵性貧血與血紅素合成障衛教圖解",
+    "definition": {
+      "summary": "缺鐵性貧血就像工廠缺少製造血紅素的原料，紅血球無法充分攜帶氧氣，讓人容易疲乏、臉色蒼白。",
+      "anatomy_note": "紅血球內的血紅素由鐵與血紅素（heme）合成，主要於骨髓中製造，負責在全身運送氧氣。",
+      "key_point": "補鐵需先找原因，原料充足且無流失，紅血球才能正常合成。"
+    },
+    "comparison": {
+      "left_title": "原料不足",
+      "right_title": "正常合成",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "體內鐵儲備不足，血紅素合成原料缺乏。",
+          "right_value": "鐵量充足，血紅素正常合成，紅血球功能良好。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "找出流失或吸收不良原因，並調整飲食與治療。",
+          "right_value": "維持均衡飲食，規律追蹤，維持鐵質平衡。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "鐵質流失或攝取不足",
+        "鐵儲備逐漸耗盡",
+        "血紅素合成減少，紅血球變小變淡"
+      ],
+      "risk_factors": [
+        "月經量過多的女性",
+        "孕期或哺乳婦女",
+        "飲食不均衡或吸收不良者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "容易疲乏、缺乏體力",
+        "呼吸急促、心跳明顯",
+        "臉色蒼白、頭痛"
+      ],
+      "complications": [
+        {
+          "name": "疲勞影響生活",
+          "description": "長期缺氧易致精神不佳、影響日常活動。"
+        },
+        {
+          "name": "孕婦與胎兒影響",
+          "description": "嚴重時可能影響孕婦與胎兒健康，需密切追蹤。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "全血細胞計數",
+          "purpose": "觀察紅血球數量與大小是否異常。"
+        },
+        {
+          "method": "進一步檢查",
+          "purpose": "當原因不明時，可能安排糞便檢查或轉診深入評估。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "多攝取富含鐵質的食物",
+        "搭配維生素C促進吸收",
+        "定期追蹤鐵質狀況"
+      ],
+      "myth_buster": "貧血不一定只是缺鐵，盲目補鐵可能延誤真正原因。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "嚴重心悸、呼吸困難",
+        "持續頭暈、臉色極度蒼白"
+      ],
+      "takeaway": "補鐵先找原因，警訊出現盡速就醫。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "鐵質流失",
+      "s1_lesion_label": "原料不足",
+      "s1_defense_label": "紅血素減少",
+      "s1_step_labels": [
+        "攝取鐵質",
+        "合成血紅素",
+        "運送氧氣"
+      ],
+      "s1_caption": "當體內鐵儲備不足時，紅血球無法充分製造血紅素，導致氧氣運送能力下降，進而出現疲乏、臉色蒼白等表現，需從飲食與病因同時著手。",
+      "s2_left_title": "原料不足",
+      "s2_left_note": "鐵儲備耗盡，紅血球偏小偏淡。",
+      "s2_right_title": "正常合成",
+      "s2_right_note": "鐵量充足，血紅素正常製造。",
+      "s2_caption": "透過比較可看出，缺鐵時紅血球體積較小、血紅素含量較低，而鐵質平衡正常時，紅血球能正常攜帶氧氣，維持身體機能。",
+      "s3_care_items": [
+        "均衡攝取富含鐵食物",
+        "搭配新鮮蔬果促吸收",
+        "規律作息避免過勞",
+        "定期抽血追蹤狀況"
+      ],
+      "s3_red_flags": [
+        "嚴重心悸呼吸難",
+        "持續頭暈臉色差"
+      ],
+      "s3_myth_note": "貧血未必是缺鐵，補錯反而延誤。",
+      "s3_takeaway": "補鐵先找原因，警訊出現盡速就醫，飲食均衡最實在。",
+      "s3_caption": "缺鐵性貧血多由流失或攝取不足引起，治療需先釐清原因，並搭配均衡飲食與規律追蹤；若出現心悸、呼吸困難等警訊，應盡速就醫評估，避免延誤處理。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,138 @@
+{
+  "topic_key": "nhi-w278-f43-10",
+  "icd10_code": "F43.10",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/post-traumatic-stress-disorder-ptsd/",
+    "fetched_at_utc": "2026-11-30T08:16:33.613052+00:00",
+    "markdown_sha256": "134220d1c4fc0d8e8269a6bebdd60f6f0bd09def8771d4dbe849d417a9bd083a",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/post-traumatic-stress-disorder-ptsd/#maincontent)\n\nPTSD (post-traumatic stress disorder)\n=====================================\n\nPTSD (post-traumatic stress disorder) is a mental health condition caused by very stressful, frightening or distressing events. Medicines and therapy can help manage it.\n\nImportant: Get urgent help\n--------------------------\n\nSupport is available if you or someone you know is having a mental health crisis or emergency, no matter what you're going through.\n\n[Find out where to get urgent help for mental health](https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/)\n\nSymptoms of PTSD (post-traumatic stress disorder)\n-------------------------------------------------\n\nThe main symptom of PTSD (post-traumatic stress disorder) is when you keep having distressing thoughts about a traumatic event or experience.\n\nYou may experience this as flashbacks, vivid or intrusive images or thoughts, and recurring dreams or nightmares.\n\n### Symptoms of PTSD in adults\n\nSymptoms of PTSD in adults can include:\n\n*   avoiding people or places that remind you of the event\n*   not being able to fully remember the traumatic event\n*   not doing the things you used to enjoy\n*   changes in your mood, such as having a low mood or being more irritable or angry than usual\n*   difficulty sleeping\n*   feeling very anxious and looking for danger all the time (hypervigilance)\n*   repeated headaches, tummy problems or pain anywhere in the body that has no physical cause\n\nYou may experience symptoms straight after the traumatic event or many months, or even years, later.\n\nSymptoms of CPTSD (complex post-traumatic stress disorder) are largely the same as PTSD but also include:\n\n*   finding it very difficult to control your feelings and emotions, not experiencing emotions at all or feeling disconnected from yourself and the world around you (dissociation)\n*   persistent negative thoughts or beliefs about yourself, such as intense shame or guilt\n*   persistent problems with your relationships, such as communicating less with other people or feeling like you cannot trust anyone\n\n### Symptoms of PTSD in children\n\nSymptoms of PTSD in children include:\n\n*   having dreams about the traumatic event, which can then become nightmares about monsters\n*   re-enacting the trauma through play – for example, using toy cars to re-enact a car crash\n*   sleep problems, such as refusing to sleep on their own\n*   wetting the bed, even if they did not before the traumatic event\n*   losing interest in things they used to enjoy\n*   talking about death or dying\n*   lots of tummy aches and headaches\n\nCauses of PTSD (post-traumatic stress disorder)\n-----------------------------------------------\n\nPTSD (post-traumatic stress disorder) is caused by experiencing a traumatic event such as:\n\n*   a serious or life-threatening accident\n*   physical or sexual assault\n*   abuse, including childhood or domestic abuse\n*   doing certain jobs, such as a police officer, paramedic or healthcare worker\n*   serious health problems, such as being in intensive care\n*   a difficult birth, or your baby died\n*   war\n\nYou may have experienced the traumatic event yourself, seen it happen to someone else, or heard about it happening to someone you're close to.\n\n### CPTSD (complex post-traumatic stress disorder)\n\nThe types of trauma that can cause CPTSD can include chil",
+  "edu_json": {
+    "topic_key": "nhi-w278-f43-10",
+    "title": "創傷後壓力症候群衛教圖解",
+    "definition": {
+      "summary": "創傷後壓力症候群（PTSD）是人在經歷極度壓力、驚嚇或痛苦的事件後，出現的心理健康狀況。就像心靈受了傷，即使事件已經過去，腦中仍會不斷重現當時的恐懼與不安。",
+      "anatomy_note": "這與大腦中負責處理恐懼與記憶的區域有關，特別是杏仁核與海馬迴。這些構造負責警戒危險與整理記憶，受傷後可能過度警戒或記憶錯亂，使身心難以恢復平靜。",
+      "key_point": "PTSD 是受傷後常見的心理反應，透過治療與藥物大多可以改善。"
+    },
+    "comparison": {
+      "left_title": "正常壓力反應",
+      "right_title": "創傷後壓力症候群",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "經歷壓力事件後，短時間內感到焦慮、難過或睡不好，屬正常反應。",
+          "right_value": "驚嚇或痛苦事件後，出現持續且強烈的恐懼記憶與身體反應，影響日常生活。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多休息、找人傾訴，通常會隨時間慢慢改善。",
+          "right_value": "需要專業協助，如心理治療與藥物，協助情緒與記憶重新調適。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "遭遇極度壓力或驚嚇事件",
+        "大腦警戒系統過度啟動，記憶整理失序",
+        "持續恐懼、迴避與情緒困擾"
+      ],
+      "risk_factors": [
+        "曾經歷戰爭、意外或暴力傷害",
+        "事件中親人或朋友受傷或離世",
+        "過去曾有不愉快的創傷經歷"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "反覆出現與事件相關的痛苦記憶或惡夢",
+        "主動迴避讓人想起事件的人事物",
+        "情緒低落、易怒或睡眠困難",
+        "持續高度警戒、容易受驚",
+        "沒有明確生理原因的頭痛或腹痛"
+      ],
+      "complications": [
+        {
+          "name": "複雜型創傷後壓力症候群",
+          "description": "在典型症狀之外，還可能難以控制情緒、感覺與自己或外界脫節，並對自我有強烈負面看法。"
+        },
+        {
+          "name": "情緒與關係困擾",
+          "description": "長期情緒受影響，可能使人減少社交、難以信任他人，進而影響人際與生活品質。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "臨床晤談評估",
+          "purpose": "由醫師或心理師瞭解經歷與症狀，判斷是否符合創傷後壓力症候群的特徵。"
+        },
+        {
+          "method": "症狀量表問卷",
+          "purpose": "透過標準化問卷，協助瞭解焦慮、記憶與睡眠等狀況的嚴重程度。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "事件後給予自己時間，允許情緒慢慢復原",
+        "維持規律作息與均衡飲食，穩定身心狀態",
+        "遇到難以承受時，主動尋求家人或專業協助"
+      ],
+      "myth_buster": "PTSD 不是軟弱或想太多，而是受傷後的真實反應，及早求助反而需要勇氣。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "出現傷害自己或他人的念頭",
+        "情緒崩潰、無法自理日常生活"
+      ],
+      "takeaway": "害怕到撐不住時，別獨自承受，尋求協助是勇敢的第一步。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "驚嚇事件",
+      "s1_lesion_label": "警戒失序",
+      "s1_defense_label": "情緒困擾",
+      "s1_step_labels": [
+        "遭遇壓力事件",
+        "警戒系統過動",
+        "記憶整理失序"
+      ],
+      "s1_caption": "當人經歷極度壓力或驚嚇事件後，負責警戒與記憶的大腦區域可能過度啟動，使身心難以恢復平靜，進而出現持續的恐懼與情緒困擾。",
+      "s2_left_title": "正常反應",
+      "s2_left_note": "短時間內焦慮，會慢慢改善",
+      "s2_right_title": "創傷後壓力症候群",
+      "s2_right_note": "持續恐懼，影響生活需協助",
+      "s2_caption": "經歷壓力事件後感到焦慮是正常反應，但若恐懼與不安持續存在，甚至影響睡眠、情緒與人際，就可能是創傷後壓力症候群，需要專業協助。",
+      "s3_care_items": [
+        "規律作息穩定身心",
+        "均衡飲食適當運動",
+        "找人傾訴抒發情緒",
+        "主動尋求專業協助"
+      ],
+      "s3_red_flags": [
+        "出現自傷念頭",
+        "情緒崩潰難自理",
+        "完全無法入睡"
+      ],
+      "s3_myth_note": "PTSD 不是軟弱，及早求助才是勇敢。",
+      "s3_takeaway": "害怕時別獨自承受，專業協助就在身邊。",
+      "s3_caption": "創傷後壓力症候群可以透過心理治療與藥物改善。若出現傷害自己或他人的念頭，或情緒崩潰、無法自理，請務必盡快尋求專業協助，別獨自承受。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

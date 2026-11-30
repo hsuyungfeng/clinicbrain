@@ -1,0 +1,143 @@
+{
+  "topic_key": "nhi-w095-n30-00",
+  "icd10_code": "N30.00",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/",
+    "fetched_at_utc": "2026-11-30T07:27:14.825868+00:00",
+    "markdown_sha256": "b9c88ca5c31c7d5aa1baf711f8650eba9371ca8e0ee3b178c7446ff1bd2e2526",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/urinary-tract-infections-utis/#maincontent)\n\nUrinary tract infections (UTIs)\n===============================\n\nUrinary tract infections (UTIs) affect different parts of your urinary tract and include cystitis (bladder infection), urethritis (infection of your urethra) and kidney infection. UTIs may be treated with antibiotics, but they're not always needed.\n\nSymptoms of a urinary tract infection (UTI)\n-------------------------------------------\n\nSymptoms of a urinary tract infection (UTI) may include:\n\n*   pain or a burning sensation when peeing (dysuria)\n*   needing to pee more often than usual\n*   needing to pee more often than usual during the night (nocturia)\n*   needing to pee suddenly or more urgently than usual\n*   pee that looks cloudy\n*   [blood in your pee](https://www.nhs.uk/symptoms/blood-in-urine/)\n    \n*   lower tummy pain or pain in your back, just under the ribs\n*   a high temperature, or feeling hot or cold, and shivery\n*   a very low temperature below 36C\n*   feeling tired or weak\n\nYour pee may also be dark or smell. If this is your only symptom, it might be because you've not been drinking enough water.\n\n### Symptoms in children\n\nChildren with UTIs may also:\n\n*   have a high temperature – your child is feeling hotter than usual if you touch their neck, back or tummy\n*   appear generally unwell – babies and young children may be irritable and not feed, eat or drink properly\n*   wet the bed or wet themselves\n*   be sick\n\n### Symptoms in older, frail people or people with a urinary catheter\n\nIn older, frail people who have problems with memory, learning and concentration (such as dementia), and people with a [urinary catheter](https://www.nhs.uk/tests-and-treatments/urinary-catheters/)\n, symptoms of a UTI may also include:\n\n*   changes in behaviour, such as acting agitated or confused (delirium)\n*   leaking pee (wetting themselves or incontinence) that is worse than usual\n*   new shivering or shaking (rigors)\n\nNon-urgent advice: See a pharmacist if:\n---------------------------------------\n\n*   you think you have a urinary tract infection (UTI) and you are a woman or girl aged between 16 and 64 and are not pregnant or breastfeeding\n\nA pharmacist can give the same medicines as a GP to treat a UTI. They can also give advice or direct you to other medical help.\n\n[Find a pharmacy](https://www.nhs.uk/service-search/pharmacy/find-a-pharmacy/)\n\nUrgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n----------------------------------------------------------------------------\n\nYou think you, your child or someone you care for may have a urinary tract infection (UTI) and:\n\n*   you're aged 65 or older\n*   your child is aged 15 or younger\n*   you have a very high or low temperature, feel hot or cold, or are shivering\n*   you're a man, or are trans or non-binary and were assigned male at birth\n*   you have diabetes\n*   your symptoms get worse quickly, or do not improve within 48 hours (2 days) of starting treatment or treating it yourself\n*   you keep getting UTIs (2 within 6 months, or 3 within 12 months)\n*   you use a catheter\n*   you're pregnant\n*   you have pain in the lower tummy or in the back, just under the ribs\n*   you have blood in your pee – your pee may look bright pink, red or dark brown\n*   you have a weakened immune system\n\nSome of these could be symptoms of a [kidney infection](https://www.nhs.uk/conditions/",
+  "edu_json": {
+    "topic_key": "nhi-w095-n30-00",
+    "title": "急性膀胱炎與泌尿道感染衛教圖解",
+    "definition": {
+      "summary": "泌尿道感染是細菌進入尿道並向上繁殖，引起膀胱發炎的一種常見問題，俗稱「急性膀胱炎」，多見於女性。",
+      "anatomy_note": "泌尿系統由腎臟、輸尿管、膀胱與尿道組成；感染可發生於各段，急性膀胱炎主要位於下泌尿道的膀胱部位。",
+      "key_point": "頻尿、尿痛、下腹脹痛是典型警訊，及早就醫評估最安心。"
+    },
+    "comparison": {
+      "left_title": "正常泌尿道",
+      "right_title": "發炎感染中",
+      "rows": [
+        {
+          "aspect": "狀態",
+          "left_value": "尿道與膀胱內清潔，細菌不易停留繁殖。",
+          "right_value": "細菌大量繁殖，膀胱黏膜受刺激而發炎。"
+        },
+        {
+          "aspect": "感受",
+          "left_value": "排尿順暢，無明顯不適。",
+          "right_value": "尿痛、頻尿、急迫感明顯，排尿有灼熱感。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "多喝水、規律排尿即可維持健康。",
+          "right_value": "需由醫師評估，必要時安排檢查與治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "細菌（多來自腸道）接近尿道口",
+        "細菌沿尿道上行進入膀胱並繁殖",
+        "膀胱黏膜受刺激，產生發炎與症狀"
+      ],
+      "risk_factors": [
+        "女性因尿道較短，較易感染",
+        "飲水量不足、長期憋尿",
+        "高齡、有導尿管或基礎疾病者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "排尿時疼痛或灼熱感",
+        "頻尿、夜間排尿次數增加",
+        "突然且強烈的尿意",
+        "尿液混濁、帶血或氣味變重",
+        "下腹部或下背脹痛"
+      ],
+      "complications": [
+        {
+          "name": "腎臟感染",
+          "description": "感染若向上擴散至腎臟，可能出現高燒、畏寒與肋骨下疼痛，需積極治療。"
+        },
+        {
+          "name": "症狀反覆或加重",
+          "description": "未妥善處理時，可能反覆發作或出現發燒、虛弱，影響日常生活。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "尿液檢查",
+          "purpose": "觀察尿液中是否有白血球、紅血球或細菌，協助判斷發炎情形。"
+        },
+        {
+          "method": "尿液培養",
+          "purpose": "鑑定引起感染的細菌型別，並參考藥物感受性，作為治療依據。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律飲水，不要長期憋尿",
+        "排尿由前向後擦拭，減少細菌汙染",
+        "注意會陰部清潔與個人衛生"
+      ],
+      "myth_buster": "並非所有泌尿道感染都需要抗生素，是否用藥應由醫師評估決定。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "高燒、畏寒或明顯顫抖",
+        "下背肋骨下劇痛、嘔吐無法進食",
+        "尿液大量帶血或完全無法排尿"
+      ],
+      "takeaway": "多喝水、不憋尿，症狀持續或加重就快點找醫師。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "細菌入侵",
+      "s1_lesion_label": "膀胱發炎",
+      "s1_defense_label": "尿液沖刷",
+      "s1_step_labels": [
+        "細菌沿尿道上行",
+        "在膀胱內繁殖",
+        "刺激黏膜發炎"
+      ],
+      "s1_caption": "圖示細菌由尿道口進入，沿著尿道向上移動並停留在膀胱，刺激膀胱黏膜後逐漸繁殖，進而引發發炎與排尿不適的完整過程。",
+      "s2_left_title": "正常泌尿道",
+      "s2_left_note": "清潔順暢，不易發炎。",
+      "s2_right_title": "發炎感染中",
+      "s2_right_note": "細菌繁殖，黏膜受刺激。",
+      "s2_caption": "左右對照呈現正常泌尿道與發炎感染中的差異：左邊尿道與膀胱清潔順暢，右邊膀胱黏膜受細菌刺激而紅腫，並出現尿痛與頻尿等典型症狀。",
+      "s3_care_items": [
+        "規律飲水多排尿",
+        "避免長期憋尿",
+        "注意會陰清潔",
+        "依指示完成治療"
+      ],
+      "s3_red_flags": [
+        "高燒畏寒",
+        "下背劇痛",
+        "大量帶血"
+      ],
+      "s3_myth_note": "不是每次感染都必須用抗生素。",
+      "s3_takeaway": "多喝水、不憋尿，症狀持續或加重就快點找醫師評估。",
+      "s3_caption": "透過生活型態調整與警訊辨識，幫助民眾在日常生活中預防反覆感染；當出現高燒、劇痛或帶血等情形時，應盡快到院接受專業評估與治療。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

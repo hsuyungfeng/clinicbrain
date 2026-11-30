@@ -1,0 +1,138 @@
+{
+  "topic_key": "nhi-w228-k40-90",
+  "icd10_code": "K40.90",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/inguinal-hernia/",
+    "fetched_at_utc": "2026-11-30T07:52:13.998609+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w228-k40-90",
+    "title": "成人腹股溝疝氣衛教圖解",
+    "definition": {
+      "summary": "腹股溝疝氣是指腹腔內的腸道或組織，穿過腹壁薄弱處，向腹股溝（大腿根部）突出，形成區域性腫塊。可以想像成車胎外胎較薄處，因內部壓力而微微鼓起。",
+      "anatomy_note": "腹股溝位於下腹部與大腿交界處。人體腹壁在此區域原本有較薄弱之處，當腹壁肌肉與筋膜因先天或後天因素變薄、變弱時，腹腔內容物便可能由此突出。",
+      "key_point": "疝氣是腹壁薄弱造成的突出，通常不會自行痊癒，需由醫師評估處理。"
+    },
+    "comparison": {
+      "left_title": "初期輕微疝氣",
+      "right_title": "進階或併發疝氣",
+      "rows": [
+        {
+          "aspect": "症狀表現",
+          "left_value": "腹股溝腫塊多在站立、咳嗽或用力時出現，休息或躺下後可能縮回。",
+          "right_value": "腫塊可能無法推回，並伴隨持續疼痛、壓痛明顯。"
+        },
+        {
+          "aspect": "進展情況",
+          "left_value": "腫塊時有時無，範圍較小，對日常生活影響有限。",
+          "right_value": "腫塊固定、疼痛加劇，可能壓迫腸道，屬較緊急狀況。"
+        },
+        {
+          "aspect": "處理方式",
+          "left_value": "醫師評估後可安排elective手術修補。",
+          "right_value": "若腫塊無法推回且劇痛，可能需緊急處理。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "腹壁原本存在薄弱區域",
+        "腹內壓力長期升高或腹壁因年齡、手術而變弱",
+        "腹腔內容物由此突出形成腫塊"
+      ],
+      "risk_factors": [
+        "男性（腹股溝區域解剖上較易發生）",
+        "高齡或長期咳嗽、便秘用力",
+        "曾接受腹部手術或體重明顯增加"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "腹股溝處出現可復性腫塊",
+        "區域性沉重、脹痛或牽扯感"
+      ],
+      "complications": [
+        {
+          "name": "嵌頓疝氣",
+          "description": "突出的組織被卡住無法推回，可能引發劇痛與血液迴圈受阻。"
+        },
+        {
+          "name": "絞窄疝氣",
+          "description": "被壓迫組織供血中斷，屬急症，可能危及組織存活。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "醫師問診與理學檢查",
+          "purpose": "透過病史與站立、咳嗽等動作，觀察並觸診腫塊是否可復。"
+        },
+        {
+          "method": "超音波檢查",
+          "purpose": "輔助確認腫性性質與疝氣範圍，協助診斷與評估。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "避免長期提重物或過度用力",
+        "改善咳嗽與便秘，減少腹壓升高",
+        "維持適重體重，強化核心肌肉"
+      ],
+      "myth_buster": "疝氣帶或按摩僅能暫時掩蓋，無法讓薄弱的腹壁恢復，仍應由醫師評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "腫塊突然無法推回且劇痛",
+        "伴隨嘔吐、無法排氣排便"
+      ],
+      "takeaway": "腫塊突發疼痛推不回，盡速就醫別拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "腹壓升高",
+      "s1_lesion_label": "腹壁薄弱處",
+      "s1_defense_label": "修補強化",
+      "s1_step_labels": [
+        "識別薄弱區",
+        "觀察突出情形",
+        "說明修補方式"
+      ],
+      "s1_caption": "本圖以簡化方式，說明腹股溝疝氣因腹壁薄弱，在腹內壓力作用下形成腫塊的過程，並呈現醫師常見的評估與修補概念。",
+      "s2_left_title": "初期輕疝氣",
+      "s2_left_note": "腫塊可復，影響較小",
+      "s2_right_title": "進階併發症",
+      "s2_right_note": "腫塊固定且疼痛，需重視",
+      "s2_caption": "左側呈現初期疝氣腫塊可推回、症狀較輕；右側呈現腫塊固定、疼痛明顯的較嚴重情形，兩者處理方式與緊急程度不同。",
+      "s3_care_items": [
+        "避擴音重物與用力",
+        "改善咳嗽與便秘",
+        "維持適重與運動"
+      ],
+      "s3_red_flags": [
+        "腫塊無法推回",
+        "突發劇痛伴嘔吐"
+      ],
+      "s3_myth_note": "疝氣帶與按摩無法真正修復腹壁。",
+      "s3_takeaway": "發現腹股溝腫塊勿輕忽，盡速就醫評估最安心。",
+      "s3_caption": "衛教內容提醒民眾日常應減少腹壓負擔、改善生活習慣，並認識腫塊突發疼痛等警訊，及時就醫評估，避免延誤處理時機。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

@@ -1,0 +1,139 @@
+{
+  "topic_key": "nhi-d379-k06-1",
+  "icd10_code": "K06.1",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/epilepsy/",
+    "fetched_at_utc": "2026-11-30T06:26:08.039904+00:00",
+    "markdown_sha256": "8f8d123b642fa869cb2b7b388848afba5a31706eb36540a16ae2e5fbbebcd735",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/epilepsy/#maincontent)\n\nEpilepsy\n========\n\nEpilepsy is a condition that affects your brain and causes seizures (sometimes called fits). It cannot currently be cured, but treatment can often help manage it.\n\nEasy Read\n---------\n\n[Reducing epilepsy risks (SUDEP Action charity website, PDF only, 4.79MB)](https://sudep.org/wp-content/uploads/2023/12/reducing_epilepsy_risks_-_easy_read_leaflet_2.pdf)\n\nSymptoms of epilepsy\n--------------------\n\nUsually the only symptom of epilepsy is having seizures.\n\nSymptoms of seizures can include:\n\n*   your body becoming stiff or floppy\n*   suddenly falling to the floor\n*   jerking or twitching movements in your body\n*   peeing unintentionally\n*   losing awareness of what's around you – you may stare into space and not be able to respond normally\n*   unusual feelings or sensations, such as strange smells, numbness or tingling, changes in your vision, or suddenly feeling scared\n*   unusual behaviour, such as fidgeting or walking around and not being aware of what you're doing\n\nA seizure usually lasts a few seconds or minutes, and stops by itself.\n\nYou might be aware of having a seizure and remember it afterwards, or you might not.\n\nSymptoms of epilepsy often start in young children and people over 50, but it can happen at any age.\n\nEpileptic seizures are different from [febrile seizures](https://www.nhs.uk/conditions/febrile-seizures/)\n, which can happen in children when they have a high temperature.\n\nInformation:\n\n[Find out what to do if someone has a seizure](https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/)\n\nImmediate action required: Call 999 if:\n---------------------------------------\n\nYou think someone's having a seizure and:\n\n*   it's the first time it's happened\n*   it lasts longer than is usual for them, or longer than 5 minutes if you do not know how long their seizures usually last\n*   they do not recover as usual afterwards, or they have another seizure without recovering between seizures\n*   they've now had 3 or more seizures in 24 hours\n\nInformation:\n\nPeople with epilepsy do not always need to go to hospital when they have a seizure.\n\nThey usually have a care plan that says what to do, such as giving emergency medicine and when to call 999. If you know what to do and have been trained then you can follow their care plan.\n\nUrgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n----------------------------------------------------------------------------\n\n*   you think you or your child may have had a seizure for the first time and you did not go to hospital\n*   you've had a seizure after having no seizures for a long time\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n. Call 111 if you need advice for a child under 5 years old.\n\nHow epilepsy is diagnosed\n-------------------------\n\nIf you or your child have had a seizure you'll need to see a specialist doctor. They'll check what caused it and whether you might have epilepsy.\n\nThey'll ask about what happened before, during and after the seizure. If someone else saw the seizure, it can help to bring them with you to your appointment.\n\nTests you might have include:\n\n*   an [electroencephalogram (EEG)](https://www.nhs.uk/tests-and-treatments/electroencephalogram/)\n     to check electrical activity in your brain\n*   an [electrocardiogram (ECG)](https://www.nhs.uk/tests-an",
+  "edu_json": {
+    "topic_key": "nhi-d379-k06-1",
+    "title": "藥物性牙齦纖維性增生衛教圖解",
+    "definition": {
+      "summary": "某些藥物可能讓牙齦組織慢慢變厚、長大，把部分牙齒蓋住，這種牙齦變硬變大的狀況稱為藥物性牙齦纖維性增生。",
+      "anatomy_note": "牙齦是包繞在牙齒根部周圍的軟組織，屬於口腔黏膜的一部分，正常應緊貼牙齒、呈現粉紅健康色。",
+      "key_point": "長期服用特定藥物者，牙齦有機會因藥物影響而增生變大，需留意口腔清潔與就醫評估。"
+    },
+    "comparison": {
+      "left_title": "健康牙齦",
+      "right_title": "增生牙齦",
+      "rows": [
+        {
+          "aspect": "外觀",
+          "left_value": "牙齦緊貼牙齒，邊緣薄而紅潤，與牙齒間有清晰小溝。",
+          "right_value": "牙齦區域性或整體變厚變大，可能部分覆蓋牙齒，顏色偏淡紅或暗紅。"
+        },
+        {
+          "aspect": "感覺",
+          "left_value": "通常無不適，刷牙時不出血。",
+          "right_value": "可能感覺鬆軟、容易出血，或影響咀嚼與咬合。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "日常清潔即可維持健康。",
+          "right_value": "需加強清潔，並由醫師評估是否與藥物有關及後續處理。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "長期服用特定藥物",
+        "牙齦組織對藥物產生反應",
+        "牙齦逐漸增生變大"
+      ],
+      "risk_factors": [
+        "長期服用抗痙攣藥物者",
+        "長期服用降血壓藥物者",
+        "口腔清潔習慣不佳者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "牙齦腫大、變厚",
+        "刷牙時容易出血",
+        "牙齒看起來變短或被遮住一部分"
+      ],
+      "complications": [
+        {
+          "name": "清潔困難",
+          "description": "增生牙齦容易堆積食物殘渣與牙菌斑，增加蛀牙與牙齦發炎機會。"
+        },
+        {
+          "name": "功能影響",
+          "description": "可能影響咬合、咀嚼與口腔衛生，嚴重時需醫師協助處理。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "口腔檢查",
+          "purpose": "由醫師觀察牙齦大小、顏色與覆蓋牙齒的狀況。"
+        },
+        {
+          "method": "用藥史評估",
+          "purpose": "瞭解正在服用的藥物與服用時間，判斷是否與藥物相關。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "確實做好每日刷牙與使用牙間刷",
+        "規律回診洗牙與口腔檢查",
+        "服用相關藥物時主動告知醫師"
+      ],
+      "myth_buster": "牙齦變大不是單純沒刷乾淨，可能與藥物有關，單靠用力刷牙通常無法改善。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "牙齦快速變大影響咬合",
+        "持續出血或明顯疼痛"
+      ],
+      "takeaway": "服用相關藥物別忽略牙齦變化，變大出血早評估。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "特定藥物",
+      "s1_lesion_label": "牙齦增生",
+      "s1_defense_label": "健康牙齦",
+      "s1_step_labels": [
+        "長期用藥",
+        "牙齦反應",
+        "逐漸變大"
+      ],
+      "s1_caption": "部分藥物服用時間較長時，牙齦組織可能產生反應，慢慢變厚變大，甚至部分遮住牙齒，需要特別留意口腔清潔。",
+      "s2_left_title": "健康牙齦",
+      "s2_left_note": "貼合牙齒，邊緣薄而紅潤。",
+      "s2_right_title": "增生牙齦",
+      "s2_right_note": "變厚變大，可能遮住牙齒。",
+      "s2_caption": "左邊是緊貼牙齒的健康牙齦，右邊是因藥物影響而增厚增生的牙齦，兩者在外觀與清潔上都明顯不同。",
+      "s3_care_items": [
+        "每日確實刷牙",
+        "使用牙間刷清潔",
+        "規律洗牙檢查",
+        "主動告知用藥"
+      ],
+      "s3_red_flags": [
+        "牙齦快速變大",
+        "持續出血疼痛"
+      ],
+      "s3_myth_note": "用力刷牙不一定能改善，需由醫師評估。",
+      "s3_takeaway": "用藥不忘看牙齦，變大出血早評估，口腔健康更安心。",
+      "s3_caption": "服用特定藥物者應加強口腔清潔並規律回診，若發現牙齦明顯變大或持續出血，儘快請醫師評估是否與藥物有關。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

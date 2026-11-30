@@ -1,0 +1,3446 @@
+{
+  "ingest": [
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/autologous-fat-grafting.json",
+      "topic_key": "autologous-fat-grafting",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d001-k029.json",
+      "topic_key": "nhi-d001-k029",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d371-k03-2.json",
+      "topic_key": "nhi-d371-k03-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d376-k03-1.json",
+      "topic_key": "nhi-d376-k03-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d377-k00-5.json",
+      "topic_key": "nhi-d377-k00-5",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d378-k02-61.json",
+      "topic_key": "nhi-d378-k02-61",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d379-k06-1.json",
+      "topic_key": "nhi-d379-k06-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d382-l43-9.json",
+      "topic_key": "nhi-d382-l43-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d383-k13-21.json",
+      "topic_key": "nhi-d383-k13-21",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d384-b37-0.json",
+      "topic_key": "nhi-d384-b37-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d386-k10-3.json",
+      "topic_key": "nhi-d386-k10-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d387-m86-8x.json",
+      "topic_key": "nhi-d387-m86-8x",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d388-m26-69.json",
+      "topic_key": "nhi-d388-m26-69",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d397-t85-79.json",
+      "topic_key": "nhi-d397-t85-79",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-d400-k06-8.json",
+      "topic_key": "nhi-d400-k06-8",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w001-j06-9.json",
+      "topic_key": "nhi-w001-j06-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w002-j02-9.json",
+      "topic_key": "nhi-w002-j02-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w003-j0390.json",
+      "topic_key": "nhi-w003-j0390",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w004-j01-90.json",
+      "topic_key": "nhi-w004-j01-90",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w005-j11-1.json",
+      "topic_key": "nhi-w005-j11-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w006-u07-1.json",
+      "topic_key": "nhi-w006-u07-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w007-a49-3.json",
+      "topic_key": "nhi-w007-a49-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w008-j20-9.json",
+      "topic_key": "nhi-w008-j20-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w009-j21-9.json",
+      "topic_key": "nhi-w009-j21-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w010-j18-9.json",
+      "topic_key": "nhi-w010-j18-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w011-j30-9.json",
+      "topic_key": "nhi-w011-j30-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w012-j30-0.json",
+      "topic_key": "nhi-w012-j30-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w013-j32-9.json",
+      "topic_key": "nhi-w013-j32-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w014-j45-909.json",
+      "topic_key": "nhi-w014-j45-909",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w015-j44-9.json",
+      "topic_key": "nhi-w015-j44-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w016-h66-90.json",
+      "topic_key": "nhi-w016-h66-90",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w017-h65-9.json",
+      "topic_key": "nhi-w017-h65-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w018-h60-90.json",
+      "topic_key": "nhi-w018-h60-90",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w019-h81-0.json",
+      "topic_key": "nhi-w019-h81-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w020-h81-20.json",
+      "topic_key": "nhi-w020-h81-20",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w021-h93-19.json",
+      "topic_key": "nhi-w021-h93-19",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w022-h81-10.json",
+      "topic_key": "nhi-w022-h81-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w023-i10.json",
+      "topic_key": "nhi-w023-i10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w024-i11-9.json",
+      "topic_key": "nhi-w024-i11-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w025-e11-9.json",
+      "topic_key": "nhi-w025-e11-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w026-r73-03.json",
+      "topic_key": "nhi-w026-r73-03",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w027-e78-00.json",
+      "topic_key": "nhi-w027-e78-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w028-e78-1.json",
+      "topic_key": "nhi-w028-e78-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w029-e88-81.json",
+      "topic_key": "nhi-w029-e88-81",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w030-e79-0.json",
+      "topic_key": "nhi-w030-e79-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w031-m10-9.json",
+      "topic_key": "nhi-w031-m10-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w032-i25-9.json",
+      "topic_key": "nhi-w032-i25-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w033-i48-91.json",
+      "topic_key": "nhi-w033-i48-91",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w034-n18-9.json",
+      "topic_key": "nhi-w034-n18-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w036-e05-90.json",
+      "topic_key": "nhi-w036-e05-90",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w037-e03-9.json",
+      "topic_key": "nhi-w037-e03-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w039-a09.json",
+      "topic_key": "nhi-w039-a09",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w040-k21-9.json",
+      "topic_key": "nhi-w040-k21-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w041-k30.json",
+      "topic_key": "nhi-w041-k30",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w042-k25-9.json",
+      "topic_key": "nhi-w042-k25-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w043-k26-9.json",
+      "topic_key": "nhi-w043-k26-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w044-k29-70.json",
+      "topic_key": "nhi-w044-k29-70",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w045-k58-9.json",
+      "topic_key": "nhi-w045-k58-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w046-k59-00.json",
+      "topic_key": "nhi-w046-k59-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w047-k76-0.json",
+      "topic_key": "nhi-w047-k76-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w048-b18-1.json",
+      "topic_key": "nhi-w048-b18-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w049-b18-2.json",
+      "topic_key": "nhi-w049-b18-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w050-k80-20.json",
+      "topic_key": "nhi-w050-k80-20",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w051-k64-9.json",
+      "topic_key": "nhi-w051-k64-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w052-k60-2.json",
+      "topic_key": "nhi-w052-k60-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w053-m17-9.json",
+      "topic_key": "nhi-w053-m17-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w054-m16-9.json",
+      "topic_key": "nhi-w054-m16-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w055-m51-26.json",
+      "topic_key": "nhi-w055-m51-26",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w056-m54-30.json",
+      "topic_key": "nhi-w056-m54-30",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w057-m50-20.json",
+      "topic_key": "nhi-w057-m50-20",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w058-s93-409.json",
+      "topic_key": "nhi-w058-s93-409",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w059-s93-401.json",
+      "topic_key": "nhi-w059-s93-401",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w060-m75-10.json",
+      "topic_key": "nhi-w060-m75-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w061-m75-00.json",
+      "topic_key": "nhi-w061-m75-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w062-m77-10.json",
+      "topic_key": "nhi-w062-m77-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w063-m77-00.json",
+      "topic_key": "nhi-w063-m77-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w064-m72-2.json",
+      "topic_key": "nhi-w064-m72-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w065-m65-4.json",
+      "topic_key": "nhi-w065-m65-4",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w066-g56-00.json",
+      "topic_key": "nhi-w066-g56-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w067-m81-0.json",
+      "topic_key": "nhi-w067-m81-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w069-g44-209.json",
+      "topic_key": "nhi-w069-g44-209",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w070-e11-40.json",
+      "topic_key": "nhi-w070-e11-40",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w071-b02-29.json",
+      "topic_key": "nhi-w071-b02-29",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w072-l20-9.json",
+      "topic_key": "nhi-w072-l20-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w073-l25-9.json",
+      "topic_key": "nhi-w073-l25-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w074-l21-9.json",
+      "topic_key": "nhi-w074-l21-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w075-l50-0.json",
+      "topic_key": "nhi-w075-l50-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w076-l50-1.json",
+      "topic_key": "nhi-w076-l50-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w077-l70-0.json",
+      "topic_key": "nhi-w077-l70-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w078-l71-9.json",
+      "topic_key": "nhi-w078-l71-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w079-b35-3.json",
+      "topic_key": "nhi-w079-b35-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w080-b35-1.json",
+      "topic_key": "nhi-w080-b35-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w081-b35-6.json",
+      "topic_key": "nhi-w081-b35-6",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w082-b36-0.json",
+      "topic_key": "nhi-w082-b36-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w083-b02-9.json",
+      "topic_key": "nhi-w083-b02-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w084-b00-9.json",
+      "topic_key": "nhi-w084-b00-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w085-b07-9.json",
+      "topic_key": "nhi-w085-b07-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w086-l84.json",
+      "topic_key": "nhi-w086-l84",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w087-b86.json",
+      "topic_key": "nhi-w087-b86",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w088-l57-8.json",
+      "topic_key": "nhi-w088-l57-8",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w089-l03-90.json",
+      "topic_key": "nhi-w089-l03-90",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w090-l02-92.json",
+      "topic_key": "nhi-w090-l02-92",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w091-l40-9.json",
+      "topic_key": "nhi-w091-l40-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w092-l80.json",
+      "topic_key": "nhi-w092-l80",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w093-l64-9.json",
+      "topic_key": "nhi-w093-l64-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w094-l63-9.json",
+      "topic_key": "nhi-w094-l63-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w095-n30-00.json",
+      "topic_key": "nhi-w095-n30-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w096-n40-0.json",
+      "topic_key": "nhi-w096-n40-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w097-n41-1.json",
+      "topic_key": "nhi-w097-n41-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w098-n20-9.json",
+      "topic_key": "nhi-w098-n20-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w099-b37-3.json",
+      "topic_key": "nhi-w099-b37-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w100-n76-0.json",
+      "topic_key": "nhi-w100-n76-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w101-n94-4.json",
+      "topic_key": "nhi-w101-n94-4",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w102-n95-1.json",
+      "topic_key": "nhi-w102-n95-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w103-d25-9.json",
+      "topic_key": "nhi-w103-d25-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w104-n83-20.json",
+      "topic_key": "nhi-w104-n83-20",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w105-b30-9.json",
+      "topic_key": "nhi-w105-b30-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w106-h10-45.json",
+      "topic_key": "nhi-w106-h10-45",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w107-h04-129.json",
+      "topic_key": "nhi-w107-h04-129",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w108-h25-9.json",
+      "topic_key": "nhi-w108-h25-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w109-h40-10.json",
+      "topic_key": "nhi-w109-h40-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w110-g47-00.json",
+      "topic_key": "nhi-w110-g47-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w111-f41-1.json",
+      "topic_key": "nhi-w111-f41-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w112-f32-9.json",
+      "topic_key": "nhi-w112-f32-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w113-g90-9.json",
+      "topic_key": "nhi-w113-g90-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w201-j05-0.json",
+      "topic_key": "nhi-w201-j05-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w204-j35-2.json",
+      "topic_key": "nhi-w204-j35-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w205-j38-2.json",
+      "topic_key": "nhi-w205-j38-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w206-h69-8.json",
+      "topic_key": "nhi-w206-h69-8",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w209-k12-0.json",
+      "topic_key": "nhi-w209-k12-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w210-k21-9.json",
+      "topic_key": "nhi-w210-k21-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w211-i15-0.json",
+      "topic_key": "nhi-w211-i15-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w212-e11-51.json",
+      "topic_key": "nhi-w212-e11-51",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w217-d50-9.json",
+      "topic_key": "nhi-w217-d50-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w218-d51-9.json",
+      "topic_key": "nhi-w218-d51-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w219-e21-0.json",
+      "topic_key": "nhi-w219-e21-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w221-k44-9.json",
+      "topic_key": "nhi-w221-k44-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w223-b96-81.json",
+      "topic_key": "nhi-w223-b96-81",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w224-k82-4.json",
+      "topic_key": "nhi-w224-k82-4",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w225-k57-30.json",
+      "topic_key": "nhi-w225-k57-30",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w226-k61-0.json",
+      "topic_key": "nhi-w226-k61-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w228-k40-90.json",
+      "topic_key": "nhi-w228-k40-90",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w229-k86-1.json",
+      "topic_key": "nhi-w229-k86-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w230-k90-0.json",
+      "topic_key": "nhi-w230-k90-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w231-m75-30.json",
+      "topic_key": "nhi-w231-m75-30",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w232-g57-0.json",
+      "topic_key": "nhi-w232-g57-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w233-m79-7.json",
+      "topic_key": "nhi-w233-m79-7",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w237-m05-9.json",
+      "topic_key": "nhi-w237-m05-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w239-m11-20.json",
+      "topic_key": "nhi-w239-m11-20",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w240-m54-2.json",
+      "topic_key": "nhi-w240-m54-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w244-m70-50.json",
+      "topic_key": "nhi-w244-m70-50",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w246-l30-1.json",
+      "topic_key": "nhi-w246-l30-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w249-l85-3.json",
+      "topic_key": "nhi-w249-l85-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w250-l30-0.json",
+      "topic_key": "nhi-w250-l30-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w261-n39-3.json",
+      "topic_key": "nhi-w261-n39-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w262-n32-81.json",
+      "topic_key": "nhi-w262-n32-81",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w263-n30-10.json",
+      "topic_key": "nhi-w263-n30-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w265-i86-1.json",
+      "topic_key": "nhi-w265-i86-1",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w267-f52-21.json",
+      "topic_key": "nhi-w267-f52-21",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w268-n73-9.json",
+      "topic_key": "nhi-w268-n73-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w271-e28-2.json",
+      "topic_key": "nhi-w271-e28-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w274-n94-89.json",
+      "topic_key": "nhi-w274-n94-89",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w275-n95-2.json",
+      "topic_key": "nhi-w275-n95-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w276-f40-10.json",
+      "topic_key": "nhi-w276-f40-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w277-f42-2.json",
+      "topic_key": "nhi-w277-f42-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w278-f43-10.json",
+      "topic_key": "nhi-w278-f43-10",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w279-f90-0.json",
+      "topic_key": "nhi-w279-f90-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w282-m79-2.json",
+      "topic_key": "nhi-w282-m79-2",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w283-g50-0.json",
+      "topic_key": "nhi-w283-g50-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w284-h00-01.json",
+      "topic_key": "nhi-w284-h00-01",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w285-h01-00.json",
+      "topic_key": "nhi-w285-h01-00",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w286-h43-39.json",
+      "topic_key": "nhi-w286-h43-39",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w287-h35-31.json",
+      "topic_key": "nhi-w287-h35-31",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w292-g47-33.json",
+      "topic_key": "nhi-w292-g47-33",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w296-b08-5.json",
+      "topic_key": "nhi-w296-b08-5",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w297-j32-9.json",
+      "topic_key": "nhi-w297-j32-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w298-d24-9.json",
+      "topic_key": "nhi-w298-d24-9",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w303-m53-0.json",
+      "topic_key": "nhi-w303-m53-0",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w305-m19-04.json",
+      "topic_key": "nhi-w305-m19-04",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w310-m76-6.json",
+      "topic_key": "nhi-w310-m76-6",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w315-e78-01.json",
+      "topic_key": "nhi-w315-e78-01",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w317-l50-3.json",
+      "topic_key": "nhi-w317-l50-3",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/nhi-w318-k29-40.json",
+      "topic_key": "nhi-w318-k29-40",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-blepharoplasty-eye-contouring.json",
+      "topic_key": "tree-3503264627-blepharoplasty-eye-contouring",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-bromhidrosis-rotary-cutter.json",
+      "topic_key": "tree-3503264627-bromhidrosis-rotary-cutter",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-bulbous-nose-rhinoplasty.json",
+      "topic_key": "tree-3503264627-bulbous-nose-rhinoplasty",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-chronic-migraine-botox-decompression.json",
+      "topic_key": "tree-3503264627-chronic-migraine-botox-decompression",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-epidermal-cyst-excision.json",
+      "topic_key": "tree-3503264627-epidermal-cyst-excision",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-fue-hair-transplantation.json",
+      "topic_key": "tree-3503264627-fue-hair-transplantation",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-full-deep-plane-facelift.json",
+      "topic_key": "tree-3503264627-full-deep-plane-facelift",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-lipoma-aspiration.json",
+      "topic_key": "tree-3503264627-lipoma-aspiration",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-mid-lower-smas-facelift.json",
+      "topic_key": "tree-3503264627-mid-lower-smas-facelift",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-mommy-makeover-reconstruction.json",
+      "topic_key": "tree-3503264627-mommy-makeover-reconstruction",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-paronychia-matrixectomy.json",
+      "topic_key": "tree-3503264627-paronychia-matrixectomy",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-plasma-pen-electrocautery.json",
+      "topic_key": "tree-3503264627-plasma-pen-electrocautery",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-scar-subcision.json",
+      "topic_key": "tree-3503264627-scar-subcision",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-structural-autologous-rhinoplasty.json",
+      "topic_key": "tree-3503264627-structural-autologous-rhinoplasty",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-swan-neck-cervicoplasty.json",
+      "topic_key": "tree-3503264627-swan-neck-cervicoplasty",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-3503264627-varicose-vein-evlt-sclerotherapy.json",
+      "topic_key": "tree-3503264627-varicose-vein-evlt-sclerotherapy",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-blepharoplasty-eye-contouring.json",
+      "topic_key": "tree-blepharoplasty-eye-contouring",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-bromhidrosis-rotary-cutter.json",
+      "topic_key": "tree-bromhidrosis-rotary-cutter",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-bulbous-nose-rhinoplasty.json",
+      "topic_key": "tree-bulbous-nose-rhinoplasty",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-chronic-migraine-botox-decompression.json",
+      "topic_key": "tree-chronic-migraine-botox-decompression",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-epidermal-cyst-excision.json",
+      "topic_key": "tree-epidermal-cyst-excision",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-fue-hair-transplantation.json",
+      "topic_key": "tree-fue-hair-transplantation",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-full-deep-plane-facelift.json",
+      "topic_key": "tree-full-deep-plane-facelift",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-lipoma-aspiration.json",
+      "topic_key": "tree-lipoma-aspiration",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-mid-lower-smas-facelift.json",
+      "topic_key": "tree-mid-lower-smas-facelift",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-mommy-makeover-reconstruction.json",
+      "topic_key": "tree-mommy-makeover-reconstruction",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-paronychia-matrixectomy.json",
+      "topic_key": "tree-paronychia-matrixectomy",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-plasma-pen-electrocautery.json",
+      "topic_key": "tree-plasma-pen-electrocautery",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-scar-subcision.json",
+      "topic_key": "tree-scar-subcision",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-structural-autologous-rhinoplasty.json",
+      "topic_key": "tree-structural-autologous-rhinoplasty",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-swan-neck-cervicoplasty.json",
+      "topic_key": "tree-swan-neck-cervicoplasty",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    },
+    {
+      "path": "/home/hsuyungfeng/DevSoft/clinicbrain/data/icd10/_nhi_edu_candidates/tree-varicose-vein-evlt-sclerotherapy.json",
+      "topic_key": "tree-varicose-vein-evlt-sclerotherapy",
+      "action": "ingest",
+      "reason": "update",
+      "changed_sections": [
+        "definition",
+        "comparison",
+        "causes_risks",
+        "symptoms_complications",
+        "diagnosis",
+        "prevention_myth",
+        "red_flags_takeaway",
+        "animation_hints"
+      ]
+    }
+  ],
+  "skip": [],
+  "generated_at": "2026-11-30T15:33:16.517334+00:00"
+}

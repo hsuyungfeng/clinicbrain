@@ -18,7 +18,7 @@
     },
     {
       "host": "www.nhs.uk",
-      "path_prefixes": ["/conditions/"],
+      "path_prefixes": ["/conditions/", "/tests-and-treatments/cosmetic-procedures/"],
       "license": "UK Open Government Licence v3.0 (OGL)",
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
       "crawl_delay_seconds": 0.5,

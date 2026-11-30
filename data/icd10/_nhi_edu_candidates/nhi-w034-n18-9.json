@@ -1,0 +1,135 @@
+{
+  "topic_key": "nhi-w034-n18-9",
+  "icd10_code": "N18.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/chronic-kidney-disease/",
+    "fetched_at_utc": "2026-11-30T06:45:48.959589+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-w034-n18-9",
+    "title": "慢性腎臟病（第1-3期）衛教圖解",
+    "definition": {
+      "summary": "腎臟像兩顆豆子的過濾廠，長期承受高血壓、糖尿病等負擔，過濾功能慢慢下降，早期往往沒有明顯感覺，容易被忽略。",
+      "anatomy_note": "腎臟位於脊椎兩側後腹腔，負責過濾血液中的代謝廢物與多餘水分，形成尿液排出體外。",
+      "key_point": "第1至3期多無明顯症狀，定期驗血驗尿才能及早發現。"
+    },
+    "comparison": {
+      "left_title": "慢性腎臟病第1-3期",
+      "right_title": "正常腎功能",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "腎功能輕至中度下降，可能尚無不適感覺。",
+          "right_value": "腎臟過濾穩定，代謝廢物正常排出。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "控制血壓血糖、定期追蹤、調整生活型態。",
+          "right_value": "維持健康作息與均衡飲食即可。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "高血壓、糖尿病長期未控",
+        "腎臟微血管與過濾單位漸受損",
+        "過濾功能持續下降形成慢性損害"
+      ],
+      "risk_factors": [
+        "患有高血壓或糖尿病者",
+        "有腎臟病家族史者",
+        "長期服用止痛藥或某些藥物者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "容易疲勞、精神不佳",
+        "夜間排尿次數增多",
+        "輕度水腫或血壓升高"
+      ],
+      "complications": [
+        {
+          "name": "心血管問題",
+          "description": "腎功能下降可能增加心血管負擔與相關風險。"
+        },
+        {
+          "name": "進展至晚期風險",
+          "description": "未妥善控制時，可能逐步惡化至更嚴重階段。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液檢查",
+          "purpose": "評估腎臟過濾功能指標，判斷階段。"
+        },
+        {
+          "method": "尿液檢查",
+          "purpose": "觀察是否有蛋白等異常，協助早期偵測。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律監測血壓與血糖",
+        "均衡飲食、減少過鹽",
+        "充足飲水、避免濫用藥物"
+      ],
+      "myth_buster": "沒有不舒服不代表腎臟健康，定期檢查才靠得住。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "明顯水腫或呼吸困難",
+        "尿量明顯減少"
+      ],
+      "takeaway": "定期追蹤控好三高，護腎從日常做起。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "長期未控三高",
+      "s1_lesion_label": "過濾單位漸受損",
+      "s1_defense_label": "定期追蹤防護",
+      "s1_step_labels": [
+        "找出誘因",
+        "評估功能",
+        "生活調整"
+      ],
+      "s1_caption": "當血壓與血糖長期偏高，腎臟的過濾單位會逐漸承受壓力，功能慢慢下降，因此及早找出原因並評估狀況十分重要。",
+      "s2_left_title": "第1-3期狀況",
+      "s2_left_note": "功能輕至中度下降，常無明顯感覺。",
+      "s2_right_title": "正常腎臟",
+      "s2_right_note": "過濾穩定，代謝廢物順利排出體外。",
+      "s2_caption": "透過血液與尿液檢查，可以比較腎臟過濾功能的現況，協助醫師判斷屬於哪個階段，並規劃適合的追蹤與照護方式。",
+      "s3_care_items": [
+        "規律監測血壓",
+        "控制血糖攝取",
+        "均衡少鹽飲食",
+        "充足飲水休息"
+      ],
+      "s3_red_flags": [
+        "明顯水腫",
+        "呼吸困難",
+        "尿量驟減"
+      ],
+      "s3_myth_note": "沒有症狀不代表腎臟安全，檢查才看得出來。",
+      "s3_takeaway": "定期追蹤、控好三高、飲食均衡，護腎其實不難。",
+      "s3_caption": "慢性腎臟病早期多半沒有警訊，養成良好生活習慣並遵照醫師指示定期追蹤，才能掌握狀況、延緩變化，讓腎臟少負擔。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

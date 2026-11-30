@@ -1,0 +1,140 @@
+{
+  "topic_key": "nhi-w211-i15-0",
+  "icd10_code": "I15.0",
+  "track": "A",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/high-blood-pressure/",
+    "fetched_at_utc": "2026-11-30T07:47:31.667786+00:00",
+    "markdown_sha256": "887099733a269d17b4d6561d538f6c3da5867712e0d191302757b1e1efa6be25",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/high-blood-pressure/#maincontent)\n\nHigh blood pressure\n===================\n\nHigh blood pressure (also called hypertension) can lead to serious problems like heart attacks or strokes. But lifestyle changes and blood pressure medicines can help you stay healthy.\n\nCheck if you're at risk of high blood pressure\n----------------------------------------------\n\nHigh blood pressure is very common, especially in older adults. There are usually no symptoms, so you may not realise you have it.\n\nThings that increase your chances of having high blood pressure include:\n\n*   your age – you're more likely to get high blood pressure as you get older\n*   having close relatives with high blood pressure\n*   your ethnicity – you're at higher risk if you have a Black African, Black Caribbean or South Asian ethnic background\n*   having an unhealthy diet – especially a diet that's high in salt\n*   being overweight\n*   smoking\n*   drinking too much alcohol\n*   feeling stressed over a long period\n\nNon-urgent advice: Get your blood pressure checked at a pharmacy or GP surgery if:\n----------------------------------------------------------------------------------\n\n*   you think you might have high blood pressure or might be at risk of having high blood pressure\n*   you're aged 40 or over and have not had your blood pressure checked for more than 5 years\n\nSome pharmacies may charge for a blood pressure check.\n\nSome workplaces also offer blood pressure checks. Check with your employer.\n\nInformation:\n\n### Free pharmacy checks for over 40s\n\nMany pharmacies offer free blood pressure checks for people aged 40 or over.\n\n[Find a pharmacy that offers free blood pressure checks](https://www.nhs.uk/nhs-services/prescriptions-and-pharmacies/find-a-pharmacy-that-offers-free-blood-pressure-checks/)\n\nSymptoms of high blood pressure\n-------------------------------\n\nHigh blood pressure does not usually cause any symptoms.\n\nMany people have it without realising it.\n\nRarely, high blood pressure can cause symptoms such as:\n\n*   headaches\n*   blurred vision\n*   chest pain\n\nBut the only way to find out if you have high blood pressure is to get your blood pressure checked.\n\nUrgent advice: Get help from NHS 111 if:\n----------------------------------------\n\n*   you often have headaches or blurred vision\n*   you have chest pain that comes and goes\n*   you have other symptoms you're worried could be caused by high blood pressure\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n.\n\nImmediate action required: Call 999 if:\n---------------------------------------\n\n*   you get sudden pain or discomfort in your chest that does not go away – the pain can feel like squeezing or pressure inside your chest, burning or indigestion\n*   you get pain that spreads to your left or right arm, or your neck, jaw, stomach or back\n*   you have chest pain and you feel sweaty, sick, light headed or short of breath\n\nYou could be having a heart attack. Call 999 straight away as you need immediate treatment in hospital.\n\nInformation:\n\nDo not drive yourself to A&E.\n\nThe person you speak to at 999 will give you advice about what to do.\n\nWhat happens at a blood pressure check\n--------------------------------------\n\nA [blood pressure test](https://www.nhs.uk/tests-and-treatments/blood-pressure-test/)\n involves inflating a band (cuff) around your upper arm and measuring the pressure in y",
+  "edu_json": {
+    "topic_key": "nhi-w211-i15-0",
+    "title": "續發性高血壓衛教圖解",
+    "definition": {
+      "summary": "續發性高血壓是指由其他明確疾病所引起的血壓升高，好比水龍頭被外物卡住而水流變大，找出並處理背後的真正元兇，血壓往往才能改善。",
+      "anatomy_note": "病變多位於內分泌腺體與受器，包括腎上腺、腎臟血管、甲狀旁腺等，這些構造分泌激素失衡，會間接推升血壓。",
+      "key_point": "續發性高血壓有明確病因，及早找出並治療，血壓控制效果通常較佳。"
+    },
+    "comparison": {
+      "left_title": "原發性高血壓",
+      "right_title": "續發性高血壓",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "找不到明確病因，多與遺傳與生活型態相關。",
+          "right_value": "由其他疾病引起，通常有可辨識的明確病因。"
+        },
+        {
+          "aspect": "好發情形",
+          "left_value": "中老年較常見，逐漸形成。",
+          "right_value": "可能較年輕便出現，或血壓突然變難控制。"
+        },
+        {
+          "aspect": "處理重點",
+          "left_value": "以生活調整與長期控制為主。",
+          "right_value": "除生活調整外，更需找出並治療背後病因。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "內分泌腺體或相關器官發生病變",
+        "激素分泌失衡或血管受壓",
+        "血壓持續升高並產生症狀"
+      ],
+      "risk_factors": [
+        "年輕且血壓突然升高者",
+        "血壓突然變難控制者",
+        "有內分泌疾病家族史者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "頭痛",
+        "視物模糊",
+        "胸痛"
+      ],
+      "complications": [
+        {
+          "name": "心血管併發症",
+          "description": "長期血壓過高可能增加心臟與中風風險。"
+        },
+        {
+          "name": "腎臟負擔",
+          "description": "持續高血壓會加重腎臟與血管負擔。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液與尿液檢查",
+          "purpose": "評估激素與代謝狀況，尋找潛在病因。"
+        },
+        {
+          "method": "影像檢查",
+          "purpose": "觀察腎上腺、腎臟等構造是否有異常。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律量測血壓並記錄",
+        "低鹽均衡飲食",
+        "規律運動與充足休息"
+      ],
+      "myth_buster": "高血壓不一定只是壓力所致，年輕或難控制時，應進一步排查背後病因。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "持續嚴重頭痛",
+        "視物模糊或胸痛"
+      ],
+      "takeaway": "血壓異常又伴隨不適，盡早就醫別拖延。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "腺體失衡",
+      "s1_lesion_label": "激素異常",
+      "s1_defense_label": "血壓升高",
+      "s1_step_labels": [
+        "腺體過度分泌",
+        "血管收縮變窄",
+        "血壓因而升高"
+      ],
+      "s1_caption": "當內分泌腺體或相關構造失衡時，激素分泌過多或血管狀態改變，會使血壓逐漸升高，這就是續發性高血壓的重要機制。",
+      "s2_left_title": "原發性高血壓",
+      "s2_left_note": "病因不明，多與生活型態相關。",
+      "s2_right_title": "續發性高血壓",
+      "s2_right_note": "有明確病因，治療後常較好控制。",
+      "s2_caption": "原發性與續發性高血壓的差異在於是否有明確病因，後者若及早找出並處理，血壓控制往往更具成效。",
+      "s3_care_items": [
+        "規律量測血壓",
+        "低鹽均衡飲食",
+        "規律作息運動"
+      ],
+      "s3_red_flags": [
+        "嚴重頭痛",
+        "視物模糊",
+        "胸痛"
+      ],
+      "s3_myth_note": "不是高血壓就只靠休息，背後病因要排查。",
+      "s3_takeaway": "找出病因，才能從根本改善續發性高血壓。",
+      "s3_caption": "續發性高血壓重在找出並處理背後病因，搭配規律生活與定期追蹤，讓血壓穩定，並留意身體發出的警訊。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

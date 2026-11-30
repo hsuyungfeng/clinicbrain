@@ -1,0 +1,140 @@
+{
+  "topic_key": "nhi-w036-e05-90",
+  "icd10_code": "E05.90",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/",
+    "fetched_at_utc": "2026-11-30T06:46:18.125401+00:00",
+    "markdown_sha256": "d1d05371503d18a40e3edc39d2219282e79a808161d384ed56db1144608832da",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/#maincontent)\n\nOverview \\- Overactive thyroid (hyperthyroidism)\n================================================\n\n**An overactive thyroid, also known as hyperthyroidism or thyrotoxicosis, is where the thyroid gland produces too much of the thyroid hormones.**\n\nThe thyroid is a small butterfly-shaped gland in the neck, just in front of the windpipe (trachea). It produces hormones that affect things such as your heart rate and body temperature.\n\nHaving too much of these hormones can cause unpleasant and potentially serious problems that may need treatment.\n\nAn overactive thyroid can affect anyone, but it's about 10 times more common in women than men, and typically happens between 20 and 40 years of age.\n\nSymptoms of an overactive thyroid\n---------------------------------\n\nAn overactive thyroid can cause a wide range of symptoms, including:\n\n*   nervousness, anxiety and irritability\n*   mood swings\n*   [difficulty sleeping](https://www.nhs.uk/conditions/insomnia/)\n    \n*   persistent tiredness and weakness\n*   sensitivity to heat\n*   swelling in your neck from an [enlarged thyroid gland (goitre)](https://www.nhs.uk/conditions/goitre/)\n    \n*   an irregular and/or unusually fast heart rate [(palpitations)](https://www.nhs.uk/symptoms/heart-palpitations/)\n    \n*   twitching or [trembling](https://www.nhs.uk/symptoms/tremor-or-shaking-hands/)\n    \n*   [weight loss](https://www.nhs.uk/symptoms/unintentional-weight-loss/)\n    \n\n[Find out more about the symptoms of an overactive thyroid](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/symptoms/)\n\nWhen to see a GP\n----------------\n\nSee a GP if you have symptoms of an overactive thyroid.\n\nThey'll ask about your symptoms and if they think you might have a thyroid problem, they can arrange for a [blood test](https://www.nhs.uk/tests-and-treatments/blood-tests/)\n to check how well your thyroid is working.\n\nIf the blood test shows that you have an overactive thyroid, you may be referred for further tests to identify the cause.\n\n[Find out more about how an overactive thyroid is diagnosed](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/diagnosis/)\n\nTreatments for an overactive thyroid\n------------------------------------\n\nAn overactive thyroid is usually treatable.\n\nThe main treatments are:\n\n*   medicine that stops your thyroid producing too much of the thyroid hormones\n*   radioiodine treatment – where a type of [radiotherapy](https://www.nhs.uk/tests-and-treatments/radiotherapy/)\n     is used to destroy cells in the thyroid, reducing its ability to produce thyroid hormones\n*   surgery to remove some or all of your thyroid, so that it no longer produces thyroid hormones\n\nEach of these treatments has benefits and drawbacks. You'll usually see a specialist in hormonal conditions (endocrinologist) to discuss which treatment is best for you.\n\n[Find out more about how an overactive thyroid is treated](https://www.nhs.uk/conditions/overactive-thyroid-hyperthyroidism/treatment/)\n\nCauses of an overactive thyroid\n-------------------------------\n\nThere are several reasons why your thyroid can become overactive.\n\nThese include:\n\n*   Graves' disease – an autoimmune condition where the immune system produces antibodies that cause the thyroid to produce too much thyroid hormone (about 4 in every 5 people with an overactive thyroid have Graves' disease)\n*  ",
+  "edu_json": {
+    "topic_key": "nhi-w036-e05-90",
+    "title": "甲狀腺功能亢進衛教圖解",
+    "definition": {
+      "summary": "甲狀腺就像身體的引擎調節器，當它過度活躍、分泌太多甲狀腺激素時，身體的新陳代謝就會加速過載，這種狀態稱為甲狀腺功能亢進。",
+      "anatomy_note": "甲狀腺位於脖子前方、氣管兩側，形狀像隻展翅的蝴蝶，是體內重要的內分泌腺體，負責調節心跳與體溫。",
+      "key_point": "甲狀腺激素分泌過多，會讓全身代謝加速，可能帶來不適甚至健康風險，需要專業評估與治療。"
+    },
+    "comparison": {
+      "left_title": "正常甲狀腺",
+      "right_title": "亢進甲狀腺",
+      "rows": [
+        {
+          "aspect": "功能",
+          "left_value": "激素分泌適中，代謝穩定運作。",
+          "right_value": "激素分泌過量，代謝加速過載。"
+        },
+        {
+          "aspect": "感受",
+          "left_value": "體溫、心跳、精神狀態平穩。",
+          "right_value": "易心慌、怕熱、手抖、消瘦。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "維持健康生活型態即可。",
+          "right_value": "需就醫檢查，並接受治療。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "甲狀腺受到刺激或免疫失調",
+        "激素合成與分泌增加",
+        "全身代謝加速，出現亢進症狀"
+      ],
+      "risk_factors": [
+        "女性族群",
+        "中年階段",
+        "有甲狀腺家族史"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "緊張焦慮、易怒",
+        "心跳過快或心悸",
+        "怕熱、手抖",
+        "體重減輕",
+        "脖子腫大"
+      ],
+      "complications": [
+        {
+          "name": "心臟負擔",
+          "description": "長期心跳過快可能影響心臟功能。"
+        },
+        {
+          "name": "脖子明顯腫大",
+          "description": "甲狀腺腫大可能影響外觀與吞嚥。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "血液檢查",
+          "purpose": "評估甲狀腺激素濃度，瞭解腺體功能。"
+        },
+        {
+          "method": "進一步檢查",
+          "purpose": "在血液異常後，協助找出亢進的原因。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "規律作息，避免過度疲勞",
+        "均衡飲食，維持穩定情緒",
+        "定期健康檢查，留意脖子變化"
+      ],
+      "myth_buster": "甲狀腺功能亢進並非無法處理，多數情況經專業治療可獲得改善。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "心跳極快且伴隨胸痛",
+        "高燒、意識模糊"
+      ],
+      "takeaway": "身體出現異常警訊，盡早就醫最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "免疫刺激",
+      "s1_lesion_label": "激素過量",
+      "s1_defense_label": "代謝過載",
+      "s1_step_labels": [
+        "腺體受刺激",
+        "激素分泌增加",
+        "代謝加速"
+      ],
+      "s1_caption": "甲狀腺位於脖子前方氣管兩側，形狀像蝴蝶。當它受到刺激而過度活躍時，會分泌過多甲狀腺激素，讓全身新陳代謝加速，進而引發心悸、怕熱、手抖等不適症狀。",
+      "s2_left_title": "正常甲狀腺",
+      "s2_left_note": "分泌適中，代謝穩定。",
+      "s2_right_title": "亢進甲狀腺",
+      "s2_right_note": "分泌過量，代謝過載。",
+      "s2_caption": "透過左右比較可以清楚看出，正常甲狀腺讓身體運作平穩，而亢進的甲狀腺則因激素過量，使心跳加快、體溫升高、容易消瘦，需要專業醫療協助處理。",
+      "s3_care_items": [
+        "規律作息免疲勞",
+        "均衡飲食穩情緒",
+        "定期檢查留意脖子"
+      ],
+      "s3_red_flags": [
+        "心跳過快伴胸痛",
+        "高燒意識模糊"
+      ],
+      "s3_myth_note": "亢進並非無法處理，多數可經治療改善。",
+      "s3_takeaway": "身體發出異常警訊，盡早就醫檢查最安心。",
+      "s3_caption": "甲狀腺功能亢進多數經專業治療可獲得改善，民眾應留意心悸、怕熱、消瘦等症狀，並認識急診警訊，養成規律作息與定期檢查的好習慣，發現異常盡早就醫。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

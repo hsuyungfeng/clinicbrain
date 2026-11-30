@@ -1,0 +1,146 @@
+{
+  "topic_key": "nhi-w010-j18-9",
+  "icd10_code": "J18.9",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/pneumonia/",
+    "fetched_at_utc": "2026-11-30T04:22:15.120314+00:00",
+    "markdown_sha256": "78f863c5682baef4a770207733d004ed39fad5a7da8a05ad1a4349e33d7c158a",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/pneumonia/#maincontent)\n\nPneumonia\n=========\n\nPneumonia is inflammation of the lungs, usually caused by an infection. Some people will need to be treated with antibiotics, but babies, older people, and people with heart or lung conditions are at risk of getting seriously ill and may need treatment in hospital.\n\nSymptoms of pneumonia\n---------------------\n\nSymptoms of pneumonia can start suddenly or gradually over a few days.\n\nThey can include:\n\n*   a cough\n*   shortness of breath\n*   a high temperature\n*   chest pain\n*   an aching body\n*   feeling very tired\n*   loss of appetite\n*   making wheezing noises when you breathe – babies may also make grunting noises\n*   feeling confused – this is common in older people\n\n### Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:\n\n*   you've had a cough for up to 3 weeks\n*   you're coughing up yellow or green mucus (phlegm)\n*   you have chest pain that comes and goes, or happens when breathing or coughing\n*   you're feeling short of breath\n\nYou can call 111 or [get help from 111 online](https://111.nhs.uk/triage/check-your-symptoms)\n.\n\n### Immediate action required: Call 999 or go to A&E if:\n\n*   you're struggling to breathe – you're choking, gasping and unable to speak\n*   you have pale, blue or blotchy skin, lips or tongue\n*   you're coughing up blood\n*   you suddenly feel confused – for example, you do not know where you are\n*   you cannot wake your baby or they feel floppy\n\n[Find your nearest A&E](https://www.nhs.uk/service-search/find-an-accident-and-emergency-service)\n\nInformation:\n\nDo not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance.\n\nBring any medicines you take with you.\n\nTreatment for pneumonia\n-----------------------\n\nPneumonia is usually caused by a bacterial or viral infection. If you have pneumonia caused by bacteria, you'll usually be given antibiotics.\n\nDepending on your symptoms, most people get better in 2 to 4 weeks.\n\nSome people are more at risk of becoming seriously ill. You may need to go to hospital for treatment if:\n\n*   you're over 65\n*   you have [cardiovascular disease](https://www.nhs.uk/conditions/cardiovascular-disease/)\n     or a long-term lung condition\n*   your baby or young child has pneumonia\n*   you're very unwell\n*   you're not getting better after taking antibiotics\n\nIn hospital you'll usually be given antibiotics, and sometimes steroids, to treat the infection. You may also be given oxygen to help you breathe.\n\nYou may be sent for an [X-ray](https://www.nhs.uk/tests-and-treatments/x-ray/)\n of your chest and blood tests to check for other conditions.\n\n### Important\n\nIf you're given antibiotics to take at home, keep taking them until you've finished them all, even if you start to feel better. Contact your doctor if you do not feel any better after taking them for 2 to 3 days.\n\nThings you can do if you have pneumonia\n---------------------------------------\n\nThere are some things you can do to help with recovery from pneumonia.\n\n### Do\n\n*   rest until you feel better – try to stay at home if you have a high temperature or do not feel well enough to do normal activities\n    \n*   drink plenty of fluids\n    \n*   take [paracetamol](https://www.nhs.uk/medicines/paracetamol-for-adults/)\n     or [ibuprofen](https://www.nhs.uk/medicines/ibuprofen-for-adults/)\n     (if you have been told you can take it) to help with pain or a",
+  "edu_json": {
+    "topic_key": "nhi-w010-j18-9",
+    "title": "社群型肺炎（輕症）衛教圖解",
+    "definition": {
+      "summary": "社群型肺炎是肺部支氣管與肺泡因細菌或病毒感染而發炎，讓呼吸與交換氧氣的功能受到影響的一種常見呼吸道疾病。",
+      "anatomy_note": "病灶主要位於下呼吸道，包括支氣管與肺泡；肺泡原本充滿空氣，發炎時會積聚分泌物，影響氧氣進入血液。",
+      "key_point": "社群型肺炎多由感染引起，輕症患者常可透過休息與治療改善，但需留意警訊並遵醫囒用藥。"
+    },
+    "comparison": {
+      "left_title": "社群型肺炎（輕症）",
+      "right_title": "需住院的肺炎",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "在社群中感染、症狀較輕，通常可門診治療與居家恢復。",
+          "right_value": "症狀較重或屬高風險族群，可能需要住院施打抗生素或氧氣治療。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "遵醫囒用藥、多休息、補充水分，並追蹤症狀變化。",
+          "right_value": "需密切監測，可能安排胸部X光、血液檢查與住院治療。"
+        },
+        {
+          "aspect": "恢復",
+          "left_value": "多數輕症患者數週內逐漸改善。",
+          "right_value": "恢復時間可能較長，需依醫師指示追蹤。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "細菌或病毒感染呼吸道",
+        "病原向下蔓延至支氣管與肺泡",
+        "肺泡發炎並積聚分泌物，影響氧氣交換"
+      ],
+      "risk_factors": [
+        "六十五歲以上長者",
+        "患有心血管或長期肺部疾病者",
+        "嬰幼兒與免疫力較低族群"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "咳嗽",
+        "呼吸急促或氣短",
+        "發燒",
+        "胸痛",
+        "全身痠痛與疲倦",
+        "食慾下降"
+      ],
+      "complications": [
+        {
+          "name": "呼吸功能惡化",
+          "description": "肺泡分泌物增多，可能導致氧氣不足、呼吸更困難。"
+        },
+        {
+          "name": "感染擴散",
+          "description": "感染若未受控，可能使症狀加重，增加住院風險。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "胸部X光檢查",
+          "purpose": "觀察肺臟是否有發炎浸潤病灶，協助確認診斷。"
+        },
+        {
+          "method": "血液檢查",
+          "purpose": "評估感染與發炎指標，幫助判斷病情嚴重程度。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "勤洗手並養成良好呼吸道衛生習慣",
+        "充足休息與均衡飲食，維持體力",
+        "依醫師指示用藥，勿自行停藥或更改用藥"
+      ],
+      "myth_buster": "肺炎並非只是感冒沒好，症狀持續或加重時應盡及早就醫評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "呼吸困難或無法說完整句子",
+        "咳血",
+        "嘴唇或膚色發紺",
+        "突然意識混亂"
+      ],
+      "takeaway": "咳嗽兩週未改善或出現警訊，盡及早就醫最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "病原感染",
+      "s1_lesion_label": "肺泡發炎",
+      "s1_defense_label": "免疫反應",
+      "s1_step_labels": [
+        "病原侵入呼吸道",
+        "蔓延至肺泡發炎",
+        "影響氧氣交換"
+      ],
+      "s1_caption": "社群型肺炎多由細菌或病毒感染引起，病原向下蔓延至支氣管與肺泡，引發發炎並積聚分泌物，使氧氣交換受到影響，因而出現咳嗽、發燒與呼吸急促等症狀。",
+      "s2_left_title": "輕症表現",
+      "s2_left_note": "症狀較輕，可門診治療與居家恢復。",
+      "s2_right_title": "需住院情形",
+      "s2_right_note": "症狀重或屬高風險族群，需密切監測。",
+      "s2_caption": "社群型肺炎與需住院的肺炎在症狀嚴重度與處理方式上不同，輕症患者多能透過休息與遵醫囒用藥改善，高風險族群則需留意是否需進一步治療與追蹤。",
+      "s3_care_items": [
+        "充足休息維持體力",
+        "補充足量水分",
+        "遵醫囒按時用藥",
+        "追蹤症狀變化"
+      ],
+      "s3_red_flags": [
+        "呼吸困難",
+        "咳血",
+        "意識混亂",
+        "膚色發紺"
+      ],
+      "s3_myth_note": "肺炎不是普通感冒，症狀持續應盡及早就醫。",
+      "s3_takeaway": "好好休息、遵醫囒用藥，出現警訊盡及早就醫最安心。",
+      "s3_caption": "輕症社群型肺炎患者應充分休息、補充水分並依醫師指示用藥，同時留意呼吸困難、咳血或意識混亂等警訊，若咳嗽持續或症狀加重，應盡及早就醫評估與治療。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

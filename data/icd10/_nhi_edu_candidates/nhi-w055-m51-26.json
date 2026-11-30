@@ -1,0 +1,143 @@
+{
+  "topic_key": "nhi-w055-m51-26",
+  "icd10_code": "M51.26",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/sciatica/",
+    "fetched_at_utc": "2026-11-30T06:58:34.308968+00:00",
+    "markdown_sha256": "fa84764901ed7345152a486b87f278f2057cba68ead176db48848f7f2111c324",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Cookies on the NHS website\n--------------------------\n\nWe use some cookies to make this website work.\n\nHelp improve online NHS services by also accepting analytics cookies.\n\nYour choice will be remembered for other online NHS services, such as the NHS App.\n\nAccept analytics cookies Reject analytics cookies [Choose your cookie settings](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n\nChange your cookie settings at any time using our [cookie settings page](https://www.nhs.uk/our-policies/choose-your-cookie-settings/)\n.\n\n[Skip to main content](https://www.nhs.uk/conditions/sciatica/#maincontent)\n\nSciatica\n========\n\nSciatica happens when the sciatic nerve, which runs from your lower back to your feet, is irritated or compressed. It usually gets better in a few weeks to a few months but can last longer.\n\nIf you get sciatica, there's a chance that it could happen again at some point.\n\nSymptoms of sciatica\n--------------------\n\nThe symptoms of sciatica usually affect your bottom and the back of one leg, often including your foot and toes.\n\nYou may feel:\n\n*   a sharp, burning pain down the back of the leg\n*   tingling – like [pins and needles](https://www.nhs.uk/symptoms/pins-and-needles/)\n    \n*   numbness\n*   weakness\n\nYour symptoms may come on suddenly but they can also start slowly. The pain may be worse when moving, sneezing or coughing.\n\nYou may also have back pain, but it's not usually as bad as the pain in your leg.\n\nInformation:\n\nYou probably do not have sciatica if you only have [back pain](https://www.nhs.uk/conditions/back-pain/)\n.\n\nHow you can ease sciatica pain yourself\n---------------------------------------\n\nSciatica usually gets better in a few weeks to a few months, but it can sometimes last longer. It can also return if you've had it before.\n\nTo help relieve your pain and speed up recovery:\n\n### Do\n\n*   carry on with your normal activities as much as possible\n    \n*   try [regular exercises for sciatica](https://www.nhs.uk/live-well/exercise/exercises-sciatica-problems/)\n    \n*   start gentle exercise as soon as you can – anything that gets you moving can help\n    \n*   hold heat packs to the painful areas – you can buy these from pharmacies\n    \n*   ask a pharmacist about painkillers (paracetamol is unlikely to help and it's not clear how much [NSAIDs](https://www.nhs.uk/medicines/nsaids/)\n    , such as ibuprofen, help with sciatica)\n    \n\n### Don’t\n\n*   do not sit or lie down for long periods – even if moving hurts, it's not harmful and can help you get better faster\n    \n\nNon-urgent advice: See a GP if:\n-------------------------------\n\nYou have sciatica and the pain:\n\n*   has not improved after trying home treatments for a few weeks\n*   is getting worse\n*   is stopping you doing your normal activities\n\nInformation:\n\n### **Refer yourself for back or joint** **help** \n\nIn many areas you may be able to get help, such as physiotherapy, from NHS community musculoskeletal (MSK) services without needing a referral from a GP.\n\n[Get NHS help for back or joint problems](https://www.nhs.uk/nhs-services/get-nhs-help-for-back-joint-problems/)\n\nImmediate action required: Go to A&E or call 999 if you:\n--------------------------------------------------------\n\n*   have sciatica on both sides\n*   have weakness or numbness in both legs that's severe or getting worse\n*   have numbness around or under your genitals, or around your bottom (anus)\n*   find it hard to start peeing, cannot pee or cannot control when you pee – and this is not normal for you\n*   do not notice when you need to poo or cannot control when you poo – and this is not normal for you\n\nThese could be symptoms of a serious back problem that needs to be treated in hospital as soon as possible.\n\nInformation:\n\nDo not drive to A&E. Ask someone to drive you or call 999 and ask for an ambulance.\n\nBring any medicines you take with you.\n\nTreatments for sciatica\n-----------------------\n\n### Main treatments for sciatica\n\nIf you have sciatica, treatments can inclu",
+  "edu_json": {
+    "topic_key": "nhi-w055-m51-26",
+    "title": "腰椎椎間盤突出症衛教圖解",
+    "definition": {
+      "summary": "椎間盤是脊椎骨之間的軟骨墊，具有緩衝震動的作用。當椎間盤外層因老化或壓力而破裂，內部膠狀物突出壓迫到鄰近的神經，便會引起沿著神經走行的疼痛、麻痺或無力感。",
+      "anatomy_note": "腰椎位於脊椎最下端，連線骨盆。每兩節腰椎之間有椎間盤，後方靠近從脊椎傳出的神經根。當椎間盤後方突出時，容易壓迫經過的神經，產生沿腿放射的症狀。",
+      "key_point": "椎間盤突出多因壓迫神經而引起腰腿痛，多數可透過保守治療與日常保養改善。"
+    },
+    "comparison": {
+      "left_title": "椎間盤退化",
+      "right_title": "椎間盤突出壓迫",
+      "rows": [
+        {
+          "aspect": "狀態",
+          "left_value": "椎間盤隨年齡逐漸失去水分與彈性，較為扁平。",
+          "right_value": "椎間盤外層裂開，內部物質突出並壓迫附近神經。"
+        },
+        {
+          "aspect": "症狀",
+          "left_value": "可能僅有區域性腰部痠脹，症狀較輕微。",
+          "right_value": "常見沿著臀部、大腿後側向下放射的疼痛或麻痺。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "以姿勢調整與運動保養為主。",
+          "right_value": "除保養外，可能需進一步復健或醫療介入。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "腰椎長期承受過重壓力或姿勢不良",
+        "椎間盤逐漸退化、外層出現裂縫",
+        "膠狀內容物突出壓迫神經根"
+      ],
+      "risk_factors": [
+        "中高齡或腰椎退化者",
+        "長期久坐或需負重勞動者",
+        "體重過重或腰部肌肉較弱者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "沿著臀部與大腿後側向下的刺痛或灼痛",
+        "腿部或腳趾麻痺、有針刺感",
+        "腿部無力，活動時或咳嗽時疼痛加重",
+        "腰部痠痛，但通常不如腿部疼痛嚴重"
+      ],
+      "complications": [
+        {
+          "name": "神經長期壓迫導致肌肉無力",
+          "description": "長期壓迫可能使受支配肌肉力量下降，影響行走與站立。"
+        },
+        {
+          "name": "感覺功能減退",
+          "description": "長期神經壓迫可能引起區域性感覺減退或持續麻痺。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "理學檢查與神經檢查",
+          "purpose": "評估痛點、感覺、肌力與反射，判斷壓迫神經的可能位置。"
+        },
+        {
+          "method": "影像學檢查",
+          "purpose": "以磁力共振等影像確認椎間盤狀態與神經壓迫情形。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "維持良好坐姿與站姿，避免久站久坐",
+        "規律溫和運動，強化腰部與核心肌肉",
+        "控制體重，減少腰椎負擔",
+        "負重時屈膝蹲下，以腿部力量抬起"
+      ],
+      "myth_buster": "只有腰痛未必是椎間盤突出，若僅腰部痠痛而無腿部症狀，建議諮詢專業評估。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "出現大小便失禁或控制困難",
+        "會陰部或大腿內側明顯麻痺",
+        "腿部突然明顯無力、無法站立"
+      ],
+      "takeaway": "出現這些警訊別硬撐，盡速就醫最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "長期壓力",
+      "s1_lesion_label": "椎間盤突出",
+      "s1_defense_label": "壓迫神經",
+      "s1_step_labels": [
+        "姿勢不良壓力大",
+        "椎間盤逐漸退化",
+        "突出壓迫神經"
+      ],
+      "s1_caption": "腰椎之間的椎間盤如同軟骨墊，長期承受不良姿勢或過重壓力時，會逐漸失去彈性並出現裂縫，內部物質因而突出。",
+      "s2_left_title": "退化階段",
+      "s2_left_note": "椎間盤扁平，症狀較輕。",
+      "s2_right_title": "突出壓迫",
+      "s2_right_note": "物質突出壓迫神經，引起放射痛。",
+      "s2_caption": "左側為椎間盤退化狀態，僅有區域性不適；右側椎間盤外層裂開，內部物質突出並壓迫經過的神經，產生沿腿放射的疼痛與麻痺。",
+      "s3_care_items": [
+        "維持良好姿勢",
+        "規律溫和運動",
+        "區域性熱敷放鬆",
+        "控制體重"
+      ],
+      "s3_red_flags": [
+        "大小便控制困難",
+        "會陰部麻痺",
+        "腿部突然無力"
+      ],
+      "s3_myth_note": "僅腰痛未必是椎間盤突出，需專業評估。",
+      "s3_takeaway": "椎間盤突出多可改善，保養加就醫，腰腿更輕鬆。",
+      "s3_caption": "多數椎間盤突出可透過正確姿勢、溫和運動與日常保養改善，若症狀持續或加重，應儘速尋求專業醫療協助，勿自行長期忍耐。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}

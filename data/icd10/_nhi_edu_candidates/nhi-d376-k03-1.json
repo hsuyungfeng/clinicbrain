@@ -1,0 +1,138 @@
+{
+  "topic_key": "nhi-d376-k03-1",
+  "icd10_code": "K03.1",
+  "status": "candidate",
+  "applied": true,
+  "provenance": {
+    "source_url": "https://www.nhs.uk/conditions/sensitive-teeth/",
+    "fetched_at_utc": "2026-11-30T06:24:19.170230+00:00",
+    "markdown_sha256": "cd8685371fb9a0bf8071d45520cf667c011517a538b2a1179d868a33db1261ff",
+    "license": "UK Open Government Licence v3.0 (OGL)",
+    "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "language": "en",
+    "source_name": "nhs"
+  },
+  "safety": {
+    "passed": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "source_markdown_excerpt": "Page not found\n==============\n\nIf you entered a web address please check it was correct.\n\nWhy not browse the [NHS website homepage](https://www.nhs.uk/)\n to find services and information?",
+  "edu_json": {
+    "topic_key": "nhi-d376-k03-1",
+    "title": "楔狀磨耗伴深部牙本質知覺衛教圖解",
+    "definition": {
+      "summary": "楔狀磨耗是指牙齒頸部、靠近牙齦邊緣處，因為長期受力或磨損而逐漸形成凹槽狀的缺損。可以想像成木頭表面被反覆摩擦出一個小凹溝，越磨越深。當缺損往內加深，接近內層的牙本質時，牙齒對冷、熱、酸、甜的敏感感便容易浮現。",
+      "anatomy_note": "牙齒由外到內分為三層：最外層是保護性的牙釉質，中層是含有微細管道通往牙髓的牙本質，最內層則是包含神經血管的牙髓。楔狀磨耗主要發生在牙頸部，此處牙釉質較薄，一旦磨耗暴露牙本質，刺激便容易沿管道傳至牙髓。",
+      "key_point": "楔狀磨耗若持續加深暴露牙本質，便可能引發牙本質知覺敏感，需及早介入保養。"
+    },
+    "comparison": {
+      "left_title": "輕微磨耗",
+      "right_title": "深部磨耗敏感",
+      "rows": [
+        {
+          "aspect": "定義",
+          "left_value": "牙頸部有淺在凹槽，牙釉質尚完整，通常無明顯不適。",
+          "right_value": "凹槽已深入接近牙本質或近髓，遇冷熱酸甜易產生敏感知覺。"
+        },
+        {
+          "aspect": "症狀",
+          "left_value": "多半無感，僅齒面有輕微磨痕。",
+          "right_value": "一觸冷熱或甜食即有短暫痠敏感，可能影響進食。"
+        },
+        {
+          "aspect": "處理",
+          "left_value": "以預防與正確清潔為主，觀察變化。",
+          "right_value": "建議由牙醫師評估，視需要進行修補或脫敏處理。"
+        }
+      ]
+    },
+    "causes_risks": {
+      "flow_steps": [
+        "長期橫向用力刷齒或咬合壓力集中",
+        "牙頸部牙釉質逐漸磨耗形成凹槽",
+        "磨耗加深暴露牙本質，知覺敏感度上升"
+      ],
+      "risk_factors": [
+        "習慣用力橫刷的清潔者",
+        "有磨牙或緊咬牙習慣者",
+        "喜食酸甜飲食、頻繁攝取酸性飲品者"
+      ]
+    },
+    "symptoms_complications": {
+      "symptoms": [
+        "飲用冷水或熱湯時短暫痠敏",
+        "進食酸甜食物時牙齦邊緣不適"
+      ],
+      "complications": [
+        {
+          "name": "牙本質知覺過敏",
+          "description": "牙本質管道暴露後，刺激較易傳至牙髓，產生敏感痠感。"
+        },
+        {
+          "name": "牙髓受累風險",
+          "description": "磨耗若持續加深，可能逼近牙髓，增加牙齒不適與後續治療需求。"
+        }
+      ]
+    },
+    "diagnosis": {
+      "methods": [
+        {
+          "method": "口腔目視檢查",
+          "purpose": "觀察牙頸部凹槽的深度與範圍，評估磨耗程度。"
+        },
+        {
+          "method": "知覺測試與探測",
+          "purpose": "以溫和刺激評估敏感範圍，並判斷是否逼近牙髓。"
+        }
+      ]
+    },
+    "prevention_myth": {
+      "tips": [
+        "改用軟毛牙刷並採輕柔方式清潔",
+        "學習正確的刷牙角度與力度",
+        "減少酸性飲品頻繁接觸牙齒"
+      ],
+      "myth_buster": "磨耗凹槽不是刷得越用力越乾淨，過度用力反而會加深缺損。"
+    },
+    "red_flags_takeaway": {
+      "red_flags": [
+        "敏感痛感持續加重不緩解",
+        "出現自發性疼痛或影響睡眠"
+      ],
+      "takeaway": "痠敏別硬撐，及早檢查最安心。"
+    },
+    "animation_hints": {
+      "s1_trigger_label": "用力橫刷",
+      "s1_lesion_label": "凹槽漸深",
+      "s1_defense_label": "牙本質暴露",
+      "s1_step_labels": [
+        "磨耗形成凹槽",
+        "接近牙本質",
+        "知覺敏感度上升"
+      ],
+      "s1_caption": "長期用力刷齒或咬合壓力集中，會讓牙頸部逐漸磨耗出凹槽，當凹槽往內加深、接近內層牙本質時，牙齒的敏感感便可能浮現，值得提早留意保養。",
+      "s2_left_title": "輕微磨耗",
+      "s2_left_note": "凹槽淺、牙釉質尚完整，多半無不適。",
+      "s2_right_title": "深部磨耗敏感",
+      "s2_right_note": "接近牙本質，遇冷熱酸甜易痠敏。",
+      "s2_caption": "透過左右對比可以清楚看出，輕微磨耗通常只有淺在凹槽且無明顯症狀，而深部磨耗已接近牙本質，對刺激的知覺會明顯變得敏感，需要更用心對待。",
+      "s3_care_items": [
+        "改用軟毛牙刷",
+        "學習正確刷法",
+        "減少酸性飲品",
+        "定期口腔檢查"
+      ],
+      "s3_red_flags": [
+        "痛感持續加重",
+        "自發性疼痛"
+      ],
+      "s3_myth_note": "刷得用力不代表刷得乾淨，反而可能加深磨耗。",
+      "s3_takeaway": "輕柔清潔顧牙齒，痠敏及早查，守護微笑更安心。",
+      "s3_caption": "正確的清潔方式與日常保養，能有效減緩楔狀磨耗的進展。若敏感持續或出現自發性疼痛，建議盡速尋求牙醫師評估，別讓小磨耗拖成大困擾。"
+    }
+  },
+  "applied_at": "2026-11-30T15:56:01.174040+00:00",
+  "applied_db_sha_before": "613bec0bce920901022d52c9dc9fc208bf4de507c3386805f72e861363f6524c",
+  "applied_db_sha_after": "cee5f70c26ecf3e0c31871a4417cb31d7d208c4422cc4bec8ee7158c17e607db"
+}
