@@ -30,6 +30,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.batch import db_lock
+from scripts.clinic_db_dump import export_default_dump
 from src.ingestion.convert_chinese import to_traditional
 from src.scraper.distill_pipeline import distill_site_content
 from src.scraper.site_crawler import deep_mask_prices
@@ -372,6 +373,8 @@ def main(argv: Optional[list[str]] = None) -> int:
         dry_run=args.dry_run,
     )
     print(json.dumps(stats, ensure_ascii=False, indent=2))
+    if not args.dry_run and export_default_dump(db_path) != 0:
+        return 1
     return 0
 
 

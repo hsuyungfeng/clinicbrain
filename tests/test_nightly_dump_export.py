@@ -3,7 +3,7 @@
 import sqlite3
 
 import scripts.clinic_db_dump as dump_mod
-from scripts.run_nightly_batch import _export_prod_dump
+from scripts.clinic_db_dump import export_default_dump
 
 
 def _make_db(path):
@@ -21,7 +21,7 @@ def test_export_writes_dump_for_default_db(tmp_path, monkeypatch):
     monkeypatch.setattr(dump_mod, "DEFAULT_DB", db)
     monkeypatch.setattr(dump_mod, "DEFAULT_DUMP", dump)
 
-    assert _export_prod_dump(db) == 0
+    assert export_default_dump(db) == 0
     assert "INSERT INTO \"t\"" in dump.read_text(encoding="utf-8")
 
 
@@ -33,7 +33,7 @@ def test_export_skipped_for_non_default_db(tmp_path, monkeypatch):
     monkeypatch.setattr(dump_mod, "DEFAULT_DB", default_db)
     monkeypatch.setattr(dump_mod, "DEFAULT_DUMP", dump)
 
-    assert _export_prod_dump(other_db) == 0
+    assert export_default_dump(other_db) == 0
     assert not dump.exists()
 
 
@@ -43,4 +43,4 @@ def test_export_failure_returns_nonzero(tmp_path, monkeypatch):
     monkeypatch.setattr(dump_mod, "DEFAULT_DB", db)
     monkeypatch.setattr(dump_mod, "DEFAULT_DUMP", tmp_path / "clinic_dump.sql")
 
-    assert _export_prod_dump(db) == 1
+    assert export_default_dump(db) == 1

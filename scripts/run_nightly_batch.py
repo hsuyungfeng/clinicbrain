@@ -28,6 +28,7 @@ from src.batch.runner import (
     run_batch,
 )
 from src.batch.topic_sources import SeedFileError
+from scripts.clinic_db_dump import export_default_dump
 
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 DEFAULT_SEED_PATH = PROJECT_ROOT / "data" / "batch" / "faq_seeds.json"
@@ -221,20 +222,6 @@ def create_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _export_prod_dump(db_path: Path) -> int:
-    from scripts.clinic_db_dump import DEFAULT_DB, DEFAULT_DUMP, export_dump
-
-    if db_path.resolve() != DEFAULT_DB.resolve():
-        return 0
-    try:
-        export_dump(db_path, DEFAULT_DUMP)
-    except Exception as exc:
-        sys.stderr.write(f"clinic.db SQL 匯出失敗：{type(exc).__name__}\n")
-        return 1
-    print(f"clinic.db SQL 匯出完成：{DEFAULT_DUMP}")
-    return 0
-
-
 def main(
     argv: Optional[list[str]] = None,
     *,
@@ -375,7 +362,7 @@ def main(
             print(f"⚠️ 注意：共有 {summary.trees_overwrote_handwritten} 棵手寫或上傳之推理樹被重建覆蓋")
         print(f"錯誤數：{summary.errors}")
         print("======================================================")
-        if not args.dry_run and _export_prod_dump(db_path) != 0:
+        if not args.dry_run and export_default_dump(db_path) != 0:
             return 1
         return 0
 

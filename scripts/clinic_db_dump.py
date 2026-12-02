@@ -71,6 +71,19 @@ def export_dump(db_path: Path, out_path: Path) -> None:
     conn.close()
 
 
+def export_default_dump(db_path: Path) -> int:
+    """僅當寫入的是預設 clinic.db 時更新匯出檔；其他資料庫（複本、測試庫）不處理。"""
+    if db_path.resolve() != DEFAULT_DB.resolve():
+        return 0
+    try:
+        export_dump(db_path, DEFAULT_DUMP)
+    except Exception as exc:
+        sys.stderr.write(f"clinic.db SQL 匯出失敗：{type(exc).__name__}\n")
+        return 1
+    print(f"clinic.db SQL 匯出完成：{DEFAULT_DUMP}")
+    return 0
+
+
 def restore_dump(dump_path: Path, out_path: Path) -> None:
     tmp = out_path.with_suffix(out_path.suffix + ".restore")
     if tmp.exists():
