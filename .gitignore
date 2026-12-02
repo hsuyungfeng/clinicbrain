@@ -19,3 +19,4 @@ data/videos/
 node_modules/
 scratch/
 data/backups/
+/clinic.db
