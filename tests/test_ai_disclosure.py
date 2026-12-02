@@ -18,9 +18,19 @@ COOKIE = "cb_ai_disclosed"
 @pytest.fixture
 def ai_api_client(isolated_db_path, monkeypatch):
     monkeypatch.setattr(config, "db_path", isolated_db_path)
+    monkeypatch.setattr(config, "cookie_secure", False)
     app = create_app()
     with TestClient(app) as client:
         yield client
+
+
+def test_secure_flag_emitted_when_enabled(isolated_db_path, monkeypatch):
+    """cookie_secure 為 True 時揭露 cookie 帶 Secure 旗標。"""
+    monkeypatch.setattr(config, "db_path", isolated_db_path)
+    monkeypatch.setattr(config, "cookie_secure", True)
+    with TestClient(create_app()) as client:
+        resp = client.post("/api/v1/general/query", json={"query": RED_FLAG_QUERY})
+    assert "secure" in resp.headers.get("set-cookie", "").lower()
 
 
 def test_disclosure_not_embedded_in_disclaimers():

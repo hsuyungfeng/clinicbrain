@@ -44,7 +44,14 @@ def _ai_disclosure_delivered(request: Request) -> bool:
 
 
 def _mark_ai_disclosure_delivered(response: Response) -> None:
-    response.set_cookie(AI_DISCLOSURE_COOKIE, "1", httponly=True, samesite="lax", path="/")
+    response.set_cookie(
+        AI_DISCLOSURE_COOKIE,
+        "1",
+        httponly=True,
+        secure=config.cookie_secure,
+        samesite="lax",
+        path="/",
+    )
 
 
 class AnonymousRoute(APIRoute):
