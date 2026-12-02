@@ -262,6 +262,42 @@ def test_runner_unallowlisted_url(tmp_path):
     assert report.outcomes[1].reason == "not_allowlisted"
 
 
+def test_runner_pending_host_counted_as_skipped_by_policy(tmp_path):
+    """審核未通過（review_status 非 approved）之網域，計入 skipped_by_policy，HTTP 請求數為 0。"""
+    pending_allowlist = tmp_path / "pending_sources.json"
+    pending_allowlist.write_text(
+        json.dumps({
+            "open_access": False,
+            "allowed_domains": [{"host": "www.nu-vendome.com", "path_prefixes": ["/location-detail/"]}]
+        }),
+        encoding="utf-8",
+    )
+    options = ScrapeOptions(
+        clinic_id="3503190424",
+        allowlist_path=pending_allowlist,
+        ownership_path=OWNERSHIP_FILE,
+        write=False,
+    )
+
+    http_calls = []
+
+    def fake_http_get(pinned_ip, host, path, headers, **kwargs):
+        http_calls.append(path)
+        return 200, {}, b""
+
+    report = run_scrape_urls(
+        ["https://www.nu-vendome.com/location-detail/1/"],
+        options=options,
+        resolver=_fake_resolver,
+        http_get=fake_http_get,
+        sleep=lambda s: None,
+    )
+
+    assert len(http_calls) == 0
+    assert report.summary["skipped_by_policy"] == 1
+    assert report.outcomes[0].reason == "not_approved"
+
+
 def test_runner_unexpected_write_exception(tmp_path, isolated_conn, monkeypatch):
     """Task 2 Test 4: 任一網址寫入拋出非預期例外時，呼叫 conn.rollback()，該筆 reason='unexpected'，其餘不受影響。"""
     urls = [
