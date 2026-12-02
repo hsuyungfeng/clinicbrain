@@ -41,6 +41,7 @@ def load_allowlist(path: str | Path) -> dict:
         raise PolicyError(reason="bad_allowlist", message="白名單必須包含 'allowed_domains' 清單")
 
     by_host: dict[str, list[str]] = {}
+    review_by_host: dict[str, str] = {}
     for entry in data["allowed_domains"]:
         if not isinstance(entry, dict) or "host" not in entry or not isinstance(entry["host"], str):
             raise PolicyError(reason="bad_allowlist", message="白名單項目缺少有效的 'host'")
@@ -49,11 +50,13 @@ def load_allowlist(path: str | Path) -> dict:
         if not isinstance(prefixes, list):
             prefixes = ["/"]
         by_host[host] = prefixes
+        review_by_host[host] = str(entry.get("review_status") or "pending").strip().lower()
 
     # open_access=true：不要求網域列入白名單（仍強制 https、443、無憑證、SSRF 公網檢查與 robots.txt）
     return {
         "allowed_domains": data["allowed_domains"],
         "by_host": by_host,
+        "review_by_host": review_by_host,
         "open": data.get("open_access") is True,
     }
 
@@ -92,6 +95,13 @@ def check_url_allowed(url: str, allowlist: dict) -> None:
     by_host: dict[str, list[str]] = allowlist.get("by_host", {})
     if host not in by_host:
         raise PolicyError(reason="not_allowlisted", message=f"主機名稱 {host} 未列入白名單")
+
+    review_by_host: dict[str, str] = allowlist.get("review_by_host", {})
+    if host in review_by_host and review_by_host[host] != "approved":
+        raise PolicyError(
+            reason="not_approved",
+            message=f"主機名稱 {host} 尚未核准抓取 (review_status={review_by_host[host]})",
+        )
 
     path = parsed.path or "/"
     prefixes = by_host[host]
