@@ -1463,7 +1463,7 @@ function buildAskVisualPlayer(visual) {
     askVisualStop = stopPlayback;
     renderFrame(0);
 
-    if (v && v.topic_key) {
+    if (visual && visual.topic_key) {
         const eduBox = el("div", "ask-edu-panel hidden");
         const eduActions = el("div", "flex items-center justify-between gap-2 mt-2");
         const eduDetails = document.createElement("details");
@@ -1473,14 +1473,14 @@ function buildAskVisualPlayer(visual) {
         eduDetails.appendChild(eduSummary);
         eduDetails.appendChild(eduBody);
         const shareLink = el("a", "text-xs text-sky-400 underline ml-2 shrink-0", "↗ 獨立分享 / A4 列印");
-        shareLink.href = "/edu/" + encodeURIComponent(v.topic_key);
+        shareLink.href = "/edu/" + encodeURIComponent(visual.topic_key);
         shareLink.target = "_blank";
         eduActions.appendChild(eduDetails);
         eduActions.appendChild(shareLink);
         eduBox.appendChild(eduActions);
         wrap.appendChild(eduBox);
 
-        fetch("/api/v1/visual/edu/" + encodeURIComponent(v.topic_key))
+        fetch("/api/v1/visual/edu/" + encodeURIComponent(visual.topic_key))
             .then(r => (r.ok ? r.json() : null))
             .then(res => {
                 if (!res || !res.edu) return;

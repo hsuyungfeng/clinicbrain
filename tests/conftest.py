@@ -261,7 +261,7 @@ def _reset_patient_clinic_id(monkeypatch):
     monkeypatch.setattr(config, "patient_clinic_id", None)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def playwright_browser():
     """Session 層級 Playwright Chromium 實例（不可用時自動 skip）。"""
     try:

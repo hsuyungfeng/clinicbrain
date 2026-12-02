@@ -19,6 +19,7 @@ from __future__ import annotations
 import functools
 import http.server
 import json
+import re
 from pathlib import Path
 import threading
 import pytest
@@ -306,7 +307,7 @@ def test_consult_missing_engine_script_falls_back_to_static(playwright_browser, 
 
     try:
         # 阻斷 visual_engine.js
-        page.route("**/admin/visual_engine.js", lambda route: route.abort())
+        page.route(re.compile(r".*/admin/visual_engine\.js(\?.*)?$"), lambda route: route.abort())
 
         def handle_api(route):
             req = route.request
