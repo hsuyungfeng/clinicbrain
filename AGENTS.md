@@ -392,3 +392,7 @@ Phase 08 起之詳細模組規範（一般諮詢、夜間批次、SOAP 提煉、
   - 新增 `care_redflag` 藍圖（`src/visual/blueprints.py`、`src/visual/ir.py`、`src/web/static/visual_engine.js` `drawCareRedflag()`，嚴格限縮於 `y <= 392` 避開字幕區）。
   - `visual_assets` 新增 `edu_json` / `edu_updated_at`（`src/visual/edu_schema.py`、`src/visual/edu_generator.py`、`scripts/generate_edu_batch.py`），鎖定 Phase 52 已核定 `organ_system` 與 `anatomy_target` 並完成全庫 398/398 筆生成與 398 支橫屏 MP4 重渲。
   - 新增 `GET /api/v1/visual/edu/{topic_key}`（`review_status = 'approved'` + `deep_mask_prices()`）與獨立可列印單張 `GET /edu/{topic_key}`（`src/api/app.py`、`src/web/static/edu.html`、`edu.js`）。
+
+## 子代理收尾規則（herdr）
+- 完成、失敗或阻斷任務後：(1) 把完整結果寫入派工指定的產出檔；(2) 依 `../skills/herdr/SKILL.md` 使用 herdr 回報 planner（pane 由派工訊息提供，不得寫死）；(3) 確認回報已記錄。
+- 完整規則見 `../AGENTS.md` §4.6；範本見 `../.claude/agents/herdr-worker.md`。
