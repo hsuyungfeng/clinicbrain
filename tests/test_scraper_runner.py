@@ -226,7 +226,7 @@ def test_runner_unallowlisted_url(tmp_path):
     closed_allowlist.write_text(
         json.dumps({
             "open_access": False,
-            "allowed_domains": [{"host": "www.nu-vendome.com", "path_prefixes": ["/location-detail/"]}]
+            "allowed_domains": [{"host": "www.nu-vendome.com", "path_prefixes": ["/location-detail/"], "review_status": "approved"}]
         }),
         encoding="utf-8",
     )
