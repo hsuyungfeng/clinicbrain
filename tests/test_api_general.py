@@ -164,7 +164,8 @@ def test_clinic_isolation_and_parameter_ignored(isolated_db_path, general_api_cl
     assert "3503190424" not in text
     assert "緻妍" not in text
 
-    # Body 夾帶 clinic_id 與 Header X-Clinic-ID
+    # Body 夾帶 clinic_id 與 Header X-Clinic-ID（清除揭露 cookie，兩次皆為首次互動）
+    general_api_client.cookies.clear()
     resp_tamper = general_api_client.post(
         "/api/v1/general/query",
         json={"query": "感冒後能做雷射嗎", "clinic_id": "3503190424"},

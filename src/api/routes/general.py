@@ -21,6 +21,7 @@ from ..models.general import GeneralConsultResponse, GeneralQueryRequest, Visual
 from .query import deep_mask_prices
 from ...general.consult import consult_general
 from ...general.consult_jobs import get_job_result, submit_job
+from ...general.disclaimer import AI_DISCLOSURE_TEXT
 from ...general.patient_clinic import resolve_patient_clinic
 from ...general.patient_consult import (
     BOOKING_URL,
@@ -35,6 +36,15 @@ from ...visual.stats import record_event
 install_access_log_filter()
 
 INVALID_REQUEST_DETAIL = "請求格式不正確"
+AI_DISCLOSURE_COOKIE = "cb_ai_disclosed"
+
+
+def _ai_disclosure_delivered(request: Request) -> bool:
+    return request.cookies.get(AI_DISCLOSURE_COOKIE) == "1"
+
+
+def _mark_ai_disclosure_delivered(response: Response) -> None:
+    response.set_cookie(AI_DISCLOSURE_COOKIE, "1", httponly=True, samesite="lax", path="/")
 
 
 class AnonymousRoute(APIRoute):
@@ -73,12 +83,17 @@ router = APIRouter(
 )
 def post_general_query(
     request: GeneralQueryRequest,
+    http_request: Request,
+    response: Response,
     conn: sqlite3.Connection = Depends(get_read_db),
 ) -> GeneralConsultResponse:
     """執行一般諮詢查詢並回傳已清洗結果。"""
     result = consult_general(conn, request.query, request.limit)
     raw_dict = dataclasses.asdict(result)
     clean_dict = deep_mask_prices(raw_dict)
+    if not _ai_disclosure_delivered(http_request):
+        clean_dict["ai_disclosure"] = AI_DISCLOSURE_TEXT
+        _mark_ai_disclosure_delivered(response)
     return GeneralConsultResponse(**clean_dict)
 
 
@@ -93,6 +108,8 @@ def post_general_query(
 )
 def post_general_consult(
     request: GeneralQueryRequest,
+    http_request: Request,
+    response: Response,
     conn: sqlite3.Connection = Depends(get_write_db),
 ) -> dict:
     """寫入端點（僅在無資料時寫入一般草稿，狀態 pending）。"""
@@ -109,7 +126,7 @@ def post_general_consult(
         if result.visual and result.visual.get("topic_key")
         else None
     )
-    return {
+    body = {
         "status": result.status,
         "message": deep_mask_prices(result.message),
         "label": result.label,
@@ -119,6 +136,10 @@ def post_general_consult(
         "videos": videos,
         "followup_chips": list(result.followup_chips),
     }
+    if not _ai_disclosure_delivered(http_request):
+        body["ai_disclosure"] = AI_DISCLOSURE_TEXT
+        _mark_ai_disclosure_delivered(response)
+    return body
 
 
 @router.post(
@@ -135,14 +156,20 @@ def post_general_consult(
 )
 def post_general_consult_jobs(
     request: GeneralQueryRequest,
+    http_request: Request,
+    response: Response,
 ) -> dict:
     """非同步諮詢作業提交端點（不依賴資料庫 Depends，由作業層自行開啟連線）。"""
     db_path = str(config.db_path)
-    return submit_job(
+    result = submit_job(
         db_path,
         request.query,
         configured_clinic_id=config.patient_clinic_id,
+        include_ai_disclosure=not _ai_disclosure_delivered(http_request),
     )
+    if "ai_disclosure" in result:
+        _mark_ai_disclosure_delivered(response)
+    return result
 
 
 @router.get(
@@ -158,11 +185,14 @@ def post_general_consult_jobs(
 )
 def get_general_consult_job_result(
     job_id: str,
+    response: Response,
 ) -> dict:
     """純記憶體輪詢端點（無 Depends）。"""
     res = get_job_result(job_id)
     if res is None:
         raise HTTPException(status_code=404, detail="找不到結果")
+    if "ai_disclosure" in res:
+        _mark_ai_disclosure_delivered(response)
     return res
 
 
