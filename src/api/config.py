@@ -34,6 +34,8 @@ class APIConfig:
     admin_api_key: Optional[str] = os.getenv("CLINICBRAIN_ADMIN_API_KEY", None)
     # 本機開發旗標：明確關閉管理員認證（預設 False，切勿用於對外服務）
     allow_no_auth: bool = os.getenv("CLINICBRAIN_ALLOW_NO_AUTH", "false").lower() in ("true", "1", "yes")
+    # 揭露 cookie 的 Secure 旗標（預設 True；純 HTTP 且非 localhost 的開發環境才需設為 false）
+    cookie_secure: bool = os.getenv("CLINICBRAIN_COOKIE_SECURE", "true").lower() in ("true", "1", "yes")
     # 快取統計開關（預設 True；若關閉則不寫入 cache_stats 統計資料）
     cache_stats_enabled: bool = os.getenv("CLINICBRAIN_CACHE_STATS", "true").lower() in ("true", "1", "yes")
     db_path: Path = Path(os.getenv("CLINICBRAIN_DB_PATH", str(PROJECT_ROOT / "clinic.db")))

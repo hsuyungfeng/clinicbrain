@@ -83,6 +83,10 @@ class GeneralConsultResponse(BaseModel):
     )
     message: str = Field(..., description="系統說明或就醫指引訊息")
     disclaimer: str = Field(..., description="法定醫療免責聲明")
+    ai_disclosure: Optional[str] = Field(
+        None,
+        description="AI 助理揭露文字（僅於該瀏覽器工作階段首次收到回應時回傳）",
+    )
     faq_hits: list[GeneralFaqItem] = Field(
         default_factory=list, description="相關一般衛教問答"
     )

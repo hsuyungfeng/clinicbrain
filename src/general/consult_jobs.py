@@ -19,7 +19,7 @@ import time
 from typing import Any, Callable, Optional
 
 from src.api.routes.query import deep_mask_prices
-from src.general.disclaimer import RED_FLAG_DISCLAIMER_TEXT, message_for_red_flag
+from src.general.disclaimer import AI_DISCLOSURE_TEXT, RED_FLAG_DISCLAIMER_TEXT, message_for_red_flag
 from src.general.patient_clinic import resolve_patient_clinic
 from src.general.patient_consult import (
     BOOKING_URL,
@@ -66,29 +66,39 @@ def sweep_expired() -> int:
         return _sweep_expired_locked()
 
 
+def _attach_ai_disclosure(result: dict[str, Any], include: bool) -> dict[str, Any]:
+    """依 include 旗標決定是否附上 AI 助理揭露（用於工作階段首次互動）。"""
+    if include:
+        result["ai_disclosure"] = AI_DISCLOSURE_TEXT
+    return result
+
+
 def submit_job(
     db_path: str,
     query: str,
     patient_llm: Optional[Callable[[str], str]] = None,
     compose_llm: Optional[Callable[[str], str]] = None,
     configured_clinic_id: Optional[str] = None,
+    include_ai_disclosure: bool = True,
 ) -> dict[str, Any]:
     """提交諮詢問句至背景作業佇列。
 
     - 紅旗問句：立即同步回傳就醫指示，不建立 job。
     - 超過 worker 上限或 registry 上限：回傳 busy 結果，不排隊。
     - 正常情況：產生 cryptographically secure job_id，啟動背景 worker 處理。
+    - include_ai_disclosure：為 True 時，所有回傳結果（含紅旗、busy、非同步結果）皆附 ai_disclosure。
     """
     # 1. 急重症紅旗問句：同步回傳，不建立 job、不呼叫模型
     rf = detect_red_flag(query)
     if rf is not None:
-        return {
+        red_flag_result: dict[str, Any] = {
             "status": "red_flag",
             "message": message_for_red_flag(rf.level, rf.rule_id),
             "disclaimer": RED_FLAG_DISCLAIMER_TEXT,
             "label": None,
             "booking_url": BOOKING_URL,
         }
+        return _attach_ai_disclosure(red_flag_result, include_ai_disclosure)
 
     global _running_count
 
@@ -97,13 +107,14 @@ def submit_job(
 
         # 2. 檢查容量上限（worker 數達 4 或總 job 數達 20）
         if _running_count >= MAX_RUNNING or len(_jobs) >= MAX_JOBS:
-            return {
+            busy_result: dict[str, Any] = {
                 "status": "busy",
                 "message": BUSY_TEXT,
                 "disclaimer": LLM_DISCLAIMER,
                 "label": None,
                 "booking_url": BOOKING_URL,
             }
+            return _attach_ai_disclosure(busy_result, include_ai_disclosure)
 
         job_id = secrets.token_urlsafe(16)
         _jobs[job_id] = {
@@ -116,7 +127,7 @@ def submit_job(
     # 3. 啟動背景執行緒（問句僅作參數傳遞，絕不進入 registry）
     worker_thread = threading.Thread(
         target=_worker,
-        args=(job_id, db_path, query, patient_llm, compose_llm, configured_clinic_id),
+        args=(job_id, db_path, query, patient_llm, compose_llm, configured_clinic_id, include_ai_disclosure),
         daemon=True,
     )
     worker_thread.start()
@@ -131,6 +142,7 @@ def _worker(
     patient_llm: Optional[Callable[[str], str]],
     compose_llm: Optional[Callable[[str], str]],
     configured_clinic_id: Optional[str] = None,
+    include_ai_disclosure: bool = True,
 ) -> None:
     """背景執行緒：連線資料庫並呼叫 patient_consult，結果寫入 registry。"""
     global _running_count
@@ -167,17 +179,20 @@ def _worker(
                 "videos": videos,
                 "followup_chips": list(res.followup_chips),
             }
-            res_dict = deep_mask_prices(raw_res)
+            res_dict = _attach_ai_disclosure(deep_mask_prices(raw_res), include_ai_disclosure)
         finally:
             conn.close()
     except Exception:
-        res_dict = {
-            "status": "no_match",
-            "message": NO_DATA_TEXT,
-            "disclaimer": LLM_DISCLAIMER,
-            "label": None,
-            "booking_url": BOOKING_URL,
-        }
+        res_dict = _attach_ai_disclosure(
+            {
+                "status": "no_match",
+                "message": NO_DATA_TEXT,
+                "disclaimer": LLM_DISCLAIMER,
+                "label": None,
+                "booking_url": BOOKING_URL,
+            },
+            include_ai_disclosure,
+        )
     finally:
         with _lock:
             if job_id in _jobs:

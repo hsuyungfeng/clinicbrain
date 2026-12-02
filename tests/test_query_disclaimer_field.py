@@ -73,14 +73,14 @@ def test_query_response_disclaimer_general_shortcut(isolated_conn: sqlite3.Conne
 
 
 def test_query_response_disclaimer_clinic_shortcut(isolated_conn: sqlite3.Connection):
-    """診所 FAQ 短路時，QueryResponse.disclaimer 為 None。"""
+    """FAQ 短路（現為 general 層級）時，QueryResponse.disclaimer 等於 DISCLAIMER_TEXT。"""
     resp = handle_query(
         isolated_conn,
         "音波拉提術後多久可以恢復正常保養？",
         clinic_id="3503190424",
     )
-    assert resp.data_level == "clinic"
-    assert resp.disclaimer is None
+    assert resp.data_level == "general"
+    assert resp.disclaimer == DISCLAIMER_TEXT
 
 
 def test_query_response_disclaimer_no_hit(isolated_conn: sqlite3.Connection):
@@ -123,15 +123,15 @@ def test_query_response_disclaimer_pageindex_general(isolated_conn: sqlite3.Conn
 
 def test_api_query_endpoint_disclaimer(api_client, isolated_db_path):
     """驗證 POST /api/v1/query 回傳 JSON 欄位 disclaimer 表現。"""
-    # 1. 診所問答短路 -> disclaimer 為 null
+    # 1. FAQ 短路（general 層級）-> disclaimer 為 DISCLAIMER_TEXT
     res_clinic = api_client.post(
         "/api/v1/query",
         json={"query": "音波拉提術後多久可以恢復正常保養？", "clinic_id": "3503190424"},
     )
     assert res_clinic.status_code == 200
     data_clinic = res_clinic.json()
-    assert data_clinic["data_level"] == "clinic"
-    assert data_clinic["disclaimer"] is None
+    assert data_clinic["data_level"] == "general"
+    assert data_clinic["disclaimer"] == DISCLAIMER_TEXT
 
     # 2. 寫入 general FAQ 並查詢
     conn = sqlite3.connect(str(isolated_db_path))

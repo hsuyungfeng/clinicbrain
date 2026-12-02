@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 from src.visual.blueprints import BLUEPRINTS, default_params, validate_params
 from src.visual.ir import VALID_BLUEPRINTS, validate_ir
 
@@ -73,7 +71,7 @@ def test_care_redflag_rejects_invalid_params() -> None:
     assert not ok and err
 
 
-def test_care_redflag_playwright_render_no_overlap() -> None:
+def test_care_redflag_playwright_render_no_overlap(playwright_browser) -> None:
     js_code = VISUAL_ENGINE_PATH.read_text(encoding="utf-8")
     scene = {
         "blueprint": "care_redflag",
@@ -90,9 +88,8 @@ def test_care_redflag_playwright_render_no_overlap() -> None:
         },
     }
 
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 800, "height": 600})
+    page = playwright_browser.new_page(viewport={"width": 800, "height": 600})
+    try:
         errors: list[str] = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.set_content(f"<!doctype html><html><body><svg id='stage' viewBox='0 0 800 510'></svg><script>{js_code}</script></body></html>")
@@ -115,6 +112,6 @@ def test_care_redflag_playwright_render_no_overlap() -> None:
             assert "劇烈持續腹痛" in result["html"]
             assert "多吃纖維多喝水，腹痛發燒快就醫。" in result["html"]
             assert result["nonSubMaxY"] <= 402, f"care_redflag 元件底部 y={result['nonSubMaxY']} 不可侵犯 y=414 字幕區"
-
-        browser.close()
+    finally:
+        page.close()
     assert not errors, f"Playwright 出現 JS 錯誤: {errors}"
