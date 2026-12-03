@@ -4368,6 +4368,7 @@
     ctx.text({ x: 430, y: 194, "font-size": 13, "font-weight": "bold", fill: "#bae6fd" }, spec.lower, g);
 
     ctx.text({ x: 416, y: 226, "font-size": 14, "font-weight": "bold", fill: "#f1f5f9" }, "組織深淺相對層次（由表及裡）", g);
+    const DEPTH_ORDINALS_ZH = ["一", "二", "三", "四", "五", "六", "七", "八"];
     for (let dIdx = 0; dIdx < spec.depth.length; dIdx++) {
       const dy = 238 + dIdx * 50;
       const isDeepest = dIdx === spec.depth.length - 1;
@@ -4381,7 +4382,7 @@
         stroke: isDeepest ? "#38bdf8" : "#475569",
         "stroke-width": isDeepest ? 2 : 1
       }, g);
-      ctx.text({ x: 432 + dIdx * 12, y: dy + 26, "font-size": 13, "font-weight": isDeepest ? "bold" : "normal", fill: isDeepest ? "#fde047" : "#e2e8f0" }, (dIdx + 1) + ". " + spec.depth[dIdx], g);
+      ctx.text({ x: 432 + dIdx * 12, y: dy + 26, "font-size": 13, "font-weight": isDeepest ? "bold" : "normal", fill: isDeepest ? "#fde047" : "#e2e8f0" }, (DEPTH_ORDINALS_ZH[dIdx] || "") + "、" + spec.depth[dIdx], g);
     }
   }
 
