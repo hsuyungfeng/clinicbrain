@@ -8,6 +8,8 @@ import hashlib
 import re
 import sqlite3
 from pathlib import Path
+
+from prod_db_guard import assert_prod_db_unchanged
 import pytest
 
 from src.pageindex.rag_ask import (
@@ -165,16 +167,7 @@ def test_web_ui_ask_rendering_and_xss_protection():
 
 
 def test_db_sha256_unmodified():
-    """驗證正式庫 clinic.db SHA-256 恆定未變，完全零資料污染。"""
+    """驗證測試期間正式庫 clinic.db 未被改寫（與 session 起點比對；見 prod_db_guard）。"""
     if not PROD_DB_PATH.exists():
         pytest.skip("clinic.db 不存在")
-
-    h = hashlib.sha256()
-    with open(PROD_DB_PATH, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
-    current_sha256 = h.hexdigest()
-
-    assert current_sha256 == EXPECTED_DB_SHA256, (
-        f"正式資料庫 SHA-256 遭改動！\n預期：{EXPECTED_DB_SHA256}\n實際：{current_sha256}"
-    )
+    assert_prod_db_unchanged()

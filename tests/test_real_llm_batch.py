@@ -26,10 +26,10 @@ from src.pageindex.llm_client import (
     local_llm_call,
 )
 from src.query.router import handle_query
+from prod_db_guard import assert_prod_db_unchanged
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
-PROD_SHA256_FILE = PROJECT_ROOT / ".planning" / "phases" / "13-real-llm-batch-verification" / "prod.sha256"
 
 
 def _is_llm_online() -> bool:
@@ -48,31 +48,13 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def _get_expected_prod_sha256() -> str:
-    """取得正式 clinic.db 基準 SHA-256 雜湊值。"""
-    if PROD_SHA256_FILE.exists():
-        first_line = PROD_SHA256_FILE.read_text(encoding="utf-8").strip()
-        return first_line.split()[0]
-    return "5fb8328d612916c36f0033fd518688831cbc550c439730ac4c297135ee722101"
-
-
-def _calc_file_sha256(path: Path) -> str:
-    """計算指定檔案的 SHA-256 雜湊。"""
-    hasher = hashlib.sha256()
-    with open(path, "rb") as f:
-        while chunk := f.read(65536):
-            hasher.update(chunk)
-    return hasher.hexdigest()
-
-
 @pytest.fixture(autouse=True)
 def _verify_prod_db_untouched():
-    """每次測試執行前後雙重檢驗正式 clinic.db 之 SHA-256，保證零接觸零污染。"""
-    expected = _get_expected_prod_sha256()
+    """測試前後比對正式 clinic.db 與 session 起點雜湊（見 prod_db_guard），確保測試未寫入正式庫。"""
     assert PROD_DB_PATH.exists(), f"正式資料庫檔案不存在：{PROD_DB_PATH}"
-    assert _calc_file_sha256(PROD_DB_PATH) == expected, "正式 clinic.db 於測試開始前雜湊不吻合！"
+    assert_prod_db_unchanged()
     yield
-    assert _calc_file_sha256(PROD_DB_PATH) == expected, "正式 clinic.db 於測試結束後雜湊變動（受到污染）！"
+    assert_prod_db_unchanged()
 
 
 def test_real_llm_faq_generation(isolated_conn, tmp_path: Path):

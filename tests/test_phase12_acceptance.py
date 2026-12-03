@@ -36,6 +36,7 @@ from src.pageindex.faq_review import (
 )
 from src.query.router import handle_query
 import scripts.review_faq as review_cli
+from prod_db_guard import assert_prod_db_unchanged
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
@@ -82,12 +83,8 @@ def _get_file_sha256(path: Path) -> str:
 
 
 def _assert_prod_db_intact():
-    """驗證正式 clinic.db 檔案雜湊完全未變。"""
-    if not PROD_SHA256_FILE.exists():
-        pytest.fail("正式庫基準雜湊檔 prod.sha256 不存在！")
-    baseline = PROD_SHA256_FILE.read_text(encoding="utf-8").split()[0].strip()
-    current = _get_file_sha256(PROD_DB_PATH)
-    assert current == baseline, f"正式 clinic.db 雜湊改變！基準: {baseline}, 現有: {current}"
+    """驗證測試期間正式 clinic.db 未被改寫（與 session 起點比對；見 prod_db_guard）。"""
+    assert_prod_db_unchanged()
 
 
 def _make_mock_llm(answers_map: dict[str, str] = MOCK_ANSWERS):

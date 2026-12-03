@@ -9,7 +9,15 @@ import sys
 from pathlib import Path
 import pytest
 
+from prod_db_guard import take_session_snapshot
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _prod_db_session_snapshot():
+    """session 起點記錄正式 clinic.db 雜湊，供 prod_db_guard 前後比對。"""
+    take_session_snapshot()
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 
 if str(PROJECT_ROOT) not in sys.path:
