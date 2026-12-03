@@ -28,6 +28,7 @@ from src.batch.runner import (
     run_batch,
 )
 from src.batch.topic_sources import SeedFileError
+from scripts.clinic_db_dump import export_default_dump
 
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 DEFAULT_SEED_PATH = PROJECT_ROOT / "data" / "batch" / "faq_seeds.json"
@@ -361,6 +362,8 @@ def main(
             print(f"⚠️ 注意：共有 {summary.trees_overwrote_handwritten} 棵手寫或上傳之推理樹被重建覆蓋")
         print(f"錯誤數：{summary.errors}")
         print("======================================================")
+        if not args.dry_run and export_default_dump(db_path) != 0:
+            return 1
         return 0
 
     except SeedFileError as e:
