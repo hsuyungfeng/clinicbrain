@@ -32,3 +32,7 @@ def test_directory_sites_excluded() -> None:
 
 def test_platform_hosted_clinic_pages_excluded() -> None:
     assert _is_valid_clinic_url("https://wroom.vision.com.tw/MainPage/ClinicInfo.aspx?CliID=x") is False
+
+
+def test_novmedical_excluded() -> None:
+    assert _is_valid_clinic_url("https://novmedical.com/location-detail/") is False

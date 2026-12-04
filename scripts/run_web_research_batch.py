@@ -56,6 +56,8 @@ EXCLUDED_HOST_SUFFIXES = (
     "tmip.com.tw", "mainpi.com",
     # 平台代管的診所資料頁（非診所自有網站）
     "wroom.vision.com.tw",
+    # 醫療行銷／內容代營運站（非診所自有網站）
+    "novmedical.com",
 )
 
 _PROCEDURE_LINK_KEYWORDS = (
