@@ -415,6 +415,9 @@ def run_batch(
                 source_url=url,
                 category="general",
             )
+            if any(e.startswith(("gate_llm_error", "faq_llm:")) for e in res.errors):
+                stats["retry_later"] = stats.get("retry_later", 0) + 1
+                continue
             after_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
             page_faq_delta = after_faq_count - before_faq_count
             stats.setdefault("page_faq_deltas", []).append(page_faq_delta)

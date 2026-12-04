@@ -97,26 +97,27 @@ def _build_forbidden_terms(clinic_name: str) -> tuple[str, ...]:
     return tuple(terms)
 
 
-def _extract_procedure_meta(text: str, llm_call: Callable[[str], str], forbidden_terms: Sequence[str]) -> tuple[bool, str]:
+def _procedure_gate(text: str, llm_call: Callable[[str], str], forbidden_terms: Sequence[str]) -> tuple[str, str]:
+    """回傳 (狀態, 療程標題)；狀態為 passed / skipped_no_procedure / gate_llm_error。"""
     try:
         raw = llm_call(PROCEDURE_EXTRACT_PROMPT.format(text=text[:MAX_SOURCE_CHARS]))
-    except Exception:
-        return False, ""
+    except Exception:  # noqa: BLE001 — LLM 失效不等同於「非療程頁」，需保留重試機會
+        return "gate_llm_error", ""
     cleaned = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.DOTALL | re.IGNORECASE).strip()
     cleaned = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", cleaned).strip()
     start, end = cleaned.find("{"), cleaned.rfind("}")
     if start == -1 or end <= start:
-        return False, ""
+        return "skipped_no_procedure", ""
     try:
         obj = json.loads(cleaned[start : end + 1])
     except ValueError:
-        return False, ""
+        return "skipped_no_procedure", ""
     if not isinstance(obj, dict) or not bool(obj.get("has_procedure")):
-        return False, ""
+        return "skipped_no_procedure", ""
     title = _sanitize(str(obj.get("procedure_title") or "")).strip()[:30]
     if not title or any(t in title for t in forbidden_terms if len(t) >= 2):
-        return False, ""
-    return True, title
+        return "skipped_no_procedure", ""
+    return "passed", title
 
 
 @dataclass
@@ -250,6 +251,14 @@ def distill_site_content(
     is_general = category == "general"
     forbidden_terms = _build_forbidden_terms(clinic_name) if is_general else ()
 
+    extracted_title = ""
+    if is_general:
+        gate_status, extracted_title = _procedure_gate(condensed, llm, forbidden_terms)
+        result.tree_gate = gate_status
+        if gate_status != "passed":
+            result.errors.append(gate_status)
+            return result
+
     # 1. FAQ 提煉與驗證
     try:
         faq_prompt = (
@@ -297,13 +306,6 @@ def distill_site_content(
 
     # 2. 四段式推理樹提煉（distill_tree_from_text 內含 k 候選對齊評分與合規檢驗，寫入 pending）
     if conn is not None and max_trees > 0:
-        extracted_title = ""
-        if is_general:
-            has_proc, extracted_title = _extract_procedure_meta(condensed, llm, forbidden_terms)
-            if not has_proc:
-                result.tree_gate = "skipped_no_procedure"
-                result.errors.append("skipped_no_procedure")
-                return result
         result.tree_gate = "passed"
 
         for index, chunk in enumerate(_split_chunks(text, TREE_CHUNK_CHARS)[:max_trees], start=1):

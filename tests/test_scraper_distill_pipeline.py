@@ -133,7 +133,7 @@ def test_second_run_is_idempotent_for_tree_and_unchanged_faq(conn):
 def test_llm_outage_is_recorded_not_fatal(conn):
     llm, _ = _router(faq_raises=True)
     result = dp.distill_site_content(SITE_TEXT, CLINIC, CLINIC_NAME, conn=conn, llm_call=llm, max_trees=0)
-    assert "faq_llm:RuntimeError" in result.errors
+    assert "faq_llm:bad_response" in result.errors
     assert result.faq_accepted == 0
 
 

@@ -76,7 +76,7 @@ def test_upsert_faqs_default_returns_3_tuple_and_return_stats_returns_dedup_skip
     assert len(res_default) == 3
     assert res_default == (1, 0, 0)
 
-    # 第二批：同 topic_key 且語意重複既有 approved 問題，應被去重跳過
+    # 第二批：同 topic_key 的相似問題不跳過入庫，改記錄為分群連結
     res_stats = upsert_faqs(
         conn,
         [
@@ -100,10 +100,10 @@ def test_upsert_faqs_default_returns_3_tuple_and_return_stats_returns_dedup_skip
     )
     assert isinstance(res_stats, dict)
     assert res_stats["inserted"] == 2
-    assert res_stats["dedup_skipped"] == 1
-    clusters = conn.execute("SELECT cluster_id, faq_id, judge_method FROM faq_cluster_link").fetchall()
-    assert len(clusters) == 2
-    assert all(c[2] == "trigram" for c in clusters)
+    assert res_stats["dedup_skipped"] == 0
+    clusters = conn.execute("SELECT faq_id_a, faq_id_b, method FROM faq_cluster_link").fetchall()
+    assert clusters == [(clusters[0][0], clusters[0][1], "trigram")]
+    assert clusters[0][0] < clusters[0][1]
 
 
 def test_group_semantic_duplicates_does_not_merge_across_clinics() -> None:

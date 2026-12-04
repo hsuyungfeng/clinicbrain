@@ -35,6 +35,8 @@ def test_distill_site_content_writes_faq_with_web_upload_source_type() -> None:
     )
 
     def _mock_llm(_prompt: str) -> str:
+        if "has_procedure" in _prompt:
+            return json.dumps({"has_procedure": True, "procedure_title": "感冒鼻塞"}, ensure_ascii=False)
         return json.dumps(
             [
                 {

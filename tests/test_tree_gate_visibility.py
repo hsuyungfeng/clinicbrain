@@ -41,7 +41,7 @@ def test_tree_gate_skipped_no_procedure_sets_reason_and_stops_early() -> None:
     assert res.trees_attempted == 0
     assert "skipped_no_procedure" in res.errors
     assert res.tree_gate == "skipped_no_procedure"
-    assert len(calls) == 2
+    assert len(calls) == 1
 
 
 def test_tree_gate_has_procedure_true_attempts_tree() -> None:
@@ -51,9 +51,9 @@ def test_tree_gate_has_procedure_true_attempts_tree() -> None:
     def fake_llm(prompt: str) -> str:
         calls.append(prompt)
         if len(calls) == 1:
-            return "[]"
-        if len(calls) == 2:
             return json.dumps({"has_procedure": True, "procedure_title": "人工植牙"})
+        if len(calls) == 2:
+            return "[]"
         return "{}"
 
     res = distill_site_content(
@@ -87,13 +87,13 @@ def test_faq_llm_error_classification(exc: Exception, expected_code: str) -> Non
 
     res = distill_site_content(
         "這是一段測試內文，用來驗證 LLM 錯誤分類。",
-        clinic_id=None,
+        clinic_id="3503190424",
         clinic_name="測試診所",
         conn=conn,
         llm_call=failing_llm,
         max_trees=0,
         source_url="https://example.com/3",
-        category="general",
+        category="special",
     )
 
     assert expected_code in res.errors

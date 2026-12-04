@@ -50,6 +50,8 @@ def test_distill_site_content_records_faq_provenance() -> None:
     conn = _init_memory_db()
 
     def fake_llm(prompt: str) -> str:
+        if "has_procedure" in prompt:
+            return json.dumps({"has_procedure": True, "procedure_title": "人工植牙"}, ensure_ascii=False)
         return json.dumps(
             [
                 {

@@ -79,12 +79,13 @@ def _link_faq_cluster(
     cursor.execute(
         """
         CREATE TABLE IF NOT EXISTS faq_cluster_link (
-            cluster_id TEXT NOT NULL,
-            faq_id INTEGER NOT NULL,
-            similarity REAL NOT NULL DEFAULT 1.0,
-            judge_method TEXT NOT NULL DEFAULT 'trigram',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (cluster_id, faq_id)
+            faq_id_a INTEGER NOT NULL,
+            faq_id_b INTEGER NOT NULL,
+            method TEXT NOT NULL,
+            score REAL NOT NULL DEFAULT 0.0,
+            judged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (faq_id_a, faq_id_b, method),
+            CHECK (faq_id_a < faq_id_b)
         )
         """
     )
@@ -106,20 +107,12 @@ def _link_faq_cluster(
             if llm_judge(question, existing_q):
                 method = "llm_intent"
         if method is not None:
-            cluster_id = f"cluster-{min(faq_id, existing_id)}"
             cursor.execute(
                 """
-                INSERT OR IGNORE INTO faq_cluster_link (cluster_id, faq_id, similarity, judge_method)
+                INSERT OR IGNORE INTO faq_cluster_link (faq_id_a, faq_id_b, method, score)
                 VALUES (?, ?, ?, ?)
                 """,
-                (cluster_id, existing_id, 1.0, method),
-            )
-            cursor.execute(
-                """
-                INSERT OR IGNORE INTO faq_cluster_link (cluster_id, faq_id, similarity, judge_method)
-                VALUES (?, ?, ?, ?)
-                """,
-                (cluster_id, faq_id, sim, method),
+                (min(faq_id, existing_id), max(faq_id, existing_id), method, sim),
             )
             linked += 1
             break
@@ -297,7 +290,7 @@ def upsert_faqs(
             if cursor.lastrowid is not None:
                 new_id = int(cursor.lastrowid)
                 _record_provenance(cursor, new_id, source_url)
-                dedup_skipped += _link_faq_cluster(
+                _link_faq_cluster(
                     cursor,
                     new_id,
                     question,
