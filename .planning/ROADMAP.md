@@ -523,3 +523,23 @@ Plans:
 - [ ] 64-03-PLAN.md — 需求驅動主題排序、夜間鏈整合與共用時間預算（Wave 3）
 - [ ] 64-04-PLAN.md — 事件驅動渲染、prompt 前置限制與每日漏斗報表告警（Wave 4）
 - [ ] 64-05-PLAN.md — 核准後切換決策與 Hermes 獨立驗收 UAT（Wave 5，agy 負責執行 01–04）
+
+### Phase 65: 網路提煉品質修復：推理樹閘門、同義問題去重與計數對帳 (Web Distillation Quality: Tree Gate, Dedup & Count Reconciliation)
+
+**Goal:** 修復網路提煉路徑的三個缺口：(1) 推理樹為 0 的閘門與錯誤遮蔽，讓失敗原因可被看見並可被測試；(2) 入庫前對同義問題去重，避免審核者重複審同一主題；(3) 計數改以資料庫列數差與每列來源紀錄對帳，消除 37 vs 36 的口徑差異。所有寫入仍經 `upsert_faqs` / `upsert_trees`，全程 `pending`，不得自動核准。
+**Evidence:** 2026-12-04 試跑（排除後候選池）：12 頁、36 筆新 FAQ（日誌加總 37）、推理樹 0 棵；診斷：`dc/1`、`dc/8` 的 `trees_attempted=0`，錯誤 `skipped_no_procedure`；`dc/3` 重跑 `inserted=6, updated=1`，實際列數增加 6。
+**Depends on:** Phase 64
+**Requirements:** P65-TREE-GATE-VISIBLE, P65-TREE-GATE-POLICY, P65-ERROR-PERSIST, P65-SEMANTIC-DEDUP, P65-COUNT-RECONCILE, P65-PROVENANCE, P65-UAT-REPLICA, P65-HERMES-VERIFIED
+**Plans:** 4 plans
+
+Plans:
+- [ ] 65-01-PLAN.md — 推理樹閘門可觀測化與政策修正（Wave 1）
+- [ ] 65-02-PLAN.md — 入庫前同義問題去重（Wave 2）
+- [ ] 65-03-PLAN.md — 計數對帳與每列來源紀錄（Wave 3）
+- [ ] 65-04-PLAN.md — 副本端到端驗收與 Hermes UAT（Wave 4）
+
+### Phase 66: 正式庫建表審核與遷移（Prod Schema Review & Migration）
+
+**Goal:** 唯讀盤點正式庫與 schema 差異，於副本演練遷移，經使用者核准後才套用。
+**Depends on:** Phase 65
+**Status:** 待核准（見 `.planning/phases/66-prod-schema-review-and-migration/66-PLAN.md`）
