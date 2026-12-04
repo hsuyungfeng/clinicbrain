@@ -68,7 +68,7 @@ deployments:
     schedules:
       - cron: "15 4 * * 3,0"
         timezone: "Asia/Taipei"
-        active: true
+        active: false
 
   - name: clinicbrain-daily-refresh
     version: "1.0.0"
@@ -85,5 +85,21 @@ deployments:
       dry_run: false
     schedules:
       - cron: "45 4 * * *"
+        timezone: "Asia/Taipei"
+        active: true
+  - name: clinicbrain-video-render
+    version: "1.0.0"
+    tags: ["clinicbrain", "video", "render"]
+    description: "每日 05:00 批次渲染已核准之衛教動畫（限量 5、橫式）"
+    entrypoint: src/batch/prefect_flows.py:video_render_flow
+    work_pool:
+      name: clinicbrain-pool
+      work_queue_name: default
+    parameters:
+      allow_prod_db: true
+      limit: 5
+      aspect: "landscape"
+    schedules:
+      - cron: "0 5 * * *"
         timezone: "Asia/Taipei"
         active: true

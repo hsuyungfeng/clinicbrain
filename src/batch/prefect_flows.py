@@ -302,3 +302,29 @@ def daily_knowledge_refresh_flow(
         check_feeds=check_feeds,
         dry_run=dry_run,
     )
+
+
+@flow(
+    name="clinicbrain-video-render",
+    on_failure=[notify_flow_failure],
+)
+def video_render_flow(
+    db_path: Optional[str] = None,
+    allow_prod_db: bool = True,
+    limit: int = 5,
+    aspect: str = "landscape",
+) -> int:
+    """clinicbrain 每日 05:00 動畫渲染排程 Flow（限量、已核准資產）。"""
+    from scripts import run_video_render_batch
+
+    argv: list[str] = [
+        "--db",
+        db_path or str(PROJECT_ROOT / "clinic.db"),
+        "--limit",
+        str(limit),
+        "--aspect",
+        aspect,
+    ]
+    if allow_prod_db:
+        argv.append("--allow-prod-db")
+    return run_video_render_batch.main(argv)
