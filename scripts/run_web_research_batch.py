@@ -58,6 +58,8 @@ EXCLUDED_HOST_SUFFIXES = (
     "wroom.vision.com.tw",
     # 醫療行銷／內容代營運站（非診所自有網站）
     "novmedical.com",
+    # 目錄／健康內容站（非診所自有網站）
+    "5914.com.tw", "udnhealth-hd.com", "pinmed.co",
 )
 
 _PROCEDURE_LINK_KEYWORDS = (
