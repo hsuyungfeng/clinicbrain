@@ -287,7 +287,13 @@ def distill_site_content(
             }
             for q, a, score in accepted
         ]
-        result.faq_written = upsert_faqs(conn, rows, source_type="web_upload", commit=True)
+        result.faq_written = upsert_faqs(
+            conn,
+            rows,
+            source_type="web_upload",
+            commit=True,
+            source_url=source_url or None,
+        )
 
     # 2. 四段式推理樹提煉（distill_tree_from_text 內含 k 候選對齊評分與合規檢驗，寫入 pending）
     if conn is not None and max_trees > 0:

@@ -41,3 +41,42 @@ def test_count_reconciliation_helper() -> None:
 
     assert reconcile_faq_counts(initial_count=10, final_count=15, page_deltas=[2, 3]) is True
     assert reconcile_faq_counts(initial_count=10, final_count=15, page_deltas=[2, 2]) is False
+
+
+def test_distill_site_content_records_faq_provenance() -> None:
+    import json
+    from src.scraper.distill_pipeline import distill_site_content
+
+    conn = _init_memory_db()
+
+    def fake_llm(prompt: str) -> str:
+        return json.dumps(
+            [
+                {
+                    "question": "人工植牙術後要注意什麼？",
+                    "answer": (
+                        "人工植牙術後應避免咀嚼過硬或過熱的食物，並依醫囑按時服藥與使用軟毛牙刷清潔口腔。"
+                        "術後四十八小時內可適度冰敷以減輕腫脹，切勿吸菸或飲酒以免影響傷口癒合。"
+                        "建議定期回診追蹤傷口癒合與骨整合狀況，維持良好衛生習慣。"
+                        "若出現持續高燒不退、呼吸困難或胸痛等情形，請立即就醫或前往急診評估。"
+                    ),
+                }
+            ],
+            ensure_ascii=False,
+        )
+
+    res = distill_site_content(
+        "人工植牙術後衛教說明。",
+        clinic_id=None,
+        clinic_name="測試診所",
+        conn=conn,
+        llm_call=fake_llm,
+        max_trees=0,
+        source_url="https://example.com/distill-p1",
+        category="general",
+    )
+    assert res.faq_written == (1, 0, 0)
+    row = conn.execute(
+        "SELECT first_source_url, last_touch_url, touch_count FROM faq_provenance"
+    ).fetchone()
+    assert row == ("https://example.com/distill-p1", "https://example.com/distill-p1", 1)
