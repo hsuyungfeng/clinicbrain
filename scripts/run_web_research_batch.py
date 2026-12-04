@@ -344,6 +344,7 @@ def run_batch(
     conn.execute("PRAGMA foreign_keys = ON")
     try:
         _ensure_cache_table(conn)
+        stats["initial_faq_count"] = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
         cached_map = dict(
             conn.execute("SELECT url, content_sha256 FROM web_research_cache").fetchall()
         )
