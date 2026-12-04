@@ -79,6 +79,11 @@ def _is_valid_clinic_url(url: str) -> bool:
     return not any(host == s or host.endswith("." + s) for s in EXCLUDED_HOST_SUFFIXES)
 
 
+def reconcile_faq_counts(initial_count: int, final_count: int, page_deltas: list[int]) -> bool:
+    """驗證逐頁 faq_cache 列數差加總是否等於批次前後總列數差。"""
+    return sum(page_deltas) == (final_count - initial_count)
+
+
 def _ensure_cache_table(conn: sqlite3.Connection) -> None:
     conn.execute(
         """
@@ -399,6 +404,7 @@ def run_batch(
                 continue
 
             now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            before_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
             res = distill_site_content(
                 text,
                 clinic_id=None,
@@ -408,7 +414,10 @@ def run_batch(
                 source_url=url,
                 category="general",
             )
-            faq_ins = res.faq_written[0] if isinstance(res.faq_written, tuple) else 0
+            after_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
+            page_faq_delta = after_faq_count - before_faq_count
+            stats.setdefault("page_faq_deltas", []).append(page_faq_delta)
+            faq_ins = page_faq_delta
             tree_cnt = len(res.trees_written)
 
             errors_json = json.dumps(res.errors, ensure_ascii=False)

@@ -36,6 +36,34 @@ def has_metadata_column(conn: sqlite3.Connection) -> bool:
     return "metadata" in cols
 
 
+def _record_provenance(cursor: sqlite3.Cursor, faq_id: int, source_url: Optional[str]) -> None:
+    """若提供 source_url，寫入或更新 faq_provenance 來源追溯紀錄。"""
+    if not source_url:
+        return
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS faq_provenance (
+            faq_id INTEGER PRIMARY KEY,
+            first_source_url TEXT NOT NULL,
+            last_touch_url TEXT NOT NULL,
+            touch_count INTEGER NOT NULL DEFAULT 1,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+    cursor.execute(
+        """
+        INSERT INTO faq_provenance (faq_id, first_source_url, last_touch_url, touch_count)
+        VALUES (?, ?, ?, 1)
+        ON CONFLICT(faq_id) DO UPDATE SET
+            last_touch_url = excluded.last_touch_url,
+            touch_count = faq_provenance.touch_count + 1,
+            updated_at = CURRENT_TIMESTAMP
+        """,
+        (faq_id, source_url, source_url),
+    )
+
+
 def upsert_faqs(
     conn: sqlite3.Connection,
     faqs: Iterable[dict[str, Any]],
@@ -44,6 +72,7 @@ def upsert_faqs(
     *,
     dedup_threshold: float = 0.8,
     return_stats: bool = False,
+    source_url: Optional[str] = None,
 ) -> tuple[int, int, int] | dict[str, int]:
     """增量寫入或更新 faq_cache 資料表記錄。
 
@@ -217,6 +246,8 @@ def upsert_faqs(
                         source_type,
                     ),
                 )
+            if cursor.lastrowid is not None:
+                _record_provenance(cursor, int(cursor.lastrowid), source_url)
             inserted += 1
         else:
             existing_id, existing_q, existing_a, existing_cat, existing_topic, existing_version = existing
@@ -230,6 +261,7 @@ def upsert_faqs(
                         "UPDATE faq_cache SET metadata = ? WHERE id = ? AND metadata IS NOT ?",
                         (metadata, existing_id, metadata),
                     )
+                _record_provenance(cursor, int(existing_id), source_url)
                 unchanged += 1
                 continue
 
@@ -301,6 +333,7 @@ def upsert_faqs(
                         existing_id,
                     ),
                 )
+            _record_provenance(cursor, int(existing_id), source_url)
             updated += 1
 
     if commit:

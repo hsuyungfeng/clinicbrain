@@ -565,3 +565,12 @@ CREATE TABLE IF NOT EXISTS web_research_cache (
     trees_written INTEGER NOT NULL DEFAULT 0,
     errors TEXT NOT NULL DEFAULT '[]'
 );
+
+-- ===== Phase 65-03: FAQ 來源追溯表 =====
+CREATE TABLE IF NOT EXISTS faq_provenance (
+    faq_id INTEGER PRIMARY KEY,
+    first_source_url TEXT NOT NULL,
+    last_touch_url TEXT NOT NULL,
+    touch_count INTEGER NOT NULL DEFAULT 1,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
