@@ -309,6 +309,40 @@ def _stage_plan_faq(ctx: BatchContext) -> bool:
     elif cfg.skip_general:
         all_candidate_topics = [st for st in all_candidate_topics if st.topic.category != "general"]
 
+    if cfg.enable_web_discovery:
+        from src.batch.topic_sources import SeedTopic
+        from src.batch.patient_prefill_plan import merge_topic_sources
+
+        cache_misses = list(selection.unmapped_keywords or [])
+        gap_uncovered = list(getattr(ctx, "gap_uncovered_topics", []) or [])
+        merged_keys = merge_topic_sources(
+            cache_misses,
+            gap_uncovered,
+            max_topics=cfg.max_faq_topics,
+        )
+        existing_keys = {st.topic.topic_key for st in all_candidate_topics}
+        for mk in merged_keys:
+            if mk in existing_keys:
+                continue
+            existing_keys.add(mk)
+            all_candidate_topics.append(
+                SelectedTopic(
+                    topic=SeedTopic(
+                        clinic_id=None,
+                        topic_key=mk,
+                        category="general",
+                        title=mk,
+                        keywords=[mk],
+                        always=False,
+                        tree_doc_id=None,
+                        questions=[f"請問{mk}的適應症、流程與注意事項為何？"],
+                    ),
+                    reason="demand_merged",
+                    hot_count=0,
+                )
+            )
+        all_candidate_topics = all_candidate_topics[: cfg.max_faq_topics]
+
     for st in all_candidate_topics:
         topic = st.topic
         existing = existing_questions(conn, topic.clinic_id, topic.topic_key, exclude_regen_marked=True)

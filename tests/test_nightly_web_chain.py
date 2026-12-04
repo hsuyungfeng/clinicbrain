@@ -38,3 +38,50 @@ def test_merge_topic_sources_deduplicates_and_truncates() -> None:
     assert len(merged) == 3
     assert len(set(merged)) == 3
     assert merged[0] == "玻尿酸"
+
+
+def test_stage_plan_faq_wires_merge_only_when_web_discovery_enabled() -> None:
+    import sqlite3
+    from pathlib import Path
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    seed = SimpleNamespace(topics=[], keyword_map={})
+    from src.batch.runner import BatchConfig, BatchSummary, _stage_plan_faq
+
+    conn = sqlite3.connect(":memory:")
+    conn.execute("CREATE TABLE faq_cache (clinic_id TEXT, topic_key TEXT, question TEXT, review_status TEXT)")
+    fake_selection = SimpleNamespace(
+        topics=[],
+        stats_available=True,
+        unmapped_keywords=[("皮秒雷射", 8)],
+    )
+
+    def _make_ctx(enable: bool) -> SimpleNamespace:
+        cfg = BatchConfig(
+            seed_path=Path("data/batch/faq_seeds.json"),
+            snapshot_dir=Path("scratch/snapshots"),
+            dry_run=True,
+            max_faq_topics=5,
+            enable_web_discovery=enable,
+        )
+        return SimpleNamespace(
+            cfg=cfg,
+            conn=conn,
+            seed=seed,
+            summary=BatchSummary(),
+            logger=SimpleNamespace(info=lambda *a, **k: None, warning=lambda *a, **k: None),
+            planned_topics=[],
+            gap_uncovered_topics=["音波拉提"],
+        )
+
+    with patch("src.batch.runner.select_topics", return_value=fake_selection):
+        ctx_off = _make_ctx(enable=False)
+        _stage_plan_faq(ctx_off)
+        assert ctx_off.planned_topics == []
+
+        ctx_on = _make_ctx(enable=True)
+        _stage_plan_faq(ctx_on)
+        planned_keys = [st.topic.topic_key for st, _ in ctx_on.planned_topics]
+        assert "皮秒雷射" in planned_keys
+        assert "音波拉提" in planned_keys
+
