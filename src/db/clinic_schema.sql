@@ -531,3 +531,15 @@ CREATE TABLE IF NOT EXISTS web_discovery_queue (
     attempts INTEGER NOT NULL DEFAULT 0,
     priority REAL NOT NULL DEFAULT 0.0
 );
+
+-- ===== Phase 64-02: 來源訊號評分表 =====
+CREATE TABLE IF NOT EXISTS source_signals (
+    domain TEXT NOT NULL,
+    page_type TEXT NOT NULL,
+    topic_slug TEXT NOT NULL,
+    approved INTEGER NOT NULL DEFAULT 0,
+    rejected INTEGER NOT NULL DEFAULT 0,
+    score REAL NOT NULL DEFAULT 0.5,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (domain, page_type, topic_slug)
+);

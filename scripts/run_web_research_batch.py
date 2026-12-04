@@ -31,6 +31,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.batch import db_lock
 from src.scraper.sitemap_discovery import discover_urls
+from src.scraper.source_signals import epsilon_slice
 from scripts.clinic_db_dump import export_default_dump
 from src.ingestion.convert_chinese import to_traditional
 from src.scraper.distill_pipeline import distill_site_content
@@ -238,18 +239,14 @@ def _ensure_discovery_queue_table(conn: sqlite3.Connection) -> None:
     )
 
 
-def select_daily_slice(conn: sqlite3.Connection, daily_slice: int) -> list[tuple[str, str]]:
-    """依 priority DESC, last_attempted_at ASC NULLS FIRST 選取每日切片。"""
-    rows = conn.execute(
-        """
-        SELECT clinic_name, url
-        FROM web_discovery_queue
-        ORDER BY priority DESC, last_attempted_at ASC NULLS FIRST, discovered_at ASC
-        LIMIT ?
-        """,
-        (daily_slice,),
-    ).fetchall()
-    return [(str(r[0] or ""), str(r[1])) for r in rows]
+def select_daily_slice(
+    conn: sqlite3.Connection,
+    daily_slice: int,
+    *,
+    epsilon: float = 0.2,
+) -> list[tuple[str, str]]:
+    """依 priority DESC 與 ε-探索選取每日切片。"""
+    return epsilon_slice(conn, daily_slice, epsilon=epsilon)
 
 
 def _mark_queue_attempted(conn: sqlite3.Connection, url: str) -> None:
