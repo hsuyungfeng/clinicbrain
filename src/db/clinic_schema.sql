@@ -574,3 +574,13 @@ CREATE TABLE IF NOT EXISTS faq_provenance (
     touch_count INTEGER NOT NULL DEFAULT 1,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- ===== Phase 65-02 Redesign: FAQ 語意分群關聯表 =====
+CREATE TABLE IF NOT EXISTS faq_cluster_link (
+    cluster_id TEXT NOT NULL,
+    faq_id INTEGER NOT NULL,
+    similarity REAL NOT NULL DEFAULT 1.0,
+    judge_method TEXT NOT NULL DEFAULT 'trigram',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (cluster_id, faq_id)
+);

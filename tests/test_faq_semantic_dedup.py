@@ -99,8 +99,11 @@ def test_upsert_faqs_default_returns_3_tuple_and_return_stats_returns_dedup_skip
         return_stats=True,
     )
     assert isinstance(res_stats, dict)
-    assert res_stats["inserted"] == 1
+    assert res_stats["inserted"] == 2
     assert res_stats["dedup_skipped"] == 1
+    clusters = conn.execute("SELECT cluster_id, faq_id, judge_method FROM faq_cluster_link").fetchall()
+    assert len(clusters) == 2
+    assert all(c[2] == "trigram" for c in clusters)
 
 
 def test_group_semantic_duplicates_does_not_merge_across_clinics() -> None:

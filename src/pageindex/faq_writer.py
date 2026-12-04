@@ -64,6 +64,68 @@ def _record_provenance(cursor: sqlite3.Cursor, faq_id: int, source_url: Optional
     )
 
 
+def _link_faq_cluster(
+    cursor: sqlite3.Cursor,
+    faq_id: int,
+    question: str,
+    clinic_id: Optional[str],
+    category: str,
+    topic_key: Optional[str],
+    threshold: float,
+    enable_llm_dedup: bool,
+    llm_judge: Optional[Any],
+) -> int:
+    """將寫入之 FAQ 與同 (clinic_id, category, topic_key) 既有列比對分群，不跳過入庫。"""
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS faq_cluster_link (
+            cluster_id TEXT NOT NULL,
+            faq_id INTEGER NOT NULL,
+            similarity REAL NOT NULL DEFAULT 1.0,
+            judge_method TEXT NOT NULL DEFAULT 'trigram',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (cluster_id, faq_id)
+        )
+        """
+    )
+    rows = cursor.execute(
+        """
+        SELECT id, question FROM faq_cache
+        WHERE id != ? AND clinic_id IS ? AND category = ? AND topic_key IS ?
+        ORDER BY id ASC
+        """,
+        (faq_id, clinic_id, category, topic_key),
+    ).fetchall()
+    linked = 0
+    for existing_id, existing_q in rows:
+        sim = trigram_jaccard(question, existing_q)
+        method: Optional[str] = None
+        if sim >= threshold:
+            method = "trigram"
+        elif enable_llm_dedup and llm_judge is not None and sim >= 0.45:
+            if llm_judge(question, existing_q):
+                method = "llm_intent"
+        if method is not None:
+            cluster_id = f"cluster-{min(faq_id, existing_id)}"
+            cursor.execute(
+                """
+                INSERT OR IGNORE INTO faq_cluster_link (cluster_id, faq_id, similarity, judge_method)
+                VALUES (?, ?, ?, ?)
+                """,
+                (cluster_id, existing_id, 1.0, method),
+            )
+            cursor.execute(
+                """
+                INSERT OR IGNORE INTO faq_cluster_link (cluster_id, faq_id, similarity, judge_method)
+                VALUES (?, ?, ?, ?)
+                """,
+                (cluster_id, faq_id, sim, method),
+            )
+            linked += 1
+            break
+    return linked
+
+
 def upsert_faqs(
     conn: sqlite3.Connection,
     faqs: Iterable[dict[str, Any]],
@@ -73,6 +135,8 @@ def upsert_faqs(
     dedup_threshold: float = 0.8,
     return_stats: bool = False,
     source_url: Optional[str] = None,
+    enable_llm_dedup: bool = False,
+    llm_judge: Optional[Any] = None,
 ) -> tuple[int, int, int] | dict[str, int]:
     """增量寫入或更新 faq_cache 資料表記錄。
 
@@ -156,29 +220,13 @@ def upsert_faqs(
             }
         )
 
-    deduped_faqs, batch_skipped = group_semantic_duplicates(validated_faqs, threshold=dedup_threshold)
-    dedup_skipped += batch_skipped
-
-    for faq in deduped_faqs:
+    for faq in validated_faqs:
         question = faq["question"]
         answer = faq["answer"]
         category = faq["category"]
         clinic_id = faq["clinic_id"]
         topic_key = faq["topic_key"]
         metadata = faq.get("metadata")
-
-        # 與既有 pending / approved 同 (clinic_id, category, topic_key) 的問題比對語意重複
-        if has_review:
-            existing_rows = cursor.execute(
-                "SELECT question FROM faq_cache WHERE review_status IN ('pending', 'approved') AND clinic_id IS ? AND category = ? AND topic_key IS ?",
-                (clinic_id, category, topic_key),
-            ).fetchall()
-            if any(
-                r[0] != question and trigram_jaccard(question, r[0]) >= dedup_threshold
-                for r in existing_rows
-            ):
-                dedup_skipped += 1
-                continue
 
         # 以 (clinic_id, topic_key, question) 進行比對
         cursor.execute(
@@ -247,7 +295,19 @@ def upsert_faqs(
                     ),
                 )
             if cursor.lastrowid is not None:
-                _record_provenance(cursor, int(cursor.lastrowid), source_url)
+                new_id = int(cursor.lastrowid)
+                _record_provenance(cursor, new_id, source_url)
+                dedup_skipped += _link_faq_cluster(
+                    cursor,
+                    new_id,
+                    question,
+                    clinic_id,
+                    category,
+                    topic_key,
+                    dedup_threshold,
+                    enable_llm_dedup,
+                    llm_judge,
+                )
             inserted += 1
         else:
             existing_id, existing_q, existing_a, existing_cat, existing_topic, existing_version = existing
