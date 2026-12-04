@@ -204,11 +204,23 @@ def run_prefill_stage(
                     logger.warning("prefill_pending_cap_reached", cap_limit=max_pending)
                 return res
 
+            if not has_sufficient_source(tp_plan.topic.reference):
+                res.rejected_reasons["precheck_insufficient"] = res.rejected_reasons.get("precheck_insufficient", 0) + 1
+                if logger:
+                    logger.info(
+                        "prefill_item_skipped",
+                        topic_key=tp_plan.topic.topic_key,
+                        intent_code=item.intent,
+                        reason_code="precheck_insufficient",
+                    )
+                continue
+
             prompt = build_compose_prompt(
                 query=item.question,
                 evidence_blocks=[tp_plan.topic.reference],
                 intent=item.intent,
             )
+            prompt = f"{prompt}\n\n{DOSAGE_BAN_PROMPT_CLAUSE}"
 
             try:
                 raw_output = llm_call(prompt)
