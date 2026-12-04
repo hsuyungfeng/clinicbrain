@@ -77,6 +77,8 @@ def list_faqs(
     topic_key: Optional[str] = None,
     source_type: Optional[str] = None,
     category: Optional[str] = None,
+    batch: Optional[int] = None,
+    source_kind: Optional[str] = None,
 ) -> list[dict[str, Any]]:
     """列出指定審核狀態的 FAQ 列表（依 id 升冪排列）。可選 topic_key, source_type, category 篩選。"""
     if not has_review_status(conn):
@@ -98,8 +100,21 @@ def list_faqs(
         where_clauses.append("category = ?")
         params.append(category)
 
+    if source_kind is not None:
+        if source_kind in ("", "empty"):
+            where_clauses.append("COALESCE(json_extract(metadata, '$.source_kind'), '') = ''")
+        else:
+            where_clauses.append("json_extract(metadata, '$.source_kind') = ?")
+            params.append(source_kind)
+
     where_sql = " AND ".join(where_clauses)
-    params.extend([limit, offset])
+    effective_limit = batch if batch is not None else limit
+    params.extend([effective_limit, offset])
+    order_sql = (
+        "ORDER BY COALESCE(topic_key, '') ASC, id ASC"
+        if (batch is not None or source_kind is not None)
+        else "ORDER BY id ASC"
+    )
 
     has_meta = has_metadata_column(conn)
     select_meta = ", metadata" if has_meta else ""
@@ -118,7 +133,7 @@ def list_faqs(
                review_status, reviewed_at, created_at, updated_at{select_meta}
         FROM faq_cache
         WHERE {where_sql}
-        ORDER BY id ASC
+        {order_sql}
         LIMIT ? OFFSET ?
         """,
         tuple(params),

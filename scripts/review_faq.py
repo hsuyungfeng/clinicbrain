@@ -106,6 +106,18 @@ def main(argv: list[str] | None = None) -> int:
         default=50,
         help="顯示數量上限",
     )
+    parser_list.add_argument(
+        "--batch",
+        type=int,
+        default=None,
+        help="每批顯示數量（啟用時依 topic_key 穩定排序，預設 20 可由呼叫端指定）",
+    )
+    parser_list.add_argument(
+        "--source-kind",
+        choices=["platform_generic", "clinic_own", "empty"],
+        default=None,
+        help="依 metadata.source_kind 篩選",
+    )
 
     # show 子命令
     parser_show = subparsers.add_parser("show", help="檢視指定 ID 問答之完整內容")
@@ -309,6 +321,8 @@ def main(argv: list[str] | None = None) -> int:
                     topic_key=args.topic,
                     source_type=args.source,
                     category=args.category,
+                    batch=args.batch,
+                    source_kind=args.source_kind,
                 )
                 counts = count_by_status(conn)
 
@@ -333,6 +347,11 @@ def main(argv: list[str] | None = None) -> int:
                         q_summary = f["question"][:28] + ("..." if len(f["question"]) > 28 else "")
                         regen = "待重生" if f.get("needs_regeneration") else "-"
                         print(f"{f['id']:<6} {f['category']:<8} {c_id:<12} {t_key:<20} {s_type:<14} {v_status:<6} {regen:<6} {q_summary}")
+                    if args.batch is not None:
+                        total_in_status = counts.get(args.status, 0)
+                        remaining = max(0, total_in_status - len(faqs))
+                        if remaining > 0:
+                            print(f"還有 {remaining} 筆待審")
                         if not v_rep["ok"] and v_rep["reason"]:
                             print(f"       ↳ 驗證未通過原因: {v_rep['reason']}")
                     print("-" * 88)
