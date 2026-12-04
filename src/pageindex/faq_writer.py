@@ -102,7 +102,7 @@ def _link_faq_cluster(
         method: Optional[str] = None
         if sim >= threshold:
             method = "trigram"
-        elif enable_llm_dedup and llm_judge is not None and sim >= 0.45:
+        elif enable_llm_dedup and llm_judge is not None:
             if llm_judge(question, existing_q):
                 method = "llm_intent"
         if method is not None:
