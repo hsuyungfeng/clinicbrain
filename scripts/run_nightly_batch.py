@@ -376,6 +376,19 @@ def main(
             print(f"⚠️ 注意：共有 {summary.trees_overwrote_handwritten} 棵手寫或上傳之推理樹被重建覆蓋")
         print(f"錯誤數：{summary.errors}")
         print("======================================================")
+        try:
+            from datetime import date as _date
+            from scripts.report_pipeline_funnel import generate_funnel_report
+
+            _, funnel_alerts = generate_funnel_report(
+                log_dir=log_dir,
+                out_dir=PROJECT_ROOT / "logs" / "funnel",
+                report_date=_date.today().isoformat(),
+            )
+            if funnel_alerts:
+                logger.warning("funnel_alert", stages=funnel_alerts)
+        except Exception as exc:
+            logger.warning("funnel_report_failed", error_type=type(exc).__name__)
         if not args.dry_run and export_default_dump(db_path) != 0:
             return 1
         return 0
