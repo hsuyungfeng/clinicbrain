@@ -775,12 +775,51 @@ function removeCard(id) {
     reviewState.selected.delete(id);
 }
 
-async function processReview(faqId, action) {
-    try {
-        const resp = await fetch(`/api/v1/admin/review/faqs/${faqId}/${action}`, {
-            method: "POST",
-            headers: getAuthHeaders(),
+function promptRejectReason(targetLabel) {
+    return new Promise((resolve) => {
+        const overlay = document.createElement("div");
+        overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:9999;";
+        const box = document.createElement("div");
+        box.style.cssText = "background:#fff;padding:20px;border-radius:10px;width:min(420px,92vw);box-shadow:0 8px 24px rgba(0,0,0,0.2);";
+        box.innerHTML = `
+            <h3 style="margin:0 0 8px;font-size:16px;">請填寫駁回原因（${targetLabel}）</h3>
+            <p style="margin:0 0 10px;font-size:13px;color:#555;">至少需 4 個字元，將記錄於審核紀錄中。</p>
+            <textarea id="rejectReasonInput" rows="3" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;" placeholder="請輸入駁回原因（至少 4 字）"></textarea>
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
+                <button type="button" id="rejectCancelBtn" style="padding:6px 14px;">取消</button>
+                <button type="button" id="rejectConfirmBtn" disabled style="padding:6px 14px;background:#dc2626;color:#fff;border:none;border-radius:6px;opacity:0.5;">確認駁回</button>
+            </div>
+        `;
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        const input = box.querySelector("#rejectReasonInput");
+        const confirmBtn = box.querySelector("#rejectConfirmBtn");
+        const cancelBtn = box.querySelector("#rejectCancelBtn");
+        const cleanup = (val) => { overlay.remove(); resolve(val); };
+        input.addEventListener("input", () => {
+            const ok = input.value.trim().length >= 4;
+            confirmBtn.disabled = !ok;
+            confirmBtn.style.opacity = ok ? "1" : "0.5";
         });
+        cancelBtn.addEventListener("click", () => cleanup(null));
+        confirmBtn.addEventListener("click", () => cleanup(input.value.trim()));
+        input.focus();
+    });
+}
+
+async function processReview(faqId, action) {
+    let fetchOpts = { method: "POST", headers: getAuthHeaders() };
+    if (action === "reject") {
+        const reason = await promptRejectReason("1 筆草稿");
+        if (!reason) return;
+        fetchOpts = {
+            method: "POST",
+            headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+            body: JSON.stringify({ reason }),
+        };
+    }
+    try {
+        const resp = await fetch(`/api/v1/admin/review/faqs/${faqId}/${action}`, fetchOpts);
         const data = await resp.json().catch(() => ({}));
         if (resp.ok) {
             removeCard(faqId);
@@ -800,6 +839,12 @@ async function runBatch(action) {
     const ids = Array.from(reviewState.selected);
     if (ids.length === 0) return;
     const label = action === "approve" ? "核准發布" : "駁回";
+    let rejectReason = "";
+    if (action === "reject") {
+        const reason = await promptRejectReason(`所選 ${ids.length} 筆草稿`);
+        if (!reason) return;
+        rejectReason = reason;
+    }
     if (!window.confirm(`確定要批量${label}所選的 ${ids.length} 筆草稿嗎？`)) return;
     reviewState.busy = true;
     document.getElementById("btnBatchApprove").disabled = true;
@@ -809,10 +854,13 @@ async function runBatch(action) {
     try {
         for (let k = 0; k < ids.length; k += 100) {   // 後端單次上限 100 筆
             const chunk = ids.slice(k, k + 100);
+            const payload = action === "reject"
+                ? { action, faq_ids: chunk, reason: rejectReason }
+                : { action, faq_ids: chunk };
             const resp = await fetch("/api/v1/admin/review/batch", {
                 method: "POST",
                 headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
-                body: JSON.stringify({ action, faq_ids: chunk }),
+                body: JSON.stringify(payload),
             });
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok) {

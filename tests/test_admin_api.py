@@ -116,8 +116,10 @@ def test_admin_get_review_faqs_and_approve_reject(client, isolated_db_path):
     finally:
         conn.close()
 
-    # 3. 測試駁回 /api/v1/admin/review/faqs/{id}/reject
-    res_rej = client.post(f"/api/v1/admin/review/faqs/{pending_id}/reject")
+    # 3. 測試駁回 /api/v1/admin/review/faqs/{id}/reject（必填 reason >= 4 字）
+    res_bad = client.post(f"/api/v1/admin/review/faqs/{pending_id}/reject", json={"reason": "太短"})
+    assert res_bad.status_code == 400
+    res_rej = client.post(f"/api/v1/admin/review/faqs/{pending_id}/reject", json={"reason": "內容不完整需補充"})
     assert res_rej.status_code == 200
     assert res_rej.json()["status"] == "ok"
 

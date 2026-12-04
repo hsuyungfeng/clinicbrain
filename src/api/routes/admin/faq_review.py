@@ -140,6 +140,16 @@ def approve_admin_faq(
         )
 
 
+def _validate_reject_reason(reason: Optional[str]) -> str:
+    cleaned = (reason or "").strip()
+    if len(cleaned) < 4:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="駁回原因為必填，且至少需 4 個字元",
+        )
+    return cleaned
+
+
 @router.post("/review/faqs/{faq_id}/reject", summary="駁回指定 FAQ 草稿")
 def reject_admin_faq(
     faq_id: int,
@@ -147,9 +157,8 @@ def reject_admin_faq(
     conn: sqlite3.Connection = Depends(get_write_db),
 ):
     """將指定 ID 之待審 FAQ 標記為駁回 (rejected)。"""
-    reason = ""
-    if isinstance(payload, dict) and payload.get("reason") is not None:
-        reason = str(payload.get("reason")).strip()
+    raw_reason = payload.get("reason") if isinstance(payload, dict) else None
+    reason = _validate_reject_reason(str(raw_reason) if raw_reason is not None else None)
     try:
         res = set_review_status(conn, [faq_id], "rejected", reason=reason)
     except RuntimeError as exc:
@@ -275,7 +284,10 @@ def batch_admin_review(
     if not has_review_status(conn):
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="資料庫尚未建立審核欄位")
     try:
-        result = batch_review_faqs(conn, req.faq_ids, req.action)
+        clean_reason = _validate_reject_reason(getattr(req, "reason", None)) if req.action == "reject" else ""
+        result = batch_review_faqs(conn, req.faq_ids, req.action, reason=clean_reason)
+    except RuntimeError as e:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e)) from e
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
     return {"status": "ok", "action": req.action, **result}
