@@ -6,7 +6,7 @@ import json
 import sqlite3
 from typing import Any
 
-from src.api.routes.query import deep_mask_prices
+from src.utils.price_mask import deep_mask_prices
 from src.pageindex.db_writer import upsert_trees
 from src.pageindex.faq_writer import VALID_SOURCE_TYPES as FAQ_SOURCE_TYPES, upsert_faqs
 from src.refresh.schema import ensure_refresh_tables

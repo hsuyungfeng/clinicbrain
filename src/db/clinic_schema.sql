@@ -543,3 +543,13 @@ CREATE TABLE IF NOT EXISTS source_signals (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (domain, page_type, topic_slug)
 );
+
+-- ===== Phase 64-04: 事件驅動影片渲染佇列表 =====
+CREATE TABLE IF NOT EXISTS video_render_queue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tree_id TEXT NOT NULL,
+    content_version INTEGER NOT NULL DEFAULT 1,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(tree_id, content_version)
+);

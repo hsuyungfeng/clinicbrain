@@ -10,6 +10,27 @@
 
 from __future__ import annotations
 
+import re
+
+DOSAGE_BAN_PROMPT_CLAUSE = (
+    "【合規禁令】嚴禁出現任何具體藥物劑量（如 mg、ml、IU、單位）、用藥頻次（如每日幾次）或處方建議；"
+    "允許句型範例：「實際療程與用藥方式請由專業醫師依個人狀況現場評估後決定。」"
+)
+
+
+def has_sufficient_source(
+    text: str,
+    *,
+    min_sentences: int = 3,
+    min_chars: int = 120,
+) -> bool:
+    """生成前檢查來源充分性：句數 >= min_sentences 且字數 >= min_chars。"""
+    cleaned = (text or "").strip()
+    if len(cleaned) < min_chars:
+        return False
+    sentences = [s.strip() for s in re.split(r"[。！？.!?]+", cleaned) if s.strip()]
+    return len(sentences) >= min_sentences
+
 from dataclasses import dataclass
 from datetime import datetime
 import json

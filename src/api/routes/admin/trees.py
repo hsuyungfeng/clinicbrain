@@ -251,6 +251,13 @@ def approve_admin_tree(
     if not ok:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="無法核准該推理樹（狀態已變更）")
 
+    try:
+        from src.visual.render_trigger import enqueue_tree_render
+
+        enqueue_tree_render(conn, str(tree_id), int(tree.get("content_version") or 1))
+    except Exception as exc:
+        logger.warning("render_enqueue_failed tree_id=%s err=%s", tree_id, exc)
+
     # 自動觸發背景生成對應的 3 幕視覺解說卡草稿
     background_tasks.add_task(__import__('src.api.routes.admin', fromlist=['_auto_draft_visual_in_background'])._auto_draft_visual_in_background, tree_id, config.db_path)
 
