@@ -48,6 +48,8 @@ EXCLUDED_HOST_SUFFIXES = (
     "x.com", "pixnet.net", "xuite.net", "blogspot.com", "medi-rank.com",
     "clinics.com.tw", "olc.tw", "commonhealth.com.tw", "health.udn.com",
     "edh.tw", "heho.com.tw", "kingnet.com.tw",
+    # 多科別衛教聚合站（非診所自有網站；試跑中內容跨科別，有歸屬風險）
+    "kanzhen.tw",
 )
 
 _PROCEDURE_LINK_KEYWORDS = (
