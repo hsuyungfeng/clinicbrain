@@ -17,8 +17,10 @@ import sqlite3
 from typing import Any, Iterable, Optional
 
 try:
+    from .faq_dedup import group_semantic_duplicates, trigram_jaccard
     from .faq_review import REVIEW_GATED_SOURCES, has_review_status
 except ImportError:
+    from src.pageindex.faq_dedup import group_semantic_duplicates, trigram_jaccard
     from src.pageindex.faq_review import REVIEW_GATED_SOURCES, has_review_status
 
 CONTENT_FIELDS = ("question", "answer", "category", "topic_key")
@@ -39,7 +41,10 @@ def upsert_faqs(
     faqs: Iterable[dict[str, Any]],
     source_type: str,
     commit: bool = True,
-) -> tuple[int, int, int]:
+    *,
+    dedup_threshold: float = 0.8,
+    return_stats: bool = False,
+) -> tuple[int, int, int] | dict[str, int]:
     """增量寫入或更新 faq_cache 資料表記錄。
 
     faqs: list of dict，每個 dict 欄位規範：
@@ -82,7 +87,9 @@ def upsert_faqs(
     inserted = 0
     updated = 0
     unchanged = 0
+    dedup_skipped = 0
 
+    validated_faqs: list[dict[str, Any]] = []
     for idx, faq in enumerate(faqs):
         question = (faq.get("question") or "").strip()
         answer = (faq.get("answer") or "").strip()
@@ -109,7 +116,40 @@ def upsert_faqs(
             clinic_id = str(clinic_id).strip() if clinic_id else None
 
         topic_key = str(topic_key).strip() if topic_key else None
+        validated_faqs.append(
+            {
+                **faq,
+                "question": question,
+                "answer": answer,
+                "category": category,
+                "clinic_id": clinic_id,
+                "topic_key": topic_key,
+            }
+        )
+
+    deduped_faqs, batch_skipped = group_semantic_duplicates(validated_faqs, threshold=dedup_threshold)
+    dedup_skipped += batch_skipped
+
+    for faq in deduped_faqs:
+        question = faq["question"]
+        answer = faq["answer"]
+        category = faq["category"]
+        clinic_id = faq["clinic_id"]
+        topic_key = faq["topic_key"]
         metadata = faq.get("metadata")
+
+        # 與既有 approved 同 topic_key 的問題比對語意重複
+        if has_review:
+            approved_rows = cursor.execute(
+                "SELECT question FROM faq_cache WHERE review_status = 'approved' AND topic_key IS ?",
+                (topic_key,),
+            ).fetchall()
+            if any(
+                r[0] != question and trigram_jaccard(question, r[0]) >= dedup_threshold
+                for r in approved_rows
+            ):
+                dedup_skipped += 1
+                continue
 
         # 以 (clinic_id, topic_key, question) 進行比對
         cursor.execute(
@@ -265,4 +305,11 @@ def upsert_faqs(
 
     if commit:
         conn.commit()
+    if return_stats:
+        return {
+            "inserted": inserted,
+            "updated": updated,
+            "unchanged": unchanged,
+            "dedup_skipped": dedup_skipped,
+        }
     return inserted, updated, unchanged
