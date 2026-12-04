@@ -543,3 +543,9 @@ Plans:
 **Goal:** 唯讀盤點正式庫與 schema 差異，於副本演練遷移，經使用者核准後才套用。
 **Depends on:** Phase 65
 **Status:** 待核准（見 `.planning/phases/66-prod-schema-review-and-migration/66-PLAN.md`）
+
+### Phase 67: 療程頁來源規劃（Procedure Page Sourcing）
+
+**Goal:** 以療程頁取代目錄頁作為 FAQ 與推理樹來源；先決定來源策略（平台通用 / 診所官網 / 併行）。
+**Depends on:** Phase 66
+**Status:** 規劃中（見 `.planning/phases/67-procedure-page-sourcing/67-PLAN.md`）
