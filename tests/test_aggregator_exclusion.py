@@ -23,3 +23,8 @@ def test_clinic_own_site_still_allowed() -> None:
 def test_job_sites_excluded() -> None:
     assert _is_valid_clinic_url("https://www.104.com.tw/company/123") is False
     assert _is_valid_clinic_url("https://www.1111.com.tw/job/456") is False
+
+
+def test_directory_sites_excluded() -> None:
+    assert _is_valid_clinic_url("https://www.tmip.com.tw/clinic/123") is False
+    assert _is_valid_clinic_url("https://www.mainpi.com/hospital/456") is False

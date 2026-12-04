@@ -52,6 +52,8 @@ EXCLUDED_HOST_SUFFIXES = (
     "kanzhen.tw",
     # 人力網站（非醫療機構網站）
     "104.com.tw", "1111.com.tw",
+    # 醫療目錄站（非診所自有網站）
+    "tmip.com.tw", "mainpi.com",
 )
 
 _PROCEDURE_LINK_KEYWORDS = (
