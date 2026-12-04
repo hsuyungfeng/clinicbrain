@@ -577,10 +577,11 @@ CREATE TABLE IF NOT EXISTS faq_provenance (
 
 -- ===== Phase 65-02 Redesign: FAQ 語意分群關聯表 =====
 CREATE TABLE IF NOT EXISTS faq_cluster_link (
-    cluster_id TEXT NOT NULL,
-    faq_id INTEGER NOT NULL,
-    similarity REAL NOT NULL DEFAULT 1.0,
-    judge_method TEXT NOT NULL DEFAULT 'trigram',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (cluster_id, faq_id)
+    faq_id_a INTEGER NOT NULL,
+    faq_id_b INTEGER NOT NULL,
+    method TEXT NOT NULL,
+    score REAL NOT NULL DEFAULT 0.0,
+    judged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (faq_id_a, faq_id_b, method),
+    CHECK (faq_id_a < faq_id_b)
 );
