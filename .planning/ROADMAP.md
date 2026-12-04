@@ -508,3 +508,18 @@ Plans:
 - [ ] 57-03-PLAN.md — TTS 旁白、理解題與 A/B 設計（Wave 3，曝光需核准）
 - [ ] 57-04-PLAN.md — 渲染層遷移評估報告（Wave 4，不實作；待 57-03）
 
+
+### Phase 64: 閉環自我進化網路搜尋與夜間管線整合 (Closed-Loop Self-Evolving Web Discovery & Nightly Integration)
+
+**Goal:** 將目前單向的「網路搜尋 → 生成 → 人工簽核」管線改為閉環：以 sitemap 每日固定切片持續發現診所網站、以簽核/拒絕結果作為候選排序訊號、以未命中查詢與缺口檢查排定 FAQ 主題、把網路發現接進夜間鏈並共用時間預算、樹簽核後事件驅動渲染動畫、在 prompt 階段降低 `insufficient_evidence` 與 `dosage_or_prescription` 無效生成，並提供每日漏斗報表與連續兩晚為 0 的告警。所有生成內容仍須醫師簽核，不得自動核准；`ground truth` 維持唯讀。
+**Evidence:** 2026-12-04 調查：`web_research_cache` 僅 24 筆、`web_upload` 最後新增於 2026-10-28、候選池 7,202 間，每次 `limit: 10`、每週僅跑週三/週日；夜間批次 12/03 `faq_topics_planned=0`、`gap_checked=0`、`trees_planned=0`，12/04 `prefill_generated=2`（即目前待簽核 FAQ 的 2 筆）；`videos_skipped=398` 為快取跳過，無新樹故無動畫。
+**Depends on:** Phase 63
+**Requirements:** P64-SITEMAP-DISCOVERY, P64-DAILY-SLICE, P64-SIGNAL-RANKING, P64-DEMAND-TOPICS, P64-EVENT-RENDER, P64-NIGHTLY-CHAIN, P64-PROMPT-GUARD, P64-FUNNEL-REPORT, P64-AGY-EXECUTOR, P64-HERMES-VERIFIED
+**Plans:** 5 plans
+
+Plans:
+- [ ] 64-01-PLAN.md — 每日切片 sitemap 發現器與 `web_research_cache` 候選去重（Wave 1）
+- [ ] 64-02-PLAN.md — 審核結果標籤與候選排序權重（Wave 2）
+- [ ] 64-03-PLAN.md — 需求驅動主題排序、夜間鏈整合與共用時間預算（Wave 3）
+- [ ] 64-04-PLAN.md — 事件驅動渲染、prompt 前置限制與每日漏斗報表告警（Wave 4）
+- [ ] 64-05-PLAN.md — 核准後切換決策與 Hermes 獨立驗收 UAT（Wave 5，agy 負責執行 01–04）
