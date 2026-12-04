@@ -128,6 +128,18 @@ class DistillationResult:
     trees_attempted: int = 0
     trees_written: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    tree_gate: str = "not_run"
+
+
+def _classify_faq_llm_error(exc: Exception) -> str:
+    """將 FAQ LLM 呼叫例外分類為 timeout / connect / bad_response。"""
+    name = type(exc).__name__.lower()
+    msg = str(exc).lower()
+    if isinstance(exc, TimeoutError) or "timeout" in name or "timed out" in msg:
+        return "faq_llm:timeout"
+    if isinstance(exc, (ConnectionError, OSError)) or "connect" in name or "unavailable" in name:
+        return "faq_llm:connect"
+    return "faq_llm:bad_response"
 
 
 def _digest(*parts: str) -> str:
@@ -247,7 +259,7 @@ def distill_site_content(
         )
         raw = llm(faq_prompt)
     except Exception as exc:  # noqa: BLE001 — LLM 離線不應使整段管線崩潰；記錄後仍嘗試推理樹
-        result.errors.append(f"faq_llm:{type(exc).__name__}")
+        result.errors.append(_classify_faq_llm_error(exc))
         raw = ""
     items = _parse_faq_items(raw)
     result.faq_candidates = len(items)
@@ -283,8 +295,10 @@ def distill_site_content(
         if is_general:
             has_proc, extracted_title = _extract_procedure_meta(condensed, llm, forbidden_terms)
             if not has_proc:
+                result.tree_gate = "skipped_no_procedure"
                 result.errors.append("skipped_no_procedure")
                 return result
+        result.tree_gate = "passed"
 
         for index, chunk in enumerate(_split_chunks(text, TREE_CHUNK_CHARS)[:max_trees], start=1):
             result.trees_attempted += 1

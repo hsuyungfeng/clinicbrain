@@ -553,3 +553,15 @@ CREATE TABLE IF NOT EXISTS video_render_queue (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(tree_id, content_version)
 );
+
+-- ===== Phase 65-01: 網路研究快取表（含錯誤持久化） =====
+CREATE TABLE IF NOT EXISTS web_research_cache (
+    url TEXT PRIMARY KEY,
+    clinic_name TEXT NOT NULL,
+    content_sha256 TEXT NOT NULL,
+    last_crawled_at TEXT NOT NULL,
+    status TEXT NOT NULL,
+    faq_inserted INTEGER NOT NULL DEFAULT 0,
+    trees_written INTEGER NOT NULL DEFAULT 0,
+    errors TEXT NOT NULL DEFAULT '[]'
+);

@@ -89,10 +89,14 @@ def _ensure_cache_table(conn: sqlite3.Connection) -> None:
             last_crawled_at TEXT NOT NULL,
             status TEXT NOT NULL,
             faq_inserted INTEGER NOT NULL DEFAULT 0,
-            trees_written INTEGER NOT NULL DEFAULT 0
+            trees_written INTEGER NOT NULL DEFAULT 0,
+            errors TEXT NOT NULL DEFAULT '[]'
         )
         """
     )
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(web_research_cache)").fetchall()}
+    if "errors" not in cols:
+        conn.execute("ALTER TABLE web_research_cache ADD COLUMN errors TEXT NOT NULL DEFAULT '[]'")
     conn.commit()
 
 
@@ -407,20 +411,22 @@ def run_batch(
             faq_ins = res.faq_written[0] if isinstance(res.faq_written, tuple) else 0
             tree_cnt = len(res.trees_written)
 
+            errors_json = json.dumps(res.errors, ensure_ascii=False)
             conn.execute(
                 """
                 INSERT INTO web_research_cache
-                    (url, clinic_name, content_sha256, last_crawled_at, status, faq_inserted, trees_written)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                    (url, clinic_name, content_sha256, last_crawled_at, status, faq_inserted, trees_written, errors)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(url) DO UPDATE SET
                     clinic_name = excluded.clinic_name,
                     content_sha256 = excluded.content_sha256,
                     last_crawled_at = excluded.last_crawled_at,
                     status = excluded.status,
                     faq_inserted = excluded.faq_inserted,
-                    trees_written = excluded.trees_written
+                    trees_written = excluded.trees_written,
+                    errors = excluded.errors
                 """,
-                (url, clinic_name, sha, now_iso, "distilled", faq_ins, tree_cnt),
+                (url, clinic_name, sha, now_iso, "distilled", faq_ins, tree_cnt, errors_json),
             )
             conn.commit()
             cached_map[url] = sha
@@ -428,11 +434,13 @@ def run_batch(
             stats["faq_inserted"] += faq_ins
             stats["trees_written"] += tree_cnt
             logger.info(
-                "完成提煉: %s (%s) -> faq_inserted=%d, trees=%d",
+                "完成提煉: %s (%s) -> faq_inserted=%d, trees=%d, tree_gate=%s, errors=%s",
                 clinic_name,
                 url,
                 faq_ins,
                 tree_cnt,
+                res.tree_gate,
+                res.errors,
             )
     finally:
         conn.close()
