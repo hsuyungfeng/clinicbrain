@@ -50,6 +50,8 @@ EXCLUDED_HOST_SUFFIXES = (
     "edh.tw", "heho.com.tw", "kingnet.com.tw",
     # 多科別衛教聚合站（非診所自有網站；試跑中內容跨科別，有歸屬風險）
     "kanzhen.tw",
+    # 人力網站（非醫療機構網站）
+    "104.com.tw", "1111.com.tw",
 )
 
 _PROCEDURE_LINK_KEYWORDS = (

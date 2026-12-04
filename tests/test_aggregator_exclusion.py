@@ -18,3 +18,8 @@ def test_kanzhen_subdomain_excluded() -> None:
 
 def test_clinic_own_site_still_allowed() -> None:
     assert _is_valid_clinic_url("https://example-dental.com.tw/service") is True
+
+
+def test_job_sites_excluded() -> None:
+    assert _is_valid_clinic_url("https://www.104.com.tw/company/123") is False
+    assert _is_valid_clinic_url("https://www.1111.com.tw/job/456") is False
