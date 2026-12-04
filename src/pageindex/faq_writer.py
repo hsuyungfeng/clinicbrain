@@ -167,15 +167,15 @@ def upsert_faqs(
         topic_key = faq["topic_key"]
         metadata = faq.get("metadata")
 
-        # 與既有 approved 同 (clinic_id, category, topic_key) 的問題比對語意重複
+        # 與既有 pending / approved 同 (clinic_id, category, topic_key) 的問題比對語意重複
         if has_review:
-            approved_rows = cursor.execute(
-                "SELECT question FROM faq_cache WHERE review_status = 'approved' AND clinic_id IS ? AND category = ? AND topic_key IS ?",
+            existing_rows = cursor.execute(
+                "SELECT question FROM faq_cache WHERE review_status IN ('pending', 'approved') AND clinic_id IS ? AND category = ? AND topic_key IS ?",
                 (clinic_id, category, topic_key),
             ).fetchall()
             if any(
                 r[0] != question and trigram_jaccard(question, r[0]) >= dedup_threshold
-                for r in approved_rows
+                for r in existing_rows
             ):
                 dedup_skipped += 1
                 continue
