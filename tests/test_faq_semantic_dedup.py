@@ -29,6 +29,22 @@ def test_normalize_and_trigram_jaccard_positive_and_negative() -> None:
     assert trigram_jaccard("洗牙後注意事項有哪些？", "洗牙原理是什麼？") < 0.8
 
 
+def test_dental_synonyms_positive_and_rework_negatives() -> None:
+    # 正例：牙醫同義詞（齒列矯正/牙齒矯正、齒色/牙色）應合併
+    assert trigram_jaccard("牙齒矯正的原理是什麼？", "齒列矯正的原理是什麼？") >= 0.8
+    assert trigram_jaccard("牙齒美白是如何改善牙色？", "牙齒美白是如何改善齒色？") >= 0.8
+
+    # C 點反例：答案與審核意義不同，不得合併
+    assert trigram_jaccard("牙齒矯正是如何移動牙齒的？", "牙齒矯正是如何讓牙齒排列整齊的？") < 0.8
+    assert (
+        trigram_jaccard(
+            "全口重建適合什麼情況？治療原理為何？",
+            "全口重建適合什麼情況？治療內容包含哪些？",
+        )
+        < 0.8
+    )
+
+
 def test_group_semantic_duplicates_keeps_longer_answer() -> None:
     items = [
         {"question": "人工植牙是什麼？", "answer": "短答案。", "topic_key": "implant"},

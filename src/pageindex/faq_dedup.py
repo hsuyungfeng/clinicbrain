@@ -5,14 +5,26 @@ import unicodedata
 from typing import Any
 
 _PUNCT_RE = re.compile(r"[\s\W_]+", re.UNICODE)
-_SUFFIX_RE = re.compile(r"(是什麼|為什麼|怎麼樣|怎麼|如何|哪些|多少|嗎|呢|啊|吧)+$")
+_SUFFIX_RE = re.compile(r"(是什麼|為什麼|怎麼樣|怎麼|如何|哪些|多少|為何|嗎|呢|啊|吧)+$")
+
+# 來源說明：依 Phase 65-02 牙醫衛教語料（齒列矯正/牙齒矯正、齒色/牙色、疑問句型）人工核實之同義詞表，
+# 僅於相似度計算前正規化使用，不改寫入庫之 question 原文。
+DENTAL_SYNONYM_MAP: tuple[tuple[str, str], ...] = (
+    ("齒列矯正", "牙齒矯正"),
+    ("齒色", "牙色"),
+    ("是針對", "適合"),
+    ("是如何", "怎麼"),
+    ("為何", "是什麼"),
+)
 
 
 def normalize_question(text: str) -> str:
-    """正規化問題：全形轉半形、異體字統一、去標點空白與疑問詞尾綴。"""
+    """正規化問題：全形轉半形、異體字與牙醫同義詞統一、去標點空白與疑問詞尾綴。"""
     s = unicodedata.normalize("NFKC", text or "").strip().lower()
     s = s.replace("臺", "台")
     s = _PUNCT_RE.sub("", s)
+    for src, dst in DENTAL_SYNONYM_MAP:
+        s = s.replace(src, dst)
     s = _SUFFIX_RE.sub("", s)
     return s
 
