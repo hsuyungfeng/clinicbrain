@@ -219,6 +219,18 @@ def create_parser() -> argparse.ArgumentParser:
         default=None,
         help="執行日誌儲存目錄（預設為 logs/nightly_batch）",
     )
+    parser.add_argument(
+        "--with-web-discovery",
+        action="store_true",
+        default=False,
+        help="於夜間批次中啟用網路發現階段（預設關閉）",
+    )
+    parser.add_argument(
+        "--web-stage-owner",
+        choices=["nightly", "prefect"],
+        default="nightly",
+        help="網路發現階段擁有者（prefect 時夜間階段略過）",
+    )
     return parser
 
 
@@ -336,6 +348,8 @@ def main(
             skip_video_render=args.skip_video_render,
             enable_visual_autodraft=args.enable_visual_autodraft,
             max_visual_autodraft=args.max_visual_autodraft,
+            enable_web_discovery=args.with_web_discovery,
+            web_stage_owner=args.web_stage_owner,
             prefill_llm_call=prefill_llm,
         )
 

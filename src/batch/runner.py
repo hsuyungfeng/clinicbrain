@@ -80,6 +80,9 @@ class BatchConfig:
     gap_max_topics: int = 10
     enable_visual_autodraft: bool = False
     max_visual_autodraft: int = 3
+    enable_web_discovery: bool = False
+    web_stage_owner: str = "nightly"
+    web_daily_slice: int = 25
 
     def __post_init__(self) -> None:
         # 互斥旗標防護（CLI 之外的程式化呼叫同樣適用；矛盾組合直接拒絕，不靜默擇一）
@@ -232,6 +235,14 @@ def _stage_soap(ctx: BatchContext) -> bool:
 
     ctx.seed = load_seed_file(cfg.seed_path)
     return False
+
+
+def _stage_web_discovery(ctx: BatchContext) -> bool:
+    """執行網路發現階段（預設關閉，需 --with-web-discovery 啟用）。"""
+    from src.batch.web_discovery_stage import run_web_discovery_stage
+
+    run_web_discovery_stage(ctx)
+    return True
 
 
 def _stage_plan_faq(ctx: BatchContext) -> bool:
@@ -714,6 +725,7 @@ def _stage_gap_check(ctx: BatchContext) -> bool:
 
 _BATCH_STAGES: tuple[BatchStage, ...] = (
     BatchStage("soap", _stage_soap),
+    BatchStage("web_discovery", _stage_web_discovery),
     BatchStage("plan_faq", _stage_plan_faq),
     BatchStage("plan_trees", _stage_plan_trees),
     BatchStage("dry_run_check", _stage_dry_run_check),

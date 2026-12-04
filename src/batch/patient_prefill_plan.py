@@ -339,6 +339,30 @@ def enumerate_prefill_topics(
     return results
 
 
+def merge_topic_sources(
+    cache_misses: list[tuple[str, int]],
+    gap_uncovered: list[str],
+    *,
+    max_topics: int = 5,
+) -> list[str]:
+    """合併 cache_stats 未命中查詢與缺口檢查 uncovered 主題，去重後依需求×缺口排序截斷。"""
+    if max_topics <= 0:
+        return []
+    gap_set = {t.strip() for t in gap_uncovered if t and t.strip()}
+    scores: dict[str, float] = {}
+    for topic, freq in cache_misses:
+        t = topic.strip()
+        if not t:
+            continue
+        gap_weight = 2.0 if t in gap_set else 1.0
+        scores[t] = max(scores.get(t, 0.0), (max(0, int(freq)) + 1) * gap_weight)
+    for t in gap_set:
+        if t not in scores:
+            scores[t] = 2.0
+    ordered = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    return [t for t, _ in ordered[:max_topics]]
+
+
 def _parse_iso_datetime(val: Any) -> Optional[datetime]:
     """容錯解析 ISO 格式日期時間字串為 UTC datetime。"""
     if not val or not isinstance(val, str):
