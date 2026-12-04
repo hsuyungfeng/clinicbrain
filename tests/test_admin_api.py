@@ -4,12 +4,15 @@ Phase 18 Plan 18-01: Admin API 認證、文件上傳解析、待審 FAQ 列表�
 """
 
 import io
+import os
 import sqlite3
 import pytest
 from fastapi.testclient import TestClient
 
 from src.api.app import app
 from src.api.config import config
+
+os.environ.setdefault("REVIEW_PHYSICIAN", "TEST-REVIEWER")
 from src.pageindex.faq_review import get_faq
 from src.pageindex.faq_writer import upsert_faqs
 

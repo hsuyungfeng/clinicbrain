@@ -56,7 +56,7 @@ def test_review_rejected_when_physician_unset(monkeypatch: pytest.MonkeyPatch) -
 def test_approve_and_reject_write_audit_log_with_fixed_reviewer(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setenv("REVIEW_PHYSICIAN", "徐醫師")
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "TEST-REVIEWER")
     conn = _init_memory_db()
     fid1 = _insert_pending_faq(conn, "洗牙後會敏感嗎？")
     fid2 = _insert_pending_faq(conn, "洗牙多久一次？")
@@ -71,8 +71,8 @@ def test_approve_and_reject_write_audit_log_with_fixed_reviewer(
         "SELECT faq_id, action, reviewer, reason FROM faq_review_log ORDER BY id"
     ).fetchall()
     assert logs == [
-        (fid1, "approved", "徐醫師", ""),
-        (fid2, "rejected", "徐醫師", "內容重複"),
+        (fid1, "approved", "TEST-REVIEWER", ""),
+        (fid2, "rejected", "TEST-REVIEWER", "內容重複"),
     ]
 
 
@@ -94,7 +94,7 @@ def test_cli_reject_requires_reason(tmp_path: Path) -> None:
 
 
 def test_llm_pipeline_cannot_set_approved(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("REVIEW_PHYSICIAN", "徐醫師")
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "TEST-REVIEWER")
     conn = _init_memory_db()
 
     fid = _insert_pending_faq(conn, "植牙後多久可以吃東西？")
