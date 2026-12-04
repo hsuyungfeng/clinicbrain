@@ -124,7 +124,10 @@ def approve_admin_faq(
     conn: sqlite3.Connection = Depends(get_write_db),
 ):
     """將指定 ID 之待審 FAQ 核准發布，使其在快取短路與自然語言查詢中生效。"""
-    res = set_review_status(conn, [faq_id], "approved", enforce_general_warning=True)
+    try:
+        res = set_review_status(conn, [faq_id], "approved", enforce_general_warning=True)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     if faq_id in res.changed:
         return {"status": "ok", "message": f"FAQ {faq_id} 已核准發布", "id": faq_id}
     else:
@@ -140,10 +143,17 @@ def approve_admin_faq(
 @router.post("/review/faqs/{faq_id}/reject", summary="駁回指定 FAQ 草稿")
 def reject_admin_faq(
     faq_id: int,
+    payload: Optional[dict[str, Any]] = None,
     conn: sqlite3.Connection = Depends(get_write_db),
 ):
     """將指定 ID 之待審 FAQ 標記為駁回 (rejected)。"""
-    res = set_review_status(conn, [faq_id], "rejected")
+    reason = ""
+    if isinstance(payload, dict) and payload.get("reason") is not None:
+        reason = str(payload.get("reason")).strip()
+    try:
+        res = set_review_status(conn, [faq_id], "rejected", reason=reason)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     if faq_id in res.changed:
         return {"status": "ok", "message": f"FAQ {faq_id} 已駁回", "id": faq_id}
     else:

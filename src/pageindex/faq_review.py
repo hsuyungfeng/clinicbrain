@@ -211,6 +211,10 @@ def mark_for_regeneration(
             "資料庫尚未建立審核欄位，請先執行 scripts/migrate_faq_review_status.py 遷移腳本！"
         )
 
+    reviewer: Optional[str] = None
+    if new_status in (REVIEW_APPROVED, REVIEW_REJECTED):
+        reviewer = get_review_physician()
+
     changed: list[int] = []
     skipped: list[tuple[int, str]] = []
 
@@ -252,6 +256,26 @@ def mark_for_regeneration(
             (faq_id,),
         )
         changed.append(faq_id)
+        if reviewer is not None:
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS faq_review_log (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    faq_id INTEGER NOT NULL,
+                    action TEXT NOT NULL,
+                    reviewer TEXT NOT NULL,
+                    reason TEXT NOT NULL DEFAULT '',
+                    acted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            cur.execute(
+                """
+                INSERT INTO faq_review_log (faq_id, action, reviewer, reason)
+                VALUES (?, ?, ?, ?)
+                """,
+                (faq_id, new_status, reviewer, reason or ""),
+            )
 
     conn.commit()
     return ReviewResult(changed=changed, skipped=skipped)
@@ -312,12 +336,23 @@ def regen_marked_rows(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     ]
 
 
+def get_review_physician() -> str:
+    """讀取設定之單一審核醫師名稱（REVIEW_PHYSICIAN），未設定時拒絕執行。"""
+    import os
+
+    physician = os.environ.get("REVIEW_PHYSICIAN", "").strip()
+    if not physician:
+        raise RuntimeError("REVIEW_PHYSICIAN 未設定，拒絕執行審核狀態變更")
+    return physician
+
+
 def set_review_status(
     conn: sqlite3.Connection,
     faq_ids: list[int],
     new_status: str,
     *,
     enforce_general_warning: bool = False,
+    reason: str = "",
 ) -> ReviewResult:
     """
     修改指定 FAQ 之審核狀態。
@@ -338,6 +373,10 @@ def set_review_status(
         raise RuntimeError(
             "資料庫尚未建立審核欄位，請先執行 scripts/migrate_faq_review_status.py 遷移腳本！"
         )
+
+    reviewer: Optional[str] = None
+    if new_status in (REVIEW_APPROVED, REVIEW_REJECTED):
+        reviewer = get_review_physician()
 
     changed: list[int] = []
     skipped: list[tuple[int, str]] = []
@@ -432,6 +471,26 @@ def set_review_status(
                 )
 
         changed.append(faq_id)
+        if reviewer is not None:
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS faq_review_log (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    faq_id INTEGER NOT NULL,
+                    action TEXT NOT NULL,
+                    reviewer TEXT NOT NULL,
+                    reason TEXT NOT NULL DEFAULT '',
+                    acted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            cur.execute(
+                """
+                INSERT INTO faq_review_log (faq_id, action, reviewer, reason)
+                VALUES (?, ?, ?, ?)
+                """,
+                (faq_id, new_status, reviewer, reason or ""),
+            )
 
     conn.commit()
     return ReviewResult(changed=changed, skipped=skipped)
@@ -454,7 +513,13 @@ def sanitize_faq_text(text: str) -> str:
     return cleaned if isinstance(cleaned, str) else str(cleaned)
 
 
-def batch_review_faqs(conn: sqlite3.Connection, faq_ids: list[int], action: str) -> dict:
+def batch_review_faqs(
+    conn: sqlite3.Connection,
+    faq_ids: list[int],
+    action: str,
+    *,
+    reason: str = "",
+) -> ReviewResult:
     """批量核准／駁回：單一交易、單一權威路徑（set_review_status）。
 
     - action 僅限 approve／reject；ID 去重後最多 MAX_BATCH_SIZE 筆（呼叫端另做型別驗證）。
@@ -470,7 +535,7 @@ def batch_review_faqs(conn: sqlite3.Connection, faq_ids: list[int], action: str)
         raise ValueError(f"單次批次最多 {MAX_BATCH_SIZE} 筆")
     new_status = REVIEW_APPROVED if action == "approve" else REVIEW_REJECTED
     try:
-        res = set_review_status(conn, ids, new_status, enforce_general_warning=True)
+        res = set_review_status(conn, ids, new_status, enforce_general_warning=True, reason=reason)
     except Exception:
         conn.rollback()
         raise

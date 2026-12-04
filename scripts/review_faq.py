@@ -118,6 +118,7 @@ def main(argv: list[str] | None = None) -> int:
     # reject 子命令
     parser_rej = subparsers.add_parser("reject", help="駁回指定 ID 之常見問答")
     parser_rej.add_argument("ids", type=int, nargs="+", help="欲駁回的 FAQ ID 清單")
+    parser_rej.add_argument("--reason", required=True, help="駁回原因（必填）")
 
     # reset 子命令
     parser_rst = subparsers.add_parser("reset", help="重置指定 ID 之審核狀態為待審核 (pending)")

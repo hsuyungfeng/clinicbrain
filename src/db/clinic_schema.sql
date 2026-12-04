@@ -585,3 +585,13 @@ CREATE TABLE IF NOT EXISTS faq_cluster_link (
     PRIMARY KEY (faq_id_a, faq_id_b, method),
     CHECK (faq_id_a < faq_id_b)
 );
+
+-- ===== Phase 68-01: 醫師審核紀錄表 =====
+CREATE TABLE IF NOT EXISTS faq_review_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    faq_id INTEGER NOT NULL,
+    action TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    acted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
