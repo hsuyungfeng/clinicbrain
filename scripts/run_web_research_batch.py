@@ -451,6 +451,17 @@ def run_batch(
                 res.tree_gate,
                 res.errors,
             )
+        final_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
+        initial_faq_count = int(stats.get("initial_faq_count", final_faq_count))
+        page_deltas = [int(x) for x in stats.get("page_faq_deltas", [])]
+        if not reconcile_faq_counts(initial_faq_count, final_faq_count, page_deltas):
+            logger.error(
+                "count_mismatch: initial=%d final=%d sum_page_deltas=%d",
+                initial_faq_count,
+                final_faq_count,
+                sum(page_deltas),
+            )
+            raise SystemExit(1)
     finally:
         conn.close()
         db_lock.release(fd)
