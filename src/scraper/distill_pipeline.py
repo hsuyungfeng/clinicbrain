@@ -7,7 +7,7 @@
    缺就醫警訊收尾句者強制補上標準收尾句後再驗證。
 3. 推理樹提煉：對前 max_trees 段內容呼叫 tree_distiller.distill_tree_from_text（內含 k 候選的
    score_tree_distillation_alignment 選優與 validate_tree_segment 合規檢驗）。
-4. 寫入：FAQ 經 faq_writer.upsert_faqs(source_type='llm_generated')；推理樹經 db_writer.upsert_trees
+4. 寫入：FAQ 經 faq_writer.upsert_faqs(source_type='web_upload')；推理樹經 db_writer.upsert_trees
    （透過 distill_tree_from_text）。兩者皆強制 review_status='pending'，絕不自動核准。
 
 LLM 可注入（llm_call）；未注入時使用本地 llama-server（local_llm_call）。
@@ -275,7 +275,7 @@ def distill_site_content(
             }
             for q, a, score in accepted
         ]
-        result.faq_written = upsert_faqs(conn, rows, source_type="llm_generated", commit=True)
+        result.faq_written = upsert_faqs(conn, rows, source_type="web_upload", commit=True)
 
     # 2. 四段式推理樹提煉（distill_tree_from_text 內含 k 候選對齊評分與合規檢驗，寫入 pending）
     if conn is not None and max_trees > 0:
