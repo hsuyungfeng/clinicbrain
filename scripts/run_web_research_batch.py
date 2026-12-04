@@ -30,6 +30,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.batch import db_lock
+from src.scraper.sitemap_discovery import discover_urls
 from scripts.clinic_db_dump import export_default_dump
 from src.ingestion.convert_chinese import to_traditional
 from src.scraper.distill_pipeline import distill_site_content
@@ -220,20 +221,67 @@ def compute_sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _ensure_discovery_queue_table(conn: sqlite3.Connection) -> None:
+    """確保 web_discovery_queue 資料表存在（不改動既有表）。"""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS web_discovery_queue (
+            url TEXT PRIMARY KEY,
+            clinic_name TEXT NOT NULL DEFAULT '',
+            source TEXT NOT NULL DEFAULT 'candidate',
+            discovered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            last_attempted_at TIMESTAMP,
+            attempts INTEGER NOT NULL DEFAULT 0,
+            priority REAL NOT NULL DEFAULT 0.0
+        )
+        """
+    )
+
+
+def select_daily_slice(conn: sqlite3.Connection, daily_slice: int) -> list[tuple[str, str]]:
+    """依 priority DESC, last_attempted_at ASC NULLS FIRST 選取每日切片。"""
+    rows = conn.execute(
+        """
+        SELECT clinic_name, url
+        FROM web_discovery_queue
+        ORDER BY priority DESC, last_attempted_at ASC NULLS FIRST, discovered_at ASC
+        LIMIT ?
+        """,
+        (daily_slice,),
+    ).fetchall()
+    return [(str(r[0] or ""), str(r[1])) for r in rows]
+
+
+def _mark_queue_attempted(conn: sqlite3.Connection, url: str) -> None:
+    """無論抓取成功或失敗皆更新 last_attempted_at 與 attempts。"""
+    conn.execute(
+        """
+        UPDATE web_discovery_queue
+        SET last_attempted_at = CURRENT_TIMESTAMP,
+            attempts = attempts + 1
+        WHERE url = ?
+        """,
+        (url,),
+    )
+
+
 def run_batch(
     *,
     db_path: Path,
     source_db: Path,
     limit: int = 10,
+    daily_slice: int = 25,
     time_budget_seconds: float = 2400.0,
     dry_run: bool = False,
-) -> dict[str, int | str]:
+) -> dict[str, int | str | list[str]]:
     started = time.monotonic()
-    candidates = load_candidate_sites(source_db, limit_pool=max(limit * 5, 100))
+    pool_size = max(daily_slice * 5, limit * 5, 100)
+    candidates = load_candidate_sites(source_db, limit_pool=pool_size)
 
-    stats = {
+    stats: dict[str, int | str | list[str]] = {
         "status": "completed",
         "candidates_loaded": len(candidates),
+        "daily_slice": daily_slice,
         "processed": 0,
         "skipped_unchanged": 0,
         "skipped_short_or_empty": 0,
@@ -252,7 +300,18 @@ def run_batch(
             except sqlite3.OperationalError:
                 pass
             stats["cached_urls"] = len(cached)
-            stats["would_consider"] = min(limit, len(candidates))
+            if daily_slice > 0:
+                slice_items: list[tuple[str, str]] = []
+                try:
+                    slice_items = select_daily_slice(conn, daily_slice)
+                except sqlite3.OperationalError:
+                    pass
+                if not slice_items:
+                    slice_items = candidates[:daily_slice]
+                stats["would_consider"] = len(slice_items)
+                stats["slice_urls"] = [u for _, u in slice_items]
+            else:
+                stats["would_consider"] = min(limit, len(candidates))
         finally:
             conn.close()
         return stats
@@ -270,24 +329,51 @@ def run_batch(
         cached_map = dict(
             conn.execute("SELECT url, content_sha256 FROM web_research_cache").fetchall()
         )
-        # 優先處理尚未爬取過的 URL，再處理已爬取過的
-        ordered = [c for c in candidates if c[1] not in cached_map] + [
-            c for c in candidates if c[1] in cached_map
-        ]
+        if daily_slice > 0:
+            _ensure_discovery_queue_table(conn)
+            for clinic_name, site_url in candidates:
+                init_attempts = 1 if site_url in cached_map else 0
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO web_discovery_queue (url, clinic_name, source, attempts)
+                    VALUES (?, ?, 'candidate', ?)
+                    """,
+                    (site_url, clinic_name, init_attempts),
+                )
+                for sm_url in discover_urls(site_url, timeout=10.0, max_urls=50):
+                    if _is_valid_clinic_url(sm_url):
+                        sm_attempts = 1 if sm_url in cached_map else 0
+                        conn.execute(
+                            """
+                            INSERT OR IGNORE INTO web_discovery_queue (url, clinic_name, source, attempts)
+                            VALUES (?, ?, 'sitemap', ?)
+                            """,
+                            (sm_url, clinic_name, sm_attempts),
+                        )
+            conn.commit()
+            ordered = select_daily_slice(conn, daily_slice)
+        else:
+            # 停用發現時沿用舊行為：優先處理尚未爬取過的 URL，再處理已爬取過的
+            ordered = [c for c in candidates if c[1] not in cached_map] + [
+                c for c in candidates if c[1] in cached_map
+            ]
 
         for clinic_name, url in ordered:
-            if stats["distilled"] >= limit:
+            if daily_slice <= 0 and int(stats["distilled"]) >= limit:
                 break
             if time.monotonic() - started >= time_budget_seconds:
                 stats["status"] = "budget_exhausted"
                 break
 
-            stats["processed"] += 1
+            stats["processed"] = int(stats["processed"]) + 1
+            if daily_slice > 0:
+                _mark_queue_attempted(conn, url)
+                conn.commit()
             try:
                 text = fetch_page_text(url)
             except Exception as exc:
                 logger.warning("抓取失敗 %s (%s): %s", clinic_name, url, exc)
-                stats["fetch_errors"] += 1
+                stats["fetch_errors"] = int(stats["fetch_errors"]) + 1
                 continue
 
             if len(text) < MIN_TEXT_CHARS:
@@ -354,7 +440,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     p = argparse.ArgumentParser(description="clinicbrain 外部診所官網增量爬蟲與提煉批次")
     p.add_argument("--db", type=str, default=str(PROD_DB_PATH), help="目標 clinic.db 路徑")
     p.add_argument("--source-db", type=str, default=str(DEFAULT_SOURCE_DB), help="外部診所來源 clinics.db")
-    p.add_argument("--limit", type=int, default=10, help="單次最多提煉之診所官網數")
+    p.add_argument("--limit", type=int, default=10, help="單次最多提煉之診所官網數（daily-slice=0 時生效）")
+    p.add_argument("--daily-slice", type=int, default=25, help="每日切片筆數（0 表示停用發現並沿用 --limit）")
     p.add_argument("--time-budget-seconds", type=float, default=2400.0, help="時間預算（秒）")
     p.add_argument("--dry-run", action="store_true", help="預演模式（唯讀）")
     p.add_argument("--allow-prod-db", action="store_true", help="允許寫入正式 clinic.db")
@@ -369,6 +456,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         db_path=db_path,
         source_db=Path(args.source_db),
         limit=args.limit,
+        daily_slice=args.daily_slice,
         time_budget_seconds=args.time_budget_seconds,
         dry_run=args.dry_run,
     )

@@ -520,3 +520,14 @@ CREATE TABLE IF NOT EXISTS knowledge_refresh_log (
     last_source_url TEXT,
     PRIMARY KEY (target_type, target_key)
 );
+
+-- ===== Phase 64: 網路發現佇列表 =====
+CREATE TABLE IF NOT EXISTS web_discovery_queue (
+    url TEXT PRIMARY KEY,
+    clinic_name TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL DEFAULT 'candidate',
+    discovered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_attempted_at TIMESTAMP,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    priority REAL NOT NULL DEFAULT 0.0
+);
