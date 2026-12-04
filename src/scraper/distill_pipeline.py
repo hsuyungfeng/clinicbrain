@@ -233,6 +233,7 @@ def distill_site_content(
     max_trees: int = 2,
     source_url: str = "",
     category: str = "special",
+    source_kind: str = "",
 ) -> DistillationResult:
     """提煉站點內文為 FAQ 草稿與推理樹草稿；conn 為 None 時僅提煉不寫入（乾跑）。"""
     if not site_text or not site_text.strip():
@@ -290,7 +291,7 @@ def distill_site_content(
                 "clinic_id": clinic_id,
                 "topic_key": f"site-{digest}",
                 "metadata": json.dumps(
-                    {"origin": "site_distill", "source_url": source_url, "harness_score": score},
+                    {"origin": "site_distill", "source_url": source_url, "harness_score": score, "source_kind": source_kind},
                     ensure_ascii=False,
                 ),
             }
