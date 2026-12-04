@@ -64,11 +64,12 @@ def group_semantic_duplicates(
     for item in items:
         q = str(item.get("question") or "")
         a = str(item.get("answer") or "")
-        topic = item.get("topic_key")
+        group_key = (item.get("clinic_id"), item.get("category"), item.get("topic_key"))
 
         matched_idx: int | None = None
         for idx, existing in enumerate(kept):
-            if existing.get("topic_key") != topic:
+            existing_key = (existing.get("clinic_id"), existing.get("category"), existing.get("topic_key"))
+            if existing_key != group_key:
                 continue
             if trigram_jaccard(q, str(existing.get("question") or "")) >= threshold:
                 matched_idx = idx

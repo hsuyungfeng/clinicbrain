@@ -101,3 +101,25 @@ def test_upsert_faqs_default_returns_3_tuple_and_return_stats_returns_dedup_skip
     assert isinstance(res_stats, dict)
     assert res_stats["inserted"] == 1
     assert res_stats["dedup_skipped"] == 1
+
+
+def test_group_semantic_duplicates_does_not_merge_across_clinics() -> None:
+    items = [
+        {
+            "question": "肉毒施打後多久有效？",
+            "answer": "診所專屬回答。",
+            "category": "special",
+            "clinic_id": "3503190424",
+            "topic_key": "botox",
+        },
+        {
+            "question": "肉毒施打後多久有效？",
+            "answer": "一般衛教回答。",
+            "category": "general",
+            "clinic_id": None,
+            "topic_key": "botox",
+        },
+    ]
+    kept, skipped = group_semantic_duplicates(items, threshold=0.8)
+    assert len(kept) == 2
+    assert skipped == 0
