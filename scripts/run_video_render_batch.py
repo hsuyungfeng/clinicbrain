@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.visual.video_queue import batch_render_queue  # noqa: E402
+from src.visual.video_queue import batch_render_queue, consume_render_queue  # noqa: E402
 
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 
@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--db", default=str(PROD_DB_PATH))
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--aspect", choices=["landscape", "portrait", "both"], default="landscape")
+    p.add_argument("--out-dir", default=None)
+    p.add_argument("--source", choices=["queue", "assets"], default="queue")
     p.add_argument("--allow-prod-db", action="store_true")
     args = p.parse_args(argv)
 
@@ -30,9 +32,13 @@ def main(argv: list[str] | None = None) -> int:
         print("拒絕寫入正式 clinic.db：請加上 --allow-prod-db", file=sys.stderr)
         return 2
 
+    out_dir = Path(args.out_dir) if args.out_dir else None
     conn = sqlite3.connect(str(db_path), timeout=60)
     try:
-        result = batch_render_queue(conn, limit=args.limit, aspect=args.aspect)
+        if args.source == "queue":
+            result = consume_render_queue(conn, output_dir=out_dir, limit=args.limit, aspect=args.aspect)
+        else:
+            result = batch_render_queue(conn, output_dir=out_dir, limit=args.limit, aspect=args.aspect)
     finally:
         conn.close()
     summary = {k: v for k, v in result.items() if k != "details"}

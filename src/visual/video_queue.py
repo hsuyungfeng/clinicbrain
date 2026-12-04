@@ -394,3 +394,58 @@ def batch_render_queue(
         "failed": failed_count,
         "details": results,
     }
+
+
+def consume_render_queue(
+    conn: sqlite3.Connection,
+    output_dir: Optional[Path] = None,
+    limit: Optional[int] = None,
+    aspect: AspectType = "landscape",
+    force: bool = False,
+) -> Dict[str, Any]:
+    """依 video_render_queue 逐列渲染：推理樹 id → doc_id → 已核准視覺資產。
+
+    尚無已核准資產的列保留為 pending 等待下次；渲染失敗標記 failed。
+    """
+    cursor = conn.cursor()
+    sql = (
+        "SELECT q.id, q.tree_id, t.doc_id FROM video_render_queue q "
+        "LEFT JOIN page_index_trees t ON CAST(t.id AS TEXT) = q.tree_id "
+        "WHERE q.status = 'pending' ORDER BY q.id ASC"
+    )
+    rows = cursor.execute(sql).fetchall()
+    if limit and limit > 0:
+        rows = rows[:limit]
+
+    stats: Dict[str, Any] = {"considered": len(rows), "rendered": 0, "waiting_asset": 0, "failed": 0, "details": []}
+    for queue_id, tree_id, doc_id in rows:
+        candidates = [k for k in (f"tree-{doc_id}", doc_id) if k]
+        topic_key = None
+        if doc_id:
+            for cand in candidates:
+                hit = cursor.execute(
+                    "SELECT 1 FROM visual_assets WHERE topic_key = ? AND review_status = 'approved'",
+                    (cand,),
+                ).fetchone()
+                if hit:
+                    topic_key = cand
+                    break
+        if topic_key is None:
+            stats["waiting_asset"] += 1
+            stats["details"].append({"queue_id": queue_id, "tree_id": tree_id, "status": "waiting_asset"})
+            continue
+        try:
+            res = render_asset_to_video(
+                conn=conn, topic_key=topic_key, output_dir=output_dir, aspect=aspect, force=force
+            )
+            cursor.execute("UPDATE video_render_queue SET status = 'rendered' WHERE id = ?", (queue_id,))
+            conn.commit()
+            stats["rendered"] += 1
+            stats["details"].append({"queue_id": queue_id, "topic_key": topic_key, "status": res.get("status")})
+        except Exception as exc:  # noqa: BLE001
+            cursor.execute("UPDATE video_render_queue SET status = 'failed' WHERE id = ?", (queue_id,))
+            conn.commit()
+            stats["failed"] += 1
+            stats["details"].append({"queue_id": queue_id, "topic_key": topic_key, "status": "failed", "error": str(exc)[:200]})
+            logger.error(f"佇列 {queue_id} 渲染失敗: {exc}")
+    return stats
