@@ -28,3 +28,7 @@ def test_job_sites_excluded() -> None:
 def test_directory_sites_excluded() -> None:
     assert _is_valid_clinic_url("https://www.tmip.com.tw/clinic/123") is False
     assert _is_valid_clinic_url("https://www.mainpi.com/hospital/456") is False
+
+
+def test_platform_hosted_clinic_pages_excluded() -> None:
+    assert _is_valid_clinic_url("https://wroom.vision.com.tw/MainPage/ClinicInfo.aspx?CliID=x") is False

@@ -54,6 +54,8 @@ EXCLUDED_HOST_SUFFIXES = (
     "104.com.tw", "1111.com.tw",
     # 醫療目錄站（非診所自有網站）
     "tmip.com.tw", "mainpi.com",
+    # 平台代管的診所資料頁（非診所自有網站）
+    "wroom.vision.com.tw",
 )
 
 _PROCEDURE_LINK_KEYWORDS = (
