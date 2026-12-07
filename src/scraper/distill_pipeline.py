@@ -43,6 +43,8 @@ TREE_CHUNK_CHARS = 1500
 FAQ_MIN_CHARS = 100
 FAQ_MAX_CHARS = 600
 MAX_FAQ_ITEMS = 10
+# Phase 67-05：限制官方概念衛教單次輸出上限，避免 6144 過長輸出與截斷
+OFFICIAL_MAX_TOKENS = 1536
 WARNING_SENTENCE = "若出現持續高燒不退、呼吸困難或胸痛等情形，請立即就醫或前往急診評估。"
 
 FAQ_PROMPT_TEMPLATE = """思考過程請保持簡潔（不超過 100 字），直接輸出 JSON。
@@ -63,7 +65,7 @@ FAQ_PROMPT_TEMPLATE = """思考過程請保持簡潔（不超過 100 字），�
 TREE_TITLE_TEMPLATE = "{clinic_name}核心療程{index}"
 
 FAQ_PROMPT_TEMPLATE_CONCEPT = """思考過程請保持簡潔（不超過 100 字），直接輸出 JSON。
-你是台灣衛教內容編輯。請閱讀下列官方衛生機構原文，提煉 5 至 10 筆民眾常見的「疾病概念衛教」問題與回答（焦點：是什麼、常見症狀、一般照護、何時就醫）。
+你是台灣衛教內容編輯。請閱讀下列官方衛生機構原文，提煉 3 至 5 筆民眾常見的「疾病概念衛教」問題與回答（焦點：是什麼、常見症狀、一般照護、何時就醫）。
 
 # 官方原文
 {text}
@@ -279,11 +281,23 @@ def distill_site_content(
     try:
         if is_general and source_kind == "official_web":
             faq_prompt = FAQ_PROMPT_TEMPLATE_CONCEPT.format(text=condensed)
+            import inspect
+
+            sig = inspect.signature(llm)
+            accepts_sampling = "sampling" in sig.parameters or any(
+                p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+            )
+            raw = (
+                llm(faq_prompt, sampling={"max_tokens": OFFICIAL_MAX_TOKENS})
+                if accepts_sampling
+                else llm(faq_prompt)
+            )
         elif is_general:
             faq_prompt = FAQ_PROMPT_TEMPLATE_GENERAL.format(text=condensed)
+            raw = llm(faq_prompt)
         else:
             faq_prompt = FAQ_PROMPT_TEMPLATE.format(clinic_name=clinic_name, text=condensed)
-        raw = llm(faq_prompt)
+            raw = llm(faq_prompt)
     except Exception as exc:  # noqa: BLE001 — LLM 離線不應使整段管線崩潰；記錄後仍嘗試推理樹
         result.errors.append(_classify_faq_llm_error(exc))
         raw = ""

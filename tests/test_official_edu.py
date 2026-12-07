@@ -196,3 +196,61 @@ def test_concept_prompt_branch_and_gate_constants_unchanged() -> None:
         source_kind="",
     )
     assert seen_general and "疾病概念衛教" not in seen_general[0]
+
+
+def test_official_web_item_cap_sampling_and_truncated_error() -> None:
+    from src.pageindex.llm_client import LLMTruncatedError
+    from src.scraper.distill_pipeline import OFFICIAL_MAX_TOKENS, distill_site_content
+
+    conn = _init_memory_db()
+    captured_sampling: list[object] = []
+
+    def llm_with_sampling(prompt: str, *, sampling=None) -> str:
+        captured_sampling.append((prompt, sampling))
+        return "[]"
+
+    distill_site_content(
+        "官方衛教原文。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=conn,
+        llm_call=llm_with_sampling,
+        max_trees=0,
+        source_url="https://www.cdc.gov.tw/a",
+        category="general",
+        source_kind="official_web",
+    )
+    assert "3 至 5 筆" in captured_sampling[0][0]
+    assert "5 至 10 筆" not in captured_sampling[0][0]
+    assert captured_sampling[0][1] == {"max_tokens": OFFICIAL_MAX_TOKENS}
+
+    # D1：單參數 mock 不得拋 TypeError
+    distill_site_content(
+        "官方衛教原文。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=conn,
+        llm_call=lambda p: "[]",
+        max_trees=0,
+        source_url="https://www.cdc.gov.tw/b",
+        category="general",
+        source_kind="official_web",
+    )
+
+    # 模擬 LLMTruncatedError：記為 faq_llm 錯誤且不寫入
+    def llm_truncated(prompt: str, *, sampling=None) -> str:
+        raise LLMTruncatedError("truncated")
+
+    res_trunc = distill_site_content(
+        "官方衛教原文。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=conn,
+        llm_call=llm_truncated,
+        max_trees=0,
+        source_url="https://www.cdc.gov.tw/c",
+        category="general",
+        source_kind="official_web",
+    )
+    assert any(e.startswith("faq_llm:") for e in res_trunc.errors)
+    assert conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0] == 0
