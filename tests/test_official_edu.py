@@ -153,3 +153,46 @@ def test_official_edu_rejects_non_gov_and_empty_text() -> None:
             page_fetcher=lambda _: "<html><body>   </body></html>",
             robots_fetcher=lambda _: "User-agent: *\nAllow: /\n",
         )
+
+
+def test_concept_prompt_branch_and_gate_constants_unchanged() -> None:
+    from src.pageindex.text_harness import FAQ_LENGTH_MIN
+    from src.scraper.distill_pipeline import (
+        FAQ_MIN_CHARS,
+        TEXT_ALIGNMENT_THRESHOLD,
+        distill_site_content,
+    )
+
+    assert FAQ_MIN_CHARS == 100
+    assert TEXT_ALIGNMENT_THRESHOLD == 0.85
+    assert FAQ_LENGTH_MIN == 150
+
+    conn = _init_memory_db()
+    seen_official: list[str] = []
+    distill_site_content(
+        "官方疾病概念衛教原文。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=conn,
+        llm_call=lambda p: (seen_official.append(p), "[]")[1],
+        max_trees=0,
+        source_url="https://www.cdc.gov.tw/a",
+        category="general",
+        source_kind="official_web",
+    )
+    assert seen_official and "疾病概念衛教" in seen_official[0]
+    assert "手術步驟" not in seen_official[0]
+
+    seen_general: list[str] = []
+    distill_site_content(
+        "一般頁面原文。",
+        clinic_id=None,
+        clinic_name="一般診所",
+        conn=conn,
+        llm_call=lambda p: (seen_general.append(p), json.dumps({"has_procedure": False}))[1],
+        max_trees=0,
+        source_url="https://example.com/a",
+        category="general",
+        source_kind="",
+    )
+    assert seen_general and "疾病概念衛教" not in seen_general[0]

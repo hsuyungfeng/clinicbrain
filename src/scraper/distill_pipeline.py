@@ -62,6 +62,21 @@ FAQ_PROMPT_TEMPLATE = """思考過程請保持簡潔（不超過 100 字），�
 
 TREE_TITLE_TEMPLATE = "{clinic_name}核心療程{index}"
 
+FAQ_PROMPT_TEMPLATE_CONCEPT = """思考過程請保持簡潔（不超過 100 字），直接輸出 JSON。
+你是台灣衛教內容編輯。請閱讀下列官方衛生機構原文，提煉 5 至 10 筆民眾常見的「疾病概念衛教」問題與回答（焦點：是什麼、常見症狀、一般照護、何時就醫）。
+
+# 官方原文
+{text}
+
+# 規則（必須全部遵守）
+1. 只輸出 JSON 陣列，每項為 {{"question": "……？", "answer": "……"}}，不要任何其他文字或 Markdown。
+2. 全文使用台灣正體中文，嚴禁簡體字；詞彙只能取自上方官方原文，嚴禁補入原文沒有的醫學詞彙或診所名稱。
+3. 答案 150 至 300 字，至少三句，內容僅限一般性概念衛教，不下診斷、不開處方。
+4. 嚴禁任何金額、價格、折扣、促銷字樣；嚴禁具體藥品名稱與劑量。
+5. 嚴禁「保證」「根治」「百分之百」「一定有效」等療效保證用語。
+6. 每則答案最後必須包含就醫警訊（具體症狀加就醫動作）。
+7. 不得包含手術操作步驟。"""
+
 FAQ_PROMPT_TEMPLATE_GENERAL = """思考過程請保持簡潔（不超過 100 字），直接輸出 JSON。
 你是台灣一般醫學衛教內容編輯。請閱讀下列醫療說明內文，提煉 5 至 10 筆聚焦於疾病治療原理或手術步驟的常見問題與衛教回答。
 
@@ -262,11 +277,12 @@ def distill_site_content(
 
     # 1. FAQ 提煉與驗證
     try:
-        faq_prompt = (
-            FAQ_PROMPT_TEMPLATE_GENERAL.format(text=condensed)
-            if is_general
-            else FAQ_PROMPT_TEMPLATE.format(clinic_name=clinic_name, text=condensed)
-        )
+        if is_general and source_kind == "official_web":
+            faq_prompt = FAQ_PROMPT_TEMPLATE_CONCEPT.format(text=condensed)
+        elif is_general:
+            faq_prompt = FAQ_PROMPT_TEMPLATE_GENERAL.format(text=condensed)
+        else:
+            faq_prompt = FAQ_PROMPT_TEMPLATE.format(clinic_name=clinic_name, text=condensed)
         raw = llm(faq_prompt)
     except Exception as exc:  # noqa: BLE001 — LLM 離線不應使整段管線崩潰；記錄後仍嘗試推理樹
         result.errors.append(_classify_faq_llm_error(exc))
