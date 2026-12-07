@@ -211,6 +211,26 @@ def _parse_faq_items(raw: str) -> list[dict[str, str]]:
     return items[:MAX_FAQ_ITEMS]
 
 
+def _record_official_parse_failure(error_type: str, raw: str, source_url: str) -> None:
+    """僅供 official_web 診斷用：將解析失敗或 LLM 例外之原始輸出寫入 scratch/p67_diag/parse_failures.jsonl。"""
+    try:
+        from pathlib import Path
+
+        out_path = Path("scratch/p67_diag/parse_failures.jsonl")
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        rec = {
+            "error_type": error_type,
+            "source_url": source_url,
+            "raw_len": len(raw),
+            "head": raw[:2000],
+            "tail": raw[-500:] if len(raw) > 2000 else "",
+        }
+        with out_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001 — 診斷寫入失敗不得影響主流程
+        pass
+
+
 def _default_llm(prompt: str) -> str:
     from src.pageindex.llm_client import local_llm_call
 
@@ -331,7 +351,11 @@ def distill_site_content(
     except Exception as exc:  # noqa: BLE001 — LLM 離線不應使整段管線崩潰；記錄後仍嘗試推理樹
         result.errors.append(_classify_faq_llm_error(exc))
         raw = ""
+        if source_kind == "official_web":
+            _record_official_parse_failure(type(exc).__name__, "", source_url)
     items = _parse_faq_items(raw)
+    if source_kind == "official_web" and not items and raw:
+        _record_official_parse_failure("empty_parse", raw, source_url)
     result.faq_candidates = len(items)
     accepted: list[tuple[str, str, float]] = []
     for item in items:

@@ -300,3 +300,39 @@ def test_official_alignment_rule_and_non_official_unchanged() -> None:
     )
     got_low, code_low = _accept_faq(q, bad_rel_a, "衛福部官方衛教", official=True)
     assert got_low is None and code_low == "alignment"
+
+
+def test_official_web_records_parse_failures_and_general_does_not(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from src.scraper.distill_pipeline import distill_site_content
+
+    monkeypatch.chdir(tmp_path)
+    distill_site_content(
+        "官方衛教原文。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=None,
+        llm_call=lambda p: "這不是合法JSON輸出",
+        max_trees=0,
+        source_url="https://www.cdc.gov.tw/bad",
+        category="general",
+        source_kind="official_web",
+    )
+    diag_file = tmp_path / "scratch/p67_diag/parse_failures.jsonl"
+    assert diag_file.exists()
+    lines = diag_file.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    assert "empty_parse" in lines[0]
+
+    # general 路徑不寫入
+    distill_site_content(
+        "一般頁面原文。",
+        clinic_id=None,
+        clinic_name="一般診所",
+        conn=None,
+        llm_call=lambda p: json.dumps({"has_procedure": False}),
+        max_trees=0,
+        source_url="https://example.com/bad",
+        category="general",
+        source_kind="",
+    )
+    assert len(diag_file.read_text(encoding="utf-8").splitlines()) == 1
