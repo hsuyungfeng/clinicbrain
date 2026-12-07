@@ -253,7 +253,7 @@ def distill_site_content(
     forbidden_terms = _build_forbidden_terms(clinic_name) if is_general else ()
 
     extracted_title = ""
-    if is_general:
+    if is_general and source_kind != "official_web":
         gate_status, extracted_title = _procedure_gate(condensed, llm, forbidden_terms)
         result.tree_gate = gate_status
         if gate_status != "passed":
@@ -306,7 +306,9 @@ def distill_site_content(
         )
 
     # 2. 四段式推理樹提煉（distill_tree_from_text 內含 k 候選對齊評分與合規檢驗，寫入 pending）
-    if conn is not None and max_trees > 0:
+    if source_kind == "official_web":
+        result.tree_gate = "skipped_official_web"
+    elif conn is not None and max_trees > 0:
         result.tree_gate = "passed"
 
         for index, chunk in enumerate(_split_chunks(text, TREE_CHUNK_CHARS)[:max_trees], start=1):

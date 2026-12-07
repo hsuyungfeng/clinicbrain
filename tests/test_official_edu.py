@@ -91,3 +91,65 @@ def test_run_official_edu_pilot_writes_pending_with_official_web_metadata() -> N
     assert res["status"] == "ok"
     assert res["url"] == "https://www.cdc.gov.tw/Category/Page/cold"
     assert "fetched_at" in res
+
+
+def test_official_web_skips_procedure_gate_and_non_official_still_gated() -> None:
+    from src.scraper.distill_pipeline import distill_site_content
+
+    conn = _init_memory_db()
+    prompts_official: list[str] = []
+
+    def llm_official(prompt: str) -> str:
+        prompts_official.append(prompt)
+        return "[]"
+
+    res_off = distill_site_content(
+        "官方疾病概念衛教原文，介紹急性扁桃腺炎的症狀與照護。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=conn,
+        llm_call=llm_official,
+        max_trees=1,
+        source_url="https://www.cdc.gov.tw/a",
+        category="general",
+        source_kind="official_web",
+    )
+    assert res_off.tree_gate == "skipped_official_web"
+    assert all("has_procedure" not in p for p in prompts_official)
+
+    prompts_normal: list[str] = []
+
+    def llm_normal(prompt: str) -> str:
+        prompts_normal.append(prompt)
+        if len(prompts_normal) == 1:
+            return "[]"
+        return json.dumps({"has_procedure": False, "procedure_title": ""})
+
+    res_norm = distill_site_content(
+        "一般頁面原文。",
+        clinic_id=None,
+        clinic_name="一般診所",
+        conn=conn,
+        llm_call=llm_normal,
+        max_trees=1,
+        source_url="https://example.com/a",
+        category="general",
+        source_kind="",
+    )
+    assert res_norm.tree_gate == "skipped_no_procedure"
+    assert any("has_procedure" in p for p in prompts_normal)
+
+
+def test_official_edu_rejects_non_gov_and_empty_text() -> None:
+    conn = _init_memory_db()
+    with pytest.raises(ValueError, match="不允許的網域"):
+        run_official_edu_pilot(conn, "急性扁桃腺炎", "https://example.com/a")
+
+    with pytest.raises(ValueError, match="不可為空"):
+        run_official_edu_pilot(
+            conn,
+            "急性扁桃腺炎",
+            "https://www.cdc.gov.tw/empty",
+            page_fetcher=lambda _: "<html><body>   </body></html>",
+            robots_fetcher=lambda _: "User-agent: *\nAllow: /\n",
+        )
