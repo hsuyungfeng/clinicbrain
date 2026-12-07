@@ -246,10 +246,10 @@ def _record_official_parse_failure(
         pass
 
 
-def _default_llm(prompt: str) -> str:
+def _default_llm(prompt: str, *, sampling: Optional[dict] = None) -> str:
     from src.pageindex.llm_client import local_llm_call
 
-    return local_llm_call(prompt, timeout=420)
+    return local_llm_call(prompt, timeout=420, sampling=sampling)
 
 
 def _sanitize(text: str) -> str:

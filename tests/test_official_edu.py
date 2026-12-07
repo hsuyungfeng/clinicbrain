@@ -371,3 +371,75 @@ def test_llm_truncated_error_carries_usage_and_lengths(tmp_path: Path, monkeypat
     assert rec["reasoning_len"] == 1234
     assert rec["content_len"] == 0
     assert "elapsed_seconds" in rec
+
+
+def test_default_llm_forwards_sampling_for_official_web(monkeypatch: pytest.MonkeyPatch) -> None:
+    import src.pageindex.llm_client as llm_client
+    from src.scraper.distill_pipeline import OFFICIAL_MAX_TOKENS, _default_llm, distill_site_content
+
+    calls: list[dict] = []
+
+    def fake_local_llm_call(prompt: str, timeout: int = 420, sampling: dict | None = None) -> str:
+        calls.append({"prompt": prompt, "timeout": timeout, "sampling": sampling})
+        return '[{"question": "什麼是皮秒雷射？", "answer": "皮秒雷射是一種短脈衝雷射。"}]'
+
+    monkeypatch.setattr(llm_client, "local_llm_call", fake_local_llm_call)
+
+    distill_site_content(
+        "皮秒雷射是一種短脈衝雷射。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=None,
+        llm_call=None,
+        max_trees=0,
+        source_url="https://ihealth.vghtc.gov.tw/media/758",
+        category="general",
+        source_kind="official_web",
+    )
+    assert len(calls) == 1
+    assert calls[0]["sampling"] == {
+        "max_tokens": OFFICIAL_MAX_TOKENS,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
+
+    _default_llm("x")
+    assert len(calls) == 2
+    assert calls[1]["prompt"] == "x"
+    assert calls[1]["sampling"] is None
+
+
+def test_general_and_clinic_paths_call_llm_with_single_arg() -> None:
+    from src.scraper.distill_pipeline import distill_site_content
+
+    seen_calls: list[tuple[tuple, dict]] = []
+
+    def spy_llm(*args, **kwargs) -> str:
+        seen_calls.append((args, kwargs))
+        if "療程" in args[0] and "JSON" in args[0] and "question" not in args[0]:
+            return '{"is_procedure": true, "title": "皮秒雷射"}'
+        return '[{"question": "問題？", "answer": "回答。"}]'
+
+    distill_site_content(
+        "皮秒雷射介紹內容。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=None,
+        llm_call=spy_llm,
+        max_trees=0,
+        category="general",
+        source_kind="web",
+    )
+    distill_site_content(
+        "緻妍診所皮秒雷射介紹內容。",
+        clinic_id="c1",
+        clinic_name="緻妍診所",
+        conn=None,
+        llm_call=spy_llm,
+        max_trees=0,
+        category="clinic",
+        source_kind="clinic_web",
+    )
+    assert len(seen_calls) >= 2
+    for args, kwargs in seen_calls:
+        assert len(args) == 1
+        assert kwargs == {}
