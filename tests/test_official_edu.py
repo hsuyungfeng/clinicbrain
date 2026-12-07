@@ -257,3 +257,20 @@ def test_official_web_item_cap_sampling_and_truncated_error() -> None:
     )
     assert any(e.startswith("faq_llm:") for e in res_trunc.errors)
     assert conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0] == 0
+
+
+def test_parse_faq_items_bare_object_sequence_and_brackets_in_answer() -> None:
+    from src.scraper.distill_pipeline import _parse_faq_items
+
+    # 1. 合法陣列
+    assert _parse_faq_items('[{"question":"Q1？","answer":"A1"}]') == [{"question": "Q1？", "answer": "A1"}]
+
+    # 2. 無外層括號且答案含 [請致電診所確認]（D1）
+    bare = '{"question":"Q1？","answer":"詳情[請致電診所確認]。"},{"question":"Q2？","answer":"A2"}'
+    assert _parse_faq_items(bare) == [
+        {"question": "Q1？", "answer": "詳情[請致電診所確認]。"},
+        {"question": "Q2？", "answer": "A2"},
+    ]
+
+    # 3. 無法解析回傳 []
+    assert _parse_faq_items("這不是JSON") == []

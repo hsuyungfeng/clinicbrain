@@ -189,13 +189,21 @@ def _parse_faq_items(raw: str) -> list[dict[str, str]]:
     """自模型輸出擷取 JSON 陣列；格式不符的項目略過（不拋例外）。"""
     text = re.sub(r"<think>.*?</think>", "", raw or "", flags=re.DOTALL | re.IGNORECASE).strip()
     text = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", text).strip()
+    data = None
     start, end = text.find("["), text.rfind("]")
-    if start == -1 or end <= start:
-        return []
-    try:
-        data = json.loads(text[start : end + 1])
-    except ValueError:
-        return []
+    if start != -1 and end > start:
+        try:
+            data = json.loads(text[start : end + 1])
+        except ValueError:
+            data = None
+    if data is None:
+        b_start, b_end = text.find("{"), text.rfind("}")
+        if b_start == -1 or b_end <= b_start:
+            return []
+        try:
+            data = json.loads(f"[{text[b_start : b_end + 1]}]")
+        except ValueError:
+            return []
     items: list[dict[str, str]] = []
     for entry in data if isinstance(data, list) else []:
         if isinstance(entry, dict) and isinstance(entry.get("question"), str) and isinstance(entry.get("answer"), str):
