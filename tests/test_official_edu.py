@@ -274,3 +274,29 @@ def test_parse_faq_items_bare_object_sequence_and_brackets_in_answer() -> None:
 
     # 3. 無法解析回傳 []
     assert _parse_faq_items("這不是JSON") == []
+
+
+def test_official_alignment_rule_and_non_official_unchanged() -> None:
+    from src.scraper.distill_pipeline import _accept_faq
+
+    q = "什麼是急性扁桃腺炎？"
+    good_a = (
+        "急性扁桃腺炎是扁桃腺發炎引起的常見上呼吸道疾病，常見症狀包含喉嚨痛、吞嚥困難、發燒與倦怠。"
+        "一般照護建議多休息、補充溫開水並保持口腔清潔，避免刺激性飲食。"
+        "若出現持續高燒不退、呼吸困難或胸痛等情形，請立即就醫或前往急診評估。"
+    )
+    got_off, code_off = _accept_faq(q, good_a, "衛福部官方衛教", official=True)
+    assert code_off == "ok" and got_off is not None
+
+    # 預設 official=False 時，因缺少臨床教訓詞彙仍被 alignment 拒絕
+    got_def, code_def = _accept_faq(q, good_a, "一般診所", official=False)
+    assert got_def is None and code_def == "alignment"
+
+    # 負例：相關度低（問題與答案無關），official=True 亦應拒絕
+    bad_rel_a = (
+        "每日規律運動與均衡飲食有助於維持心血管健康，建議每週至少進行一百五十分鐘中等強度活動。"
+        "睡眠充足與適度減壓也能提升整體免疫力，維持良好生活品質。"
+        "若出現持續高燒不退、呼吸困難或胸痛等情形，請立即就醫或前往急診評估。"
+    )
+    got_low, code_low = _accept_faq(q, bad_rel_a, "衛福部官方衛教", official=True)
+    assert got_low is None and code_low == "alignment"

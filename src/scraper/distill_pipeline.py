@@ -222,12 +222,23 @@ def _sanitize(text: str) -> str:
     return cleaned if isinstance(cleaned, str) else str(cleaned)
 
 
+def _official_concept_alignment_ok(question: str, answer: str) -> tuple[bool, float]:
+    """官方概念衛教專用對齊判準：不計入臨床教訓規則（lesson_compliance）。"""
+    report = score_faq_answer_alignment(question, "", answer)
+    bd = report.get("breakdown", {})
+    rel = float(bd.get("question_relevance", 0.0))
+    struct = float(bd.get("structure_quality", 0.0))
+    weighted = (0.35 * rel + 0.25 * struct) / 0.60
+    return (rel >= 0.80 and weighted >= 0.85), round(weighted, 4)
+
+
 def _accept_faq(
     question: str,
     answer: str,
     clinic_name: str,
     *,
     forbidden_terms: Sequence[str] = (),
+    official: bool = False,
 ) -> tuple[Optional[tuple[str, str, float]], str]:
     """回傳 ((問題, 答案, 分數), "ok") 或 (None, 拒絕原因代碼)。"""
     q = _sanitize(question)
@@ -241,6 +252,11 @@ def _accept_faq(
     ok, _reason = validate_single_faq({"question": q, "answer": a}, check_dosage=True, require_doctor_warning=True)
     if not ok:
         return None, "compliance"
+    if official:
+        ok_off, score_off = _official_concept_alignment_ok(q, a)
+        if not ok_off:
+            return None, "alignment"
+        return (q, a, score_off), "ok"
     # 主題僅以問題本身計分：診所名稱不是症狀答案會重述的詞彙，不應拉低相關度
     report = score_faq_answer_alignment(q, "", a)
     if not report["passed_threshold"]:
@@ -319,7 +335,13 @@ def distill_site_content(
     result.faq_candidates = len(items)
     accepted: list[tuple[str, str, float]] = []
     for item in items:
-        got, code = _accept_faq(item["question"], item["answer"], clinic_name, forbidden_terms=forbidden_terms)
+        got, code = _accept_faq(
+            item["question"],
+            item["answer"],
+            clinic_name,
+            forbidden_terms=forbidden_terms,
+            official=(source_kind == "official_web"),
+        )
         if got is None:
             result.faq_rejected.append(code)
         else:
