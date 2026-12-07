@@ -336,3 +336,38 @@ def test_official_web_records_parse_failures_and_general_does_not(tmp_path: Path
         source_kind="",
     )
     assert len(diag_file.read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_llm_truncated_error_carries_usage_and_lengths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from src.pageindex.llm_client import LLMTruncatedError
+    from src.scraper.distill_pipeline import distill_site_content
+
+    monkeypatch.chdir(tmp_path)
+
+    def raise_truncated(prompt: str, *, sampling=None) -> str:
+        raise LLMTruncatedError(
+            "本地 LLM 輸出達長度限制被截斷（finish_reason=length, usage={'completion_tokens': 4096}）",
+            usage={"completion_tokens": 4096},
+            completion_tokens=4096,
+            content_len=0,
+            reasoning_len=1234,
+        )
+
+    res = distill_site_content(
+        "官方衛教原文。",
+        clinic_id=None,
+        clinic_name="衛福部官方衛教",
+        conn=None,
+        llm_call=raise_truncated,
+        max_trees=0,
+        source_url="https://www.cdc.gov.tw/trunc",
+        category="general",
+        source_kind="official_web",
+    )
+    assert "faq_llm:bad_response" in res.errors
+    rec = json.loads((tmp_path / "scratch/p67_diag/parse_failures.jsonl").read_text(encoding="utf-8").splitlines()[0])
+    assert rec["finish_reason"] == "length"
+    assert rec["completion_tokens"] == 4096
+    assert rec["reasoning_len"] == 1234
+    assert rec["content_len"] == 0
+    assert "elapsed_seconds" in rec

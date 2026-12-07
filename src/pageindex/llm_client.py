@@ -75,6 +75,21 @@ class LLMEmptyOutputError(RuntimeError):
 class LLMTruncatedError(LLMEmptyOutputError):
     """本地 LLM 輸出達 max_tokens 被截斷，視為失敗。"""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        usage: Optional[dict] = None,
+        completion_tokens: int = 0,
+        content_len: int = 0,
+        reasoning_len: int = 0,
+    ) -> None:
+        super().__init__(message)
+        self.usage = usage
+        self.completion_tokens = completion_tokens
+        self.content_len = content_len
+        self.reasoning_len = reasoning_len
+
 
 # 忠實引用資料的任務（RAG 提問）：單次請求關閉重複懲罰並降低溫度，避免模型為了「不重複」而改字、掉字
 FAITHFUL_SAMPLING = {
@@ -209,9 +224,17 @@ def local_llm_call(prompt: str, timeout: int = 420, sampling: Optional[dict] = N
     first_choice = choices[0]
     fr = first_choice.get("finish_reason")
     if fr == "length":
-        usage = resp_json.get("usage", {})
+        usage = resp_json.get("usage", {}) or {}
+        msg = first_choice.get("message") or {}
+        content_len = len(msg.get("content") or "")
+        reasoning_len = len(msg.get("reasoning_content") or "")
+        completion_tokens = int(usage.get("completion_tokens") or 0)
         raise LLMTruncatedError(
-            f"本地 LLM 輸出達長度限制被截斷（finish_reason=length, usage={usage}）"
+            f"本地 LLM 輸出達長度限制被截斷（finish_reason=length, usage={usage}）",
+            usage=usage,
+            completion_tokens=completion_tokens,
+            content_len=content_len,
+            reasoning_len=reasoning_len,
         )
 
     message = first_choice.get("message", {})

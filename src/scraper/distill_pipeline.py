@@ -211,7 +211,17 @@ def _parse_faq_items(raw: str) -> list[dict[str, str]]:
     return items[:MAX_FAQ_ITEMS]
 
 
-def _record_official_parse_failure(error_type: str, raw: str, source_url: str) -> None:
+def _record_official_parse_failure(
+    error_type: str,
+    raw: str,
+    source_url: str,
+    *,
+    finish_reason: str = "",
+    completion_tokens: int = 0,
+    reasoning_len: int = 0,
+    content_len: int = 0,
+    elapsed_seconds: float = 0.0,
+) -> None:
     """僅供 official_web 診斷用：將解析失敗或 LLM 例外之原始輸出寫入 scratch/p67_diag/parse_failures.jsonl。"""
     try:
         from pathlib import Path
@@ -224,6 +234,11 @@ def _record_official_parse_failure(error_type: str, raw: str, source_url: str) -
             "raw_len": len(raw),
             "head": raw[:2000],
             "tail": raw[-500:] if len(raw) > 2000 else "",
+            "finish_reason": finish_reason,
+            "completion_tokens": completion_tokens,
+            "reasoning_len": reasoning_len,
+            "content_len": content_len,
+            "elapsed_seconds": round(elapsed_seconds, 2),
         }
         with out_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -322,6 +337,9 @@ def distill_site_content(
             return result
 
     # 1. FAQ 提煉與驗證
+    import time
+
+    t0 = time.monotonic()
     try:
         if is_general and source_kind == "official_web":
             faq_prompt = FAQ_PROMPT_TEMPLATE_CONCEPT.format(text=condensed)
@@ -349,10 +367,20 @@ def distill_site_content(
             faq_prompt = FAQ_PROMPT_TEMPLATE.format(clinic_name=clinic_name, text=condensed)
             raw = llm(faq_prompt)
     except Exception as exc:  # noqa: BLE001 — LLM 離線不應使整段管線崩潰；記錄後仍嘗試推理樹
+        elapsed = time.monotonic() - t0
         result.errors.append(_classify_faq_llm_error(exc))
         raw = ""
         if source_kind == "official_web":
-            _record_official_parse_failure(type(exc).__name__, "", source_url)
+            _record_official_parse_failure(
+                type(exc).__name__,
+                "",
+                source_url,
+                finish_reason="length" if type(exc).__name__ == "LLMTruncatedError" else "",
+                completion_tokens=int(getattr(exc, "completion_tokens", 0) or 0),
+                reasoning_len=int(getattr(exc, "reasoning_len", 0) or 0),
+                content_len=int(getattr(exc, "content_len", 0) or 0),
+                elapsed_seconds=elapsed,
+            )
     items = _parse_faq_items(raw)
     if source_kind == "official_web" and not items and raw:
         _record_official_parse_failure("empty_parse", raw, source_url)
