@@ -100,6 +100,29 @@ def search_gov_urls(
     return [u for u in raw_urls if is_allowed_gov_url(u)]
 
 
+def deepseek_search(query: str, *, api_key: str, count: int = 10) -> list[str]:
+    """呼叫已核准之 DeepSeek 搜尋 API 取得候選網址清單。"""
+    if not api_key or not api_key.strip():
+        raise ValueError("DEEPSEEK_API_KEY 不可為空")
+    resp = httpx.post(
+        "https://api.deepseek.com/v1/tools/search",
+        headers={
+            "Authorization": f"Bearer {api_key.strip()}",
+            "Content-Type": "application/json",
+        },
+        json={"query": query, "count": count, "need_content": False},
+        timeout=30.0,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    items = data.get("results") or data.get("data") or []
+    urls: list[str] = []
+    for it in items:
+        if isinstance(it, dict) and it.get("url"):
+            urls.append(str(it["url"]))
+    return urls
+
+
 def _extract_plain_text(html: str) -> str:
     text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
     text = re.sub(r"<[^>]+>", " ", text)
