@@ -222,7 +222,10 @@ def test_official_web_item_cap_sampling_and_truncated_error() -> None:
     )
     assert "3 至 5 筆" in captured_sampling[0][0]
     assert "5 至 10 筆" not in captured_sampling[0][0]
-    assert captured_sampling[0][1] == {"max_tokens": OFFICIAL_MAX_TOKENS}
+    assert captured_sampling[0][1] == {
+        "max_tokens": OFFICIAL_MAX_TOKENS,
+        "chat_template_kwargs": {"enable_thinking": False},
+    }
 
     # D1：單參數 mock 不得拋 TypeError
     distill_site_content(

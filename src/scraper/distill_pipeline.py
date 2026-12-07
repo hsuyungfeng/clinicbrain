@@ -43,8 +43,8 @@ TREE_CHUNK_CHARS = 1500
 FAQ_MIN_CHARS = 100
 FAQ_MAX_CHARS = 600
 MAX_FAQ_ITEMS = 10
-# Phase 67-05：限制官方概念衛教單次輸出上限，避免 6144 過長輸出與截斷
-OFFICIAL_MAX_TOKENS = 1536
+# Phase 67-06：67-05 實測 1536 全數截斷、67-04 在 6144 亦曾因思考 token 共用上限截斷，故關閉思考並設為 4096
+OFFICIAL_MAX_TOKENS = 4096
 WARNING_SENTENCE = "若出現持續高燒不退、呼吸困難或胸痛等情形，請立即就醫或前往急診評估。"
 
 FAQ_PROMPT_TEMPLATE = """思考過程請保持簡潔（不超過 100 字），直接輸出 JSON。
@@ -288,7 +288,13 @@ def distill_site_content(
                 p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
             )
             raw = (
-                llm(faq_prompt, sampling={"max_tokens": OFFICIAL_MAX_TOKENS})
+                llm(
+                    faq_prompt,
+                    sampling={
+                        "max_tokens": OFFICIAL_MAX_TOKENS,
+                        "chat_template_kwargs": {"enable_thinking": False},
+                    },
+                )
                 if accepts_sampling
                 else llm(faq_prompt)
             )
