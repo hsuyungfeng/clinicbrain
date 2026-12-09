@@ -85,3 +85,65 @@ def test_stage_plan_faq_wires_merge_only_when_web_discovery_enabled() -> None:
         assert "皮秒雷射" in planned_keys
         assert "音波拉提" in planned_keys
 
+
+
+def test_stage_web_discovery_continues_pipeline_when_disabled() -> None:
+    """回歸測試：web_discovery 停用時不得讓 run_batch 提早結束（曾回傳 True 造成整晚空跑）。"""
+    from unittest.mock import patch
+
+    from src.batch import runner
+
+    ctx = SimpleNamespace(
+        cfg=SimpleNamespace(enable_web_discovery=False, web_stage_owner="nightly"),
+        logger=logging.getLogger("test_nightly_web_chain"),
+    )
+    with patch("src.batch.web_discovery_stage.run_web_discovery_stage", return_value=None):
+        assert runner._stage_web_discovery(ctx) is False
+
+
+def test_run_batch_reaches_batch_summary_after_web_discovery(monkeypatch) -> None:
+    """回歸測試：web_discovery 之後的階段必須執行，且最後寫入 batch_summary。"""
+    import sqlite3
+    from pathlib import Path
+    from unittest.mock import patch
+
+    from src.batch import runner
+    from src.batch.runner import BatchConfig, BatchStage
+
+    events: list[str] = []
+
+    class _FakeLogger:
+        def info(self, event: str, **_: object) -> None:
+            events.append(event)
+
+        def warning(self, event: str, **_: object) -> None:
+            events.append(event)
+
+        def error(self, event: str, **_: object) -> None:
+            events.append(event)
+
+    def _later_stage(ctx) -> bool:
+        events.append("later_stage")
+        return False
+
+    monkeypatch.setattr(
+        runner,
+        "_BATCH_STAGES",
+        (
+            BatchStage("web_discovery", runner._stage_web_discovery),
+            BatchStage("later", _later_stage),
+        ),
+    )
+    cfg = BatchConfig(seed_path=Path("data/batch/faq_seeds.json"), snapshot_dir=Path("scratch/snapshots"), dry_run=True)
+    conn = sqlite3.connect(":memory:")
+    with patch("src.batch.web_discovery_stage.run_web_discovery_stage", return_value=None):
+        summary = runner.run_batch(
+            conn,
+            cfg,
+            llm_call=lambda p: "",
+            health_check=lambda: None,
+            logger=_FakeLogger(),
+        )
+    assert "later_stage" in events
+    assert events[-1] == "batch_summary"
+    assert summary.status == "completed"

@@ -242,7 +242,8 @@ def _stage_web_discovery(ctx: BatchContext) -> bool:
     from src.batch.web_discovery_stage import run_web_discovery_stage
 
     run_web_discovery_stage(ctx)
-    return True
+    # 回傳 False 表示繼續後續階段；回傳 True 會讓 run_batch 提早結束並略過 batch_summary。
+    return False
 
 
 def _stage_plan_faq(ctx: BatchContext) -> bool:
