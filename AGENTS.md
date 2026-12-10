@@ -287,8 +287,8 @@ Phase 08 起之詳細模組規範（一般諮詢、夜間批次、SOAP 提煉、
 * `scripts/run_api_server.py`：FastAPI 服務啟動入口腳本（支援 CLI 參數）
 * `scripts/probe_patient_thinking.py`：本地 LLM 思考關閉與解碼速率實機探測 CLI 腳本（需顯式核准 `--i-approve-live-probe`）
 * `clinicbrain-api.service`：API 服務 systemd 配置範本
-* `clinicbrain-nightly.service`：夜間批次排程 systemd 配置範本
-* `clinicbrain-nightly.timer`：夜間批次排程定時器範本
+* `clinicbrain-nightly.service`：夜間批次 systemd 範本（**已停用，僅供歷史參考**；排程唯一擁有者為 Prefect 部署，見 `prefect.yaml`）
+* `clinicbrain-nightly.timer`：夜間批次 systemd 定時器範本（**已停用**，未安裝；夜間、網路研究、每日知識更新皆由 Prefect 排程）
 * `docs/nightly-batch.md`：夜間批次與審核營運維護手冊
 * `docs/soap-ingestion.md`：臨床語音與 SOAP 紀錄推播與檢索操作手冊
 * `tests/test_clinic_first_acceptance.py`：診所資料優先檢索量測驗收測試（設計題 G，支援 CLINICBRAIN_ACCEPT_DB 指向複本，驗證 38/40 短路率）

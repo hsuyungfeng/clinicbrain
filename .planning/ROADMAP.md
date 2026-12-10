@@ -549,3 +549,19 @@ Plans:
 **Goal:** 以療程頁取代目錄頁作為 FAQ 與推理樹來源；先決定來源策略（平台通用 / 診所官網 / 併行）。
 **Depends on:** Phase 66
 **Status:** 規劃中（見 `.planning/phases/67-procedure-page-sourcing/67-PLAN.md`）
+
+### Phase 68: 醫師審核流程（Physician Review Workflow）
+
+**Goal:** 為醫師審核加入審核紀錄（審核者、時間、原因）與分批列出，讓待審內容可被有效且可追溯地處理。
+**Depends on:** Phase 66
+**Plans:** 2 plans
+
+Plans:
+- [ ] 68-01-PLAN.md — 審核紀錄表與必填參數（Wave 1）
+- [ ] 68-02-PLAN.md — 分批列出與來源篩選（Wave 2）
+
+### Phase 69: 網頁駁回必填原因（Web Reject Reason Required）
+
+**Goal:** 網頁單筆與批次駁回都必須填寫原因，後端同步拒絕沒有原因的駁回。
+**Depends on:** Phase 68
+**Status:** 規劃中（見 `.planning/phases/69-web-reject-reason/69-PLAN.md`）
