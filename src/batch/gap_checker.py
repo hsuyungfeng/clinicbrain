@@ -11,9 +11,17 @@
 - 網路與內容合規：遵守 `src/scraper/policy.py`（HTTPS/443/白名單/SSRF 公網檢核），
   文字強制經 `to_traditional`、`deidentify_text`（或金鑰未設時之基礎遮蔽）與 `deep_mask_prices`。
 - FTS5 中文鐵則：3+ 字走 `MATCH`，小於 3 字走 `LIKE ... ESCAPE '\\'`。
-  **例外（2026-12-12）**：`_fetch_existing_general_questions` 的覆蓋率比對改走關鍵詞
-  `LIKE`，不再用中文整句 `MATCH`。原因：以題目標題（如「胃潰瘍衛教圖解」）對本庫
-  `faq_cache_fts` 做 `MATCH` 實測命中 0 筆，導致 389/389 題目全被誤判為 `uncovered`。
+  **例外（2026-12-12）**：`_fetch_coverage_matches` 的覆蓋率比對統一走關鍵詞 `LIKE`。
+  原因有兩個，**都與「中文」無關**（`faq_cache_fts` 為 `tokenize='trigram'`，3 字以上
+  的中文詞 `MATCH` 與 `LIKE` 結果一致）：
+  1. 題目標題帶樣板字尾（「原理圖解」「衛教圖解」），而任何 FAQ 內文都不含該子字串，
+     因此以整句標題 `MATCH` 必然 0 筆；
+  2. `topic_key` 命名空間不相交（manifest 的 400 個 key 與 `faq_cache` 的 622 個 key
+     交集為 0）。
+  兩個管道同時失效，導致 389/389 題目全被誤判為 `uncovered`。改走 `LIKE` 後統一以
+  關鍵詞比對，並對無鑑別力的寬詞設命中上限（見 `_WIDE_TERM_MAX_HITS`）。
+- 待審寫入節流：`run_gap_check` 寫入 pending 前先查既有 pending 總量並套用
+  `max_pending_total` 上限；`partial`（已有內容）題目預設不自動寫入，只出報表。
 """
 
 from __future__ import annotations
@@ -85,6 +93,11 @@ class GapItemReport:
     icd10: Optional[str] = None
     clinic_rank: Optional[int] = None
     sources: list[str] = field(default_factory=list)
+    # 僅在 answer 欄位命中、question 未命中的列數。獨立記錄，不計入
+    # existing_questions，以免 partial 被答案偶然命中撐高（2026-12-12 agy D3）。
+    answer_only_matches: int = 0
+    # 因寬詞無鑑別力而被捨棄的比對詞
+    dropped_wide_terms: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -101,6 +114,11 @@ class GapCheckReport:
     unchanged: int = 0
     dry_run: bool = False
     items: list[GapItemReport] = field(default_factory=list)
+    # 節流統計（2026-12-12 agy D1）
+    pending_existing: int = 0  # 寫入前 faq_cache 既有的 general pending 列數
+    pending_budget: int = 0  # 本次可寫入的額度（max_pending_total - pending_existing）
+    skipped_by_cap: int = 0  # 因額度不足而未寫入的列數
+    skipped_partial_topics: int = 0  # 因 write_partial=False 而未寫入的 partial 題目數
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -288,6 +306,13 @@ def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
 _TITLE_TEMPLATE_SUFFIXES = ("原理圖解", "衛教圖解", "圖解")
 # 單字詞（「痛」「腫」）會大量誤命中，設下限
 _MIN_LIKE_TERM_LEN = 2
+# 命中超過此列數的詞視為無鑑別力（「化膿」536、「發燒」196、「微創手術」60）並捨棄。
+# 以命中數而非詞長判定：4 字詞一樣可能是寬詞（2026-12-12 agy D3）。
+_WIDE_TERM_MAX_HITS = 50
+# 覆蓋率比對取樣上限；搭配 ORDER BY id 讓結果可重現
+_COVERAGE_MATCH_LIMIT = 50
+# 待審隊列總量預設上限（與 runner.max_pending 對齊）
+_DEFAULT_MAX_PENDING_TOTAL = 200
 
 
 def _strip_title_template(title: str) -> str:
@@ -311,18 +336,56 @@ def _like_terms(title: str, keywords: Sequence[str] = ()) -> list[str]:
     return out
 
 
-def _fetch_existing_general_questions(
+def _discriminative_terms(
+    cur: sqlite3.Cursor,
+    terms: Sequence[str],
+    review_clause: str,
+    has_answer: bool,
+) -> tuple[list[str], list[str]]:
+    """濾掉無鑑別力的寬詞（如「化膿」「發燒」命中數百列）。
+
+    回傳 (保留詞, 捨棄詞)。寬詞判定看實際命中列數而非詞長：
+    「微創手術」有 4 字但仍命中 60 列（2026-12-12 agy D3）。
+    """
+    kept: list[str] = []
+    dropped: list[str] = []
+    target = (
+        "(question LIKE ? ESCAPE '\\' OR answer LIKE ? ESCAPE '\\')"
+        if has_answer
+        else "question LIKE ? ESCAPE '\\'"
+    )
+    for term in terms:
+        like_term = f"%{escape_like(term)}%"
+        params = (like_term, like_term) if has_answer else (like_term,)
+        hits = cur.execute(
+            f"SELECT COUNT(*) FROM faq_cache WHERE category = 'general' {review_clause} AND {target}",
+            params,
+        ).fetchone()[0]
+        if hits > _WIDE_TERM_MAX_HITS:
+            dropped.append(term)
+        else:
+            kept.append(term)
+    return kept, dropped
+
+
+def _fetch_coverage_matches(
     conn: sqlite3.Connection,
     topic_key: str,
     title: str,
     keywords: Sequence[str] = (),
-) -> list[str]:
+) -> tuple[list[str], int, list[str]]:
+    """回傳 (既有問題清單, 僅答案命中列數, 捨棄的寬詞)。
+
+    `question` 命中才算既有問題；只在 `answer` 命中的列**不計入**，另以數量回報，
+    避免 `partial` 被答案偶然命中撐高（2026-12-12 agy D3）。
+    """
     if not _table_exists(conn, "faq_cache"):
-        return []
+        return [], 0, []
 
     cur = conn.cursor()
     cols = {r[1] for r in cur.execute("PRAGMA table_info(faq_cache)").fetchall()}
     review_clause = "AND review_status IN ('approved', 'pending')" if "review_status" in cols else ""
+    has_answer = "answer" in cols
 
     rows = cur.execute(
         f"""
@@ -330,36 +393,46 @@ def _fetch_existing_general_questions(
         FROM faq_cache
         WHERE category = 'general' {review_clause}
           AND topic_key = ?
+        ORDER BY id
         """,
         (topic_key,),
     ).fetchall()
     questions: list[str] = [r[0] for r in rows if r[0]]
 
-    # FTS 的中文整句 MATCH 對本庫題目標題命中率為 0（2026-12-12 實測），
-    # 因此一律改以關鍵詞 LIKE 比對，並同時搜尋 answer（回傳的仍是 question，
-    # 以免答案文字污染後續的問題比對）。
-    terms = _like_terms(title, keywords)
+    # 關鍵詞 LIKE 比對（改走 LIKE 的理由見模組 docstring）。
+    terms, dropped = _discriminative_terms(
+        cur, _like_terms(title, keywords), review_clause, has_answer
+    )
+    answer_only = 0
     if terms:
-        where = " OR ".join(
-            ["(question LIKE ? ESCAPE '\\' OR answer LIKE ? ESCAPE '\\')"] * len(terms)
-            if "answer" in cols
-            else ["question LIKE ? ESCAPE '\\'"] * len(terms)
-        )
-        params: list[str] = []
-        for term in terms:
-            like_term = f"%{escape_like(term)}%"
-            params.extend([like_term, like_term] if "answer" in cols else [like_term])
-        like_rows = cur.execute(
+        q_where = " OR ".join(["question LIKE ? ESCAPE '\\'"] * len(terms))
+        q_params = [f"%{escape_like(t)}%" for t in terms]
+        # ORDER BY 讓 LIMIT 的取樣可重現（2026-12-12 agy D3）
+        q_rows = cur.execute(
             f"""
             SELECT question
             FROM faq_cache
             WHERE category = 'general' {review_clause}
-              AND ({where})
-            LIMIT 50
+              AND ({q_where})
+            ORDER BY id
+            LIMIT {_COVERAGE_MATCH_LIMIT}
             """,
-            params,
+            q_params,
         ).fetchall()
-        questions.extend(r[0] for r in like_rows if r[0])
+        questions.extend(r[0] for r in q_rows if r[0])
+
+        if has_answer:
+            a_where = " OR ".join(["answer LIKE ? ESCAPE '\\'"] * len(terms))
+            answer_only = cur.execute(
+                f"""
+                SELECT COUNT(*)
+                FROM faq_cache
+                WHERE category = 'general' {review_clause}
+                  AND ({a_where})
+                  AND NOT ({q_where})
+                """,
+                q_params + q_params,
+            ).fetchone()[0]
 
     # 去重
     seen: set[str] = set()
@@ -368,7 +441,7 @@ def _fetch_existing_general_questions(
         if q not in seen:
             seen.add(q)
             unique.append(q)
-    return unique
+    return unique, answer_only, dropped
 
 
 def _has_visible_tree(conn: sqlite3.Connection, topic_key: str, title: str) -> bool:
@@ -393,7 +466,7 @@ def _has_visible_tree(conn: sqlite3.Connection, topic_key: str, title: str) -> b
 def check_topic_coverage(conn: sqlite3.Connection, topic: TrendTopic) -> GapItemReport:
     """盤點單一主題在既有一般醫學 FAQ 與推理樹的覆蓋狀態。"""
     target_questions = topic.questions or derive_patient_questions(topic.title)
-    existing_qs = _fetch_existing_general_questions(
+    existing_qs, answer_only, dropped_terms = _fetch_coverage_matches(
         conn, topic.topic_key, topic.title, topic.keywords
     )
     norm_existing = [_normalize_question(q) for q in existing_qs]
@@ -430,6 +503,8 @@ def check_topic_coverage(conn: sqlite3.Connection, topic: TrendTopic) -> GapItem
         icd10=topic.icd10,
         clinic_rank=topic.clinic_rank,
         sources=sources,
+        answer_only_matches=answer_only,
+        dropped_wide_terms=dropped_terms,
     )
 
 
@@ -503,7 +578,17 @@ def _merge_clinic_and_trend_topics(
                 keywords=list(tr.keywords),
             )
 
-    return list(merged.values())[:max_topics]
+    # 排序後再截斷：原本依 dict 插入順序取前 N 題，來源固定時每晚會重複同一批，
+    # 且沒有優先序（2026-12-12 agy D1c）。clinic_rank 小者優先，其次標題字典序。
+    ordered = sorted(
+        merged.values(),
+        key=lambda t: (
+            t.clinic_rank if t.clinic_rank is not None else 1 << 30,
+            t.title,
+            t.topic_key,
+        ),
+    )
+    return ordered[:max_topics]
 
 
 def run_gap_check(
@@ -518,8 +603,16 @@ def run_gap_check(
     llm_call: Optional[Callable[[str], str]] = None,
     dry_run: bool = False,
     max_topics: int = 10,
+    write_partial: bool = False,
+    max_pending_total: int = _DEFAULT_MAX_PENDING_TOTAL,
 ) -> GapCheckReport:
-    """執行高頻診斷碼＋每日網路趨勢之覆蓋率檢查，並將缺漏寫入 pending 待審隊列。"""
+    """執行高頻診斷碼＋每日網路趨勢之覆蓋率檢查，並將缺漏寫入 pending 待審隊列。
+
+    `write_partial=False`（預設）時，`partial`（已有內容）題目只出報表、不寫入待審，
+    避免把已有內容的題目重複塞進隊列；`max_pending_total` 以 `faq_cache` 既有的
+    general pending 列數為基準計算本次額度，超出部分不寫入並記於 `skipped_by_cap`。
+    兩者皆為 2026-12-12 agy PLANCHECK D1 的要求。
+    """
     checked_at = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     report = GapCheckReport(checked_at=checked_at, dry_run=dry_run)
 
@@ -548,6 +641,11 @@ def run_gap_check(
             report.uncovered += 1
 
         if dry_run or not item_rep.missing_questions:
+            continue
+
+        # partial 題目已有內容，預設不自動補題，只出報表（agy D1b）
+        if item_rep.status == "partial" and not write_partial:
+            report.skipped_partial_topics += 1
             continue
 
         if llm_call is not None:
@@ -599,6 +697,14 @@ def run_gap_check(
                 })
 
     if not dry_run and pending_rows:
+        # 寫入前先查既有 pending 總量，套用額度上限（agy D1a）
+        report.pending_existing = _count_pending_general(conn)
+        report.pending_budget = max(0, max_pending_total - report.pending_existing)
+        if len(pending_rows) > report.pending_budget:
+            report.skipped_by_cap = len(pending_rows) - report.pending_budget
+            pending_rows = pending_rows[: report.pending_budget]
+
+    if not dry_run and pending_rows:
         inserted, updated, unchanged = upsert_faqs(
             conn, pending_rows, source_type="llm_generated"
         )
@@ -607,3 +713,69 @@ def run_gap_check(
         report.unchanged = unchanged
 
     return report
+
+
+def _count_pending_general(conn: sqlite3.Connection) -> int:
+    """既有的 general 待審列數；無 review_status 欄位時回傳 0。"""
+    if not _table_exists(conn, "faq_cache"):
+        return 0
+    cur = conn.cursor()
+    cols = {r[1] for r in cur.execute("PRAGMA table_info(faq_cache)").fetchall()}
+    if "review_status" not in cols:
+        return 0
+    return cur.execute(
+        "SELECT COUNT(*) FROM faq_cache WHERE category = 'general' AND review_status = 'pending'"
+    ).fetchone()[0]
+
+
+def load_manifest_topics(
+    manifest_paths: Sequence[Path | str],
+    *,
+    max_topics: Optional[int] = None,
+) -> list[TrendTopic]:
+    """從 visual manifest 載入題目，並把 keywords／alias／疾病名帶進 TrendTopic。
+
+    `TrendTopic.keywords` 原本沒有任何程式路徑會填入，覆蓋率判定因此退化為僅靠標題
+    （389 題中 uncovered 296 而非 270）。本載入器補上該路徑（2026-12-12 agy D4）。
+
+    manifest 元素需含 `topic_key` 與 `title`（或 `disease_name`）；其餘欄位可缺。
+    重複的 `topic_key` 以先出現者為準，並聯集其關鍵詞。
+    """
+    merged: dict[str, TrendTopic] = {}
+    for raw_path in manifest_paths:
+        path = Path(raw_path)
+        if not path.is_file():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        items = data if isinstance(data, list) else (data.get("items") or [])
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            topic_key = str(item.get("topic_key") or "").strip()
+            title = str(item.get("title") or item.get("disease_name") or "").strip()
+            if not topic_key or not title:
+                continue
+            kws = [
+                str(k).strip()
+                for k in list(item.get("keywords") or []) + list(item.get("alias") or [])
+                if str(k).strip()
+            ]
+            for extra in (item.get("disease_name"), item.get("clean_name")):
+                if extra and str(extra).strip():
+                    kws.append(str(extra).strip())
+            if topic_key in merged:
+                for kw in kws:
+                    if kw not in merged[topic_key].keywords:
+                        merged[topic_key].keywords.append(kw)
+                continue
+            seen: set[str] = set()
+            uniq = [k for k in kws if not (k in seen or seen.add(k))]
+            merged[topic_key] = TrendTopic(
+                title=title,
+                topic_key=topic_key,
+                icd10=item.get("icd10"),
+                source_name="visual_manifest",
+                keywords=uniq,
+            )
+    topics = list(merged.values())
+    return topics[:max_topics] if max_topics is not None else topics
