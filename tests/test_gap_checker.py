@@ -410,3 +410,38 @@ def test_wide_term_guard_counts_question_hits_only():
     assert rep.existing_questions == []
     assert rep.answer_only_matches == 60
     assert rep.status == "uncovered"
+
+
+def test_has_visible_tree_matches_stripped_doc_id_and_tree_title():
+    """`tree-` 前綴與反向標題比對：原本兩個管道對本庫都失效（389 題全為 False）。"""
+    conn = _make_gap_db()
+    conn.execute(
+        "INSERT INTO page_index_trees (clinic_id, doc_id, title, source_type, review_status) "
+        "VALUES (NULL, 'laser-skin-resurfacing', '皮秒雷射', 'clinic_upload', 'approved')"
+    )
+    conn.commit()
+
+    # topic_key 帶 tree- 前綴，doc_id 沒有 → 去前綴後應命中
+    t = TrendTopic(title="皮秒雷射原理圖解", topic_key="tree-laser-skin-resurfacing")
+    rep = check_topic_coverage(conn, t)
+    assert rep.has_tree is True
+
+    # 僅靠標題：題目標題（去樣板字尾後）包含較短的樹標題 → 應命中
+    t_title_only = TrendTopic(title="皮秒雷射原理圖解", topic_key="unrelated-key")
+    assert check_topic_coverage(conn, t_title_only).has_tree is True
+
+    # 無關題目不得命中
+    t_other = TrendTopic(title="梅尼爾氏症衛教圖解", topic_key="nhi-w019-h81-0")
+    assert check_topic_coverage(conn, t_other).has_tree is False
+
+
+def test_has_visible_tree_respects_review_gate():
+    """未核准的受控來源仍須隔離（fail-closed），不得因本次比對放寬而外洩。"""
+    conn = _make_gap_db()
+    conn.execute(
+        "INSERT INTO page_index_trees (clinic_id, doc_id, title, source_type, review_status) "
+        "VALUES (NULL, 'rejected-topic', '被退件主題', 'llm_generated', 'rejected')"
+    )
+    conn.commit()
+    t = TrendTopic(title="被退件主題原理圖解", topic_key="tree-rejected-topic")
+    assert check_topic_coverage(conn, t).has_tree is False

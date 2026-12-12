@@ -316,6 +316,8 @@ _WIDE_TERM_MAX_HITS = 50
 _COVERAGE_MATCH_LIMIT = 50
 # 待審隊列總量預設上限（與 runner.max_pending 對齊）
 _DEFAULT_MAX_PENDING_TOTAL = 200
+# manifest 的 topic_key 帶此前綴，page_index_trees.doc_id 則否
+_TOPIC_KEY_TREE_PREFIX = "tree-"
 
 
 def _strip_title_template(title: str) -> str:
@@ -465,20 +467,45 @@ def _fetch_coverage_matches(
 
 
 def _has_visible_tree(conn: sqlite3.Connection, topic_key: str, title: str) -> bool:
+    """題目是否已有可見的推理樹。
+
+    原本的兩個比對管道對本庫都失效（2026-12-12 實測，389 題全為 False）：
+
+    1. `doc_id = topic_key`：命名空間不相交。manifest 的 key 帶 `tree-` 前綴
+       （`tree-laser-skin-resurfacing`），`page_index_trees.doc_id` 沒有
+       （`laser-skin-resurfacing`）。389 個 key 直接命中 0 個，去前綴後命中 49 個。
+    2. `title LIKE '%題目標題%'`：方向寫反。樹標題（「皮秒雷射」）比題目標題
+       （「皮秒雷射原理圖解」）短，較短的字串不可能包含較長的，故恆為 0 筆。
+       正確方向是「題目標題包含樹標題」。
+
+    修正：`doc_id` 同時比對原始與去前綴的 key；標題改以去樣板字尾後的題目標題
+    反向包含樹標題（並要求樹標題至少 2 字，避免過短標題誤命中）。
+    """
     if not _table_exists(conn, "page_index_trees"):
         return False
     vis = visible_tree_sql(conn)
     cur = conn.cursor()
-    like_term = f"%{escape_like(title)}%"
+    stripped_key = topic_key[len(_TOPIC_KEY_TREE_PREFIX):] if topic_key.startswith(
+        _TOPIC_KEY_TREE_PREFIX
+    ) else topic_key
+    subject = _strip_title_template(title)
     row = cur.execute(
         f"""
         SELECT 1
         FROM page_index_trees
         WHERE {vis}
-          AND (doc_id = ? OR title LIKE ? ESCAPE '\\')
+          AND (
+            doc_id = ?
+            OR doc_id = ?
+            OR (
+              title IS NOT NULL
+              AND LENGTH(title) >= 2
+              AND ? LIKE '%' || title || '%'
+            )
+          )
         LIMIT 1
         """,
-        (topic_key, like_term),
+        (topic_key, stripped_key, subject),
     ).fetchone()
     return row is not None
 
