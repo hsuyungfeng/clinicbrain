@@ -368,3 +368,45 @@ def test_topic_selection_is_deterministic_not_insertion_order():
     rep = run_gap_check(conn, trend_topics=topics, dry_run=True, max_topics=2)
     picked = [i.topic_key for i in rep.items]
     assert picked == ["a", "b"]
+
+
+def test_topic_own_subject_term_is_never_dropped_as_wide():
+    """主題詞豁免：命中數再高也不得當寬詞捨棄（否則題目失去最關鍵的比對依據）。"""
+    conn = _make_gap_db()
+    # 「粉瘤」在 81 題出現，遠超 _WIDE_TERM_MAX_HITS(50)
+    for i in range(81):
+        _insert_general_faq(conn, f"doc-{i}", f"粉瘤該如何處理 {i}？")
+
+    # 主題詞（出現在標題中）→ 必須保留
+    own = TrendTopic(
+        title="未感染粉瘤微創切除原理圖解",
+        topic_key="tree-epidermal-cyst-excision",
+        keywords=["粉瘤"],
+        subject_terms=["未感染粉瘤微創切除"],
+    )
+    rep_own = check_topic_coverage(conn, own)
+    assert "粉瘤" not in rep_own.dropped_wide_terms
+    assert rep_own.existing_questions, "主題詞保留後應比對到既有問題"
+
+    # 非主題詞（與本題目無關）→ 仍視為寬詞捨棄
+    other = TrendTopic(title="流感", topic_key="nhi-w005-j11-1", keywords=["粉瘤"])
+    rep_other = check_topic_coverage(conn, other)
+    assert "粉瘤" in rep_other.dropped_wide_terms
+    assert rep_other.existing_questions == []
+
+
+def test_wide_term_guard_counts_question_hits_only():
+    """寬詞門檻以 question 命中計算：只在答案出現的詞不應被誤殺。"""
+    conn = _make_gap_db()
+    # 60 列的答案含「化膿」，但沒有任何問題含該詞
+    for i in range(60):
+        _insert_general_faq(conn, f"doc-{i}", f"術後照護問題 {i}？", answer="傷口可能化膿")
+
+    topic = TrendTopic(title="甲溝炎", topic_key="t-paronychia", keywords=["化膿"])
+    rep = check_topic_coverage(conn, topic)
+    # question 命中為 0，不構成寬詞，故不捨棄
+    assert "化膿" not in rep.dropped_wide_terms
+    # 但答案命中仍只計於 answer_only_matches，不算覆蓋
+    assert rep.existing_questions == []
+    assert rep.answer_only_matches == 60
+    assert rep.status == "uncovered"

@@ -78,6 +78,9 @@ class TrendTopic:
     clinic_rank: Optional[int] = None
     # 覆蓋率比對用的同義詞／別名（manifest 的 keywords + alias）；空值則只用標題
     keywords: list[str] = field(default_factory=list)
+    # 本題目的主題字串（疾病名等）。其子字串視為主題詞，不得被當寬詞捨棄；
+    # 標題本身一律自動納入，不需重複填寫。
+    subject_terms: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -336,30 +339,44 @@ def _like_terms(title: str, keywords: Sequence[str] = ()) -> list[str]:
     return out
 
 
+def _is_topic_own_term(term: str, subjects: Sequence[str]) -> bool:
+    """該詞是否為本題目自身的主題詞（出現在標題／疾病名之中）。
+
+    主題詞一律不得當成寬詞捨棄：「粉瘤」命中 81 題，但它正是「未感染粉瘤微創切除」
+    的主題，捨棄後該題目就失去最關鍵的比對依據（2026-12-12 Claude 自查）。
+    """
+    return any(subject and term in subject for subject in subjects)
+
+
 def _discriminative_terms(
     cur: sqlite3.Cursor,
     terms: Sequence[str],
     review_clause: str,
-    has_answer: bool,
+    subjects: Sequence[str],
 ) -> tuple[list[str], list[str]]:
-    """濾掉無鑑別力的寬詞（如「化膿」「發燒」命中數百列）。
+    """濾掉無鑑別力的寬詞，但保留本題目自身的主題詞。
 
-    回傳 (保留詞, 捨棄詞)。寬詞判定看實際命中列數而非詞長：
-    「微創手術」有 4 字但仍命中 60 列（2026-12-12 agy D3）。
+    回傳 (保留詞, 捨棄詞)。兩項判定準則：
+
+    1. **以 `question` 命中數計算**，不含 `answer`。只有 `question` 命中會進入
+       `existing_questions` 並影響 covered/partial 判定，所以守門要衡量它實際影響的
+       對象。以 `question + answer` 計數會誤殺「甲溝炎」這類詞（q+a 115 列，但其中
+       108 列是真正在問甲溝炎）。
+    2. **主題詞豁免**：出現在本題目標題或疾病名之中的詞不捨棄（見
+       `_is_topic_own_term`）。
+
+    寬詞判定看命中數而非詞長：「微創手術」有 4 字仍可能是寬詞（agy D3）。
     """
     kept: list[str] = []
     dropped: list[str] = []
-    target = (
-        "(question LIKE ? ESCAPE '\\' OR answer LIKE ? ESCAPE '\\')"
-        if has_answer
-        else "question LIKE ? ESCAPE '\\'"
-    )
     for term in terms:
-        like_term = f"%{escape_like(term)}%"
-        params = (like_term, like_term) if has_answer else (like_term,)
+        if _is_topic_own_term(term, subjects):
+            kept.append(term)
+            continue
         hits = cur.execute(
-            f"SELECT COUNT(*) FROM faq_cache WHERE category = 'general' {review_clause} AND {target}",
-            params,
+            f"SELECT COUNT(*) FROM faq_cache WHERE category = 'general' {review_clause} "
+            "AND question LIKE ? ESCAPE '\\'",
+            (f"%{escape_like(term)}%",),
         ).fetchone()[0]
         if hits > _WIDE_TERM_MAX_HITS:
             dropped.append(term)
@@ -373,6 +390,7 @@ def _fetch_coverage_matches(
     topic_key: str,
     title: str,
     keywords: Sequence[str] = (),
+    subject_terms: Sequence[str] = (),
 ) -> tuple[list[str], int, list[str]]:
     """回傳 (既有問題清單, 僅答案命中列數, 捨棄的寬詞)。
 
@@ -400,8 +418,10 @@ def _fetch_coverage_matches(
     questions: list[str] = [r[0] for r in rows if r[0]]
 
     # 關鍵詞 LIKE 比對（改走 LIKE 的理由見模組 docstring）。
+    # subjects：本題目的主題字串，其子字串視為主題詞、不得當寬詞捨棄。
+    subjects = [_strip_title_template(title), *(str(s).strip() for s in subject_terms)]
     terms, dropped = _discriminative_terms(
-        cur, _like_terms(title, keywords), review_clause, has_answer
+        cur, _like_terms(title, keywords), review_clause, subjects
     )
     answer_only = 0
     if terms:
@@ -467,7 +487,7 @@ def check_topic_coverage(conn: sqlite3.Connection, topic: TrendTopic) -> GapItem
     """盤點單一主題在既有一般醫學 FAQ 與推理樹的覆蓋狀態。"""
     target_questions = topic.questions or derive_patient_questions(topic.title)
     existing_qs, answer_only, dropped_terms = _fetch_coverage_matches(
-        conn, topic.topic_key, topic.title, topic.keywords
+        conn, topic.topic_key, topic.title, topic.keywords, topic.subject_terms
     )
     norm_existing = [_normalize_question(q) for q in existing_qs]
     has_tree = _has_visible_tree(conn, topic.topic_key, topic.title)
@@ -539,6 +559,7 @@ def _merge_clinic_and_trend_topics(
                 source_name="clinic_icd10",
                 questions=qs,
                 clinic_rank=d["clinic_rank"],
+                subject_terms=[title],
             )
 
     fetched = list(trend_topics or [])
@@ -562,10 +583,13 @@ def _merge_clinic_and_trend_topics(
             if tr.source_url and not existing.source_url:
                 existing.source_url = tr.source_url
                 existing.source_name = f"{existing.source_name}+{tr.source_name}"
-            # 合併雙方的關鍵詞，覆蓋率比對才不會漏掉別名
+            # 合併雙方的關鍵詞與主題詞，覆蓋率比對才不會漏掉別名
             for kw in tr.keywords:
                 if kw not in existing.keywords:
                     existing.keywords.append(kw)
+            for st in tr.subject_terms:
+                if st not in existing.subject_terms:
+                    existing.subject_terms.append(st)
         else:
             merged[tr.topic_key] = TrendTopic(
                 title=tr.title,
@@ -576,6 +600,7 @@ def _merge_clinic_and_trend_topics(
                 questions=qs,
                 clinic_rank=tr.clinic_rank,
                 keywords=list(tr.keywords),
+                subject_terms=list(tr.subject_terms),
             )
 
     # 排序後再截斷：原本依 dict 插入順序取前 N 題，來源固定時每晚會重複同一批，
@@ -760,13 +785,19 @@ def load_manifest_topics(
                 for k in list(item.get("keywords") or []) + list(item.get("alias") or [])
                 if str(k).strip()
             ]
-            for extra in (item.get("disease_name"), item.get("clean_name")):
-                if extra and str(extra).strip():
-                    kws.append(str(extra).strip())
+            subjects = [
+                str(extra).strip()
+                for extra in (item.get("disease_name"), item.get("clean_name"))
+                if extra and str(extra).strip()
+            ]
+            kws.extend(subjects)
             if topic_key in merged:
                 for kw in kws:
                     if kw not in merged[topic_key].keywords:
                         merged[topic_key].keywords.append(kw)
+                for s in subjects:
+                    if s not in merged[topic_key].subject_terms:
+                        merged[topic_key].subject_terms.append(s)
                 continue
             seen: set[str] = set()
             uniq = [k for k in kws if not (k in seen or seen.add(k))]
@@ -776,6 +807,7 @@ def load_manifest_topics(
                 icd10=item.get("icd10"),
                 source_name="visual_manifest",
                 keywords=uniq,
+                subject_terms=subjects,
             )
     topics = list(merged.values())
     return topics[:max_topics] if max_topics is not None else topics
