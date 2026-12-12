@@ -11,6 +11,9 @@
 - 網路與內容合規：遵守 `src/scraper/policy.py`（HTTPS/443/白名單/SSRF 公網檢核），
   文字強制經 `to_traditional`、`deidentify_text`（或金鑰未設時之基礎遮蔽）與 `deep_mask_prices`。
 - FTS5 中文鐵則：3+ 字走 `MATCH`，小於 3 字走 `LIKE ... ESCAPE '\\'`。
+  **例外（2026-12-12）**：`_fetch_existing_general_questions` 的覆蓋率比對改走關鍵詞
+  `LIKE`，不再用中文整句 `MATCH`。原因：以題目標題（如「胃潰瘍衛教圖解」）對本庫
+  `faq_cache_fts` 做 `MATCH` 實測命中 0 筆，導致 389/389 題目全被誤判為 `uncovered`。
 """
 
 from __future__ import annotations
@@ -65,6 +68,8 @@ class TrendTopic:
     source_url: Optional[str] = None
     questions: list[str] = field(default_factory=list)
     clinic_rank: Optional[int] = None
+    # 覆蓋率比對用的同義詞／別名（manifest 的 keywords + alias）；空值則只用標題
+    keywords: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -279,10 +284,38 @@ def _table_exists(conn: sqlite3.Connection, table_name: str) -> bool:
     return row is not None
 
 
+# 題目標題常帶樣板字尾（例：「胃潰瘍衛教圖解」），比對前先去掉才有鑑別力
+_TITLE_TEMPLATE_SUFFIXES = ("原理圖解", "衛教圖解", "圖解")
+# 單字詞（「痛」「腫」）會大量誤命中，設下限
+_MIN_LIKE_TERM_LEN = 2
+
+
+def _strip_title_template(title: str) -> str:
+    clean = (title or "").strip()
+    for suffix in _TITLE_TEMPLATE_SUFFIXES:
+        if clean.endswith(suffix) and len(clean) > len(suffix):
+            return clean[: -len(suffix)]
+    return clean
+
+
+def _like_terms(title: str, keywords: Sequence[str] = ()) -> list[str]:
+    """組出 LIKE 比對詞：關鍵詞優先，再加去樣板字的標題。"""
+    out: list[str] = []
+    seen: set[str] = set()
+    for raw in list(keywords) + [_strip_title_template(title)]:
+        term = (raw or "").strip()
+        if len(term) < _MIN_LIKE_TERM_LEN or term in seen:
+            continue
+        seen.add(term)
+        out.append(term)
+    return out
+
+
 def _fetch_existing_general_questions(
     conn: sqlite3.Connection,
     topic_key: str,
     title: str,
+    keywords: Sequence[str] = (),
 ) -> list[str]:
     if not _table_exists(conn, "faq_cache"):
         return []
@@ -302,34 +335,29 @@ def _fetch_existing_general_questions(
     ).fetchall()
     questions: list[str] = [r[0] for r in rows if r[0]]
 
-    clean_title = (title or "").strip()
-    if len(clean_title) >= 3 and _table_exists(conn, "faq_cache_fts"):
-        try:
-            fts_rows = cur.execute(
-                f"""
-                SELECT c.question
-                FROM faq_cache_fts f
-                JOIN faq_cache c ON f.rowid = c.id
-                WHERE faq_cache_fts MATCH ?
-                  AND c.category = 'general' {review_clause.replace('review_status', 'c.review_status')}
-                LIMIT 50
-                """,
-                (clean_title,),
-            ).fetchall()
-            questions.extend(r[0] for r in fts_rows if r[0])
-        except sqlite3.OperationalError:
-            pass
-    elif clean_title:
-        like_term = f"%{escape_like(clean_title)}%"
+    # FTS 的中文整句 MATCH 對本庫題目標題命中率為 0（2026-12-12 實測），
+    # 因此一律改以關鍵詞 LIKE 比對，並同時搜尋 answer（回傳的仍是 question，
+    # 以免答案文字污染後續的問題比對）。
+    terms = _like_terms(title, keywords)
+    if terms:
+        where = " OR ".join(
+            ["(question LIKE ? ESCAPE '\\' OR answer LIKE ? ESCAPE '\\')"] * len(terms)
+            if "answer" in cols
+            else ["question LIKE ? ESCAPE '\\'"] * len(terms)
+        )
+        params: list[str] = []
+        for term in terms:
+            like_term = f"%{escape_like(term)}%"
+            params.extend([like_term, like_term] if "answer" in cols else [like_term])
         like_rows = cur.execute(
             f"""
             SELECT question
             FROM faq_cache
             WHERE category = 'general' {review_clause}
-              AND question LIKE ? ESCAPE '\\'
+              AND ({where})
             LIMIT 50
             """,
-            (like_term,),
+            params,
         ).fetchall()
         questions.extend(r[0] for r in like_rows if r[0])
 
@@ -365,7 +393,9 @@ def _has_visible_tree(conn: sqlite3.Connection, topic_key: str, title: str) -> b
 def check_topic_coverage(conn: sqlite3.Connection, topic: TrendTopic) -> GapItemReport:
     """盤點單一主題在既有一般醫學 FAQ 與推理樹的覆蓋狀態。"""
     target_questions = topic.questions or derive_patient_questions(topic.title)
-    existing_qs = _fetch_existing_general_questions(conn, topic.topic_key, topic.title)
+    existing_qs = _fetch_existing_general_questions(
+        conn, topic.topic_key, topic.title, topic.keywords
+    )
     norm_existing = [_normalize_question(q) for q in existing_qs]
     has_tree = _has_visible_tree(conn, topic.topic_key, topic.title)
 
@@ -457,6 +487,10 @@ def _merge_clinic_and_trend_topics(
             if tr.source_url and not existing.source_url:
                 existing.source_url = tr.source_url
                 existing.source_name = f"{existing.source_name}+{tr.source_name}"
+            # 合併雙方的關鍵詞，覆蓋率比對才不會漏掉別名
+            for kw in tr.keywords:
+                if kw not in existing.keywords:
+                    existing.keywords.append(kw)
         else:
             merged[tr.topic_key] = TrendTopic(
                 title=tr.title,
@@ -466,6 +500,7 @@ def _merge_clinic_and_trend_topics(
                 source_url=tr.source_url,
                 questions=qs,
                 clinic_rank=tr.clinic_rank,
+                keywords=list(tr.keywords),
             )
 
     return list(merged.values())[:max_topics]
