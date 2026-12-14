@@ -182,11 +182,12 @@ def local_llm_call(prompt: str, timeout: int = 420, sampling: Optional[dict] = N
     _ensure_llm_healthy(timeout=5)
     base_url, llm_endpoint, _ = _resolve_endpoints()
 
+    # 不預設送 reasoning_effort：伺服器若以 --reasoning off 啟動，模板會拒絕
+    # 「思考設定衝突」並回 500（2026-12-14 實測）。需要時由 sampling 明確指定。
     payload = {
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.2,
         "max_tokens": 6144,
-        "reasoning_effort": "low",
     }
     if sampling:
         payload.update(sampling)
