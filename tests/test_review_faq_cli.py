@@ -81,11 +81,13 @@ def test_cli_list_subcommand(isolated_db_path: Path, capsys):
     assert "zz-cli-l2" in captured
     assert "pending" in captured
 
-    # 2. list --status approved（目前尚無已核准的 llm 項目）
+    # 2. list --status approved：本測試建立的 pending 題目不得出現在已核准清單
+    #    （不假設正式庫副本中是否存在已核准項目）
     ret_app = review_cli_main(["--db", str(isolated_db_path), "list", "--status", "approved"])
     assert ret_app == 0
     captured_app = capsys.readouterr().out
-    assert "目前沒有" in captured_app
+    assert "zz-cli-l1" not in captured_app
+    assert "zz-cli-l2" not in captured_app
 
 
 def test_cli_show_subcommand(isolated_db_path: Path, capsys):
@@ -159,7 +161,7 @@ def test_cli_approve_reject_reset_lifecycle(isolated_db_path: Path, capsys):
     assert "validation_failed" in captured_bad
 
     # 3. 駁回 good_id
-    ret_rej = review_cli_main(["--db", str(isolated_db_path), "reject", str(good_id)])
+    ret_rej = review_cli_main(["--db", str(isolated_db_path), "reject", str(good_id), "--reason", "測試駁回原因"])
     assert ret_rej == 0
 
     # 4. 重置 good_id 回 pending
@@ -177,7 +179,7 @@ def test_cli_prod_db_defense_and_mode_ro(monkeypatch):
     exit_code_app = review_cli_main(["--db", str(PROD_DB_PATH), "approve", "1"])
     assert exit_code_app == 2
 
-    exit_code_rej = review_cli_main(["--db", str(PROD_DB_PATH), "reject", "1"])
+    exit_code_rej = review_cli_main(["--db", str(PROD_DB_PATH), "reject", "1", "--reason", "測試駁回原因"])
     assert exit_code_rej == 2
 
     # 2. list 正式庫：允許查詢，但必須帶有 mode=ro
@@ -263,6 +265,13 @@ def test_cli_show_general_similar_clinic_faqs(isolated_db_path: Path, capsys):
     """
     conn = sqlite3.connect(str(isolated_db_path))
     cur = conn.cursor()
+    # 建立相近的診所已核准 FAQ（測試自帶資料，不依賴正式庫副本內容）
+    cur.execute(
+        """
+        INSERT INTO faq_cache (clinic_id, topic_key, question, answer, category, source_type, review_status, content_version)
+        VALUES ('3503190424', 'hifu-care', '手術後傷口該如何照護？', '術後請保持傷口清潔乾燥，依醫囑回診。', 'special', 'llm_generated', 'approved', 1)
+        """
+    )
     # 建立 general 項目（題目與診所「手術後傷口該如何照護？」相近）
     cur.execute(
         """
