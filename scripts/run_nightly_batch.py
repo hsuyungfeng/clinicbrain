@@ -35,8 +35,14 @@ DEFAULT_SEED_PATH = PROJECT_ROOT / "data" / "batch" / "faq_seeds.json"
 
 
 def resolve_log_dir(arg: Optional[str]) -> Path:
-    """解析日誌目錄：預設為專案根目錄下的絕對路徑 logs/nightly_batch。"""
+    """解析日誌目錄：未指定時依序採用環境變數 CLINICBRAIN_LOG_DIR，否則為專案根目錄下的 logs/nightly_batch。
+
+    環境變數僅供測試隔離使用；正式環境未設定時行為不變。
+    """
     if arg is None:
+        override = os.environ.get("CLINICBRAIN_LOG_DIR")
+        if override:
+            return Path(override).resolve()
         return PROJECT_ROOT / "logs" / "nightly_batch"
     return Path(arg).resolve()
 

@@ -256,9 +256,17 @@ def test_file_lock_across_log_dirs(isolated_db_path: Path, tmp_path: Path):
     assert code3 == 0
 
 
+def test_test_runs_never_default_to_production_log_dir(tmp_path: Path):
+    """防護：測試環境下，未指定 --log-dir 時日誌必須落在暫存目錄，不得指向正式 logs/nightly_batch。"""
+    default_dir = resolve_log_dir(None)
+    assert str(default_dir).startswith(str(tmp_path)), "測試日誌目錄必須位於本測試的 tmp_path 之下"
+    assert "logs/nightly_batch" not in str(default_dir)
+
+
 def test_resolve_log_dir_absolute(tmp_path: Path, monkeypatch):
     """測試預設 log-dir 解析為專案絕對路徑，不隨當前工作目錄變更。"""
     monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("CLINICBRAIN_LOG_DIR", raising=False)
     default_dir = resolve_log_dir(None)
     assert default_dir.is_absolute()
     assert "logs/nightly_batch" in str(default_dir)

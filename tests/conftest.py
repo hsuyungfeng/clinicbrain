@@ -22,6 +22,12 @@ def _isolate_prefect_failure_log(tmp_path, monkeypatch):
     monkeypatch.setenv("CLINICBRAIN_FAILURE_LOG", str(tmp_path / "prefect_failures.log"))
 
 
+@pytest.fixture(autouse=True)
+def _isolate_nightly_log_dir(tmp_path, monkeypatch):
+    """測試中的夜間批次日誌不得寫入正式的 logs/nightly_batch（預設目錄改指向暫存目錄）。"""
+    monkeypatch.setenv("CLINICBRAIN_LOG_DIR", str(tmp_path / "nightly_batch_logs"))
+
+
 
 def _ensure_faq_cache(db_path: Path):
     """確保測試複本資料庫具備 faq_cache 與其 FTS5 / Triggers 結構。"""
