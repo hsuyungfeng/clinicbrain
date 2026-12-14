@@ -226,10 +226,6 @@ def mark_for_regeneration(
             "資料庫尚未建立審核欄位，請先執行 scripts/migrate_faq_review_status.py 遷移腳本！"
         )
 
-    reviewer: Optional[str] = None
-    if new_status in (REVIEW_APPROVED, REVIEW_REJECTED):
-        reviewer = get_review_physician()
-
     changed: list[int] = []
     skipped: list[tuple[int, str]] = []
 
@@ -271,26 +267,6 @@ def mark_for_regeneration(
             (faq_id,),
         )
         changed.append(faq_id)
-        if reviewer is not None:
-            cur.execute(
-                """
-                CREATE TABLE IF NOT EXISTS faq_review_log (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    faq_id INTEGER NOT NULL,
-                    action TEXT NOT NULL,
-                    reviewer TEXT NOT NULL,
-                    reason TEXT NOT NULL DEFAULT '',
-                    acted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-                )
-                """
-            )
-            cur.execute(
-                """
-                INSERT INTO faq_review_log (faq_id, action, reviewer, reason)
-                VALUES (?, ?, ?, ?)
-                """,
-                (faq_id, new_status, reviewer, reason or ""),
-            )
 
     conn.commit()
     return ReviewResult(changed=changed, skipped=skipped)
