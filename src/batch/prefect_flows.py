@@ -62,7 +62,11 @@ def notify_flow_failure(flow_obj: Any, flow_run: Any, state: Any) -> None:
     logger.error(summary)
 
     try:
-        log_file = PROJECT_ROOT / "logs" / "nightly_batch" / "prefect_failures.log"
+        # 測試以 CLINICBRAIN_FAILURE_LOG 導向暫存檔，避免污染正式失敗紀錄。
+        log_file = Path(
+            os.environ.get("CLINICBRAIN_FAILURE_LOG")
+            or PROJECT_ROOT / "logs" / "nightly_batch" / "prefect_failures.log"
+        )
         log_file.parent.mkdir(parents=True, exist_ok=True)
         with open(log_file, "a", encoding="utf-8") as fh:
             fh.write(summary + "\n")

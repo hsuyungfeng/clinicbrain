@@ -16,6 +16,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 
+@pytest.fixture(autouse=True)
+def _isolate_prefect_failure_log(tmp_path, monkeypatch):
+    """測試中的 Prefect 失敗告警不得寫入正式的 prefect_failures.log。"""
+    monkeypatch.setenv("CLINICBRAIN_FAILURE_LOG", str(tmp_path / "prefect_failures.log"))
+
+
 
 def _ensure_faq_cache(db_path: Path):
     """確保測試複本資料庫具備 faq_cache 與其 FTS5 / Triggers 結構。"""
