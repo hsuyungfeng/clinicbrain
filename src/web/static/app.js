@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initDashboard();
     initReviewSection();
     initTreesSection();
+initTreeRegenSection();
     initVisualsSection();
     initUploadSection();
     initSoapSection();
@@ -94,6 +95,7 @@ function initTabNavigation() {
             if (targetId === "tab-dashboard") loadDashboardSummary();
             if (targetId === "tab-review") loadReviewFaqs();
             if (targetId === "tab-trees") loadTrees();
+            if (targetId === "tab-tree-regen") loadTreeRegen();
             if (targetId === "tab-visuals") {
                 const sel = document.getElementById("visualsFilterStatus");
                 const pendText = document.getElementById("statVisualsPendingTotal")?.textContent || "0";
@@ -3171,5 +3173,145 @@ async function runManualRefresh() {
         showToast("巡檢請求失敗", "error");
     } finally {
         if (btn) btn.disabled = false;
+    }
+}
+
+// ---- Phase 70：推理樹重建候選審核（醫師核准後才覆寫 live）----
+function initTreeRegenSection() {
+    const btn = document.getElementById("btnRefreshTreeRegen");
+    if (btn) btn.addEventListener("click", loadTreeRegen);
+    const sel = document.getElementById("treeRegenFilterStatus");
+    if (sel) sel.addEventListener("change", loadTreeRegen);
+}
+
+async function loadTreeRegen() {
+    const container = document.getElementById("treeRegenContainer");
+    if (!container) return;
+    const status = document.getElementById("treeRegenFilterStatus").value;
+    container.replaceChildren(el("div", "skeleton"));
+    try {
+        const resp = await fetch(`/api/v1/admin/review/trees/regen?status=${encodeURIComponent(status)}&limit=100`, { headers: getAuthHeaders() });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+            setStatusBox(container, apiErrorText(data, `無法載入候選列表 (HTTP ${resp.status})`), "error");
+            return;
+        }
+        const items = data.items || [];
+        if (items.length === 0) {
+            setStatusBox(container, "目前沒有符合條件的推理樹重建候選", "");
+            return;
+        }
+        container.replaceChildren(...items.map(createTreeRegenCard));
+    } catch (err) {
+        setStatusBox(container, "網路錯誤，無法載入候選列表", "error");
+    }
+}
+
+function createTreeRegenCard(item) {
+    const card = el("div", "bg-white rounded-lg border border-slate-200 shadow-sm p-4");
+    const scope = item.clinic_id ? `診所 ${item.clinic_id}` : "通用庫";
+    const head = el("div", "flex justify-between items-center flex-wrap gap-2 mb-2",
+        `#${item.id} · ${item.doc_id} · ${scope} · 狀態 ${item.status} · 基準版本 v${item.base_content_version}`);
+    card.appendChild(head);
+
+    const msg = el("div", "text-xs mt-2");
+    const detailBox = el("div", "mt-3 space-y-2");
+    card.appendChild(detailBox);
+
+    const viewBtn = el("button", "text-xs px-3 py-1 rounded border border-slate-300 hover:bg-slate-50", "檢視差異");
+    viewBtn.type = "button";
+    viewBtn.addEventListener("click", () => loadTreeRegenDiff(item.id, detailBox, msg));
+    card.appendChild(viewBtn);
+
+    if (item.status === "pending") {
+        const actions = el("div", "mt-3 flex flex-wrap gap-2 items-start");
+
+        const approveBtn = el("button", "text-xs px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white", "核准並生效");
+        approveBtn.type = "button";
+        const confirmBtn = el("button", "text-xs px-3 py-1 rounded bg-red-600 hover:bg-red-700 text-white hidden", "確認核准（將覆寫線上內容）");
+        confirmBtn.type = "button";
+        approveBtn.addEventListener("click", () => {
+            approveBtn.classList.add("hidden");
+            confirmBtn.classList.remove("hidden");
+        });
+        confirmBtn.addEventListener("click", async () => {
+            confirmBtn.disabled = true;
+            const res = await postTreeRegen(item.id, "approve");
+            msg.textContent = res.message;
+            msg.className = res.ok ? "text-xs mt-2 text-emerald-700" : "text-xs mt-2 text-red-600";
+            if (res.ok) loadTreeRegen();
+            else confirmBtn.disabled = false;
+        });
+
+        const reasonInput = el("input", "text-xs border border-slate-300 rounded px-2 py-1 w-64");
+        reasonInput.type = "text";
+        reasonInput.placeholder = "駁回原因（至少 4 字）";
+        reasonInput.maxLength = 500;
+        const rejectBtn = el("button", "text-xs px-3 py-1 rounded border border-red-300 text-red-700 hover:bg-red-50", "駁回");
+        rejectBtn.type = "button";
+        rejectBtn.addEventListener("click", async () => {
+            const reason = reasonInput.value.trim();
+            if (reason.length < 4) {
+                msg.textContent = "駁回原因至少需 4 個字元";
+                msg.className = "text-xs mt-2 text-red-600";
+                return;
+            }
+            rejectBtn.disabled = true;
+            const res = await postTreeRegen(item.id, "reject", { reason });
+            msg.textContent = res.message;
+            msg.className = res.ok ? "text-xs mt-2 text-emerald-700" : "text-xs mt-2 text-red-600";
+            if (res.ok) loadTreeRegen();
+            else rejectBtn.disabled = false;
+        });
+
+        actions.append(approveBtn, confirmBtn, reasonInput, rejectBtn);
+        card.appendChild(actions);
+    }
+    card.appendChild(msg);
+    return card;
+}
+
+async function loadTreeRegenDiff(id, box, msg) {
+    box.replaceChildren(el("div", "text-xs text-slate-500", "載入差異中…"));
+    try {
+        const resp = await fetch(`/api/v1/admin/review/trees/regen/${id}`, { headers: getAuthHeaders() });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+            box.replaceChildren(el("div", "text-xs text-red-600", apiErrorText(data, `無法載入差異 (HTTP ${resp.status})`)));
+            return;
+        }
+        const rows = [];
+        if (data.stale) {
+            rows.push(el("div", "text-xs font-semibold text-amber-700",
+                `線上版本已由 v${data.base_content_version} 變為 v${data.current_content_version}，此候選已過期，核准會被拒絕。`));
+        }
+        for (const [field, d] of Object.entries(data.diff || {})) {
+            if (d.current === d.proposed) continue;
+            rows.push(el("div", "text-xs font-semibold text-slate-700 mt-2", field));
+            rows.push(el("div", "text-xs text-slate-500", `線上：${d.current ?? ""}`));
+            rows.push(el("div", "text-xs text-emerald-800", `候選：${d.proposed ?? ""}`));
+        }
+        if (rows.length === 0) rows.push(el("div", "text-xs text-slate-500", "候選與線上內容相同"));
+        box.replaceChildren(...rows);
+    } catch (err) {
+        msg.textContent = "網路錯誤，無法載入差異";
+        msg.className = "text-xs mt-2 text-red-600";
+    }
+}
+
+async function postTreeRegen(id, action, body) {
+    const headers = Object.assign({}, getAuthHeaders());
+    const opts = { method: "POST", headers };
+    if (body) {
+        headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(body);
+    }
+    try {
+        const resp = await fetch(`/api/v1/admin/review/trees/regen/${id}/${action}`, opts);
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) return { ok: false, message: apiErrorText(data, `操作失敗 (HTTP ${resp.status})`) };
+        return { ok: true, message: data.message || "完成" };
+    } catch (err) {
+        return { ok: false, message: "網路錯誤，操作未完成" };
     }
 }

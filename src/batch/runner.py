@@ -23,7 +23,8 @@ from src.batch.faq_generator import (
 )
 from src.batch.run_log import RunLogger, content_loggers_silenced
 from src.batch.topic_sources import SelectedTopic, load_seed_file, select_topics
-from src.batch.tree_rebuild import find_marked_trees, rebuild_tree
+from src.batch.tree_rebuild import find_marked_trees
+from src.batch.tree_regen_queue import propose_tree_regen, tree_regen_table_exists
 from src.pageindex.faq_review import (
     count_by_status,
     has_review_status,
@@ -118,6 +119,8 @@ class BatchSummary:
     trees_unchanged: int = 0
     trees_rejected: int = 0
     trees_skipped: int = 0
+    trees_proposed: int = 0
+    trees_already_pending: int = 0
     trees_overwrote_handwritten: int = 0
     prefill_topics_planned: int = 0
     prefill_generated: int = 0
@@ -512,38 +515,40 @@ def _stage_rebuild_trees(ctx: BatchContext) -> bool:
             logger.info("tree_skipped", doc_id=doc_id, reason="missing_procedure_name")
             continue
 
+        if not tree_regen_table_exists(conn):
+            # 夜間批次不自行建表；遷移未經確認執行前，樹重建階段整段略過。
+            summary.errors += 1
+            logger.error("tree_regen_table_missing", hint="run scripts/migrate_tree_regen_proposals.py after confirmation")
+            return False
+
         if ctx.budget_exhausted():
             logger.warning("budget_exhausted", stage="trees", doc_id=doc_id)
             summary.status = "budget_exhausted"
             logger.info("batch_summary", **summary.as_dict())
             return True
 
+        # Phase 70：所有待重建的樹只產生候選稿，醫師核准後才更新 live（見 tree_regen_queue）。
         try:
-            rebuild_res = rebuild_tree(conn, doc_id, proc_name, ctx.llm_call, snapshot_dir=cfg.snapshot_dir)
-            if rebuild_res.status == "rebuilt":
-                summary.trees_rebuilt += 1
-                if rebuild_res.previous_source_type in ("manual", "clinic_upload"):
-                    summary.trees_overwrote_handwritten += 1
-                    logger.warning(
-                        "tree_overwrote_handwritten",
-                        doc_id=doc_id,
-                        previous_source_type=rebuild_res.previous_source_type,
-                    )
-            elif rebuild_res.status == "unchanged":
+            res = propose_tree_regen(conn, doc_id, proc_name, ctx.llm_call)
+            if res.status == "proposed":
+                summary.trees_proposed += 1
+            elif res.status == "already_pending":
+                summary.trees_already_pending += 1
+            elif res.status == "unchanged":
                 summary.trees_unchanged += 1
-            elif rebuild_res.status == "rejected":
+            elif res.status == "rejected":
                 summary.trees_rejected += 1
-            elif rebuild_res.status == "error":
+            elif res.status == "skipped":
+                summary.trees_skipped += 1
+            elif res.status == "error":
                 summary.errors += 1
 
-            snapshot_name = Path(rebuild_res.snapshot_path).name if rebuild_res.snapshot_path else None
             logger.info(
                 "tree_done",
                 doc_id=doc_id,
-                status=rebuild_res.status,
-                reason=rebuild_res.reason,
-                changed_fields=rebuild_res.changed_fields,
-                snapshot_name=snapshot_name,
+                status=res.status,
+                reason=res.reason,
+                proposal_id=res.proposal_id,
             )
         except LocalLLMUnavailableError as e:
             logger.warning("llm_unavailable", error_type=type(e).__name__, doc_id=doc_id)

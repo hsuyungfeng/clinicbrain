@@ -18,6 +18,7 @@ import sqlite3
 import pytest
 
 from src.batch.run_log import RunLogger
+from src.batch.tree_regen_queue import approve_tree_proposal
 from src.batch.runner import BatchConfig, run_batch
 from src.general.consult import consult_general
 from src.pageindex.db_writer import set_needs_regeneration
@@ -179,7 +180,7 @@ def test_real_llm_faq_generation(isolated_conn, tmp_path: Path):
     )
 
 
-def test_real_llm_tree_rebuild(isolated_conn, tmp_path: Path):
+def test_real_llm_tree_rebuild(isolated_conn, tmp_path: Path, monkeypatch):
     """測試 2：以真實本地 27B 大模型執行臨床推理樹重建與醫師註記保護。
 
     驗證：
@@ -194,9 +195,8 @@ def test_real_llm_tree_rebuild(isolated_conn, tmp_path: Path):
 
     # 1. 準備前置狀態：寫入手寫醫師註記並標記待重建
     cur = isolated_conn.cursor()
-    # 通用庫（clinic_id=NULL）的推理樹目前會被 rebuild_tree 以 no_clinic_id 略過，
-    # 這是既有行為（見回報第 10 項，尚未決定）。本測試只在隔離複本上綁定診所代碼，
-    # 以驗證「重建」本身；不改動正式流程對通用樹的處理。
+    # Phase 70 後通用庫樹（clinic_id=NULL）也會進入候選佇列，不再以 no_clinic_id 略過。
+    # 本測試仍在隔離複本上綁定診所代碼，以維持與原測試情境一致。
     cur.execute(
         "UPDATE page_index_trees SET clinic_id = ? WHERE doc_id = ?",
         ("3503190424", target_doc_id),
@@ -243,15 +243,34 @@ def test_real_llm_tree_rebuild(isolated_conn, tmp_path: Path):
 
     # 3. 斷言執行摘要
     assert summary.status == "completed", f"樹重建狀態非 completed: {summary.status}"
-    assert summary.errors == 0, f"樹重建成生錯誤：{summary.errors}"
-    assert summary.trees_rebuilt == 1, f"預期重建 1 棵樹，實際重建 {summary.trees_rebuilt}"
+    assert summary.errors == 0, f"樹重建發生錯誤：{summary.errors}"
 
-    # 4. 斷言前像快照已備份
+    # Phase 70：夜間只產生候選稿，線上內容與版本必須維持不變
+    assert summary.trees_proposed == 1, f"預期產生 1 筆候選，實際 {summary.trees_proposed}"
+    live_after_night = isolated_conn.execute(
+        "SELECT content_version, pre_op, pre_op_physician_notes, needs_regeneration "
+        "FROM page_index_trees WHERE doc_id = ?",
+        (target_doc_id,),
+    ).fetchone()
+    assert live_after_night == (version_before, pre_op_before, custom_physician_note, 0), (
+        "夜間階段不得改動線上內容或版本"
+    )
+    pid = isolated_conn.execute(
+        "SELECT id FROM tree_regen_proposals WHERE doc_id = ? AND status = 'pending'",
+        (target_doc_id,),
+    ).fetchone()[0]
+
+    # 醫師核准（測試以 REVIEW_PHYSICIAN 模擬審核者；快照寫入 tmp_path）
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "test")
+    ap = approve_tree_proposal(isolated_conn, pid, snapshot_dir=snap_dir)
+    assert ap.status == "approved", f"核准失敗：{ap.status} {ap.reason}"
+
+    # 4. 斷言前像快照已備份（核准時寫入）
     snap_files = list(snap_dir.glob(f"*{target_doc_id}*.json"))
     assert len(snap_files) >= 1, f"未在 snapshot_dir 中找到 {target_doc_id} 的前像快照檔案"
     snap_content = json.loads(snap_files[0].read_text(encoding="utf-8"))
     assert snap_content.get("doc_id") == target_doc_id
-    assert snap_content.get("old", {}).get("pre_op_physician_notes") == custom_physician_note
+    assert snap_content.get("old", {}).get("pre_op") == pre_op_before
 
     # 5. 斷言資料庫更新結果與醫師註記完整性
     cur.execute(

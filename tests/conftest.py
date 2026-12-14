@@ -161,6 +161,10 @@ def isolated_db_path(tmp_path: Path) -> Path:
 def isolated_conn(isolated_db_path: Path):
     """Function 層級的獨立資料庫複本連線（供寫入、UPSERT 測試使用，測試後自動銷毀）。"""
     connection = sqlite3.connect(str(isolated_db_path))
+    # Phase 70：副本一律具備候選佇列表（僅作用於暫存副本，正式庫由遷移腳本另行處理）
+    from src.batch.tree_regen_queue import ensure_tree_regen_schema
+    ensure_tree_regen_schema(connection)
+    connection.commit()
     yield connection
     connection.close()
 
