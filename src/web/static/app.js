@@ -783,20 +783,35 @@ function promptRejectReason(targetLabel) {
         overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:9999;";
         const box = document.createElement("div");
         box.style.cssText = "background:#fff;padding:20px;border-radius:10px;width:min(420px,92vw);box-shadow:0 8px 24px rgba(0,0,0,0.2);";
-        box.innerHTML = `
-            <h3 style="margin:0 0 8px;font-size:16px;">請填寫駁回原因（${targetLabel}）</h3>
-            <p style="margin:0 0 10px;font-size:13px;color:#555;">至少需 4 個字元，將記錄於審核紀錄中。</p>
-            <textarea id="rejectReasonInput" rows="3" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;" placeholder="請輸入駁回原因（至少 4 字）"></textarea>
-            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-                <button type="button" id="rejectCancelBtn" style="padding:6px 14px;">取消</button>
-                <button type="button" id="rejectConfirmBtn" disabled style="padding:6px 14px;background:#dc2626;color:#fff;border:none;border-radius:6px;opacity:0.5;">確認駁回</button>
-            </div>
-        `;
+        // 以 DOM API 建立元素並用 textContent 填入文字，targetLabel 一律當純文字處理
+        const title = document.createElement("h3");
+        title.style.cssText = "margin:0 0 8px;font-size:16px;";
+        title.textContent = `請填寫駁回原因（${targetLabel}）`;
+        const hint = document.createElement("p");
+        hint.style.cssText = "margin:0 0 10px;font-size:13px;color:#555;";
+        hint.textContent = "至少需 4 個字元，將記錄於審核紀錄中。";
+        const input = document.createElement("textarea");
+        input.id = "rejectReasonInput";
+        input.rows = 3;
+        input.style.cssText = "width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;";
+        input.placeholder = "請輸入駁回原因（至少 4 字）";
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;margin-top:12px;";
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.id = "rejectCancelBtn";
+        cancelBtn.style.cssText = "padding:6px 14px;";
+        cancelBtn.textContent = "取消";
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.id = "rejectConfirmBtn";
+        confirmBtn.disabled = true;
+        confirmBtn.style.cssText = "padding:6px 14px;background:#dc2626;color:#fff;border:none;border-radius:6px;opacity:0.5;";
+        confirmBtn.textContent = "確認駁回";
+        actions.append(cancelBtn, confirmBtn);
+        box.append(title, hint, input, actions);
         overlay.appendChild(box);
         document.body.appendChild(overlay);
-        const input = box.querySelector("#rejectReasonInput");
-        const confirmBtn = box.querySelector("#rejectConfirmBtn");
-        const cancelBtn = box.querySelector("#rejectCancelBtn");
         const cleanup = (val) => { overlay.remove(); resolve(val); };
         input.addEventListener("input", () => {
             const ok = input.value.trim().length >= 4;
