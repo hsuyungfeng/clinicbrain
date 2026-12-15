@@ -338,6 +338,7 @@ def test_adversarial_integration_broad_queries(conn, q_broad):
 # 3. 真實資料庫回歸測試
 # ==============================================================================
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_real_database_faq_self_hit_regression(conn):
     """真實資料回歸：正式庫中分類為 special 且標準化問句全庫唯一之 FAQ，自我查詢必須短路。"""
     cur = conn.cursor()

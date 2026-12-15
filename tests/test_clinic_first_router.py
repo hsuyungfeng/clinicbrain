@@ -248,6 +248,7 @@ def test_r8_positive_control(isolated_conn):
     assert resp.data_level == "clinic"
 
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_r9_design_g_real_db_40_faqs_retrieval(isolated_conn):
     """R9: 設計題 G 正式庫 40 筆診所 FAQ 原文自查驗收：短路數 >= 38，未短路者僅限 id 4 與 id 19 歧義問句。"""
     from src.pageindex.faq_review import visible_faq_sql

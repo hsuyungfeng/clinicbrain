@@ -66,6 +66,7 @@ def test_faq_coverage_consistent_with_select_confident_faq():
     assert decision.query_coverage == pytest.approx(cov[0], abs=0.0001)
 
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_find_similar_clinic_faqs_retrieval(isolated_conn: sqlite3.Connection):
     """驗證 find_similar_clinic_faqs 正例、負例與 limit 表現。"""
     from src.pageindex.faq_conflicts import find_similar_clinic_faqs
