@@ -612,3 +612,78 @@ def update_faq_content(
         raise ValueError("同診所同主題已有相同題目") from e
     conn.commit()
     return True
+
+
+# ---------------------------------------------------------------------------
+# 受控存取 helper（faq_read_guard 白名單模組）
+#
+# 其他模組一律透過以下函式讀寫 faq_cache，不得自行撰寫 FROM faq_cache。
+# where_sql 由呼叫端組出（例如 visible_faq_sql / 審核條件），本模組只負責表名與執行。
+# db 可為 sqlite3.Connection 或 Cursor（兩者皆提供 execute）。
+# ---------------------------------------------------------------------------
+
+
+def select_faq_rows(
+    db: Any,
+    select_list: str,
+    where_sql: str,
+    params: Any = (),
+    order_sql: str = "",
+    limit_sql: str = "",
+) -> list[tuple]:
+    """執行 SELECT {select_list} FROM faq_cache WHERE {where_sql}，回傳全部列。"""
+    sql = f"SELECT {select_list} FROM faq_cache WHERE {where_sql}"
+    if order_sql:
+        sql += f" ORDER BY {order_sql}"
+    if limit_sql:
+        sql += f" LIMIT {limit_sql}"
+    return db.execute(sql, params).fetchall()
+
+
+def count_faq_rows(db: Any, where_sql: str, params: Any = ()) -> int:
+    """回傳符合條件的 faq_cache 列數。"""
+    return int(db.execute(f"SELECT COUNT(*) FROM faq_cache WHERE {where_sql}", params).fetchone()[0])
+
+
+def select_all_faq_rows(db: Any, select_list: str) -> list[tuple]:
+    """全表讀取（僅供已受控的全量掃描，例如新知偵測）。"""
+    return db.execute(f"SELECT {select_list} FROM faq_cache").fetchall()
+
+
+def delete_faq_row(db: Any, faq_id: int) -> None:
+    """刪除單一 faq_cache 列（呼叫端須先確認來源可被刪除）。"""
+    db.execute("DELETE FROM faq_cache WHERE id = ?", (faq_id,))
+
+
+def find_faq_id(db: Any, clinic_id: Any, topic_key: Any, question: str, source_type: str) -> Optional[int]:
+    """依 (clinic_id, topic_key, question) 找出列；同來源優先，回傳 id 或 None。"""
+    row = db.execute(
+        """
+        SELECT id FROM faq_cache
+        WHERE clinic_id IS ? AND topic_key IS ? AND question = ?
+        ORDER BY (source_type = ?) DESC, id
+        LIMIT 1
+        """,
+        (clinic_id, topic_key, question, source_type),
+    ).fetchone()
+    return int(row[0]) if row else None
+
+
+def mark_faq_approved(db: Any, faq_id: int) -> None:
+    """將單一列標記為 approved（以 id 限定，不連帶同題其他列）。"""
+    db.execute(
+        "UPDATE faq_cache SET review_status = 'approved', reviewed_at = CURRENT_TIMESTAMP WHERE id = ?",
+        (faq_id,),
+    )
+
+
+def count_all_faq_rows(db: Any) -> int:
+    """回傳 faq_cache 全表列數（統計用途）。"""
+    return int(db.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0])
+
+
+def count_faq_fts_matches(db: Any, term: str) -> int:
+    """回傳 FTS 索引（trigram）對單一詞的命中數，僅供同步驗證使用。"""
+    return int(db.execute(
+        "SELECT count(*) FROM faq_cache_fts WHERE faq_cache_fts MATCH ?", (term,)
+    ).fetchone()[0])

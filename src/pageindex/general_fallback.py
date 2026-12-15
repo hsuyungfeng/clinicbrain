@@ -18,6 +18,7 @@ from .llm_client import LLMEmptyOutputError
 from ..ingestion.generate_faq import parse_and_validate_faq
 from ..soap.deid import deidentify_text
 from .answer_generator import _clean_llm_output
+from .faq_review import select_faq_rows
 from .faq_writer import upsert_faqs
 
 MAX_QUESTION_CHARS = 300
@@ -62,12 +63,15 @@ def find_existing_general_draft(conn: sqlite3.Connection, question: str) -> tupl
     q_store = deidentify_text((question or "").strip()).strip()
     if not q_store:
         return None
-    row = conn.execute(
-        "SELECT review_status, answer FROM faq_cache "
-        "WHERE category='general' AND clinic_id IS NULL AND source_type='llm_generated' AND question=? "
-        "ORDER BY id DESC LIMIT 1",
+    rows = select_faq_rows(
+        conn,
+        "review_status, answer",
+        "category='general' AND clinic_id IS NULL AND source_type='llm_generated' AND question=?",
         (q_store,),
-    ).fetchone()
+        order_sql="id DESC",
+        limit_sql="1",
+    )
+    row = rows[0] if rows else None
     if row is None:
         return None
     return (row[0] or "", row[1] or "")

@@ -55,6 +55,7 @@ from src.general.answer_compose import (
     parse_model_output,
     validate_composed,
 )
+from src.pageindex.faq_review import count_faq_rows
 from src.pageindex.faq_writer import upsert_faqs
 from src.pageindex.llm_client import (
     LLMEmptyOutputError,
@@ -167,8 +168,7 @@ def run_prefill_stage(
         return res
 
     # 4. 檢查 pending 總數上限
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending'")
-    pending_count = cur.fetchone()[0]
+    pending_count = count_faq_rows(cur, "review_status = 'pending'")
     max_pending = getattr(cfg, "max_pending", 200)
     if pending_count >= max_pending:
         res.status = "pending_cap"
@@ -197,8 +197,7 @@ def run_prefill_stage(
                     logger.warning("budget_exhausted", stage="patient_prefill", topic_key=tp_plan.topic.topic_key)
                 return res
 
-            cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending'")
-            if cur.fetchone()[0] >= max_pending:
+            if count_faq_rows(cur, "review_status = 'pending'") >= max_pending:
                 res.status = "pending_cap"
                 if logger:
                     logger.warning("prefill_pending_cap_reached", cap_limit=max_pending)

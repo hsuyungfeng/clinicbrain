@@ -37,6 +37,7 @@ if user_site.exists() and str(user_site) not in sys.path:
 from src.batch.db_lock import release, try_acquire
 from src.general.answer_compose import build_compose_prompt
 from src.pageindex.llm_client import PATIENT_COMPOSE_SAMPLING
+from src.pageindex.faq_review import select_faq_rows
 from src.query.router import mask_prices
 
 
@@ -47,15 +48,8 @@ def _get_reference_prompt(db_copy_path: Path) -> str:
     conn = sqlite3.connect(uri, uri=True)
     try:
         cur = conn.cursor()
-        cur.execute(
-            """
-            SELECT question, answer
-            FROM faq_cache
-            WHERE review_status = 'approved'
-            LIMIT 1
-            """
-        )
-        row = cur.fetchone()
+        rows = select_faq_rows(cur, "question, answer", "review_status = 'approved'", limit_sql="1")
+        row = rows[0] if rows else None
         if row and row[0] and row[1]:
             return build_compose_prompt(query=row[0], evidence_blocks=[row[1]], intent="what")
     finally:

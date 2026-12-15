@@ -12,7 +12,7 @@
   文字強制經 `to_traditional`、`deidentify_text`（或金鑰未設時之基礎遮蔽）與 `deep_mask_prices`。
 - FTS5 中文鐵則：3+ 字走 `MATCH`，小於 3 字走 `LIKE ... ESCAPE '\\'`。
   **例外（2026-12-12）**：`_fetch_coverage_matches` 的覆蓋率比對統一走關鍵詞 `LIKE`。
-  原因有兩個，**都與「中文」無關**（`faq_cache_fts` 為 `tokenize='trigram'`，3 字以上
+  原因有兩個，**都與「中文」無關**（FTS 虛擬表採 trigram tokenizer，3 字以上
   的中文詞 `MATCH` 與 `LIKE` 結果一致）：
   1. 題目標題帶樣板字尾（「原理圖解」「衛教圖解」），而任何 FAQ 內文都不含該子字串，
      因此以整句標題 `MATCH` 必然 0 筆；
@@ -43,6 +43,7 @@ from src.batch.patient_prefill_plan import INTENT_TEMPLATES
 from src.batch.topic_sources import SeedTopic
 from src.ingestion.convert_chinese import to_traditional
 from src.ingestion.generate_faq import validate_single_faq
+from src.pageindex.faq_review import count_faq_rows, select_faq_rows
 from src.pageindex.faq_writer import upsert_faqs
 from src.pageindex.tree_review import visible_tree_sql
 from src.query.search import escape_like
@@ -375,11 +376,11 @@ def _discriminative_terms(
         if _is_topic_own_term(term, subjects):
             kept.append(term)
             continue
-        hits = cur.execute(
-            f"SELECT COUNT(*) FROM faq_cache WHERE category = 'general' {review_clause} "
-            "AND question LIKE ? ESCAPE '\\'",
+        hits = count_faq_rows(
+            cur,
+            f"category = 'general' {review_clause} AND question LIKE ? ESCAPE '\\'",
             (f"%{escape_like(term)}%",),
-        ).fetchone()[0]
+        )
         if hits > _WIDE_TERM_MAX_HITS:
             dropped.append(term)
         else:
@@ -407,16 +408,13 @@ def _fetch_coverage_matches(
     review_clause = "AND review_status IN ('approved', 'pending')" if "review_status" in cols else ""
     has_answer = "answer" in cols
 
-    rows = cur.execute(
-        f"""
-        SELECT question
-        FROM faq_cache
-        WHERE category = 'general' {review_clause}
-          AND topic_key = ?
-        ORDER BY id
-        """,
+    rows = select_faq_rows(
+        cur,
+        "question",
+        f"category = 'general' {review_clause} AND topic_key = ?",
         (topic_key,),
-    ).fetchall()
+        order_sql="id",
+    )
     questions: list[str] = [r[0] for r in rows if r[0]]
 
     # 關鍵詞 LIKE 比對（改走 LIKE 的理由見模組 docstring）。
@@ -430,31 +428,23 @@ def _fetch_coverage_matches(
         q_where = " OR ".join(["question LIKE ? ESCAPE '\\'"] * len(terms))
         q_params = [f"%{escape_like(t)}%" for t in terms]
         # ORDER BY 讓 LIMIT 的取樣可重現（2026-12-12 agy D3）
-        q_rows = cur.execute(
-            f"""
-            SELECT question
-            FROM faq_cache
-            WHERE category = 'general' {review_clause}
-              AND ({q_where})
-            ORDER BY id
-            LIMIT {_COVERAGE_MATCH_LIMIT}
-            """,
+        q_rows = select_faq_rows(
+            cur,
+            "question",
+            f"category = 'general' {review_clause} AND ({q_where})",
             q_params,
-        ).fetchall()
+            order_sql="id",
+            limit_sql=str(_COVERAGE_MATCH_LIMIT),
+        )
         questions.extend(r[0] for r in q_rows if r[0])
 
         if has_answer:
             a_where = " OR ".join(["answer LIKE ? ESCAPE '\\'"] * len(terms))
-            answer_only = cur.execute(
-                f"""
-                SELECT COUNT(*)
-                FROM faq_cache
-                WHERE category = 'general' {review_clause}
-                  AND ({a_where})
-                  AND NOT ({q_where})
-                """,
+            answer_only = count_faq_rows(
+                cur,
+                f"category = 'general' {review_clause} AND ({a_where}) AND NOT ({q_where})",
                 q_params + q_params,
-            ).fetchone()[0]
+            )
 
     # 去重
     seen: set[str] = set()
@@ -775,9 +765,7 @@ def _count_pending_general(conn: sqlite3.Connection) -> int:
     cols = {r[1] for r in cur.execute("PRAGMA table_info(faq_cache)").fetchall()}
     if "review_status" not in cols:
         return 0
-    return cur.execute(
-        "SELECT COUNT(*) FROM faq_cache WHERE category = 'general' AND review_status = 'pending'"
-    ).fetchone()[0]
+    return count_faq_rows(cur, "category = 'general' AND review_status = 'pending'")
 
 
 def load_manifest_topics(

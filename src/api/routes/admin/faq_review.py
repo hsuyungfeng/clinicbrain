@@ -18,7 +18,7 @@ from src.ingestion.url_guard import UnsafeUrlError, validate_public_url
 from src.pageindex import batch_answer_job
 from src.pageindex.rag_ask import ask_with_data
 from src.pageindex.answer_generator import GenerationError, generate_answer_for_faq, is_answer_thin
-from src.pageindex.faq_review import MAX_BATCH_SIZE, batch_review_faqs, get_faq, has_metadata_column, has_review_status, set_review_status, update_faq_content
+from src.pageindex.faq_review import MAX_BATCH_SIZE, batch_review_faqs, count_faq_rows, select_faq_rows, get_faq, has_metadata_column, has_review_status, set_review_status, update_faq_content
 from src.pageindex.faq_writer import upsert_faqs
 from src.pageindex.web_source_adapter import UrlFetchDeps, UrlFetchError, build_service_text, fetch_clinic_page, get_shared_robots, get_shared_throttle, optional_missing_fields
 from src.scraper.fetch import build_user_agent
@@ -79,24 +79,26 @@ def get_admin_review_faqs(
     where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
 
     cur = conn.cursor()
-    cur.execute(f"SELECT COUNT(*) FROM faq_cache {where_sql}", tuple(params))
-    total = cur.fetchone()[0]
+    where_cond = " AND ".join(where_clauses) or "1=1"
+    total = count_faq_rows(cur, where_cond, tuple(params))
 
     has_meta = has_metadata_column(conn)
     select_meta = ", metadata" if has_meta else ""
 
-    query_sql = f"""
-        SELECT id, clinic_id, topic_key, question, answer, category,
-               source_type, content_version, needs_regeneration,
-               review_status, reviewed_at, created_at, updated_at{select_meta}
-        FROM faq_cache
-        {where_sql}
-        ORDER BY id DESC
-        LIMIT ? OFFSET ?
-    """
+    select_list = (
+        "id, clinic_id, topic_key, question, answer, category, "
+        "source_type, content_version, needs_regeneration, "
+        f"review_status, reviewed_at, created_at, updated_at{select_meta}"
+    )
     query_params = list(params) + [limit, offset]
-    cur.execute(query_sql, tuple(query_params))
-    rows = cur.fetchall()
+    rows = select_faq_rows(
+        cur,
+        select_list,
+        where_cond,
+        tuple(query_params),
+        order_sql="id DESC",
+        limit_sql="? OFFSET ?",
+    )
 
     faqs = []
     for r in rows:
@@ -181,23 +183,17 @@ def get_admin_review_summary(
 ):
     """提供 Web 儀表板關鍵指標數字。"""
     cur = conn.cursor()
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending'")
-    pending_total = cur.fetchone()[0]
+    pending_total = count_faq_rows(cur, "review_status = 'pending'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending' AND category = 'special'")
-    pending_special = cur.fetchone()[0]
+    pending_special = count_faq_rows(cur, "review_status = 'pending' AND category = 'special'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending' AND category = 'general'")
-    pending_general = cur.fetchone()[0]
+    pending_general = count_faq_rows(cur, "review_status = 'pending' AND category = 'general'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending' AND source_type = 'soap_distilled'")
-    pending_soap_distilled = cur.fetchone()[0]
+    pending_soap_distilled = count_faq_rows(cur, "review_status = 'pending' AND source_type = 'soap_distilled'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'approved'")
-    approved_total = cur.fetchone()[0]
+    approved_total = count_faq_rows(cur, "review_status = 'approved'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'rejected'")
-    rejected_total = cur.fetchone()[0]
+    rejected_total = count_faq_rows(cur, "review_status = 'rejected'")
 
     soap_records_total = 0
     try:

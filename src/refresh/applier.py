@@ -8,10 +8,19 @@ from typing import Any
 
 from src.utils.price_mask import deep_mask_prices
 from src.pageindex.db_writer import upsert_trees
+from src.pageindex.faq_review import (
+    delete_faq_row,
+    find_faq_id,
+    mark_faq_approved,
+    select_faq_rows,
+)
 from src.pageindex.faq_writer import VALID_SOURCE_TYPES as FAQ_SOURCE_TYPES, upsert_faqs
 from src.refresh.schema import ensure_refresh_tables
 from src.visual.edu_generator import build_upgraded_ir
 from src.visual.edu_schema import EduContent
+
+# 權威來源：院所或手寫原文，不可由新知提案刪除或以改題方式取代
+_AUTHORITATIVE_FAQ_SOURCES = ("manual", "clinic_upload")
 
 _PHYSICIAN_NOTE_KEYS = (
     "pre_op_physician_notes",
@@ -55,10 +64,13 @@ def _fetch_pending_proposal(conn: sqlite3.Connection, proposal_id: int) -> dict[
 
 def _apply_faq(conn: sqlite3.Connection, proposal: dict[str, Any], proposed: dict[str, Any]) -> None:
     fid = int(proposal["target_key"])
-    row = conn.execute(
-        "SELECT id, clinic_id, topic_key, question, answer, category, source_type FROM faq_cache WHERE id = ?",
+    rows = select_faq_rows(
+        conn,
+        "id, clinic_id, topic_key, question, answer, category, source_type",
+        "id = ?",
         (fid,),
-    ).fetchone()
+    )
+    row = rows[0] if rows else None
     if row is None:
         raise LookupError(f"找不到目標 FAQ id={fid}")
     _, orig_clinic_id, orig_topic_key, orig_question, orig_answer, orig_category, orig_source = row
@@ -69,6 +81,12 @@ def _apply_faq(conn: sqlite3.Connection, proposal: dict[str, Any], proposed: dic
     category = (proposed.get("category") or orig_category or "general").strip()
     topic_key = proposed.get("topic_key") if "topic_key" in proposed else orig_topic_key
     clinic_id = orig_clinic_id
+
+    # 改題會刪除原列；權威來源拒絕此操作，整筆提案回滾，由醫師另行處理
+    if new_question != orig_question and orig_source in _AUTHORITATIVE_FAQ_SOURCES:
+        raise ValueError(
+            f"FAQ id={fid} 來源為 '{orig_source}'（權威來源），拒絕以新知提案改題刪除原列"
+        )
 
     upsert_faqs(
         conn,
@@ -85,15 +103,12 @@ def _apply_faq(conn: sqlite3.Connection, proposal: dict[str, Any], proposed: dic
         commit=False,
     )
     if new_question != orig_question:
-        conn.execute("DELETE FROM faq_cache WHERE id = ?", (fid,))
-    conn.execute(
-        """
-        UPDATE faq_cache
-        SET review_status = 'approved', reviewed_at = CURRENT_TIMESTAMP
-        WHERE clinic_id IS ? AND topic_key IS ? AND question = ?
-        """,
-        (clinic_id, topic_key, new_question),
-    )
+        delete_faq_row(conn, fid)
+    # 只核准本次寫入（或更新）的那一列（以 id 限定，同來源優先）
+    target_id = find_faq_id(conn, clinic_id, topic_key, new_question, source_type)
+    if target_id is None:
+        raise LookupError(f"新知提案寫入後找不到對應 FAQ（題目：{new_question[:30]}）")
+    mark_faq_approved(conn, target_id)
 
 
 def _apply_tree(conn: sqlite3.Connection, proposal: dict[str, Any], proposed: dict[str, Any]) -> None:

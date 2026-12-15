@@ -15,6 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.scraper.source_signals import beta_score, label_from_faq_row
+from src.pageindex.faq_review import select_faq_rows
 
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 
@@ -46,14 +47,11 @@ def build_signals(
     ro_conn = sqlite3.connect(f"file:{read_db}?mode=ro", uri=True, timeout=15)
     ro_conn.row_factory = sqlite3.Row
     try:
-        rows = ro_conn.execute(
-            """
-            SELECT topic_key, question, review_status, metadata
-            FROM faq_cache
-            WHERE source_type = 'web_upload'
-              AND review_status IN ('approved', 'rejected')
-            """
-        ).fetchall()
+        rows = select_faq_rows(
+            ro_conn,
+            "topic_key, question, review_status, metadata",
+            "source_type = 'web_upload' AND review_status IN ('approved', 'rejected')",
+        )
     finally:
         ro_conn.close()
 

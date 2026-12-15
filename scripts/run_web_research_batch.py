@@ -30,6 +30,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.batch import db_lock
+from src.pageindex.faq_review import count_all_faq_rows
 from src.scraper.sitemap_discovery import discover_urls
 from src.scraper.source_signals import epsilon_slice
 from scripts.clinic_db_dump import export_default_dump
@@ -344,7 +345,7 @@ def run_batch(
     conn.execute("PRAGMA foreign_keys = ON")
     try:
         _ensure_cache_table(conn)
-        stats["initial_faq_count"] = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
+        stats["initial_faq_count"] = count_all_faq_rows(conn)
         cached_map = dict(
             conn.execute("SELECT url, content_sha256 FROM web_research_cache").fetchall()
         )
@@ -405,7 +406,7 @@ def run_batch(
                 continue
 
             now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            before_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
+            before_faq_count = count_all_faq_rows(conn)
             res = distill_site_content(
                 text,
                 clinic_id=None,
@@ -418,7 +419,7 @@ def run_batch(
             if any(e.startswith(("gate_llm_error", "faq_llm:")) for e in res.errors):
                 stats["retry_later"] = stats.get("retry_later", 0) + 1
                 continue
-            after_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
+            after_faq_count = count_all_faq_rows(conn)
             page_faq_delta = after_faq_count - before_faq_count
             stats.setdefault("page_faq_deltas", []).append(page_faq_delta)
             faq_ins = page_faq_delta
@@ -455,7 +456,7 @@ def run_batch(
                 res.tree_gate,
                 res.errors,
             )
-        final_faq_count = conn.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0]
+        final_faq_count = count_all_faq_rows(conn)
         initial_faq_count = int(stats.get("initial_faq_count", final_faq_count))
         page_deltas = [int(x) for x in stats.get("page_faq_deltas", [])]
         if not reconcile_faq_counts(initial_faq_count, final_faq_count, page_deltas):

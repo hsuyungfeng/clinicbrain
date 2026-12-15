@@ -35,6 +35,7 @@ except ImportError:
 
 from src.pageindex.db_writer import upsert_trees
 from src.pageindex.faq_writer import upsert_faqs
+from src.pageindex.faq_review import count_faq_fts_matches
 from src.pageindex.tree_distiller import deep_mask_prices, validate_tree_segment
 
 CLINIC_ID = "3503264627"
@@ -1482,11 +1483,8 @@ def distill_vendome(db_path: Path, dry_run: bool = False) -> None:
             "SELECT count(*) FROM page_index_fts WHERE page_index_fts MATCH '天鵝頸'"
         )
         fts_trees = cur.fetchone()[0]
-        cur.execute(
-            "SELECT count(*) FROM faq_cache_fts WHERE faq_cache_fts MATCH '天鵝頸'"
-        )
-        fts_faqs = cur.fetchone()[0]
-        print(f"✅ FTS5 檢索同步驗證成功：'天鵝頸' 在 page_index_fts 命中 {fts_trees} 筆，在 faq_cache_fts 命中 {fts_faqs} 筆。")
+        fts_faqs = count_faq_fts_matches(cur, "天鵝頸")
+        print(f"✅ FTS5 檢索同步驗證成功：'天鵝頸' 在 page_index_fts 命中 {fts_trees} 筆，在 FAQ 全文索引命中 {fts_faqs} 筆。")
 
     finally:
         conn.close()
