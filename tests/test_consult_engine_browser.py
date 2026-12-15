@@ -306,7 +306,8 @@ def test_consult_missing_engine_script_falls_back_to_static(playwright_browser, 
 
     try:
         # 阻斷 visual_engine.js
-        page.route("**/admin/visual_engine.js", lambda route: route.abort())
+        # 頁面以 ?v= 版本參數引用，故用謂詞比對，不依賴精確 glob
+        page.route(lambda url: "/admin/visual_engine.js" in url, lambda route: route.abort())
 
         def handle_api(route):
             req = route.request

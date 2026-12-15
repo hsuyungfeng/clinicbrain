@@ -277,9 +277,13 @@ def _reset_patient_clinic_id(monkeypatch):
     monkeypatch.setattr(config, "patient_clinic_id", None)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def playwright_browser():
-    """Session 層級 Playwright Chromium 實例（不可用時自動 skip）。"""
+    """Module 層級 Playwright Chromium 實例（不可用時自動 skip）。
+
+    不可用 session 層級：sync_playwright 的事件迴圈會佔住主執行緒，直到 stop() 才釋放，
+    session 層級會讓之後模組內再次啟動 sync_playwright 的測試報 “inside the asyncio loop”。
+    """
     try:
         from playwright.sync_api import sync_playwright
         p = sync_playwright().start()
