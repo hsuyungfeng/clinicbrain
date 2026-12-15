@@ -69,7 +69,8 @@ def isolated_conn(isolated_db_path: Path):
     connection.commit()
     yield connection
     connection.close()
-PROD_SHA256_FILE = PROJECT_ROOT / ".planning/phases/12-general-content-generation/prod.sha256"
+# 單一基準來源：phase-13 的 prod.sha256（授權人簽署，見 prod-sha256-resign-note.md）
+PROD_SHA256_FILE = PROJECT_ROOT / ".planning/phases/13-real-llm-batch-verification/prod.sha256"
 
 # 17 題正式種子之高品質合格示範解答（逐字對照 reference/seed_mock_answers.py）
 MOCK_ANSWERS: dict[str, str] = {

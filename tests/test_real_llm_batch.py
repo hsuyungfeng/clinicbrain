@@ -52,10 +52,10 @@ pytestmark = pytest.mark.skipif(
 
 def _get_expected_prod_sha256() -> str:
     """取得正式 clinic.db 基準 SHA-256 雜湊值。"""
-    if PROD_SHA256_FILE.exists():
-        first_line = PROD_SHA256_FILE.read_text(encoding="utf-8").strip()
-        return first_line.split()[0]
-    return "5fb8328d612916c36f0033fd518688831cbc550c439730ac4c297135ee722101"
+    if not PROD_SHA256_FILE.exists():
+        pytest.fail(f"基準雜湊檔不存在：{PROD_SHA256_FILE}")
+    first_line = PROD_SHA256_FILE.read_text(encoding="utf-8").strip()
+    return first_line.split()[0]
 
 
 def _calc_file_sha256(path: Path) -> str:

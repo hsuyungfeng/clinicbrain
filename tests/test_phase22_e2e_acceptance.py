@@ -32,7 +32,9 @@ from src.ingestion.generate_faq import validate_single_faq
 
 PROD_DB_PATH = Path(__file__).resolve().parent.parent / "clinic.db"
 CLINIC_ID = "3503190424"
-EXPECTED_DB_SHA256 = "826807761478db41293f6007dc70ef2494922585d580e9439d00cd53c9f24ca5"
+# 單一基準來源：phase-13 的 prod.sha256（授權人簽署），不在測試檔內寫死
+_PROD_SHA256_FILE = Path(__file__).resolve().parent.parent / ".planning/phases/13-real-llm-batch-verification/prod.sha256"
+EXPECTED_DB_SHA256 = _PROD_SHA256_FILE.read_text(encoding="utf-8").split()[0]
 
 
 def test_paronychia_retrieval_contains_home_care():
