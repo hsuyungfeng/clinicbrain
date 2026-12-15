@@ -47,6 +47,7 @@ deployments:
       max_trees: 3
       time_budget_seconds: 3600.0
       include_pending_web_prefill: true
+      skip_faq: true
     schedules:
       - cron: "30 3 * * *"
         timezone: "Asia/Taipei"

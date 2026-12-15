@@ -116,8 +116,12 @@ def nightly_batch_task(
     time_budget_seconds: float = 3600.0,
     include_pending_web_prefill: bool = True,
     llm_lock_path: Optional[str] = None,
+    skip_faq: bool = False,
 ) -> int:
-    """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。"""
+    """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。
+
+    skip_faq=True 時傳入 --skip-faq，略過 FAQ 預生成階段（無來源輸入時使用）。
+    """
     from scripts import run_nightly_batch
 
     in_blackout, reason = is_llm_blackout_window()
@@ -140,6 +144,8 @@ def nightly_batch_task(
         argv.append("--dry-run")
     if include_pending_web_prefill:
         argv.append("--include-pending-web-prefill")
+    if skip_faq:
+        argv.append("--skip-faq")
 
     resolved_lock = Path(llm_lock_path) if llm_lock_path else DEFAULT_LLM_LOCK_PATH
     with concurrency("local_llm_gpu", occupy=1):
@@ -248,6 +254,7 @@ def nightly_batch_flow(
     time_budget_seconds: float = 3600.0,
     include_pending_web_prefill: bool = True,
     llm_lock_path: Optional[str] = None,
+    skip_faq: bool = False,
 ) -> int:
     """clinicbrain 03:30 夜間批次排程 Flow。"""
     return nightly_batch_task(
@@ -259,6 +266,7 @@ def nightly_batch_flow(
         time_budget_seconds=time_budget_seconds,
         include_pending_web_prefill=include_pending_web_prefill,
         llm_lock_path=llm_lock_path,
+        skip_faq=skip_faq,
     )
 
 
