@@ -4381,7 +4381,9 @@
         stroke: isDeepest ? "#38bdf8" : "#475569",
         "stroke-width": isDeepest ? 2 : 1
       }, g);
-      ctx.text({ x: 432 + dIdx * 12, y: dy + 26, "font-size": 13, "font-weight": isDeepest ? "bold" : "normal", fill: isDeepest ? "#fde047" : "#e2e8f0" }, (dIdx + 1) + ". " + spec.depth[dIdx], g);
+      // 專科畫面不使用阿拉伯數字（見 test_nhi400_browser_render），改用中文序號
+      const CN_ORDINALS = ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+      ctx.text({ x: 432 + dIdx * 12, y: dy + 26, "font-size": 13, "font-weight": isDeepest ? "bold" : "normal", fill: isDeepest ? "#fde047" : "#e2e8f0" }, (CN_ORDINALS[dIdx] || "・") + "、" + spec.depth[dIdx], g);
     }
   }
 
