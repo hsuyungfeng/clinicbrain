@@ -176,8 +176,9 @@ def test_t2_1_unset_clinic_id_matches_28_03(scoped_env):
 
     # 問診所 A 的題目，但 clinic_id 為 None
     res = patient_consult(scoped_env, "雙眼皮縫線拆線需要幾天？", llm_call=_counting_llm, clinic_id=None)
-    # 不命中 special，因無 general 資料故往下走到 2.24/no_match
-    assert res.status in ("llm_general", "no_match")
+    # 不命中院所 special 資料；若正式庫的一般 FAQ 命中則為 answered，否則走 llm_general/no_match。
+    # 核心契約是「不洩漏任何院所專屬內容」，故以內容檢查為準，而非鎖死狀態。
+    assert res.status in ("answered", "llm_general", "no_match")
     assert "SECRET_CLINIC_B_CONTENT" not in res.message
 
 

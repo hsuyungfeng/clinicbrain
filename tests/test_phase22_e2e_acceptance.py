@@ -45,10 +45,12 @@ def test_paronychia_retrieval_contains_home_care():
     conn = sqlite3.connect(f"file:{PROD_DB_PATH}?mode=ro", uri=True)
     try:
         context, sources = retrieve_evidence(conn, "甲溝炎要怎麼照護？", CLINIC_ID)
-        assert len(sources) == MAX_FAQ
+        # 來源同時包含 FAQ 與推理樹；本測試的契約是 FAQ 取前 MAX_FAQ 筆
+        faq_sources = [s for s in sources if s["type"] == "faq"]
+        assert len(faq_sources) == MAX_FAQ
         assert MAX_FAQ == 8
 
-        source_ids = [s["id"] for s in sources if s["type"] == "faq"]
+        source_ids = [s["id"] for s in faq_sources]
         # ID 497 (甲溝炎在家能做哪些自我護理與家庭治療？) 必須在召回清單中
         assert 497 in source_ids, f"預期 ID 497 在召回清單中，實際來源 ID 為：{source_ids}"
 
