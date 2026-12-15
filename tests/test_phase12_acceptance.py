@@ -39,6 +39,36 @@ import scripts.review_faq as review_cli
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
+SCHEMA_SQL_PATH = PROJECT_ROOT / "src/db/clinic_schema.sql"
+
+
+# 乾淨隔離資料庫：由 schema 建立空白庫，不複製正式庫。
+# 原因：conftest 的 isolated_db_path 會複製正式 clinic.db，測試會依賴正式資料快照
+# （既有題目會導致 skipped_existing、核准狀態干擾），且正式庫每日改寫，結果不可重現。
+@pytest.fixture
+def isolated_db_path(tmp_path: Path) -> Path:
+    target_path = tmp_path / "clinic_clean.db"
+    conn = sqlite3.connect(str(target_path))
+    conn.executescript(SCHEMA_SQL_PATH.read_text(encoding="utf-8"))
+    # 測試使用的診所需存在於 clinic_info（外鍵）；名稱為中性測試值
+    conn.execute(
+        "INSERT OR IGNORE INTO clinic_info (clinic_id, name) VALUES (?, ?)",
+        ("3503190424", "測試診所"),
+    )
+    conn.commit()
+    conn.close()
+    return target_path
+
+
+@pytest.fixture
+def isolated_conn(isolated_db_path: Path):
+    from src.batch.tree_regen_queue import ensure_tree_regen_schema
+
+    connection = sqlite3.connect(str(isolated_db_path))
+    ensure_tree_regen_schema(connection)
+    connection.commit()
+    yield connection
+    connection.close()
 PROD_SHA256_FILE = PROJECT_ROOT / ".planning/phases/12-general-content-generation/prod.sha256"
 
 # 17 題正式種子之高品質合格示範解答（逐字對照 reference/seed_mock_answers.py）
