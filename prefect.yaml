@@ -50,6 +50,7 @@ deployments:
       skip_faq: true
       enable_visual_autodraft: true
       max_visual_autodraft: 3
+      video_render_limit: 10
     schedules:
       - cron: "30 3 * * *"
         timezone: "Asia/Taipei"

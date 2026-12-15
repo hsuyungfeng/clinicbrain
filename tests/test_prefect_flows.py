@@ -276,3 +276,38 @@ def test_nightly_batch_flow_visual_autodraft_flags(
     assert argv_on[argv_on.index("--max-visual-autodraft") + 1] == "3"
     assert "--enable-visual-autodraft" not in captured_argv[1]
 
+
+
+def test_nightly_batch_flow_video_render_limit_flag(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """video_render_limit 有值時應傳入 --video-render-limit；未指定則不傳入。"""
+    from scripts import run_nightly_batch
+
+    captured_argv: list[list[str]] = []
+
+    def fake_main(argv=None) -> int:
+        captured_argv.append(list(argv or []))
+        return 0
+
+    monkeypatch.setattr(run_nightly_batch, "main", fake_main)
+    lock_file = tmp_path / "local_llm_8080.lock"
+
+    with prefect_test_harness():
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+            video_render_limit=10,
+        )
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+        )
+
+    argv_on = captured_argv[0]
+    assert argv_on[argv_on.index("--video-render-limit") + 1] == "10"
+    assert "--video-render-limit" not in captured_argv[1]

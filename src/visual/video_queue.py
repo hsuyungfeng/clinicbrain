@@ -347,7 +347,12 @@ def batch_render_queue(
     topic_keys = [r[0] for r in rows]
 
     if limit and limit > 0:
-        topic_keys = topic_keys[:limit]
+        # 限量時優先排入尚未有 mp4 的資產（例如新草稿），再輪到既有快取；同組內維持原順序
+        video_dir = output_dir if output_dir else DEFAULT_VIDEO_DIR
+        topic_keys = sorted(
+            topic_keys,
+            key=lambda tk: 0 if not (video_dir / f"{tk}_landscape.mp4").exists() else 1,
+        )[:limit]
 
     aspects_to_run: List[AspectType] = []
     if aspect == "both":
