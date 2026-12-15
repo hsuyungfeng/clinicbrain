@@ -54,7 +54,7 @@ def test_batch_approve_and_reject(client, db):
     ids = _seed(db, "p19-batch", [(f"批次測試問題{i}？", f"請保持清潔，若出現高燒超過3天或呼吸困難請儘速就醫{i}。") for i in range(4)])
     r = client.post("/api/v1/admin/review/batch", json={"action": "approve", "faq_ids": ids[:3]})
     assert r.status_code == 200 and r.json()["success_count"] == 3
-    r = client.post("/api/v1/admin/review/batch", json={"action": "reject", "faq_ids": ids[3:]})
+    r = client.post("/api/v1/admin/review/batch", json={"action": "reject", "faq_ids": ids[3:], "reason": "批次駁回測試原因"})
     assert r.json()["success_count"] == 1
     assert [_row(db, i)[2] for i in ids] == ["approved"] * 3 + ["rejected"]
 
@@ -83,7 +83,8 @@ def test_batch_rolls_back_on_unexpected_error(client, db, monkeypatch):
 
     def boom(conn, ids_, status_, **kw):
         conn.execute("UPDATE faq_cache SET review_status='approved' WHERE id=?", (ids_[0],))
-        raise RuntimeError("boom")
+        # 一般 Exception 不屬於路由已映射的 RuntimeError(503)/ValueError(400)，應回 500
+        raise Exception("boom")
 
     monkeypatch.setattr(fr, "set_review_status", boom)
     with TestClient(app, raise_server_exceptions=False) as c:
