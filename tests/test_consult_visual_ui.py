@@ -24,6 +24,12 @@ from pathlib import Path
 CONSULT_HTML_PATH = Path("src/web/static/consult.html")
 CONSULT_JS_PATH = Path("src/web/static/consult.js")
 ENGINE_JS_PATH = Path("src/web/static/visual_engine.js")
+# 允許的同源腳本（順序即載入順序）；頁面以 ?v= 版本參數引用，比對前先去除
+ALLOWED_SCRIPT_SRCS = ["/admin/visual_engine.js", "/admin/anatomy_viewer.js", "/admin/consult.js"]
+
+
+def _strip_version(srcs):
+    return [s.split("?", 1)[0] for s in srcs]
 
 
 def _read_consult_html() -> str:
@@ -60,8 +66,8 @@ def test_consult_visual_security_no_dangerous_apis_or_external_assets():
     # 禁止外部 script 或外部 img
     # 2026-10-19 最小更新：同源引入 visual_engine.js 與 consult.js（順序：引擎在前），
     # 任何其他 src（含 http(s)、// 協定相對、其他路徑）一律禁止。
-    script_srcs = re.findall(r"<script\b[^>]*\bsrc\s*=\s*['\"]([^'\"]*)['\"]", html, re.IGNORECASE)
-    assert script_srcs == ["/admin/visual_engine.js", "/admin/consult.js"], f"只允許同源 visual_engine.js 與 consult.js，實際: {script_srcs}"
+    script_srcs = _strip_version(re.findall(r"<script\b[^>]*\bsrc\s*=\s*['\"]([^'\"]*)['\"]", html, re.IGNORECASE))
+    assert script_srcs == ALLOWED_SCRIPT_SRCS, f"只允許同源 visual_engine.js、anatomy_viewer.js 與 consult.js，實際: {script_srcs}"
     assert not re.search(r"<img\b[^>]*\bsrc\s*=\s*['\"]?https?:", html, re.IGNORECASE)
 
 
@@ -71,8 +77,8 @@ def test_consult_html_script_order_and_no_inline():
     inline_scripts = [m for m in re.findall(r"<script\b([^>]*)>", raw_html, re.IGNORECASE) if "src=" not in m]
     assert inline_scripts == [], "consult.html 不得含內嵌 <script>"
 
-    srcs = re.findall(r"<script\b[^>]*\bsrc\s*=\s*['\"]([^'\"]*)['\"]", raw_html, re.IGNORECASE)
-    assert srcs == ["/admin/visual_engine.js", "/admin/consult.js"], f"腳本順序必須為引擎在前，實際: {srcs}"
+    srcs = _strip_version(re.findall(r"<script\b[^>]*\bsrc\s*=\s*['\"]([^'\"]*)['\"]", raw_html, re.IGNORECASE))
+    assert srcs == ALLOWED_SCRIPT_SRCS, f"腳本順序必須為引擎在前，實際: {srcs}"
 
 
 def test_consult_visual_card_has_no_input_or_form_elements():

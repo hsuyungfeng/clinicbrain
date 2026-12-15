@@ -72,11 +72,31 @@ def test_query_response_disclaimer_general_shortcut(isolated_conn: sqlite3.Conne
     assert resp.disclaimer == DISCLAIMER_TEXT
 
 
+
+CLINIC_Q = "音波拉提術後多久可以恢復正常保養？"
+
+
+def _seed_clinic_faq(conn: sqlite3.Connection) -> None:
+    """植入一筆已核准的診所 FAQ（院所專屬資料已於 2026-11-14 移除，測試自行植入以維持短路情境）。"""
+    upsert_faqs(
+        conn,
+        [{
+            "clinic_id": "3503190424",
+            "topic_key": "zz-disclaimer-clinic-hifu",
+            "question": CLINIC_Q,
+            "answer": "音波拉提術後通常一至兩週可恢復一般保養，術後避免高溫與用力搓揉。",
+            "category": "special",
+        }],
+        source_type="clinic_upload",
+    )
+    conn.commit()
+
 def test_query_response_disclaimer_clinic_shortcut(isolated_conn: sqlite3.Connection):
     """診所 FAQ 短路時，QueryResponse.disclaimer 為 None。"""
+    _seed_clinic_faq(isolated_conn)
     resp = handle_query(
         isolated_conn,
-        "音波拉提術後多久可以恢復正常保養？",
+        CLINIC_Q,
         clinic_id="3503190424",
     )
     assert resp.data_level == "clinic"
@@ -123,10 +143,11 @@ def test_query_response_disclaimer_pageindex_general(isolated_conn: sqlite3.Conn
 
 def test_api_query_endpoint_disclaimer(api_client, isolated_db_path):
     """驗證 POST /api/v1/query 回傳 JSON 欄位 disclaimer 表現。"""
-    # 1. 診所問答短路 -> disclaimer 為 null
+    # 1. 診所問答短路 -> disclaimer 為 null（先於測試庫植入診所 FAQ）
+    _seed_clinic_faq(sqlite3.connect(str(isolated_db_path)))
     res_clinic = api_client.post(
         "/api/v1/query",
-        json={"query": "音波拉提術後多久可以恢復正常保養？", "clinic_id": "3503190424"},
+        json={"query": CLINIC_Q, "clinic_id": "3503190424"},
     )
     assert res_clinic.status_code == 200
     data_clinic = res_clinic.json()

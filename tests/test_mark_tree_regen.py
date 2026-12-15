@@ -59,7 +59,8 @@ def test_set_needs_regeneration_modifies_only_target_column(isolated_conn):
             assert row_before[col] == row_after[col], f"欄位 {col} 遭到意外修改！"
 
     # FTS 檢索仍可命中該樹
-    search_results = search_page_index_trees(isolated_conn, "音波", clinic_id="3503190424")
+    # 以該樹實際的 clinic_id 檢索（不寫死已於 2026-11-14 移除的院所代碼）；None 代表跨院所
+    search_results = search_page_index_trees(isolated_conn, "音波", clinic_id=row_before["clinic_id"] or None)
     assert any(r.fields.get("doc_id") == "hifu-lifting" for r in search_results)
 
 

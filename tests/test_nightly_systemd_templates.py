@@ -50,7 +50,7 @@ def test_nightly_service_template():
     assert "--allow-prod-db" in exec_start
     assert "--dry-run" not in exec_start
 
-    assert svc.get("workingdirectory") == "/home/hsu/Desktop/clinicbrain"
+    assert svc.get("workingdirectory") == str(REPO_ROOT)
     assert "PYTHONUNBUFFERED=1" in svc.get("environment", "")
     assert svc.get("nice") is not None
     assert svc.get("ioschedulingclass") is not None

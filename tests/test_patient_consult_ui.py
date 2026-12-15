@@ -138,8 +138,8 @@ def test_consult_has_no_inline_script_and_loads_external_js(client):
     html = Path("src/web/static/consult.html").read_text(encoding="utf-8")
     inline = [m for m in re.findall(r"<script\b([^>]*)>", html, re.I) if "src=" not in m]
     assert inline == [], "consult.html 不得含內嵌 <script>（會被 CSP 阻擋）"
-    assert '<script src="/admin/visual_engine.js"></script>' in html
-    assert '<script src="/admin/consult.js"></script>' in html
+    assert re.search(r'<script src="/admin/visual_engine\.js(\?[^"]*)?"></script>', html)
+    assert re.search(r'<script src="/admin/consult\.js(\?[^"]*)?"></script>', html)
 
     res_engine = client.get("/admin/visual_engine.js")
     assert res_engine.status_code == 200

@@ -101,7 +101,8 @@ def test_full_pipeline_writes_pending_faq_and_tree(conn):
     assert result.trees_written and result.trees_written[0].startswith("site-")
 
     faq = conn.execute("SELECT review_status, source_type, clinic_id, category FROM faq_cache WHERE topic_key LIKE 'site-%'").fetchall()
-    assert faq == [("pending", "llm_generated", CLINIC, "special")]
+    # 網站蒸餾寫入來源為 web_upload（見 distill_pipeline.py 模組說明），仍為 pending 待審
+    assert faq == [("pending", "web_upload", CLINIC, "special")]
     tree = conn.execute("SELECT review_status, source_type FROM page_index_trees WHERE doc_id = ?", (result.trees_written[0],)).fetchone()
     assert tree[0] == "pending"
     assert conn.execute("SELECT COUNT(*) FROM page_index_trees WHERE doc_id LIKE 'site-%' AND review_status = 'approved'").fetchone()[0] == 0

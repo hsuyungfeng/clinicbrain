@@ -187,7 +187,8 @@ def test_irrelevant_evidence_filtered_to_general_draft(isolated_conn):
             "answer": f"感冒期間應多休息、適當補充水分並維持清淡飲食。{WARNING}",
         }], ensure_ascii=False)
 
-    q = "感冒的時候可以怎麼在家照顧自己？"
+    # 查詢詞需不命中任何既有 FAQ，否則會有相關證據而走組稿路徑（測試資料庫非空）
+    q = "鑑哨試驗之後在家要如何照顧？"
     res = pc.patient_consult(
         isolated_conn,
         q,
