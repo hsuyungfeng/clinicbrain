@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import copy
 import json
+from src.ingestion.medical_safety import check_dosage_prescription
 import os
 from datetime import datetime, timezone
 from pathlib import Path
@@ -861,6 +862,24 @@ def _build_tree_visual_prompt_base(tree: dict[str, Any]) -> str:
 """
 
 
+def _collect_text_for_safety(data: Any) -> str:
+    """蒐集結構中所有字串值，以句號串接，供醫療安全規則逐句檢查。"""
+    parts: list[str] = []
+
+    def _walk(node: Any) -> None:
+        if isinstance(node, str):
+            parts.append(node)
+        elif isinstance(node, dict):
+            for v in node.values():
+                _walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                _walk(v)
+
+    _walk(data)
+    return "。".join(parts)
+
+
 def _check_no_digits_recursive(data: Any) -> bool:
     """遞迴檢查結構內所有字串皆不含阿拉伯數字。"""
     if isinstance(data, str):
@@ -1037,6 +1056,10 @@ def parse_and_build_tree_ir(
         "scenes": candidate_ir["scenes"],
     }
     if not _check_no_digits_recursive(text_check_payload):
+        return None, "forbidden_phrase"
+
+    # 醫療安全（DX-1～DX-6）：草稿文字不得含用藥劑量或處方建議，違規即不寫入
+    if check_dosage_prescription(_collect_text_for_safety(text_check_payload)) is not None:
         return None, "forbidden_phrase"
 
     is_fat_topic = ("脂肪" in fallback_title) or ("脂肪" in candidate_ir["title"]) or ("fat" in topic_key)

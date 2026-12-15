@@ -117,6 +117,8 @@ def nightly_batch_task(
     include_pending_web_prefill: bool = True,
     llm_lock_path: Optional[str] = None,
     skip_faq: bool = False,
+    enable_visual_autodraft: bool = False,
+    max_visual_autodraft: int = 3,
 ) -> int:
     """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。
 
@@ -146,6 +148,9 @@ def nightly_batch_task(
         argv.append("--include-pending-web-prefill")
     if skip_faq:
         argv.append("--skip-faq")
+    if enable_visual_autodraft:
+        argv.append("--enable-visual-autodraft")
+        argv.extend(["--max-visual-autodraft", str(max_visual_autodraft)])
 
     resolved_lock = Path(llm_lock_path) if llm_lock_path else DEFAULT_LLM_LOCK_PATH
     with concurrency("local_llm_gpu", occupy=1):
@@ -255,6 +260,8 @@ def nightly_batch_flow(
     include_pending_web_prefill: bool = True,
     llm_lock_path: Optional[str] = None,
     skip_faq: bool = False,
+    enable_visual_autodraft: bool = False,
+    max_visual_autodraft: int = 3,
 ) -> int:
     """clinicbrain 03:30 夜間批次排程 Flow。"""
     return nightly_batch_task(
@@ -267,6 +274,8 @@ def nightly_batch_flow(
         include_pending_web_prefill=include_pending_web_prefill,
         llm_lock_path=llm_lock_path,
         skip_faq=skip_faq,
+        enable_visual_autodraft=enable_visual_autodraft,
+        max_visual_autodraft=max_visual_autodraft,
     )
 
 

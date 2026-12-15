@@ -238,3 +238,41 @@ def test_nightly_batch_flow_skip_faq_passes_flag(
 
     assert "--skip-faq" in captured_argv[0]
     assert "--skip-faq" not in captured_argv[1]
+
+
+def test_nightly_batch_flow_visual_autodraft_flags(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """enable_visual_autodraft=True 應傳入 --enable-visual-autodraft 與上限；預設不傳入。"""
+    from scripts import run_nightly_batch
+
+    captured_argv: list[list[str]] = []
+
+    def fake_main(argv=None) -> int:
+        captured_argv.append(list(argv or []))
+        return 0
+
+    monkeypatch.setattr(run_nightly_batch, "main", fake_main)
+    lock_file = tmp_path / "local_llm_8080.lock"
+
+    with prefect_test_harness():
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+            enable_visual_autodraft=True,
+            max_visual_autodraft=3,
+        )
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+        )
+
+    argv_on = captured_argv[0]
+    assert "--enable-visual-autodraft" in argv_on
+    assert argv_on[argv_on.index("--max-visual-autodraft") + 1] == "3"
+    assert "--enable-visual-autodraft" not in captured_argv[1]
+
