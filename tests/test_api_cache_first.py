@@ -165,14 +165,20 @@ def test_api_query_adversarial_check(api_client, isolated_db_path):
     assert resp_adv.json()["source"] == "pageindex"
 
 
-def test_api_query_special_missing_clinic_id_returns_400(api_client, isolated_db_path):
-    """測試 special 路由即使有可命中 FAQ，缺 clinic_id 仍回傳 HTTP 400。"""
-    q = "音波拉提術後照護重點有哪些？"
+def test_api_query_special_ops_missing_clinic_id_returns_400(api_client, isolated_db_path):
+    """診所營運問句（開門時間等）缺 clinic_id 仍回傳 HTTP 400，即使有可命中 FAQ。"""
+    q = "診所幾點開門？"
     _insert_faq(isolated_db_path, "3503190424", "t-api-err", q, "照護說明")
 
     resp = api_client.post("/api/v1/query", json={"query": q})
     assert resp.status_code == 400
     assert "clinic_id" in resp.json()["detail"]
+
+
+def test_api_query_treatment_without_clinic_id_is_allowed(api_client, isolated_db_path):
+    """療程類問句缺 clinic_id 不再拋錯（2026-11-17 跨診所查詢決定，見 e8ba0d6）。"""
+    resp = api_client.post("/api/v1/query", json={"query": "音波拉提術後照護重點有哪些？"})
+    assert resp.status_code == 200
 
 
 def test_api_query_all_endpoints_contain_source(api_client):
@@ -281,8 +287,8 @@ def test_stats_privacy_no_query_or_header_leakage(stats_client, isolated_db_path
 
 
 def test_stats_not_recorded_on_400_bad_request(stats_client, isolated_db_path):
-    """測試 HTTP 400 之錯誤請求不記錄任何統計。"""
-    resp = stats_client.post("/api/v1/query", json={"query": "音波拉提術後照護重點有哪些？"})
+    """測試 HTTP 400 之錯誤請求不記錄任何統計（以診所營運問句觸發 400）。"""
+    resp = stats_client.post("/api/v1/query", json={"query": "診所幾點開門？"})
     assert resp.status_code == 400
 
     conn = sqlite3.connect(str(isolated_db_path))
