@@ -66,6 +66,10 @@ _V_REV = "服用|吃|使用|塗抹|口服|吞服|即可"
 _DX4_FWD = re.compile(rf"(?:{_V_FWD})[^,，。；;、：:！!？?\n]{{0,4}}?(?:{_DW_SPECIFIC})")
 _DX4_REV = re.compile(rf"(?:{_DW_SPECIFIC})[^,，。；;、：:！!？?\n]{{0,4}}?(?:{_V_REV})")
 _DX5 = re.compile(r"(?:服用|服藥|吞服|吃藥|口服藥)|吃[^,，。；;、：:！!？?\n]{0,3}藥")
+# 治療結果描述豁免（2026-12-15 醫師判定：治療週期／療程間隔不應被擋下）
+# 僅放行「減少／擺脫依賴」或「拉長間隔」這類結果敘述；子句若含劑量、用量、減量、停藥等指示字眼則不豁免。
+_OUTCOME_DEPENDENCE = re.compile(r"(?:減少|降低|擺脫|減輕)[^，。；;、：:！!？?\n]{0,8}?依賴|拉長(?:治療|回診|療程)?間隔")
+_DOSE_INSTRUCTION = re.compile(r"劑量|用量|份量|減量|增量|停藥|停用|服用量|次數|每[日天週]")
 
 # 豁免模式（否定、現況、遵醫囑、學術分類與大類用藥）
 # 否定詞須緊鄰給藥動詞才可豁免（「請勿擔心可吃止痛藥」不得因同子句有否定詞而放行）
@@ -141,6 +145,8 @@ def check_dosage_prescription(answer: str) -> Optional[str]:
             )
             if not recommends:
                 continue
+        if _OUTCOME_DEPENDENCE.search(clause) and not _DOSE_INSTRUCTION.search(clause):
+            continue
         if _DX4_FWD.search(clause) or _DX4_REV.search(clause):
             return "DX-4"
         if _DX5.search(clause):
