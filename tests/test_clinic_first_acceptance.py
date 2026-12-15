@@ -96,7 +96,7 @@ def test_clinic_first_acceptance_measurement(acceptance_conn):
     ).fetchall()
 
     if len(rows) < 40:
-        pytest.skip(f"正式庫複本診所 FAQ 筆數不足 40 筆（實得 {len(rows)}），跳過量測。")
+        pytest.skip(f"依一般醫學範圍決定（2026-12-12），正式庫已於 2026-11-14 移除院所專屬資料；診所 FAQ 筆數不足 40 筆（實得 {len(rows)}），跳過量測。")
 
     cand_limit = max(5, SHORTCUT_CANDIDATE_LIMIT)
 
