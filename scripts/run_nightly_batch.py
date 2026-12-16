@@ -250,6 +250,18 @@ def create_parser() -> argparse.ArgumentParser:
         help="趨勢網址的網域白名單 JSON",
     )
     parser.add_argument(
+        "--gap-max-topics",
+        type=_positive_int,
+        default=10,
+        help="gap 檢查的診斷碼題數上限（未指定 --gap-max-trend-items 時亦為總題數上限）",
+    )
+    parser.add_argument(
+        "--gap-max-trend-items",
+        type=_positive_int,
+        default=None,
+        help="gap 檢查的趨勢題數上限（指定時總題數為兩者相加）",
+    )
+    parser.add_argument(
         "--with-web-discovery",
         action="store_true",
         default=False,
@@ -384,6 +396,8 @@ def main(
             gap_icd_json_path=Path(args.gap_icd_json) if args.gap_icd_json else None,
             gap_trend_urls=tuple(args.gap_trend_url),
             gap_allowlist_path=Path(args.gap_allowlist) if args.gap_allowlist else None,
+            gap_max_topics=args.gap_max_topics,
+            gap_max_trend_items=args.gap_max_trend_items,
             prefill_llm_call=prefill_llm,
         )
 

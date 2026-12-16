@@ -42,8 +42,12 @@ def test_gap_inputs_reach_batch_config(monkeypatch: pytest.MonkeyPatch, tmp_path
             "--gap-trend-url", "https://a.example/rss",
             "--gap-trend-url", "https://b.example/rss",
             "--gap-allowlist", "data/trends/allow.json",
+            "--gap-max-topics", "80",
+            "--gap-max-trend-items", "10",
         ],
     )
+    assert cfg.gap_max_topics == 80
+    assert cfg.gap_max_trend_items == 10
     assert cfg.gap_icd_json_path == Path("data/icd10/agg.json")
     assert cfg.gap_trend_urls == ("https://a.example/rss", "https://b.example/rss")
     assert cfg.gap_allowlist_path == Path("data/trends/allow.json")
@@ -54,3 +58,5 @@ def test_gap_inputs_default_empty(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     assert cfg.gap_icd_json_path is None
     assert cfg.gap_trend_urls == ()
     assert cfg.gap_allowlist_path is None
+    assert cfg.gap_max_topics == 10
+    assert cfg.gap_max_trend_items is None

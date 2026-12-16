@@ -109,13 +109,14 @@ def rank_icd10_from_aggregated(
 ) -> list[dict[str, Any]]:
     """對外部同步匯入之去識別化聚合診斷碼清單執行驗證、合併與排行。
 
-    items 元素格式：`{"icd10": "J06.9", "count": 18, "label": "急性上呼吸道感染"}`
+    items 元素格式：`{"icd10": "J06.9", "count": 18, "label": "急性上呼吸道感染"}`，
+    可另帶 `"system"`（western／tcm／dental）；同代碼不同科別各自排行、不合併。
     """
     if limit <= 0 or not items:
         return []
 
-    counts: Counter[str] = Counter()
-    labels: dict[str, str] = {}
+    counts: Counter[tuple[str, str]] = Counter()
+    labels: dict[tuple[str, str], str] = {}
 
     for item in items:
         if not isinstance(item, dict):
@@ -130,20 +131,23 @@ def rank_icd10_from_aggregated(
             continue
         if cnt <= 0:
             continue
-        counts[raw_code] += cnt
+        key = (raw_code, str(item.get("system") or "").strip().lower())
+        counts[key] += cnt
         raw_label = str(item.get("label") or "").strip()
-        if raw_label and raw_code not in labels:
-            labels[raw_code] = raw_label
+        if raw_label and key not in labels:
+            labels[key] = raw_label
 
     ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
     return [
         {
             "icd10": code,
             "count": cnt,
-            "label": labels.get(code),
+            "label": labels.get((code, system)),
             "source": "aggregated",
+            # 只有輸入有標科別時才帶 system，維持既有輸出格式
+            **({"system": system} if system else {}),
         }
-        for code, cnt in ranked
+        for (code, system), cnt in ranked
     ]
 
 
@@ -169,7 +173,14 @@ def _lookup_nhi_by_icd10(
     conn: sqlite3.Connection,
     code: str,
     label: Optional[str] = None,
+    system: Optional[str] = None,
 ) -> Optional[dict[str, Any]]:
+    """依診斷碼對齊目錄。
+
+    system 指定時（外部聚合清單標明西醫／中醫／牙醫），只在同科別做精確比對，
+    不走前 3 碼與病名退回：目錄多為專科冷門主題，退回比對會把一般病名對到冷門主題
+    （2026-12-16：K02.9 對到放射性齲齒、西醫 L30.9 對到中醫濕疹）。
+    """
     cur = conn.cursor()
     select_cols = (
         "index_no, system, category, name, icd10, topic_key, "
@@ -188,9 +199,14 @@ def _lookup_nhi_by_icd10(
         (f"%{escape_like(norm_code)}%",),
     ).fetchall()
     for row in rows:
+        if system and str(row[1] or "").lower() != system:
+            continue
         tokens = [t.strip().upper() for t in _SPLIT_CODES_RE.split(row[4] or "") if t.strip()]
         if norm_code in tokens:
             return _row_to_catalog_dict(row)
+
+    if system:
+        return None
 
     # 2. 退回前 3 碼大類前綴比對（如 J06.9 -> J06）
     prefix = norm_code.split(".")[0][:3]
@@ -239,7 +255,12 @@ def align_icd10_with_nhi_catalog(
         code = str(entry.get("icd10") or "").strip().upper()
         count = int(entry.get("count", 0))
         label = entry.get("label")
-        matched = _lookup_nhi_by_icd10(conn, code, label=label) if (has_catalog and code) else None
+        system = entry.get("system")
+        matched = (
+            _lookup_nhi_by_icd10(conn, code, label=label, system=system)
+            if (has_catalog and code)
+            else None
+        )
 
         if matched is not None:
             results.append({
@@ -249,7 +270,8 @@ def align_icd10_with_nhi_catalog(
                 "source": entry.get("source", "unknown"),
                 "catalog_matched": True,
                 "topic_key": matched["topic_key"],
-                "disease_name": matched["disease_name"],
+                # 帶科別的外部聚合項目：題目名稱用自身一般病名，避免套用目錄的冷門專科名稱
+                "disease_name": (label if (system and label) else matched["disease_name"]),
                 "system": matched["system"],
                 "clinical_feature": matched["clinical_feature"],
                 "keywords": matched["keywords"],
@@ -262,7 +284,11 @@ def align_icd10_with_nhi_catalog(
                 "count": count,
                 "source": entry.get("source", "unknown"),
                 "catalog_matched": False,
-                "topic_key": f"icd10-{code.lower().replace('.', '-')}" if code else None,
+                "topic_key": (
+                    f"icd10-{system + '-' if system else ''}{code.lower().replace('.', '-')}"
+                    if code
+                    else None
+                ),
                 "disease_name": label or code,
                 "system": None,
                 "clinical_feature": "",
@@ -294,26 +320,28 @@ def get_top_clinic_diseases(
         else []
     )
 
-    merged_counts: Counter[str] = Counter()
-    labels: dict[str, str] = {}
-    sources: dict[str, str] = {}
+    # 以 (代碼, 科別) 合併：無科別者（SOAP 與未標科別的聚合項）沿用原本依代碼合併
+    merged_counts: Counter[tuple[str, str]] = Counter()
+    labels: dict[tuple[str, str], str] = {}
+    sources: dict[tuple[str, str], str] = {}
 
     for item in soap_ranked + agg_ranked:
-        code = item["icd10"]
-        merged_counts[code] += item["count"]
-        if item.get("label") and code not in labels:
-            labels[code] = item["label"]
-        sources[code] = (
-            "mixed" if (code in sources and sources[code] != item["source"]) else item["source"]
+        key = (item["icd10"], item.get("system") or "")
+        merged_counts[key] += item["count"]
+        if item.get("label") and key not in labels:
+            labels[key] = item["label"]
+        sources[key] = (
+            "mixed" if (key in sources and sources[key] != item["source"]) else item["source"]
         )
 
     combined = [
         {
             "icd10": code,
             "count": cnt,
-            "label": labels.get(code),
-            "source": sources[code],
+            "label": labels.get((code, system)),
+            "source": sources[(code, system)],
+            "system": system or None,
         }
-        for code, cnt in sorted(merged_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+        for (code, system), cnt in sorted(merged_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
     ]
     return align_icd10_with_nhi_catalog(conn, combined)

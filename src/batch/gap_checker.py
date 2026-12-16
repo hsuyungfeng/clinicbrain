@@ -555,7 +555,13 @@ def _merge_clinic_and_trend_topics(
     fetcher: Optional[Callable[[str], str]],
     allowlist_path: Optional[Path | str],
     max_topics: int,
+    max_trend_items: Optional[int] = None,
 ) -> list[TrendTopic]:
+    """合併診斷碼與趨勢題目。
+
+    max_trend_items 指定時，趨勢依此上限擷取，總題數上限為 max_topics＋max_trend_items，
+    讓大量 ICD 題目不會擠掉趨勢（趨勢無 clinic_rank，排序在後）；未指定時維持舊行為。
+    """
     merged: dict[str, TrendTopic] = {}
 
     if clinic_id or aggregated_icd10:
@@ -586,7 +592,7 @@ def _merge_clinic_and_trend_topics(
                 trend_urls,
                 fetcher=fetcher,
                 allowlist_path=allowlist_path,
-                max_items=max_topics,
+                max_items=max_trend_items if max_trend_items is not None else max_topics,
             )
         )
 
@@ -630,7 +636,8 @@ def _merge_clinic_and_trend_topics(
             t.topic_key,
         ),
     )
-    return ordered[:max_topics]
+    total_cap = max_topics + max_trend_items if max_trend_items is not None else max_topics
+    return ordered[:total_cap]
 
 
 def run_gap_check(
@@ -645,6 +652,7 @@ def run_gap_check(
     llm_call: Optional[Callable[[str], str]] = None,
     dry_run: bool = False,
     max_topics: int = 10,
+    max_trend_items: Optional[int] = None,
     write_partial: bool = False,
     max_pending_total: int = _DEFAULT_MAX_PENDING_TOTAL,
 ) -> GapCheckReport:
@@ -667,6 +675,7 @@ def run_gap_check(
         fetcher=fetcher,
         allowlist_path=allowlist_path,
         max_topics=max_topics,
+        max_trend_items=max_trend_items,
     )
     report.total_topics = len(topics)
 

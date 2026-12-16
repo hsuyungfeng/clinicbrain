@@ -123,6 +123,8 @@ def nightly_batch_task(
     gap_icd_json_path: Optional[str] = None,
     gap_trend_urls: Optional[list[str]] = None,
     gap_allowlist_path: Optional[str] = None,
+    gap_max_topics: Optional[int] = None,
+    gap_max_trend_items: Optional[int] = None,
 ) -> int:
     """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。
 
@@ -164,6 +166,10 @@ def nightly_batch_task(
         argv.extend(["--gap-trend-url", url])
     if gap_allowlist_path:
         argv.extend(["--gap-allowlist", gap_allowlist_path])
+    if gap_max_topics is not None:
+        argv.extend(["--gap-max-topics", str(gap_max_topics)])
+    if gap_max_trend_items is not None:
+        argv.extend(["--gap-max-trend-items", str(gap_max_trend_items)])
 
     resolved_lock = Path(llm_lock_path) if llm_lock_path else DEFAULT_LLM_LOCK_PATH
     with concurrency("local_llm_gpu", occupy=1):
@@ -279,6 +285,8 @@ def nightly_batch_flow(
     gap_icd_json_path: Optional[str] = None,
     gap_trend_urls: Optional[list[str]] = None,
     gap_allowlist_path: Optional[str] = None,
+    gap_max_topics: Optional[int] = None,
+    gap_max_trend_items: Optional[int] = None,
 ) -> int:
     """clinicbrain 03:30 夜間批次排程 Flow。"""
     return nightly_batch_task(
@@ -297,6 +305,8 @@ def nightly_batch_flow(
         gap_icd_json_path=gap_icd_json_path,
         gap_trend_urls=gap_trend_urls,
         gap_allowlist_path=gap_allowlist_path,
+        gap_max_topics=gap_max_topics,
+        gap_max_trend_items=gap_max_trend_items,
     )
 
 

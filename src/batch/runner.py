@@ -79,6 +79,7 @@ class BatchConfig:
     gap_trend_urls: tuple[str, ...] = ()
     gap_allowlist_path: Optional[Path] = None
     gap_max_topics: int = 10
+    gap_max_trend_items: Optional[int] = None
     enable_visual_autodraft: bool = False
     max_visual_autodraft: int = 3
     enable_web_discovery: bool = False
@@ -743,6 +744,7 @@ def _stage_gap_check(ctx: BatchContext) -> bool:
             llm_call=None,
             dry_run=False,
             max_topics=cfg.gap_max_topics,
+            max_trend_items=cfg.gap_max_trend_items,
         )
         summary.gap_topics_checked = g_rep.total_topics
         summary.gap_covered = g_rep.covered

@@ -337,6 +337,8 @@ def test_nightly_batch_flow_gap_check_inputs_flags(
             gap_icd_json_path="data/icd10/agg.json",
             gap_trend_urls=["https://a.example/rss", "https://b.example/rss"],
             gap_allowlist_path="data/trends/allow.json",
+            gap_max_topics=80,
+            gap_max_trend_items=10,
         )
         prefect_flows.nightly_batch_flow(
             db_path=str(tmp_path / "test.db"),
@@ -350,5 +352,7 @@ def test_nightly_batch_flow_gap_check_inputs_flags(
     assert argv_on[argv_on.index("--gap-allowlist") + 1] == "data/trends/allow.json"
     urls = [argv_on[i + 1] for i, a in enumerate(argv_on) if a == "--gap-trend-url"]
     assert urls == ["https://a.example/rss", "https://b.example/rss"]
-    for flag in ("--gap-icd-json", "--gap-trend-url", "--gap-allowlist"):
+    assert argv_on[argv_on.index("--gap-max-topics") + 1] == "80"
+    assert argv_on[argv_on.index("--gap-max-trend-items") + 1] == "10"
+    for flag in ("--gap-icd-json", "--gap-trend-url", "--gap-allowlist", "--gap-max-topics", "--gap-max-trend-items"):
         assert flag not in captured_argv[1]

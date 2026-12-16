@@ -445,3 +445,46 @@ def test_has_visible_tree_respects_review_gate():
     conn.commit()
     t = TrendTopic(title="被退件主題原理圖解", topic_key="tree-rejected-topic")
     assert check_topic_coverage(conn, t).has_tree is False
+
+
+def test_merge_separate_trend_cap_keeps_room_for_trends(monkeypatch):
+    """max_trend_items 指定時：趨勢依此上限擷取，總題數為 ICD 上限＋趨勢上限，趨勢不被 ICD 擠掉。"""
+    import src.batch.gap_checker as gc
+
+    seen = {}
+
+    def fake_fetch(urls, *, fetcher=None, allowlist_path=None, max_items=10, **_):
+        seen["max_items"] = max_items
+        return [TrendTopic(title=f"趨勢題目{i}", topic_key=f"trend-{i}") for i in range(max_items)]
+
+    monkeypatch.setattr(gc, "fetch_daily_health_trends", fake_fetch)
+    conn = _make_gap_db()
+    items = [{"icd10": c, "count": 100 - i, "label": f"疾病{i}"} for i, c in enumerate(["J06.9", "I10", "E11.9"])]
+
+    topics = gc._merge_clinic_and_trend_topics(
+        conn, clinic_id=None, aggregated_icd10=items, trend_topics=None,
+        trend_urls=["https://example.org/rss"], fetcher=None, allowlist_path=None,
+        max_topics=3, max_trend_items=2,
+    )
+    assert seen["max_items"] == 2
+    assert len(topics) == 5
+    assert sum(1 for t in topics if t.topic_key.startswith("trend-")) == 2
+
+
+def test_merge_without_trend_cap_keeps_legacy_limit(monkeypatch):
+    """未指定 max_trend_items 時維持原行為：趨勢擷取與總題數皆以 max_topics 為上限。"""
+    import src.batch.gap_checker as gc
+
+    seen = {}
+
+    def fake_fetch(urls, *, fetcher=None, allowlist_path=None, max_items=10, **_):
+        seen["max_items"] = max_items
+        return [TrendTopic(title=f"趨勢題目{i}", topic_key=f"trend-{i}") for i in range(max_items)]
+
+    monkeypatch.setattr(gc, "fetch_daily_health_trends", fake_fetch)
+    topics = gc._merge_clinic_and_trend_topics(
+        _make_gap_db(), clinic_id=None, aggregated_icd10=None, trend_topics=None,
+        trend_urls=["https://example.org/rss"], fetcher=None, allowlist_path=None, max_topics=4,
+    )
+    assert seen["max_items"] == 4
+    assert len(topics) == 4
