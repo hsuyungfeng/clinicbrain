@@ -107,3 +107,17 @@
 3. `tests/test_visual_*.py tests/test_harness_optimizer.py tests/test_admin_api.py`：
    - **`9 failed, 274 passed, 4 warnings in 120.63s (0:02:00)`**
    - 失敗清單：`test_visual_admin_api.py`（3 項，因新增 `reason_code` 必填）、`test_approved_only_100_percent_clean`（既有）、`test_visual_engine_browser.py`（2 項）、`test_visual_phase72_scene23.py`（2 項）、`test_visual_review_ui.py`（1 項）。
+
+## 第七輪（2026-12-16 補正）
+
+### 修正項目
+- **`nerve_pathway` 安全區座標（commit `778516a`）**：調整 `src/web/static/visual_engine.js` 中 `nerve_pathway` 的左側解剖輪廓與紅框座標至 `y=334..378`（位於字幕框上方安全區內），`test_visual_engine_browser.py`、`test_visual_engine_motion.py`、`test_nextgen_visual_engine.py` **30 項全數通過**。
+- **`visuals.py` 誤植 `req.action` 與 `test_visual_admin_api.py`（commit `b8e3210`）**：移除 `patch_admin_visual` 與 `approve_admin_visual` 誤植的 `if req.action == "reject":`；更新 `test_visual_admin_api.py` 3 項駁回測試帶入 `reason_code` 並保留缺 `reason_code` 回 `422` 斷言，**9 項全數通過**；`test_visual_review_ui.py` 亦轉綠。
+
+### 三條驗收指令完整結尾
+1. `tests/test_visual_phase72_scene23.py tests/test_visual_reject_reasons.py tests/test_visual_scene1_rules.py tests/test_refresh_video_cache_salt.py`：
+   - **`2 failed, 23 passed, 2 warnings in 1.37s`**（僅餘 `test_f1_e2e_tree73_parse_and_enforce_and_old_ir_compat`、`test_round5_nerve_pathway_parse_and_enforce_for_shingles`）
+2. `tests/test_visual_engine_browser.py tests/test_visual_engine_motion.py tests/test_nextgen_visual_engine.py`：
+   - **`30 passed in 26.32s`**
+3. `tests/test_visual_*.py tests/test_harness_optimizer.py tests/test_admin_api.py`：
+   - **`3 failed, 280 passed, 4 warnings in 124.30s (0:02:04)`**（`test_approved_only_100_percent_clean` 為既有允許失敗，其餘僅剩 `test_f1` 與 `test_round5`）
