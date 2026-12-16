@@ -218,3 +218,85 @@ def test_t2_timeline_red_flags_above_timeline_and_stage_notes(playwright_page, t
     violations = playwright_page.evaluate(_SAFE_ZONE_CHECK_JS)
     assert violations == [], f"安全區違規: {violations}"
     assert console_errors == []
+
+
+def test_t3_nerve_pathway_labels_and_no_subtitle_overlap(playwright_page, tmp_path: Path):
+    """T3: nerve_pathway 四個標籤出現且紅框不與字幕框重疊，並通過安全區檢查。"""
+    console_errors, _ = _setup_page(playwright_page, tmp_path)
+    origin_label = "脊髓神經節"
+    region_label = "單側胸腹皮節"
+    lesion_label = "帶狀群聚水泡"
+    step_labels = ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"]
+    ir = {
+        "topic_key": "icd-b029-herpes-zoster",
+        "title": "帶狀皰疹機轉",
+        "keywords": ["帶狀皰疹"],
+        "scenes": [
+            {
+                "blueprint": "nerve_pathway",
+                "title": "帶狀皰疹機轉",
+                "caption": "水痘病毒潛伏於脊髓神經節，免疫力下降時沿單側感覺神經擴散成水泡。",
+                "labels": [{"text": "重點說明", "tone": "neutral"}],
+                "duration_sec": 8,
+                "params": {
+                    "nerve": "dermatome_thoracic",
+                    "origin_label": origin_label,
+                    "region_label": region_label,
+                    "lesion_label": lesion_label,
+                    "step_labels": step_labels,
+                },
+            }
+        ],
+    }
+
+    _mount_and_seek(playwright_page, ir, 0.85)
+    texts = playwright_page.evaluate(
+        """() => Array.from(document.querySelectorAll('#testSvg text')).map(e => (e.textContent || '').trim())"""
+    )
+    for lbl in [origin_label, region_label, lesion_label, *step_labels]:
+        assert any(lbl in t for t in texts), f"缺少標籤: {lbl}"
+
+    # 2. region_label 與 lesion_label 所在紅框不與字幕框重疊
+    overlap_check = playwright_page.evaluate(
+        """
+        ([regionLbl, lesionLbl]) => {
+          const svg = document.getElementById("testSvg");
+          const svgRect = svg.getBoundingClientRect();
+          const subRects = Array.from(svg.querySelectorAll('rect[data-subtitle="1"]'));
+          if (subRects.length === 0) return { ok: false, reason: "missing_subtitle_rect" };
+          const subBox = subRects.reduce((a, b) =>
+            a.getBoundingClientRect().width >= b.getBoundingClientRect().width ? a : b
+          ).getBoundingClientRect();
+          const subY1 = subBox.top - svgRect.top;
+
+          const texts = Array.from(svg.querySelectorAll("text"));
+          const results = [];
+          for (const target of [regionLbl, lesionLbl]) {
+            const tEl = texts.find(e => (e.textContent || "").includes(target));
+            if (!tEl) return { ok: false, reason: "missing_" + target };
+            const tb = tEl.getBoundingClientRect();
+            const cx = (tb.left + tb.right) / 2;
+            const cy = (tb.top + tb.bottom) / 2;
+            let box = null;
+            for (const r of svg.querySelectorAll("rect")) {
+              if (r.getAttribute("data-bg") === "1" || r.getAttribute("data-subtitle") === "1") continue;
+              const b = r.getBoundingClientRect();
+              if (b.left <= cx && cx <= b.right && b.top <= cy && cy <= b.bottom) {
+                if (!box || (b.width * b.height < box.width * box.height)) box = b;
+              }
+            }
+            const boxY2 = (box ? box.bottom : tb.bottom) - svgRect.top;
+            results.push({ target, boxY2, subY1 });
+          }
+          return { ok: true, results };
+        }
+        """,
+        [region_label, lesion_label],
+    )
+    assert overlap_check["ok"], f"幾何定位失敗: {overlap_check}"
+    for item in overlap_check["results"]:
+        assert item["boxY2"] < item["subY1"], f"{item['target']} 紅框與字幕框重疊: {item}"
+
+    violations = playwright_page.evaluate(_SAFE_ZONE_CHECK_JS)
+    assert violations == [], f"安全區違規: {violations}"
+    assert console_errors == []
