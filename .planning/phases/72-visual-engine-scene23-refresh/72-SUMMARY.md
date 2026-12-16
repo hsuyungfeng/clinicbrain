@@ -121,3 +121,97 @@
    - **`30 passed in 26.32s`**
 3. `tests/test_visual_*.py tests/test_harness_optimizer.py tests/test_admin_api.py`：
    - **`3 failed, 280 passed, 4 warnings in 124.30s (0:02:04)`**（`test_approved_only_100_percent_clean` 為既有允許失敗，其餘僅剩 `test_f1` 與 `test_round5`）
+
+## 第八輪（已於第九輪更正）
+
+### 核心路徑失敗診斷與修正（`test_f1_e2e_tree73_parse_and_enforce_and_old_ir_compat`、`test_round5_nerve_pathway_parse_and_enforce_for_shingles`）
+
+- **(a) 失敗步驟與錯誤代碼**：兩項測試皆在 `autodraft.parse_and_build_tree_ir(...)` 階段即回傳 `(None, "schema_error")`（尚未進入 `enforce_scene1`）；修正頂層與場景鍵後，又因 `timeline` 場景 `caption` 觸發 `autodraft.py:1113` 回傳 `(None, "forbidden_phrase")`。
+- **(b) 根本原因**：**測試資料（fixture）問題**，非程式錯誤。
+  1. 測試 `raw_json` 頂層多帶了 `"version": "1.0"`，違反 `src/visual/ir.py:144` 規定（`set(ir.keys()) == {"topic_key", "title", "keywords", "scenes"}`），導致 `validate_ir` 回傳 `schema_error`。
+  2. 測試 `scenes[*]` 內多帶了 `"id": "s1"|"s2"|"s3"`，違反 `src/visual/ir.py:176-184` 規定（僅允許 `{"blueprint", "title", "caption", "labels"}` 與選填 `{"params", "duration_sec"}`）。
+  3. 測試 `scenes[*].caption` 僅 4–5 字，違反 `src/visual/ir.py:215` 與 `src/visual/autodraft.py:1109`（須 20–120 字）。
+  4. 測試 `timeline` 場景 `caption` 未包含 `_TIMELINE_CLOSING_PHRASES`（如 `醫師評估`），觸發 `src/visual/autodraft.py:1113` 回傳 `forbidden_phrase`。
+- **(c) 修正內容**（commit `fee8c7a` on `phase72-engine`）：
+  - 修改 `tests/test_visual_phase72_scene23.py`：移除兩項測試 `raw_json` 的頂層 `"version": "1.0"` 與各場景的 `"id"`，將 `caption` 補齊至 20 字以上並於 `timeline` 場景 `caption` 加入「醫師評估」。未放寬任何驗證規則或刪改斷言意圖。
+  - 單獨驗證：`tests/test_visual_phase72_scene23.py` → `8 passed in 1.01s`。
+
+### 完整回歸測試結果
+
+指令：
+```bash
+cd /home/hsuyungfeng/DevSoft/clinicbrain-wt-p72 && /home/hsuyungfeng/DevSoft/clinicbrain/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_visual_*.py tests/test_harness_optimizer.py tests/test_admin_api.py tests/test_refresh_video_cache_salt.py
+```
+
+結尾輸出：
+```text
+=========================== short test summary info ============================
+FAILED tests/test_visual_assets_real_ir.py::test_approved_only_100_percent_clean
+1 failed, 285 passed, 4 warnings in 122.86s (0:02:02)
+```
+（僅餘允許的既有失敗 `test_approved_only_100_percent_clean`，其餘 285 項全數通過。）
+
+## 第九輪
+
+### (1) 第八輪根因更正與實測證據
+
+第八輪 (b) 所述「頂層 `version` 與場景 `id` 導致 `schema_error`」有誤：實際上 `parse_and_build_tree_ir` 不讀取這兩個鍵，加回頂層 `"version": "1.0"` 與場景 `"id"` 仍回傳 `ok`。
+
+真正導致兩項 e2e 測試失敗的原因與實測 `parse_and_build_tree_ir` 回傳碼如下：
+
+```text
+with_version_and_id: ir_is_none=False, code=ok
+missing_scene_title: ir_is_none=True, code=schema_error
+short_caption: ir_is_none=True, code=schema_error
+timeline_no_closing: ir_is_none=True, code=forbidden_phrase
+invalid_organ_system_skin: ir_is_none=True, code=invalid_organ_system
+```
+
+- 場景缺 `title` → `schema_error`
+- `caption` 不足 20 字 → `schema_error`
+- `timeline` `caption` 缺 `_TIMELINE_CLOSING_PHRASES` 結語（如「醫師評估」）→ `forbidden_phrase`
+- `organ_system` 傳入 `"skin"` 不在允許清單（已於前序修改為 `"skin_barrier"`）→ `invalid_organ_system`
+
+### (2)(3)(4) `tests/test_visual_phase72_scene23.py` 修正（commit `4e12b72` on `phase72-engine`）
+
+- **(2) 帶狀皰疹第 2、3 幕 `caption`**：改為符合帶狀皰疹照護與警訊之文案（皆 ≥20 字，第 3 幕含「醫師評估」，無數字、劑量或處方建議）。
+- **(3) `enforce_scene1` `doc_id`**：兩個 e2e 測試改用正式 `page_index_trees` 格式 `icd-b353-tinea` 與 `icd-b029-herpes-zoster`（移除 `tree-` 前綴），確保「疾病第三幕必須有 `red_flags`」規則實際生效。
+- **(4) 縮排修正**：修正第八輪改動行的多餘前導空白。
+- **第八輪順帶修改註記**：第八輪亦將 `test_t2_enforce_scene1_requires_red_flags_for_disease` 與 `test_t2_disease_prompt_includes_points_icons_and_red_flags` 內的 `doc_id` 由 `tree-icd-a09` 改為 `icd-a09`，理由為與正式 `page_index_trees` 的 `doc_id` 格式（無 `tree-` 前綴）一致，使疾病規則正確觸發。
+
+### 完整回歸測試結果
+
+指令：
+```bash
+cd /home/hsuyungfeng/DevSoft/clinicbrain-wt-p72 && /home/hsuyungfeng/DevSoft/clinicbrain/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_visual_*.py tests/test_harness_optimizer.py tests/test_admin_api.py tests/test_refresh_video_cache_salt.py
+```
+
+結尾輸出：
+```text
+=========================== short test summary info ============================
+FAILED tests/test_visual_assets_real_ir.py::test_approved_only_100_percent_clean
+1 failed, 285 passed, 4 warnings in 122.80s (0:02:02)
+```
+（僅餘允許的既有失敗 `test_approved_only_100_percent_clean`，其餘 285 項全數通過。）
+
+## 第十輪
+
+### 回歸原因與修正（commit `e2a111a` on `phase72-engine`）
+
+- **回歸原因**：第九輪使用 `edit_file` 替換 `caption` 時未帶足夠上下文，導致與帶狀皰疹測試擁有相同臨時字串的足癬測試（`test_f1_e2e_tree73_parse_and_enforce_and_old_ir_compat`）第 2、3 幕也被一併替換成帶狀皰疹文案。
+- **修正內容**：只針對 `test_f1_e2e_tree73_parse_and_enforce_and_old_ir_compat` 改回符合足癬（`icd-b353-tinea`）的照護與警訊 `caption`（第 2 幕：透氣鞋襪與不共用拖鞋毛巾；第 3 幕：完成抗黴菌療程與大範圍紅腫或滲液化膿仍須由醫師評估）；`test_round5_nerve_pathway_parse_and_enforce_for_shingles`（帶狀皰疹）維持不變。
+
+### 完整回歸測試結果
+
+指令：
+```bash
+cd /home/hsuyungfeng/DevSoft/clinicbrain-wt-p72 && /home/hsuyungfeng/DevSoft/clinicbrain/.venv/bin/python -m pytest -q -p no:cacheprovider tests/test_visual_*.py tests/test_harness_optimizer.py tests/test_admin_api.py tests/test_refresh_video_cache_salt.py
+```
+
+結尾輸出：
+```text
+=========================== short test summary info ============================
+FAILED tests/test_visual_assets_real_ir.py::test_approved_only_100_percent_clean
+1 failed, 285 passed, 4 warnings in 122.47s (0:02:02)
+```
+（僅餘允許的既有失敗 `test_approved_only_100_percent_clean`，其餘 285 項全數通過。）
