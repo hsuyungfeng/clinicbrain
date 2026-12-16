@@ -100,30 +100,83 @@ def test_t1_contrast_points_icons_and_safe_zone(playwright_page, tmp_path: Path)
         for p in points:
             assert any(p in t for t in texts), f"u={u} 缺少 point: {p}"
 
-        # 檢查三個右側圖示可見圖形（排除背景、文字與字幕）
-        visible_icon_shapes = playwright_page.evaluate(
+        # 檢查三個右側圖示：d 符合對照表、不等於 fallback、可見且中心落在對應文字卡 rect 內
+        expected_icon_paths = {
+            "breathable_wear": "M -7 -5 L -3 -7 L 3 -7 L 7 -5 L 9 0 L 6 2 L 5 0 L 5 7 L -5 7 L -5 0 L -6 2 L -9 0 Z",
+            "wash_hands": "M -6 2 C -6 -4 0 -4 0 0 C 0 -4 6 -4 6 2 C 6 6 -6 6 -6 2 Z M -3 -6 L -3 -4 M 3 -6 L 3 -4",
+            "ointment": "M -4 -6 L 4 -6 L 5 5 L -5 5 Z M -2 -8 L 2 -8 L 2 -6 L -2 -6 Z",
+        }
+        fallback_d = "M -5 0 L -1 4 L 6 -4"
+        icon_check = playwright_page.evaluate(
             """
-            () => {
+            ([pairs, fallbackD]) => {
               const svg = document.getElementById("testSvg");
-              const res = [];
-              for (const el of svg.querySelectorAll("path, circle, rect, line, polyline, polygon")) {
-                if (el.closest("defs, clipPath")) continue;
-                if (el.getAttribute("data-bg") === "1") continue;
-                if (el.getAttribute("data-subtitle") === "1") continue;
-                const cs = getComputedStyle(el);
-                const op = parseFloat(el.getAttribute("opacity") ?? cs.opacity ?? "1");
-                if (Number.isFinite(op) && op <= 0.01) continue;
-                const r = el.getBoundingClientRect();
-                if (r.width > 0.1 && r.height > 0.1) res.push(el.tagName);
+              const texts = Array.from(svg.querySelectorAll("text"));
+              const rects = Array.from(svg.querySelectorAll("rect")).filter(
+                r => r.getAttribute("data-bg") !== "1" && r.getAttribute("data-subtitle") !== "1"
+              );
+              const paths = Array.from(svg.querySelectorAll("path"));
+              const errors = [];
+              for (const [pointText, iconName, expectedD] of pairs) {
+                if (expectedD === fallbackD) {
+                  errors.push({ iconName, reason: "expected_equals_fallback" });
+                  continue;
+                }
+                const tEl = texts.find(e => (e.textContent || "").includes(pointText));
+                if (!tEl) { errors.push({ iconName, reason: "missing_point_text" }); continue; }
+                const tb = tEl.getBoundingClientRect();
+                const tCx = (tb.left + tb.right) / 2;
+                const tCy = (tb.top + tb.bottom) / 2;
+                let cardBox = null;
+                for (const r of rects) {
+                  const b = r.getBoundingClientRect();
+                  if (b.left <= tCx && tCx <= b.right && b.top <= tCy && tCy <= b.bottom) {
+                    if (!cardBox || (b.width * b.height < cardBox.width * cardBox.height)) cardBox = b;
+                  }
+                }
+                if (!cardBox) { errors.push({ iconName, reason: "missing_card_rect" }); continue; }
+
+                const matched = paths.find(p => p.getAttribute("d") === expectedD);
+                if (!matched) { errors.push({ iconName, reason: "missing_icon_path" }); continue; }
+                const cs = getComputedStyle(matched);
+                const op = parseFloat(matched.getAttribute("opacity") ?? cs.opacity ?? "1");
+                const pb = matched.getBoundingClientRect();
+                if ((Number.isFinite(op) && op <= 0.01) || pb.width <= 0.1 || pb.height <= 0.1) {
+                  errors.push({ iconName, reason: "icon_not_visible", op, w: pb.width, h: pb.height });
+                  continue;
+                }
+                const pCx = (pb.left + pb.right) / 2;
+                const pCy = (pb.top + pb.bottom) / 2;
+                if (!(cardBox.left <= pCx && pCx <= cardBox.right && cardBox.top <= pCy && pCy <= cardBox.bottom)) {
+                  errors.push({ iconName, reason: "icon_outside_card_rect", pCx, pCy });
+                }
               }
-              return res.length;
+              return errors;
             }
-            """
+            """,
+            [[[points[i], icons[i], expected_icon_paths[icons[i]]] for i in range(len(icons))], fallback_d],
         )
-        assert visible_icon_shapes >= len(icons), f"u={u} 可見圖形不足: {visible_icon_shapes}"
+        assert icon_check == [], f"u={u} 圖示驗證失敗: {icon_check}"
 
         violations = playwright_page.evaluate(_SAFE_ZONE_CHECK_JS)
         assert violations == [], f"u={u} 安全區違規: {violations}"
+
+    # 反向保護：不帶 icons 的相同 IR 繪製時，上述三個 d 值皆不應出現
+    ir_no_icons = json.loads(json.dumps(ir, ensure_ascii=False))
+    del ir_no_icons["scenes"][0]["params"]["right"]["icons"]
+    _mount_and_seek(playwright_page, ir_no_icons, 1.0)
+    unexpected_paths = playwright_page.evaluate(
+        """
+        (expectedDs) => {
+          const ds = new Set(expectedDs);
+          return Array.from(document.querySelectorAll("#testSvg path"))
+            .map(p => p.getAttribute("d"))
+            .filter(d => ds.has(d));
+        }
+        """,
+        list(expected_icon_paths.values()),
+    )
+    assert unexpected_paths == [], f"不帶 icons 時不應出現圖示 path: {unexpected_paths}"
 
     assert console_errors == []
 
