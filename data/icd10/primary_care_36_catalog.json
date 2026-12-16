@@ -3149,7 +3149,7 @@
       ],
       "scenes": [
         {
-          "blueprint": "pathology_mechanism",
+          "blueprint": "nerve_pathway",
           "title": "病毒沿神經分布活化",
           "caption": "水痘帶狀皰疹病毒潛伏於神經中，活化後沿神經分布出現疼痛與水泡，及早就醫可減少後遺神經痛。",
           "labels": [
@@ -3163,17 +3163,14 @@
             }
           ],
           "params": {
-            "organ_system": "skin_barrier",
-            "organ_label": "感覺神經",
-            "lesion_label": "沿神經發炎",
-            "trigger_label": "病毒潛伏",
-            "defense_label": "及早就醫",
-            "severity_level": 4,
-            "accent_fill": "warn",
+            "nerve": "dermatome_thoracic",
+            "origin_label": "脊髓神經節",
+            "region_label": "單側胸腹皮節",
+            "lesion_label": "帶狀群聚水泡",
             "step_labels": [
-              "病毒潛伏神經",
-              "沿神經活化",
-              "水泡結痂消退"
+              "病毒潛伏神經節",
+              "沿感覺神經擴散",
+              "單側帶狀水泡"
             ]
           }
         },

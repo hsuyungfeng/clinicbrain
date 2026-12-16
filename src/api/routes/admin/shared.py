@@ -175,6 +175,8 @@ class VisualBatchReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["approve", "reject"]
     asset_ids: list[StrictInt] = Field(..., min_length=1, max_length=200)
+    reason_code: Optional[str] = None
+    reason_text: str = ""
 
 
 

@@ -875,8 +875,9 @@ def _build_tree_visual_prompt_base(tree: dict[str, Any]) -> str:
             "\n9. 疾病衛教重點：第二場景左側寫病人最常見的錯誤照護行為；右側 title、note、footnote 寫具體可執行的正確做法，"
             "並放入此病最關鍵的一句衛教（例如是否會傳染、藥物需依指示用完療程、預防脫水比止瀉重要）。"
             "footnote 必須是完整的一句話且不超過十六字，不得寫到一半。"
-            "\n10. 就醫警訊：第三場景 labels 至少包含一個 tone 為 warning 的就醫警訊標籤（不超過十二字，例如「出現血便請就醫」），"
-            "caption 須點出需要儘速就醫的具體警訊。"
+            "同時在第二場景 params.right 填寫 points（2-3 項，每項不超過十二字）與 icons（從固定圖庫 water_cup、breathable_wear、no_scratch、wash_hands、mask、ointment、rest、diet、exercise、doctor、thermometer、vaccine 挑選），params.left 可填 icon。"
+            "\n10. 就醫警訊：第三場景 params.red_flags 必須填寫 1-3 項具體就醫警訊（每項不超過十字，例如「出現血便請就醫」），"
+            "params.stage_notes 填寫 3 句各階段照護說明（每句不超過二十四字），caption 須點出需要儘速就醫的具體警訊。"
         )
     s1_params_json = json.dumps(bp_info["params_template"], ensure_ascii=False, indent=8)
 
@@ -886,6 +887,13 @@ def _build_tree_visual_prompt_base(tree: dict[str, Any]) -> str:
 
     s3_info = infer_scene3_timeline(tree)
     s3_params_json = json.dumps(s3_info["params"], ensure_ascii=False, indent=8)
+
+    reject_hint = ""
+    last_reason = tree.get("last_reject_reason")
+    if isinstance(last_reason, dict) and last_reason.get("reason_code"):
+        r_code = last_reason.get("reason_code")
+        r_text = last_reason.get("reason_text") or ""
+        reject_hint = f"\n\n【上次駁回原因自癒提示】上次駁回原因：{r_code} {r_text}，請務必修正此問題。"
     s3_labels_json = json.dumps(s3_info["labels"], ensure_ascii=False)
 
     return f"""你是一位專業的台灣整形外科與醫學美容臨床決策解說設計師。
@@ -1292,8 +1300,9 @@ def enforce_scene1(ir: dict[str, Any], tree: dict[str, Any]) -> Tuple[Optional[d
             if scene["params"].get("organ_system") != organ:
                 scene["params"]["organ_system"] = organ
                 scene["params"]["organ_label"] = _PATHOLOGY_ORGAN_DEFAULT_LABEL[organ]
-    # 疾病主題第三幕必須有就醫警訊標籤（醫師覆寫模板只影響第一幕，此項仍檢查）
-    if _icd_from_doc_id(doc_id) and not any(lb.get("tone") == "warning" for lb in ir["scenes"][2].get("labels") or []):
+    # 疾病主題第三幕必須有 params.red_flags（不接受僅 warning 標籤）
+    scene3_params = ir["scenes"][2].get("params") or {}
+    if _icd_from_doc_id(doc_id) and not scene3_params.get("red_flags"):
         return None, "missing_red_flag"
     return ir, "ok"
 

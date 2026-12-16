@@ -23,8 +23,9 @@ from tests.test_visual_autodraft import VALID_MODEL_JSON
 
 
 def _with_red_flag(ir: dict) -> dict:
-    """第一場景測試用：補上第三場景就醫警訊標籤，避免被警訊檢查擋下。"""
+    """第一場景測試用：補上第三場景就醫警訊，避免被警訊檢查擋下。"""
     ir["scenes"][2]["labels"] = list(ir["scenes"][2]["labels"]) + [{"text": "惡化請就醫", "tone": "warning"}]
+    ir["scenes"][2].setdefault("params", {})["red_flags"] = ["惡化請就醫"]
     return ir
 
 
@@ -46,9 +47,9 @@ def _pathology_json(organ_system: str) -> str:
 
 def test_catalog_topic_uses_catalog_scene1():
     bp, info = infer_scene1_blueprint(_tree("icd-b029-herpes-zoster", "帶狀皰疹與神經痛"))
-    assert bp == "pathology_mechanism"
-    assert info["params_template"]["organ_system"] == "skin_barrier"
-    assert info["params_template"]["organ_label"] == "感覺神經"
+    assert bp == "nerve_pathway"
+    assert info["params_template"]["nerve"] == "dermatome_thoracic"
+    assert info["params_template"]["origin_label"] == "脊髓神經節"
 
 
 def test_icd_topic_outside_catalog_infers_organ_by_chapter():
@@ -150,6 +151,6 @@ def test_disease_topic_requires_red_flag_label_in_scene3():
     assert out is None and code == "missing_red_flag"
     assert "warning" in build_self_healing_feedback("missing_red_flag")
 
-    ir["scenes"][2]["labels"].append({"text": "紅腫化膿請就醫", "tone": "warning"})
+    ir["scenes"][2]["params"]["red_flags"] = ["紅腫化膿請就醫"]
     out, code = enforce_scene1(copy.deepcopy(ir), _tree("icd-b353-tinea", "足癬與股癬"))
     assert code == "ok"

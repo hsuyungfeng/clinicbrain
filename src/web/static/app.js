@@ -2627,7 +2627,28 @@ function createVisualReviewCard(asset) {
         btnReject.addEventListener("click", async () => {
             if (!confirm(`確定駁回動畫「${asset.title || asset.topic_key}」草稿嗎？`)) return;
             try {
+                const codeInput = window.prompt(
+                    "請選擇駁回原因代碼：\n1) first_scene_mismatch\n2) wrong_organ_or_region\n3) text_truncated_or_overlap\n4) medical_content_error\n5) missing_or_wrong_red_flag\n6) other",
+                    "first_scene_mismatch"
+                );
+                if (!codeInput) return;
+                const reasonMap = {
+                    "1": "first_scene_mismatch", "2": "wrong_organ_or_region",
+                    "3": "text_truncated_or_overlap", "4": "medical_content_error",
+                    "5": "missing_or_wrong_red_flag", "6": "other"
+                };
+                const reason_code = reasonMap[codeInput.trim()] || codeInput.trim();
+                let reason_text = "";
+                if (reason_code === "other") {
+                    reason_text = window.prompt("請輸入其他駁回原因（至少 4 個字）：", "") || "";
+                    if (reason_text.trim().length < 4) {
+                        alert("選擇「其他」時，原因至少需 4 個字元");
+                        return;
+                    }
+                }
                 const resp = await fetch(`/api/v1/admin/visuals/${asset.id}/reject`, {
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ reason_code, reason_text }),
                     method: "POST",
                     headers: getAuthHeaders(),
                 });

@@ -30,6 +30,7 @@ VALID_BLUEPRINTS: tuple[str, ...] = (
     "deep_plane_facelift",
     "corset_platysmaplasty",
     "surgical_action",
+    "nerve_pathway",
     "pathology_mechanism",
     "care_redflag",
 )

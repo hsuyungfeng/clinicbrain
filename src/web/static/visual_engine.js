@@ -1096,7 +1096,8 @@
       // 左側神經幹
       ctx.line({ x1: 120, y1: 225, x2: 240, y2: 225, stroke: "#eab308", "stroke-width": 7, "stroke-linecap": "round" });
       ctx.circle({ cx: 120, cy: 225, r: 8, fill: "#ca8a04" });
-      ctx.text({ x: 180, y: 205, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fde047" }, "感覺神經主幹");
+      ctx.rect({ x: 132, y: 240, width: 96, height: 20, rx: 4, fill: "#0f172a", opacity: 0.9 });
+      ctx.text({ x: 180, y: 254, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fde047" }, "感覺神經主幹");
 
       // 右側 4 個感覺感受小體
       const receptorYs = [170, 205, 245, 280];
@@ -1572,7 +1573,34 @@
     const shieldPulse = ctx.motion ? ctx.motion.breathing(u, 2.5, 0.15) : 1.0;
     ctx.rect({ x: 428, y: 113, width: 324, height: 254, rx: 14, fill: "none", stroke: "#6ee7b7", "stroke-width": 1.5, opacity: clampNumber(0.45 * shieldPulse * rightEase, 0.15, 0.8) });
 
-    if (params.right.mode === "layered") {
+    if (Array.isArray(params.right.points) && params.right.points.length > 0) {
+      const pts = params.right.points.slice(0, 3);
+      const icons = Array.isArray(params.right.icons) ? params.right.icons : [];
+      const iconPath = function(name) {
+        const map = {
+          water_cup: "M -6 -6 L -4 7 L 4 7 L 6 -6 Z M -5 -2 L 5 -2",
+          breathable_wear: "M -7 -5 L -3 -7 L 3 -7 L 7 -5 L 9 0 L 6 2 L 5 0 L 5 7 L -5 7 L -5 0 L -6 2 L -9 0 Z",
+          no_scratch: "M -5 6 L -5 -3 M -2 6 L -2 -6 M 1 6 L 1 -6 M 4 6 L 4 -3 M -7 -7 L 7 7",
+          wash_hands: "M -6 2 C -6 -4 0 -4 0 0 C 0 -4 6 -4 6 2 C 6 6 -6 6 -6 2 Z M -3 -6 L -3 -4 M 3 -6 L 3 -4",
+          mask: "M -7 -3 L 7 -3 L 6 4 C 2 6 -2 6 -6 4 Z M -7 -1 L -9 0 M 7 -1 L 9 0",
+          ointment: "M -4 -6 L 4 -6 L 5 5 L -5 5 Z M -2 -8 L 2 -8 L 2 -6 L -2 -6 Z",
+          rest: "M -8 3 L 8 3 M -8 6 L -8 -2 M 8 6 L 8 0 M -6 0 L -2 0",
+          diet: "M -5 -6 L -5 6 M -7 -6 L -7 -1 M -3 -6 L -3 -1 M 4 -6 L 4 6 M 4 -6 C 7 -4 7 0 4 1",
+          exercise: "M 0 -6 A 2 2 0 1 1 0 -2 A 2 2 0 1 1 0 -6 M -5 1 L 0 -1 L 5 1 M -3 7 L 0 2 L 4 7",
+          doctor: "M -5 -5 L -5 1 A 5 5 0 0 0 5 1 L 5 -5 M 0 6 L 0 8 M -2 -5 L 2 -5",
+          thermometer: "M 0 -7 L 0 2 A 3 3 0 1 0 0 8 A 3 3 0 1 0 0 2 M -2 -4 L 1 -4 M -2 -1 L 1 -1",
+          vaccine: "M -6 6 L 4 -4 M 2 -6 L 6 -2 M 4 -4 L 7 -7 M -7 7 L -5 5"
+        };
+        return map[name] || "M -5 0 L -1 4 L 6 -4";
+      };
+      for (let i = 0; i < pts.length; i++) {
+        const cy = 136 + i * 72;
+        ctx.rect({ x: 446, y: cy, width: 288, height: 56, rx: 10, fill: "#1e293b", stroke: PALETTE.ok, "stroke-width": 1.5 });
+        ctx.circle({ cx: 474, cy: cy + 28, r: 16, fill: "#064e3b" });
+        ctx.path({ d: iconPath(icons[i]), fill: "none", stroke: "#6ee7b7", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round", transform: `translate(474, ${cy + 28})` });
+        ctx.text({ x: 502, y: cy + 33, "font-size": 14, "font-weight": "bold", fill: "#f8fafc" }, pts[i]);
+      }
+    } else if (params.right.mode === "layered") {
       const rows = params.right.rows;
       const perRow = params.right.per_row;
       const totalUnits = rows * perRow;
@@ -1654,7 +1682,9 @@
     ctx.text({ x: 242, y: 83, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#ffffff" }, curMilestone);
 
     // 動態圖文解說文字（大字清晰隨進度切換，杜絕無圖文變化）
-    const descs = TIMELINE_STAGE_DESC[params.connectors] || TIMELINE_STAGE_DESC.none;
+    const descs = (Array.isArray(params.stage_notes) && params.stage_notes.length === 3)
+      ? params.stage_notes
+      : (TIMELINE_STAGE_DESC[params.connectors] || TIMELINE_STAGE_DESC.none);
     const stageDescText = descs[stageIdx] || "";
     ctx.text({ x: 310, y: 84, "font-size": 13, "font-weight": "bold", fill: "#f1f5f9" }, stageDescText);
 
@@ -1809,6 +1839,17 @@
         const dy = 170 + (d % 2) * 70;
         const shrink = clampNumber(1 - easeU * 0.8, 0.15, 1);
         ctx.circle({ cx: dx, cy: dy, r: 7 * shrink, fill: "#f59e0b", opacity: 0.45 * shrink });
+      }
+    }
+
+    if (stageIdx === 2 && Array.isArray(params.red_flags) && params.red_flags.length > 0) {
+      ctx.rect({ x: 70, y: 118, width: 660, height: 198, rx: 12, fill: "#450a0a", stroke: "#ef4444", "stroke-width": 2 });
+      ctx.text({ x: 94, y: 152, "font-size": 16, "font-weight": "bold", fill: "#fecaca" }, "⚠️ 這些情況請儘速就醫");
+      const rfs = params.red_flags.slice(0, 3);
+      for (let i = 0; i < rfs.length; i++) {
+        const ry = 172 + i * 44;
+        ctx.rect({ x: 94, y: ry, width: 612, height: 34, rx: 8, fill: "#7f1d1d" });
+        ctx.text({ x: 112, y: ry + 22, "font-size": 14, "font-weight": "bold", fill: "#ffffff" }, `• ${rfs[i]}`);
       }
     }
 
@@ -4033,6 +4074,78 @@
         ]
 },
       draw: drawCorsetPlatysmaplasty
+    },
+    nerve_pathway: {
+      params: ["nerve", "origin_label", "region_label", "lesion_label", "step_labels"],
+      defaults: {
+        "nerve": "dermatome_thoracic",
+        "origin_label": "脊髓神經節",
+        "region_label": "單側胸腹皮節",
+        "lesion_label": "帶狀群聚水泡",
+        "step_labels": ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"]
+      },
+      draw: function drawNervePathway(ctx, params, u) {
+        ctx.rect({ x: 0, y: 0, width: 800, height: 510, fill: "#0f172a", "data-bg": "1" });
+        ctx.rect({ x: 24, y: 24, width: 752, height: 462, rx: 16, fill: "#1e293b", stroke: "#334155", "stroke-width": 2 });
+        const nerve = (params && params.nerve) || "dermatome_thoracic";
+        const originLabel = (params && params.origin_label) || "脊髓神經節";
+        const regionLabel = (params && params.region_label) || "單側胸腹皮節";
+        const lesionLabel = (params && params.lesion_label) || "帶狀群聚水泡";
+        const steps = (params && Array.isArray(params.step_labels) && params.step_labels.length === 3)
+          ? params.step_labels
+          : ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"];
+
+        // 左側解剖輪廓區
+        ctx.rect({ x: 48, y: 48, width: 340, height: 340, rx: 14, fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5 });
+        if (nerve === "sciatic") {
+          // 腰臀到大腿後側、小腿外側
+          ctx.path({ d: "M 160 110 L 240 110 L 255 210 L 240 380 L 205 380 L 200 240 L 185 380 L 150 380 L 145 210 Z", fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+          ctx.circle({ cx: 200, cy: 155, r: 8, fill: "#f59e0b" });
+          ctx.path({ d: "M 200 155 Q 230 190 232 260 T 234 365", fill: "none", stroke: "#ef4444", "stroke-width": 4.5, "stroke-linecap": "round" });
+          ctx.text({ x: 200, y: 140, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fde047" }, originLabel);
+        } else if (nerve === "trigeminal") {
+          // 臉部側面與 V1/V2/V3 三支分布
+          ctx.path({ d: "M 150 120 C 210 100 270 135 265 205 C 262 245 245 280 215 305 L 155 305 Z", fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+          ctx.circle({ cx: 175, cy: 205, r: 8, fill: "#f59e0b" });
+          ctx.path({ d: "M 175 205 Q 210 150 248 145", fill: "none", stroke: "#38bdf8", "stroke-width": 3 });
+          ctx.path({ d: "M 175 205 Q 215 195 255 200", fill: "none", stroke: "#f59e0b", "stroke-width": 3 });
+          ctx.path({ d: "M 175 205 Q 215 245 242 268", fill: "none", stroke: "#ef4444", "stroke-width": 3 });
+          ctx.text({ x: 256, y: 145, "font-size": 11, "font-weight": "bold", fill: "#38bdf8" }, "V1");
+          ctx.text({ x: 262, y: 204, "font-size": 11, "font-weight": "bold", fill: "#f59e0b" }, "V2");
+          ctx.text({ x: 250, y: 272, "font-size": 11, "font-weight": "bold", fill: "#ef4444" }, "V3");
+        } else if (nerve === "median_carpal") {
+          // 前臂到掌側拇指、食指、中指與腕隧道壓迫點
+          ctx.path({ d: "M 145 360 L 165 240 L 150 175 L 165 130 L 185 135 L 195 170 L 205 120 L 222 125 L 222 170 L 235 125 L 250 132 L 245 185 L 255 155 L 268 165 L 245 245 L 230 360 Z", fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+          ctx.path({ d: "M 195 340 L 200 245 L 175 155 M 200 245 L 212 145 M 200 245 L 238 150", fill: "none", stroke: "#ef4444", "stroke-width": 3.5, "stroke-linecap": "round" });
+          ctx.circle({ cx: 200, cy: 245, r: 9, fill: "#f59e0b", stroke: "#fef08a", "stroke-width": 2 });
+          ctx.text({ x: 200, y: 270, "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#fde047" }, "腕隧道壓迫點");
+        } else {
+          // dermatome_thoracic：正面軀幹、脊椎旁神經節、單側肋間水平帶狀皮節 + 群聚水泡
+          ctx.circle({ cx: 210, cy: 92, r: 24, fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+          ctx.path({ d: "M 145 135 Q 210 122 275 135 L 285 315 L 135 315 Z", fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+          ctx.line({ x1: 210, y1: 130, x2: 210, y2: 305, stroke: "#475569", "stroke-width": 3, "stroke-dasharray": "4 4" });
+          ctx.circle({ cx: 210, cy: 200, r: 9, fill: "#f59e0b" });
+          ctx.text({ x: 162, y: 187, "text-anchor": "middle", "font-size": 11, "font-weight": "bold", fill: "#fde047" }, originLabel);
+          // 單側水平帶狀高亮皮節
+          ctx.path({ d: "M 210 200 Q 248 203 282 213 L 282 235 Q 248 225 210 220 Z", fill: "rgba(239, 68, 68, 0.35)", stroke: "#ef4444", "stroke-width": 2 });
+          // 群聚水泡
+          const blisters = [[235, 211], [248, 215], [258, 221], [268, 217], [274, 225]];
+          for (let b = 0; b < blisters.length; b++) {
+            ctx.circle({ cx: blisters[b][0], cy: blisters[b][1], r: 3.5, fill: "#fecaca", stroke: "#dc2626", "stroke-width": 1.2 });
+          }
+        }
+        ctx.rect({ x: 78, y: 334, width: 280, height: 44, rx: 8, fill: "#450a0a", stroke: "#ef4444", "stroke-width": 1.5 });
+        ctx.text({ x: 218, y: 353, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fecaca" }, regionLabel);
+        ctx.text({ x: 218, y: 370, "text-anchor": "middle", "font-size": 11, fill: "#fca5a5" }, lesionLabel);
+
+        // 右側三步驟（依 u 分三段逐步出現）
+        for (let i = 0; i < 3; i++) {
+          const sy = 76 + i * 94;
+          const active = u >= i * 0.32;
+          ctx.rect({ x: 420, y: sy, width: 324, height: 72, rx: 10, fill: active ? "#1e293b" : "#0f172a", stroke: active ? "#38bdf8" : "#334155", "stroke-width": 1.5, opacity: active ? 1 : 0.4 });
+          ctx.text({ x: 444, y: sy + 42, "font-size": 15, "font-weight": "bold", fill: active ? "#f8fafc" : "#64748b" }, `${i + 1}. ${steps[i]}`);
+        }
+      }
     },
     surgical_action: {
       params: ["anatomy_target", "bone_label", "nerve_label", "nerve_status", "incision_label", "fixation_label", "bone_shift_mm", "protect_nerve", "step_labels"],
