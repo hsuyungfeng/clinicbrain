@@ -120,10 +120,14 @@ def nightly_batch_task(
     enable_visual_autodraft: bool = False,
     max_visual_autodraft: int = 3,
     video_render_limit: Optional[int] = None,
+    gap_icd_json_path: Optional[str] = None,
+    gap_trend_urls: Optional[list[str]] = None,
+    gap_allowlist_path: Optional[str] = None,
 ) -> int:
     """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。
 
     skip_faq=True 時傳入 --skip-faq，略過 FAQ 預生成階段（無來源輸入時使用）。
+    gap_* 為缺口檢查的輸入（ICD 聚合檔、趨勢 RSS、網域白名單）；skip_faq=True 時 gap 檢查不會執行。
     """
     from scripts import run_nightly_batch
 
@@ -154,6 +158,12 @@ def nightly_batch_task(
         argv.extend(["--max-visual-autodraft", str(max_visual_autodraft)])
     if video_render_limit is not None:
         argv.extend(["--video-render-limit", str(video_render_limit)])
+    if gap_icd_json_path:
+        argv.extend(["--gap-icd-json", gap_icd_json_path])
+    for url in gap_trend_urls or []:
+        argv.extend(["--gap-trend-url", url])
+    if gap_allowlist_path:
+        argv.extend(["--gap-allowlist", gap_allowlist_path])
 
     resolved_lock = Path(llm_lock_path) if llm_lock_path else DEFAULT_LLM_LOCK_PATH
     with concurrency("local_llm_gpu", occupy=1):
@@ -266,6 +276,9 @@ def nightly_batch_flow(
     enable_visual_autodraft: bool = False,
     max_visual_autodraft: int = 3,
     video_render_limit: Optional[int] = None,
+    gap_icd_json_path: Optional[str] = None,
+    gap_trend_urls: Optional[list[str]] = None,
+    gap_allowlist_path: Optional[str] = None,
 ) -> int:
     """clinicbrain 03:30 夜間批次排程 Flow。"""
     return nightly_batch_task(
@@ -281,6 +294,9 @@ def nightly_batch_flow(
         enable_visual_autodraft=enable_visual_autodraft,
         max_visual_autodraft=max_visual_autodraft,
         video_render_limit=video_render_limit,
+        gap_icd_json_path=gap_icd_json_path,
+        gap_trend_urls=gap_trend_urls,
+        gap_allowlist_path=gap_allowlist_path,
     )
 
 

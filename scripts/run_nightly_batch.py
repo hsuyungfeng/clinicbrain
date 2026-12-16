@@ -232,6 +232,24 @@ def create_parser() -> argparse.ArgumentParser:
         help="執行日誌儲存目錄（預設為 logs/nightly_batch）",
     )
     parser.add_argument(
+        "--gap-icd-json",
+        type=str,
+        default=None,
+        help="gap 檢查用的去識別化 ICD-10 聚合清單 JSON（[{icd10, count, label}]）",
+    )
+    parser.add_argument(
+        "--gap-trend-url",
+        action="append",
+        default=[],
+        help="gap 檢查用的每日趨勢 RSS 網址（可重複指定；依序擷取至題數上限）",
+    )
+    parser.add_argument(
+        "--gap-allowlist",
+        type=str,
+        default=None,
+        help="趨勢網址的網域白名單 JSON",
+    )
+    parser.add_argument(
         "--with-web-discovery",
         action="store_true",
         default=False,
@@ -363,6 +381,9 @@ def main(
             max_visual_autodraft=args.max_visual_autodraft,
             enable_web_discovery=args.with_web_discovery,
             web_stage_owner=args.web_stage_owner,
+            gap_icd_json_path=Path(args.gap_icd_json) if args.gap_icd_json else None,
+            gap_trend_urls=tuple(args.gap_trend_url),
+            gap_allowlist_path=Path(args.gap_allowlist) if args.gap_allowlist else None,
             prefill_llm_call=prefill_llm,
         )
 

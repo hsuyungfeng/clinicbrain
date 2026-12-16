@@ -47,10 +47,18 @@ deployments:
       max_trees: 3
       time_budget_seconds: 3600.0
       include_pending_web_prefill: true
-      skip_faq: true
+      skip_faq: false
       enable_visual_autodraft: true
       max_visual_autodraft: 3
       video_render_limit: 10
+      # gap 檢查每日趨勢來源（2026-12-16）：依序擷取至題數上限，保健闢謠最適合衛教放最前
+      gap_trend_urls:
+        - "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1348&pid=7679"   # 國健署 保健闢謠
+        - "https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1" # 疾管署 新聞稿
+        - "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1348&pid=7677"   # 國健署 本署新聞
+        - "https://www.mohw.gov.tw/rss-16-1.html"                          # 衛福部 焦點新聞
+        - "https://www.fda.gov.tw/TC/rssNews.ashx"                         # 食藥署 本署新聞
+      gap_allowlist_path: "data/trends/trend_source_allowlist.json"
     schedules:
       - cron: "30 3 * * *"
         timezone: "Asia/Taipei"
