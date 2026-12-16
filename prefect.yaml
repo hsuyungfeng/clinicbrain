@@ -50,7 +50,9 @@ deployments:
       skip_faq: false
       enable_visual_autodraft: true
       max_visual_autodraft: 3
-      video_render_limit: 10
+      # Phase 72（2026-12-16）：引擎改版後 403 支影片待重新渲染，暫時由 10 提高到 30；
+      # 全部更新完（data/videos 無過期 meta）後調回 10。
+      video_render_limit: 30
       # gap 檢查每日趨勢來源（2026-12-16）：依序擷取至題數上限，保健闢謠最適合衛教放最前
       gap_trend_urls:
         - "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1348&pid=7679"   # 國健署 保健闢謠
