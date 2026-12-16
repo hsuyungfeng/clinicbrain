@@ -565,3 +565,31 @@ Plans:
 **Goal:** 網頁單筆與批次駁回都必須填寫原因，後端同步拒絕沒有原因的駁回。
 **Depends on:** Phase 68
 **Status:** 規劃中（見 `.planning/phases/69-web-reject-reason/69-PLAN.md`）
+
+### Phase 72: 動畫引擎第二、三場景改版與皮節版型（Visual Engine Scene 2/3 Refresh）
+
+**Goal:** 第二場景以文字卡＋固定圖庫圖示取代綠點陣、第三場景加入就醫警訊卡與各階段說明、新增 `nerve_pathway` 版型供帶狀皰疹等神經沿線疾病使用，並讓動畫審核頁的駁回必填原因。
+**Depends on:** Phase 71
+**Status:** 完成並上線（2026-12-16）。squash 合併為單一 commit `50154fd` 以只觸發一次全站重渲染；UAT PASS（`72-UAT.md` 第四、五節）。
+**驗收摘要**
+- 回歸 285 passed，僅餘既有失敗 `test_approved_only_100_percent_clean`；瀏覽器測試 30 passed。
+- 15 個既有 blueprint 與 `8d41eea` 繪製結果逐字相同，約 400 張既有卡片不受影響；`nerve_pathway` 為純增量。
+- `refresh_video_cache_salt.py --apply` 已執行：406 份 meta 更新 3、保留 4（含新功能參數）、399 本就過期；備份 `backups/meta-20261216T1840Z/`。
+- `prefect.yaml` 的 `video_render_limit` 暫時由 10 提高到 30（commit `b74490a`）。
+
+**未結待辦**
+- [ ] 403 支影片重渲染完成（`data/videos` 無過期 meta）後，把 `video_render_limit` 調回 10。
+
+### Phase 73: 補 Phase 72 的瀏覽器測試缺口（Visual Engine Browser Test Gap）
+
+**Goal:** Phase 72 PLAN §3 要求的文字卡、警訊卡、`nerve_pathway` 繪製測試未交付，改以自動化測試補上，讓這三項日後能被 CI 擋下。
+**Depends on:** Phase 72
+**Status:** 完成並上線（2026-12-16，`origin/main`=`564b4bb`）。UAT PASS（`73-UAT.md`）。
+**驗收摘要**
+- 新增 `tests/test_visual_engine_phase72_browser.py`（4 項），回歸由 285 增為 289 passed。
+- 第一輪 T1 的圖示斷言為恆真（統計整張 SVG 可見圖形），第二輪 `bfd5bab` 改為精確比對 `iconPath` 的 `d` 值並加反向保護；Claude 以變異測試證實斷言非恆真。
+- T3 以 `rect[data-subtitle="1"]` 守住 72-UAT 發現、`778516a` 修正的紅框壓字幕瑕疵。
+- 全程未改動 `src/`。
+
+**未結待辦**
+- [ ] T4 記錄的現況：`timeline` 誤傳未知參數（如 `steps`）會靜默落回預設里程碑，不報錯。是否改為拒絕未知參數待使用者決定。
