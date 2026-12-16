@@ -126,3 +126,95 @@ def test_t1_contrast_points_icons_and_safe_zone(playwright_page, tmp_path: Path)
         assert violations == [], f"u={u} 安全區違規: {violations}"
 
     assert console_errors == []
+
+
+def test_t2_timeline_red_flags_above_timeline_and_stage_notes(playwright_page, tmp_path: Path):
+    """T2: timeline 帶 milestones、red_flags、stage_notes，警訊卡在時間軸之上且通過安全區。"""
+    console_errors, _ = _setup_page(playwright_page, tmp_path)
+    milestones = ["初期症狀", "中期照護", "追蹤期"]
+    red_flags = ["大範圍紅腫請就醫", "滲液化膿盡速回診", "疼痛加劇應就診"]
+    stage_notes = ["保持足部乾燥清潔", "症狀改善仍須續擦", "完成整個抗黴菌療程"]
+    ir = {
+        "topic_key": "icd-b353-tinea",
+        "title": "足癬病程",
+        "keywords": ["足癬"],
+        "scenes": [
+            {
+                "blueprint": "timeline",
+                "title": "病程與警訊",
+                "caption": "即使症狀改善仍應完成抗黴菌療程，實際恢復狀況仍須由醫師評估。",
+                "labels": [{"text": "重點說明", "tone": "neutral"}],
+                "duration_sec": 8,
+                "params": {
+                    "connectors": "none",
+                    "milestones": milestones,
+                    "red_flags": red_flags,
+                    "stage_notes": stage_notes,
+                },
+            }
+        ],
+    }
+
+    _mount_and_seek(playwright_page, ir, 0.85)
+    texts = playwright_page.evaluate(
+        """() => Array.from(document.querySelectorAll('#testSvg text')).map(e => (e.textContent || '').trim())"""
+    )
+    for rf in red_flags:
+        assert any(rf in t for t in texts), f"缺少 red_flag: {rf}"
+
+    # 2. 警訊卡在時間軸之上：反查包圍 red_flags[0] 的 rect，比較其 y2 < milestones[0] 的 y1
+    geom = playwright_page.evaluate(
+        """
+        ([rf0, ms0]) => {
+          const svg = document.getElementById("testSvg");
+          const svgRect = svg.getBoundingClientRect();
+          const texts = Array.from(svg.querySelectorAll("text"));
+          const rfText = texts.find(e => (e.textContent || "").includes(rf0));
+          const msText = texts.find(e => (e.textContent || "").includes(ms0));
+          if (!rfText || !msText) return { ok: false, reason: "missing_text" };
+          const rfBox = rfText.getBoundingClientRect();
+          const msBox = msText.getBoundingClientRect();
+          const rfCx = (rfBox.left + rfBox.right) / 2;
+          const rfCy = (rfBox.top + rfBox.bottom) / 2;
+          let cardRect = null;
+          for (const r of svg.querySelectorAll("rect")) {
+            if (r.getAttribute("data-bg") === "1" || r.getAttribute("data-subtitle") === "1") continue;
+            const b = r.getBoundingClientRect();
+            if (b.left <= rfCx && rfCx <= b.right && b.top <= rfCy && rfCy <= b.bottom) {
+              if (!cardRect || (b.width * b.height < cardRect.width * cardRect.height)) {
+                cardRect = b;
+              }
+            }
+          }
+          if (!cardRect) return { ok: false, reason: "missing_card_rect" };
+          return {
+            ok: true,
+            cardY2: cardRect.bottom - svgRect.top,
+            milestoneY1: msBox.top - svgRect.top,
+          };
+        }
+        """,
+        [red_flags[0], milestones[0]],
+    )
+    assert geom["ok"], f"幾何定位失敗: {geom}"
+    assert geom["cardY2"] < geom["milestoneY1"], f"警訊卡應在時間軸之上: {geom}"
+
+    # 3. stage_notes 當期文字出現在頁首區
+    note_pos = playwright_page.evaluate(
+        """
+        (note) => {
+          const svg = document.getElementById("testSvg");
+          const svgRect = svg.getBoundingClientRect();
+          const el = Array.from(svg.querySelectorAll("text")).find(e => (e.textContent || "").includes(note));
+          if (!el) return null;
+          const r = el.getBoundingClientRect();
+          return { y2: r.bottom - svgRect.top };
+        }
+        """,
+        stage_notes[2],
+    )
+    assert note_pos is not None and note_pos["y2"] <= 130, f"stage_note 未出現於頁首區: {note_pos}"
+
+    violations = playwright_page.evaluate(_SAFE_ZONE_CHECK_JS)
+    assert violations == [], f"安全區違規: {violations}"
+    assert console_errors == []
