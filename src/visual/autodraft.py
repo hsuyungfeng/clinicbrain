@@ -160,11 +160,75 @@ def _resolve_tree_title(tree: dict[str, Any]) -> str:
     return (tree.get("doc_id") or "醫療療程").strip()
 
 
+_ICD_DOC_ID_RE = re.compile(r"^icd-([a-z])(\d{2})")
+_SCENE1_CATALOG_CACHE: Optional[dict[str, dict[str, Any]]] = None
+
+
+def _scene1_catalog() -> dict[str, dict[str, Any]]:
+    """基層 36 病目錄中醫師設計的第一場景（topic_key → scene），讀檔失敗時回傳空字典。"""
+    global _SCENE1_CATALOG_CACHE
+    if _SCENE1_CATALOG_CACHE is None:
+        try:
+            from .icd10_catalog import load_icd10_catalog
+
+            _SCENE1_CATALOG_CACHE = {
+                e["topic_key"]: e["ir"]["scenes"][0]
+                for e in load_icd10_catalog()
+                if e.get("topic_key") and e.get("ir", {}).get("scenes")
+            }
+        except Exception:
+            _SCENE1_CATALOG_CACHE = {}
+    return _SCENE1_CATALOG_CACHE
+
+
+def _icd_from_doc_id(doc_id: str) -> Optional[str]:
+    """由 icd-<章><兩碼>-... 形式的 doc_id 取出 ICD 前三碼（如 icd-a09-gastroenteritis → A09）。"""
+    m = _ICD_DOC_ID_RE.match((doc_id or "").lower())
+    return f"{m.group(1).upper()}{m.group(2)}" if m else None
+
+
+def _organ_for_icd(code: Optional[str]) -> Optional[str]:
+    """依 ICD-10 章節推斷 pathology_mechanism 的 organ_system；無對應時回傳 None。
+
+    只在目錄沒有該病時使用；拿 36 病目錄驗證為 31/36 一致，其餘為醫師另選的合理設計。
+    """
+    if not code or len(code) < 3 or not code[1:3].isdigit():
+        return None
+    letter, num = code[0], int(code[1:3])
+    if letter == "A" and num <= 9:
+        return "gi_tract"
+    if letter == "B" and (num <= 9 or 35 <= num <= 49):
+        return "skin_barrier"
+    if letter in ("E", "I"):
+        return "vascular_metabolic"
+    if letter == "H":
+        return "ophthalmic_anterior" if num <= 59 else "ent_airway"
+    if letter == "J":
+        return "respiratory_mucosa"
+    if letter == "K":
+        return "dental_oral" if num <= 14 else "gi_tract"
+    if letter == "L":
+        return "skin_barrier"
+    if letter in ("M", "S", "T"):
+        return "joint_spine"
+    if letter == "N":
+        return "uro_pelvic"
+    return None
+
+
 def infer_scene1_blueprint(tree: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     """（Phase 34）若草稿有 template_override 且為已註冊模板，直接採用，不做關鍵字推斷。"""
     override = tree.get("template_override")
     if isinstance(override, str) and override in BLUEPRINTS:
         return override, {"blueprint": override, "title": "依醫師指定模板", "params_template": default_params(override)}
+    # 2026-12-16：疾病主題先查基層 36 病目錄，沿用醫師設計的第一場景（舊規則只認得醫美關鍵字）
+    catalog_scene = _scene1_catalog().get((tree.get("doc_id") or "").lower())
+    if catalog_scene is not None:
+        return catalog_scene["blueprint"], {
+            "blueprint": catalog_scene["blueprint"],
+            "title": catalog_scene.get("title") or "疾病病理機轉",
+            "params_template": copy.deepcopy(catalog_scene["params"]),
+        }
     """根據推理樹主題關鍵字與內容，推斷最契合之解剖機轉視覺模板與參數結構。
 
     支援臨床機轉：
@@ -448,7 +512,15 @@ def infer_scene1_blueprint(tree: dict[str, Any]) -> tuple[str, dict[str, Any]]:
             },
         }
 
-    # 9. 組織純化 / 自體脂肪 (通用預設)
+    # 9. 有 ICD 的疾病主題：病理機轉＋依章節的器官（不再退回組織純化的 process_diagram）
+    icd_organ = _organ_for_icd(_icd_from_doc_id(tree.get("doc_id") or ""))
+    if icd_organ is not None:
+        params = default_params("pathology_mechanism")
+        params["organ_system"] = icd_organ
+        params["organ_label"] = _PATHOLOGY_ORGAN_DEFAULT_LABEL[icd_organ]
+        return "pathology_mechanism", {"blueprint": "pathology_mechanism", "title": "疾病病理機轉", "params_template": params}
+
+    # 10. 組織純化 / 自體脂肪 (通用預設)
     return "process_diagram", {
         "blueprint": "process_diagram",
         "title": "處置或純化步驟",
@@ -796,6 +868,16 @@ def _build_tree_visual_prompt_base(tree: dict[str, Any]) -> str:
     palette_list = ", ".join(PALETTE_TOKENS)
 
     bp_name, bp_info = infer_scene1_blueprint(tree)
+    # 2026-12-16：疾病主題（可解析 ICD）要求第二場景寫出最關鍵衛教、第三場景列出就醫警訊
+    disease_rules = ""
+    if _icd_from_doc_id(tree.get("doc_id") or ""):
+        disease_rules = (
+            "\n9. 疾病衛教重點：第二場景左側寫病人最常見的錯誤照護行為；右側 title、note、footnote 寫具體可執行的正確做法，"
+            "並放入此病最關鍵的一句衛教（例如是否會傳染、藥物需依指示用完療程、預防脫水比止瀉重要）。"
+            "footnote 必須是完整的一句話且不超過十六字，不得寫到一半。"
+            "\n10. 就醫警訊：第三場景 labels 至少包含一個 tone 為 warning 的就醫警訊標籤（不超過十二字，例如「出現血便請就醫」），"
+            "caption 須點出需要儘速就醫的具體警訊。"
+        )
     s1_params_json = json.dumps(bp_info["params_template"], ensure_ascii=False, indent=8)
 
     s2_info = infer_scene2_contrast(tree)
@@ -825,7 +907,7 @@ def _build_tree_visual_prompt_base(tree: dict[str, Any]) -> str:
 5. 第三場景（timeline）的 caption 說明文字末尾必須包含「因人而異」或「由醫師當面評估」等合規收尾語意。
 6. 調色盤限制：所有顏色填色屬性（fill, unit_fill）僅限使用以下安全代號之一：[{palette_list}]。
 7. 第一場景動作指令：若 blueprint 為 surgical_action，caption 必須依序描述「切口進入、神經保護、骨段處置、穩定固定」四個醫學動作，並使用上述 params 中的骨骼、神經與固定材料字詞，不得與推理樹內容矛盾。
-8. 對照與歷程列舉：第二場景 left.mode 建議為「{s2_info['params']['left']['mode']}」、right.mode 建議為「{s2_info['params']['right']['mode']}」；第三場景 connectors 建議為「{s3_info['params']['connectors']}」。請沿用這些列舉值，不得自行改用其他字串。
+8. 對照與歷程列舉：第二場景 left.mode 建議為「{s2_info['params']['left']['mode']}」、right.mode 建議為「{s2_info['params']['right']['mode']}」；第三場景 connectors 建議為「{s3_info['params']['connectors']}」。請沿用這些列舉值，不得自行改用其他字串。{disease_rules}
 
 【輸出結構要求】
 請僅輸出單一合法 JSON 物件（不得包含額外說明文字或 markdown 解釋）：
@@ -899,6 +981,15 @@ _PATHOLOGY_ORGAN_DEFAULT_LABEL: dict[str, str] = {
     "skin_barrier": "表皮屏障",
     "joint_spine": "關節軟骨",
     "uro_pelvic": "膀胱黏膜",
+    "dental_oral": "牙齒與口腔",
+    "tcm_meridian": "經絡氣血",
+    "endocrine_receptor": "內分泌受體",
+    "ophthalmic_retina": "視網膜",
+    "ophthalmic_anterior": "眼前段",
+    "ent_airway": "耳鼻喉氣道",
+    "uro_genital": "泌尿生殖道",
+    "dental_periodontal": "牙周組織",
+    "tcm_special_acup": "針灸穴位",
 }
 
 
@@ -1020,6 +1111,9 @@ def parse_and_build_tree_ir(
             return None, "schema_error"
 
         if idx == 0:
+            # 2026-12-16：器官無效時要求重寫，不再默默套用呼吸道（腸胃炎曾被標成呼吸道黏膜）
+            if bp == "pathology_mechanism" and raw_params.get("organ_system") not in _PATHOLOGY_ORGAN_SYSTEMS:
+                return None, "invalid_organ_system"
             shaped_params = shape_scene1_params(bp, raw_params, _shape_pathology_params)
         elif idx == 1:
             shaped_params = shape_scene2_contrast_params(raw_params)
@@ -1083,6 +1177,22 @@ def _default_visual_llm(prompt: str) -> str:
 
 
 _SELF_HEALING_FEEDBACK_MAP: dict[str, str] = {
+    "invalid_organ_system": (
+        "【上一次生成的第一幕 organ_system 無效（invalid_organ_system），請嚴格修正】：\n"
+        "pathology_mechanism 的 params.organ_system 必須是下列之一，並與疾病實際侵犯的器官一致："
+        + "、".join(BLUEPRINTS["pathology_mechanism"]["params"]["organ_system"]["values"])
+        + "。"
+    ),
+    "missing_red_flag": (
+        "【上一次生成缺少就醫警訊（missing_red_flag），請嚴格修正】：\n"
+        "第三幕 labels 必須至少包含一個 tone 為 warning 的就醫警訊標籤（不超過十二字），"
+        "例如「出現血便請就醫」，並在 caption 中點出需要儘速就醫的具體警訊。"
+    ),
+    "scene1_mismatch": (
+        "【上一次生成的第一幕版型與疾病不符（scene1_mismatch），請嚴格修正】：\n"
+        "疾病主題的第一幕 blueprint 必須使用 pathology_mechanism，並沿用提示詞中提供的 params 範本"
+        "（organ_system 不得更改），只撰寫 title、caption 與 labels。"
+    ),
     "forbidden_phrase": (
         "【上一次生成未通過合規檢驗（forbidden_phrase），請嚴格修正】：\n"
         "一、所有文字欄位（title、keywords、caption、labels、params 內各標籤與 step_labels、milestones）"
@@ -1160,12 +1270,41 @@ def build_tree_visual_prompt(tree: dict[str, Any]) -> str:
     return f"{base}\n\n{lessons_block}" if lessons_block else base
 
 
+def enforce_scene1(ir: dict[str, Any], tree: dict[str, Any]) -> Tuple[Optional[dict[str, Any]], str]:
+    """生成後強制第一場景版型（醫師覆寫模板的主題不處理）。
+
+    - 目錄主題：版型與參數一律換成目錄設計，保留模型撰寫的 title／caption／labels。
+    - 目錄外但有 ICD 的主題：版型必須是 pathology_mechanism（否則回傳 scene1_mismatch 請模型重寫），
+      器官強制為章節推斷值。
+    - 其他主題：原樣回傳。
+    """
+    doc_id = (tree.get("doc_id") or "").lower()
+    if not tree.get("template_override"):
+        scene = ir["scenes"][0]
+        catalog_scene = _scene1_catalog().get(doc_id)
+        organ = _organ_for_icd(_icd_from_doc_id(doc_id))
+        if catalog_scene is not None:
+            scene["blueprint"] = catalog_scene["blueprint"]
+            scene["params"] = copy.deepcopy(catalog_scene["params"])
+        elif organ is not None:
+            if scene["blueprint"] != "pathology_mechanism":
+                return None, "scene1_mismatch"
+            if scene["params"].get("organ_system") != organ:
+                scene["params"]["organ_system"] = organ
+                scene["params"]["organ_label"] = _PATHOLOGY_ORGAN_DEFAULT_LABEL[organ]
+    # 疾病主題第三幕必須有就醫警訊標籤（醫師覆寫模板只影響第一幕，此項仍檢查）
+    if _icd_from_doc_id(doc_id) and not any(lb.get("tone") == "warning" for lb in ir["scenes"][2].get("labels") or []):
+        return None, "missing_red_flag"
+    return ir, "ok"
+
+
 def _generate_candidate(
     act_llm: Callable[[str], str],
     prompt: str,
     topic_key: str,
     fallback_title: str,
     max_attempts: int,
+    tree: Optional[dict[str, Any]] = None,
 ) -> Tuple[Optional[dict[str, Any]], str]:
     """單一候選的生成與自癒重試；回傳 (ir, "ok") 或 (None, 錯誤代碼)。"""
     last_code = "parse_error"
@@ -1182,6 +1321,8 @@ def _generate_candidate(
             last_code = "parse_error"
             continue
         ir, code = parse_and_build_tree_ir(raw_out, topic_key=topic_key, fallback_title=fallback_title)
+        if ir is not None and tree is not None:
+            ir, code = enforce_scene1(ir, tree)
         if ir is None:
             last_code = code
             continue
@@ -1270,7 +1411,7 @@ def autodraft_from_tree(
         last_code = "parse_error"
         round_prompt = prompt
         for _round in range(k_candidates):
-            ir, code = _generate_candidate(act_llm, round_prompt, topic_key, fallback_title, max_attempts)
+            ir, code = _generate_candidate(act_llm, round_prompt, topic_key, fallback_title, max_attempts, tree=tree)
             if ir is None:
                 if code == "llm_unavailable":
                     return {"status": "error", "code": "llm_unavailable"}
@@ -1443,7 +1584,7 @@ def autodraft_tree_to_pending(
         resolved_title = _resolve_tree_title(tree_copy)
         fallback_title = f"{resolved_title}原理圖解" if not resolved_title.endswith("原理") else resolved_title
 
-        ir, code = _generate_candidate(act_llm, prompt, topic_key, fallback_title, max_attempts=3)
+        ir, code = _generate_candidate(act_llm, prompt, topic_key, fallback_title, max_attempts=3, tree=tree_copy)
         if ir is None:
             return {"status": "failed", "code": code}
 

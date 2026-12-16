@@ -414,6 +414,14 @@ def shape_scene2_contrast_params(raw_params: dict[str, Any]) -> Optional[dict[st
     if right_fill not in PALETTE_TOKENS:
         right_fill = "accent"
 
+    # 2026-12-16：超過字數上限不再硬切（曾把說明切成半句，如「黴菌容」），改回傳 None 讓模型重寫
+    limits = {"title": 8, "note": 14, "core_label": 8, "footnote": 16}
+    for side in (left, right):
+        for key, max_len in limits.items():
+            val = side.get(key)
+            if isinstance(val, str) and len(val.strip()) > max_len:
+                return None
+
     return {
         "left": {
             "title": left["title"].strip()[:8],
