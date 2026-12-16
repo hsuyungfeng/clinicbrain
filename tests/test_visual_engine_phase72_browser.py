@@ -300,3 +300,41 @@ def test_t3_nerve_pathway_labels_and_no_subtitle_overlap(playwright_page, tmp_pa
     violations = playwright_page.evaluate(_SAFE_ZONE_CHECK_JS)
     assert violations == [], f"安全區違規: {violations}"
     assert console_errors == []
+
+
+def test_t4_timeline_misnamed_steps_silently_falls_back_to_default_current_behavior(playwright_page, tmp_path: Path):
+    """T4（現況測試，非期望行為）：timeline 誤傳 steps（正確為 milestones）時靜默落回預設里程碑。"""
+    from src.visual.blueprints import BLUEPRINTS
+
+    console_errors, _ = _setup_page(playwright_page, tmp_path)
+    custom_steps = ["自訂階段甲", "自訂階段乙", "自訂階段丙"]
+    default_milestones = BLUEPRINTS["timeline"]["defaults"]["milestones"]
+    ir = {
+        "topic_key": "icd-b353-tinea",
+        "title": "足癬病程",
+        "keywords": ["足癬"],
+        "scenes": [
+            {
+                "blueprint": "timeline",
+                "title": "病程與警訊",
+                "caption": "即使症狀改善仍應完成抗黴菌療程，實際恢復狀況仍須由醫師評估。",
+                "labels": [{"text": "重點說明", "tone": "neutral"}],
+                "duration_sec": 8,
+                "params": {
+                    "connectors": "none",
+                    "steps": custom_steps,
+                },
+            }
+        ],
+    }
+
+    _mount_and_seek(playwright_page, ir, 0.85)
+    texts = playwright_page.evaluate(
+        """() => Array.from(document.querySelectorAll('#testSvg text')).map(e => (e.textContent || '').trim())"""
+    )
+    for s in custom_steps:
+        assert not any(s in t for t in texts), f"現況應忽略誤傳的 steps: {s}"
+    assert any(default_milestones[0] in t for t in texts), (
+        f"現況應靜默落回預設里程碑 {default_milestones[0]}"
+    )
+    assert console_errors == []
