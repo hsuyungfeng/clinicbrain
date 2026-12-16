@@ -332,16 +332,22 @@ def batch_render_queue(
     force: bool = False,
     only_topic_keys: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
-    """批次掃描已核准的視覺資產並排程自動渲染。"""
+    """批次掃描已核准與待審（pending）的視覺資產並排程自動渲染。
+
+    pending 草稿也渲染，供醫師核准前預覽；公開路由仍只提供 approved 資產的影片，渲染不等於發布。
+    """
     cursor = conn.cursor()
     if only_topic_keys:
         placeholders = ",".join("?" for _ in only_topic_keys)
         cursor.execute(
-            f"SELECT topic_key FROM visual_assets WHERE topic_key IN ({placeholders}) AND review_status = 'approved'",
+            f"SELECT topic_key FROM visual_assets WHERE topic_key IN ({placeholders}) "
+            "AND review_status IN ('approved', 'pending')",
             only_topic_keys,
         )
     else:
-        cursor.execute("SELECT topic_key FROM visual_assets WHERE review_status = 'approved' ORDER BY id ASC")
+        cursor.execute(
+            "SELECT topic_key FROM visual_assets WHERE review_status IN ('approved', 'pending') ORDER BY id ASC"
+        )
 
     rows = cursor.fetchall()
     topic_keys = [r[0] for r in rows]
