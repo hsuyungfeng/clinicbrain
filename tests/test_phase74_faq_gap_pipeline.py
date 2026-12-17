@@ -88,3 +88,40 @@ def test_t1_plan_faq_merges_gap_uncovered_topics_without_web_discovery(tmp_path:
         for t in (ctx.planned_topics or [])
     ]
     assert any("慢性腎臟病飲食" in p for p in planned)
+
+
+def test_t3_cross_run_gap_uncovered_topics_persist_to_next_plan_faq(tmp_path: Path):
+    """T3（真實階段順序）：第一輪 gap_check(第9) 的未覆蓋主題應持久化並在第二輪 plan_faq(第3) 進入候選。"""
+    conn = sqlite3.connect(":memory:")
+    _init_faq_cache(conn)
+    (tmp_path / "seed.json").write_text("[]", encoding="utf-8")
+
+    # 第一輪：依 _BATCH_STAGES 順序，先 plan_faq(3) 後 gap_check(9)
+    ctx1 = _make_ctx(conn, tmp_path)
+    ctx1.seed = SimpleNamespace(topics=[])
+    fake_report = SimpleNamespace(
+        total_topics=10,
+        covered=7,
+        partial=1,
+        uncovered=1,
+        inserted_pending=0,
+        uncovered_topics=["慢性腎臟病飲食"],
+    )
+    with (
+        patch("src.batch.runner.has_review_status", return_value=True),
+        patch("src.batch.gap_checker.run_gap_check", return_value=fake_report),
+    ):
+        _stage_plan_faq(ctx1)
+        _stage_gap_check(ctx1)
+
+    # 第二輪：全新 BatchContext，執行 plan_faq(3) 應讀到第一輪持久化之未覆蓋主題
+    ctx2 = _make_ctx(conn, tmp_path)
+    ctx2.seed = SimpleNamespace(topics=[])
+    with patch("src.batch.runner.has_review_status", return_value=True):
+        _stage_plan_faq(ctx2)
+
+    planned2 = [
+        t[0].topic.title if isinstance(t, tuple) else getattr(getattr(t, "topic", None), "title", "")
+        for t in (ctx2.planned_topics or [])
+    ]
+    assert any("慢性腎臟病飲食" in p for p in planned2)
