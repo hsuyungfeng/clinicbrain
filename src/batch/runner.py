@@ -164,6 +164,7 @@ class BatchContext:
     summary: BatchSummary = field(default_factory=BatchSummary)
     seed: Any = None
     planned_topics: list[tuple[SelectedTopic, list[str]]] = field(default_factory=list)
+    gap_uncovered_topics: list[str] = field(default_factory=list)
     planned_trees: list[tuple[dict, Optional[str]]] = field(default_factory=list)
 
     def budget_exhausted(self) -> bool:
@@ -315,11 +316,21 @@ def _stage_plan_faq(ctx: BatchContext) -> bool:
         all_candidate_topics = [st for st in all_candidate_topics if st.topic.category != "general"]
 
     if cfg.enable_web_discovery or cfg.enable_gap_check or getattr(ctx, "gap_uncovered_topics", None):
+        import json as _json
         from src.batch.topic_sources import SeedTopic
         from src.batch.patient_prefill_plan import merge_topic_sources
 
         cache_misses = list(selection.unmapped_keywords or [])
         gap_uncovered = list(getattr(ctx, "gap_uncovered_topics", []) or [])
+        if not gap_uncovered and cfg.snapshot_dir:
+            gap_file = Path(cfg.snapshot_dir) / "gap_uncovered_topics.json"
+            if gap_file.is_file():
+                try:
+                    loaded = _json.loads(gap_file.read_text(encoding="utf-8"))
+                    if isinstance(loaded, list):
+                        gap_uncovered = [str(x) for x in loaded if x]
+                except Exception:
+                    gap_uncovered = []
         merged_keys = merge_topic_sources(
             cache_misses,
             gap_uncovered,
@@ -752,6 +763,13 @@ def _stage_gap_check(ctx: BatchContext) -> bool:
         summary.gap_uncovered = g_rep.uncovered
         summary.gap_inserted_pending = g_rep.inserted_pending
         ctx.gap_uncovered_topics = list(getattr(g_rep, "uncovered_topics", []) or [])
+        if cfg.snapshot_dir:
+            snap_dir = Path(cfg.snapshot_dir)
+            snap_dir.mkdir(parents=True, exist_ok=True)
+            (snap_dir / "gap_uncovered_topics.json").write_text(
+                _json.dumps(ctx.gap_uncovered_topics, ensure_ascii=False),
+                encoding="utf-8",
+            )
         logger.info(
             "gap_check_stage_completed",
             checked=summary.gap_topics_checked,
