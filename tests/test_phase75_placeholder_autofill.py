@@ -29,7 +29,7 @@ def test_t1_get_pending_unanswered_ids_picks_up_gap_placeholder():
         """
     )
     conn.execute(
-        "INSERT INTO faq_cache (question, answer, review_status, source_type) VALUES (?, ?, 'pending', 'gap_check')",
+        "INSERT INTO faq_cache (question, answer, review_status, source_type) VALUES (?, ?, 'pending', 'llm_generated')",
         ("腦中風（腦梗塞）是什麼？", _DEFAULT_PLACEHOLDER_ANSWER),
     )
     ids = get_pending_unanswered_ids(conn, limit=50)

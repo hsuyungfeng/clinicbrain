@@ -60,10 +60,7 @@ _PUNCT_SPACE_RE = re.compile(r"[\s？?！!。，,、；;：:「」『』（）()
 _PARTICLE_RE = re.compile(r"[嗎呢吧啊呀喔哦嘛]$")
 _HTML_TAG_RE = re.compile(r"<[^>]+>")
 _MAX_FETCH_BYTES = 512 * 1024
-_DEFAULT_PLACEHOLDER_ANSWER = (
-    "此為系統依高頻診斷碼或近期醫療趨勢預先建立之待審衛教題目，"
-    "請由本地模型自動補齊或醫師審核編修後再行發布。"
-)
+from src.pageindex.answer_generator import GAP_PLACEHOLDER_ANSWER as _DEFAULT_PLACEHOLDER_ANSWER
 
 
 @dataclass
