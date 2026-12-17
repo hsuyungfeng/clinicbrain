@@ -315,12 +315,11 @@ def _stage_plan_faq(ctx: BatchContext) -> bool:
     elif cfg.skip_general:
         all_candidate_topics = [st for st in all_candidate_topics if st.topic.category != "general"]
 
-    if cfg.enable_web_discovery or cfg.enable_gap_check or getattr(ctx, "gap_uncovered_topics", None):
+    cache_misses = list(selection.unmapped_keywords or []) if cfg.enable_web_discovery else []
+    gap_uncovered: list[str] = []
+    if cfg.enable_gap_check or getattr(ctx, "gap_uncovered_topics", None):
         import json as _json
-        from src.batch.topic_sources import SeedTopic
-        from src.batch.patient_prefill_plan import merge_topic_sources
 
-        cache_misses = list(selection.unmapped_keywords or [])
         gap_uncovered = list(getattr(ctx, "gap_uncovered_topics", []) or [])
         if not gap_uncovered and cfg.snapshot_dir:
             gap_file = Path(cfg.snapshot_dir) / "gap_uncovered_topics.json"
@@ -331,6 +330,11 @@ def _stage_plan_faq(ctx: BatchContext) -> bool:
                         gap_uncovered = [str(x) for x in loaded if x]
                 except Exception:
                     gap_uncovered = []
+
+    if cache_misses or gap_uncovered:
+        from src.batch.topic_sources import SeedTopic
+        from src.batch.patient_prefill_plan import merge_topic_sources
+
         merged_keys = merge_topic_sources(
             cache_misses,
             gap_uncovered,
