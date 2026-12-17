@@ -361,6 +361,28 @@ Phase 08 起之詳細模組規範（一般諮詢、夜間批次、SOAP 提煉、
 * 任務範圍要守住邊界：不要因為手邊在做某個任務，就順手把後續任務（如查詢層、LLM 生成邏輯）的工作也做掉，會混淆任務追蹤與驗收界線。
 * 完整的未來願景與待決策事項見 `.planning/VISION-EXPANSION.md`，不要重複在這裡展開。
 
+### 5.1 常駐服務部署規則（2026-12-17 新增）
+
+`clinicbrain-api.service` 是 **使用者層** systemd 常駐行程（`systemctl --user`，單元檔 `~/.config/systemd/user/clinicbrain-api.service`，服務於 `127.0.0.1:8002`，`enabled` 且 `Linger=yes`）。
+**`git commit` / `git push` / 合併分支都不會讓它載入新程式碼。**
+
+* 任何 commit 動到 `src/api/`（含 `src/api/routes/admin/*`）、或它會 import 的模組（`src/visual/`、`src/pageindex/`、`src/clinic/`、`src/batch/` 等），**合併後必須立即重啟**：
+  ```bash
+  systemctl --user restart clinicbrain-api.service   # 不需 sudo
+  ```
+  否則修復形同沒發生——常駐行程會繼續執行記憶體裡的舊版函式。
+* **代理（agy／Hermes）不得自行重啟服務**；重啟屬部署動作，由 Claude 在使用者同意後執行。
+* 懷疑行為與程式碼不符時，先比對行程啟動時間與相關 commit 時間：
+  ```bash
+  systemctl --user show clinicbrain-api.service -p ActiveEnterTimestamp --value
+  git log --since=<啟動時間> -- src/api src/visual src/pageindex
+  ```
+  啟動時間之後的 commit 對這個行程全部無效。
+* **2026-12-17 實際事故**：Phase 72 於 12-16 18:04–18:38 修好 `visuals.py` 誤用 `req.action` 的核准路徑並合併，
+  但 API 行程啟動於 17:47（修正之前）。12-17 10:21 的批量核准回 `200 OK`，資料庫卻完全沒寫入——
+  因為該端點逐筆 `try/except`，單筆失敗只記入 `failed_reasons`，整體仍回 200。重啟後才恢復正常。
+  **教訓：批次端點回 200 不代表成功，必須核對 `success_count` 與資料庫實際狀態。**
+
 ---
 
 ## 6. 未來里程碑規劃 (Future Roadmap & Next To Do)
