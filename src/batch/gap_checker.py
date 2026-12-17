@@ -118,6 +118,7 @@ class GapCheckReport:
     unchanged: int = 0
     dry_run: bool = False
     items: list[GapItemReport] = field(default_factory=list)
+    uncovered_topics: list[str] = field(default_factory=list)
     # 節流統計（2026-12-12 agy D1）
     pending_existing: int = 0  # 寫入前 faq_cache 既有的 general pending 列數
     pending_budget: int = 0  # 本次可寫入的額度（max_pending_total - pending_existing）
@@ -690,6 +691,8 @@ def run_gap_check(
             report.partial += 1
         else:
             report.uncovered += 1
+            if getattr(item_rep, "topic", ""):
+                report.uncovered_topics.append(item_rep.topic)
 
         if dry_run or not item_rep.missing_questions:
             continue

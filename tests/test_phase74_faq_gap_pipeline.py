@@ -42,6 +42,7 @@ def _init_faq_cache(conn: sqlite3.Connection) -> None:
         """
         CREATE TABLE IF NOT EXISTS faq_cache (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            clinic_id TEXT,
             question TEXT,
             answer TEXT,
             review_status TEXT DEFAULT 'pending',
@@ -82,5 +83,8 @@ def test_t1_plan_faq_merges_gap_uncovered_topics_without_web_discovery(tmp_path:
     with patch("src.batch.runner.has_review_status", return_value=True):
         _stage_plan_faq(ctx)
 
-    planned = [t if isinstance(t, str) else getattr(t, "topic", "") or getattr(t, "title", "") or (t.get("topic", "") if isinstance(t, dict) else "") for t in (ctx.planned_topics or [])]
+    planned = [
+        t[0].topic.title if isinstance(t, tuple) else getattr(getattr(t, "topic", None), "title", "")
+        for t in (ctx.planned_topics or [])
+    ]
     assert any("慢性腎臟病飲食" in p for p in planned)

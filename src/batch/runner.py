@@ -314,7 +314,7 @@ def _stage_plan_faq(ctx: BatchContext) -> bool:
     elif cfg.skip_general:
         all_candidate_topics = [st for st in all_candidate_topics if st.topic.category != "general"]
 
-    if cfg.enable_web_discovery:
+    if cfg.enable_web_discovery or cfg.enable_gap_check or getattr(ctx, "gap_uncovered_topics", None):
         from src.batch.topic_sources import SeedTopic
         from src.batch.patient_prefill_plan import merge_topic_sources
 
@@ -751,6 +751,7 @@ def _stage_gap_check(ctx: BatchContext) -> bool:
         summary.gap_partial = g_rep.partial
         summary.gap_uncovered = g_rep.uncovered
         summary.gap_inserted_pending = g_rep.inserted_pending
+        ctx.gap_uncovered_topics = list(getattr(g_rep, "uncovered_topics", []) or [])
         logger.info(
             "gap_check_stage_completed",
             checked=summary.gap_topics_checked,
