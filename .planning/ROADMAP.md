@@ -593,3 +593,22 @@ Plans:
 
 **未結待辦**
 - [ ] T4 記錄的現況：`timeline` 誤傳未知參數（如 `steps`）會靜默落回預設里程碑，不報錯。是否改為拒絕未知參數待使用者決定。
+
+### Phase 74: FAQ 管線零產出修復（FAQ Pipeline Stage Order & Dead Merge Path）
+
+**Goal:** 夜間批次連日 `faq_inserted: 0`。修復 gap 檢查找到的未覆蓋主題無法進入 FAQ 規劃的三個缺陷。
+**Depends on:** Phase 73
+**Status:** 完成並上線（2026-12-17，`origin/main`=`aa037ce`）。UAT PASS（`74-UAT.md`，程式面）。
+**修復內容**
+- 缺陷 B（死碼）：`GapCheckReport` 新增 `uncovered_topics`，`_stage_gap_check` 寫入 `ctx.gap_uncovered_topics`（先前全專案只有讀取、無人寫入）。
+- 缺陷 A（階段順序）：`plan_faq` 第 3 階段看不到 `gap_check` 第 9 階段結果。改為跨輪持久化至 `cfg.snapshot_dir/gap_uncovered_topics.json`，下一輪讀取。
+- 合併來源解耦：`cache_misses` 維持綁 `enable_web_discovery`；`gap_uncovered_topics` 改綁 `enable_gap_check`。
+- 驗證：Claude 以隔離 worktree 比對修正前基準 `e02bda2`（45 failed）與 HEAD `fa6698a`（45 failed），**新增 0 項**。
+
+**刻意取代的舊設計決定**
+- `test_stage_plan_faq_wires_merge_only_when_web_discovery_enabled` 鎖定「合併只在 web_discovery 啟用時發生」，與本 phase 目標牴觸，經 planner 裁示取代並改名，SUMMARY／UAT 均有記錄。
+
+**未結待辦（FAQ 仍不會產出）**
+- [ ] `faq_cache` 200 筆 pending 為**空殼**（40 主題 × 5 題，answer 全為佔位文字），佔滿 `max_pending=200` 形成自鎖：
+      空殼卡住 FAQ 生成，自己也等不到答案。
+- [ ] 待查：佔位文字稱「請由本地模型自動補齊」，該自動補答案步驟為何未執行。

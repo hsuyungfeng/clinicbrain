@@ -3,11 +3,11 @@ gsd_state_version: "1.0"
 milestone: v1.4
 current_phase: 47
 status: completed_milestone
-stopped_at: "Phase 72 與 73 完成並 push（origin/main=564b4bb）；待辦：403 支影片重渲染完成後把 video_render_limit 調回 10"
-last_updated: "2026-12-16T19:00:00+08:00"
+stopped_at: "Phase 72/73/74 完成並 push（origin/main=aa037ce）；待辦：(1) FAQ 200 筆空殼自鎖未解、(2) 影片重渲染完成後 video_render_limit 調回 10"
+last_updated: "2026-12-17T09:45:00+08:00"
 last_activity: 2026-11-14 -- Phase 47 架構重構、效能優化與離線韌性（Wave 1–3）實作完成，交付 Hermes 獨立驗收
 last_activity_desc: 依據 hydrogenimprovement.md 完成 Phase 46 全部計畫：P0 回歸修復、CORS 白名單加固、常數時間金鑰認證、sync_logs 表補齊、非阻塞上傳、影片佇列防重入、工程基建與 Herdr Hermes 獨立測試驗收全綠。
-state_head: 564b4bb
+state_head: aa037ce
 progress:
   total_phases: 44
   completed_phases: 28
@@ -64,5 +64,5 @@ Progress: [██████████] 100%
 ## Session Continuity
 
 Last session: 2026-12-16T19:00:00+08:00
-Stopped at: Phase 72（動畫引擎第二、三場景與 nerve_pathway）與 Phase 73（補 72 的瀏覽器測試缺口）皆完成、Claude UAT PASS 並 push；origin/main=564b4bb
+Stopped at: Phase 72/73/74 完成、Claude UAT PASS 並 push；origin/main=aa037ce。FAQ 產出仍停擺（200 筆空殼自鎖），待查自動補答案步驟
 Resume file: （無）
