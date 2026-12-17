@@ -1,6 +1,6 @@
 # Phase 74 PLAN：FAQ 管線零產出（階段順序錯置、合併來源為死碼、待審佇列滿額）
 
-日期：2026-12-17　規劃：Claude　審查／預檢／執行：agy　驗收：Claude　狀態：規劃中（待 PLANCHECK）
+日期：2026-12-17　規劃：Claude　審查／預檢／執行：agy　驗收：Claude　狀態：PLANCHECK PASS，可執行
 
 ## 0. 背景（已查證，2026-12-17 Claude 實測）
 
@@ -59,6 +59,29 @@ funnel_alert {"stages": ["faq_generated"]}
 - **Q3**：缺陷 C 的處置。200 筆 pending 是**待醫師審核**的內容，不得由代理自行核准或刪除。
   請確認：(a) `max_pending` 的用意是否就是「審核積壓時停止生成」（若是，則 C 不是缺陷而是設計，
   真正的阻塞是審核未進行，需使用者處理）；(b) 是否有既有的審核介面或批次審核路徑可供使用者消化這 200 筆。
+
+## 1.1 已確認答案（agy PLANCHECK，Claude 核實後回寫）
+
+- **Q1 → 不前移 `gap_check`**。直接前移會先塞滿 `pending` 而觸發 `faq_backlog_skip`，使 FAQ 規劃整段跳過，情況更糟。
+  改為：維持階段順序，由 `_stage_gap_check` 把未覆蓋主題寫入 `ctx.gap_uncovered_topics`，
+  並讓 `_stage_plan_faq` 合併該清單（當輪或上一輪結果）。
+  相依確認：`_stage_generate_faq` 依賴 `plan_faq` 的產物；`_stage_gap_check` 只依賴 `ctx.conn` 與 `cfg`，不依賴前兩者。
+- **Q2**：`run_gap_check`（`src/batch/gap_checker.py:643`）目前只回傳計數，需一併回傳未覆蓋主題清單，
+  由 `_stage_gap_check`（`runner.py:738-754`）寫入 `ctx.gap_uncovered_topics`。
+  合併分支（`runner.py:317`）改綁 `cfg.enable_gap_check`（或 `ctx.gap_uncovered_topics` 非空），不新增參數語意。
+- **Q3 → `max_pending` 是設計行為，非缺陷**。真正阻塞是 `faq_cache` 的 200 筆 pending 待醫師審核未消化。
+  既有審核路徑：`src/api/routes/admin/faq_review.py` 的 `GET /review/faqs`、
+  `POST /review/faqs/{faq_id}/approve`、`/reject`、`POST /review/batch`、`GET /review/summary`。
+  **因此 T4 不改程式**，改由 Claude 回報使用者處理審核積壓。
+
+**Claude 補充核實（2026-12-17）**
+
+- `REVIEW_PHYSICIAN` **已正確設定於實際服務**：clinicbrain API 由使用者層 systemd 管理
+  （`~/.config/systemd/user/clinicbrain-api.service`，PID 2752，`127.0.0.1:8002`，`enabled` 且 `Linger=yes`）。
+  `faq_review_log` 有 15 筆紀錄、審核者「徐醫師」，最近一批為 2026-12-16 02:27。審核管道暢通。
+- PRECHECK 記錄的 25 項既有失敗，經 Claude 抽查為**測試環境未設 `REVIEW_PHYSICIAN`** 所致
+  （`RuntimeError: REVIEW_PHYSICIAN 未設定，拒絕執行審核狀態變更`），非功能損壞。
+  執行與驗收時若要跑這些測試，須自行在測試環境提供該變數；**不得**為此修改 `faq_review.py` 的防護。
 
 ## 2. 任務（待 Q1–Q3 回答後定稿，先寫測試再修）
 
