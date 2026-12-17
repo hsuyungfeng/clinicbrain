@@ -1,6 +1,6 @@
 # Phase 75 PLAN：FAQ 佔位答案自鎖（autofill 看不見 gap 建立的空殼）
 
-日期：2026-12-17　規劃：Claude　審查／預檢／執行：agy　驗收：Claude　狀態：規劃中（待 PLANCHECK）
+日期：2026-12-17　規劃：Claude　審查／預檢／執行：agy　驗收：Claude　狀態：PLANCHECK PASS，可執行
 
 ## 0. 背景（已查證，2026-12-17 Claude 實測）
 
@@ -57,6 +57,25 @@ Web 介面「⚠️ 答案待補齊」旗標；`answer_generator.py:225` 以其�
   以及該機制是否屬於「修改醫療內容」而需使用者授權。**本 phase 不得自行改寫這 200 筆**。
 - **Q3**：`classify_draft` 對非佔位題一律回 `("question", q)`，`generate_answer_for_faq:225` 之後才用
   `is_answer_thin` 判斷是否拒絕覆蓋。若 Q1 選 (a)，請確認生成路徑不會因此把**已有實質內容**的草稿誤判為待補齊。
+
+## 1.1 已確認答案（agy PLANCHECK，Claude 核實後回寫）
+
+- **Q1 → 修法 (a)**：讓 `is_answer_thin` 辨識佔位常數。常數改定義於 `src/pageindex/answer_generator.py`
+  （命名 `GAP_PLACEHOLDER_ANSWER`），由 `src/batch/gap_checker.py` 匯入作為 `_DEFAULT_PLACEHOLDER_ANSWER`，
+  維持 `pageindex` 不反向依賴 `batch` 的分層方向。agy 實測兩模組互相 import 無循環。
+  消費端無須個別修改：三處（`batch_answer_job.py:57`、`faq_review.py:112`、`answer_generator.py:225`）
+  皆透過呼叫 `is_answer_thin` 自動生效。
+- **Q2 → 不需要資料庫回填**。既有 200 筆的 `answer` 本身即為該常數，修法 (a) 生效後 `is_answer_thin` 直接回 True。
+  **Claude 核實（2026-12-17）**：唯讀查詢 200 筆 pending，`answer` **完全等於**佔位常數者 **200/200**，
+  長度分布僅 `[52]`，無空白或變體。故精確字串比對可涵蓋全部，不需改寫任何醫療內容列。
+- **Q3 → 不會誤判覆蓋保護**。`is_answer_thin` 僅對 `answer.strip() == GAP_PLACEHOLDER_ANSWER` 回 True，
+  其他 ≥30 字的實質內容仍回 False，`generate_answer_for_faq:225` 的保護不受影響。
+
+**實作補充要求（Claude）**
+
+- 比對一律以 `(answer or "").strip() == GAP_PLACEHOLDER_ANSWER` 精確比對，**不得**改用「包含」或模糊比對，
+  以免誤判引用了該句的真實內容。
+- 不得調整 `THIN_ANSWER_CHARS`。
 
 ## 2. 任務（待 Q1–Q3 定稿）
 
