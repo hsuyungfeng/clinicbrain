@@ -19,6 +19,7 @@
 - **繁體中文**：任何簡體或非中文輸出視為合規違規。
 - **單一寫入路徑**：`page_index_trees` 只經 `db_writer.upsert_trees()`、
   `faq_cache` 只經 `faq_writer.upsert_faqs()`；**禁止 `INSERT OR REPLACE` 整批覆寫**。
+  唯一已登記的例外是 `tree_review.py::promote_tree`（見 §2.2），新增例外要先問。
 - **驗證失敗的 LLM 輸出絕不入庫**。
 - **常駐服務重啟屬部署動作**，代理（agy／Hermes）不得自行執行，由使用者同意後進行。
 
@@ -103,6 +104,15 @@ Stage 1 交付時只在隔離測試複本上驗證過 `faq_cache`，正式 `clin
 **寫入規則**：一律走增量 UPSERT（比對現有內容，未變則跳過、有變才更新並遞增 `content_version`，保留原始 `created_at`）。**禁止使用 `INSERT OR REPLACE` 整批覆寫**——會重置 `created_at`、失去版本追蹤意義。
 
 **單一寫入路徑**：`src/pageindex/db_writer.py` 的 `upsert_trees(conn, trees, source_type)` 是 `page_index_trees` 的唯一權威寫入函式，手寫種子（`seed_trees.py`）與 LLM 生成（`prompt_template.py` + 任何未來的 batch 生成腳本）都必須呼叫它，**不得各自重新實作 INSERT/UPDATE 邏輯**——TASK-003 時 `scripts/seed_database.py` 曾與 `seed_trees.py` 各自維護一份重複範本，造成資料不一致，此後禁止重蹈覆轍。
+
+**已登記的唯一例外：`src/pageindex/tree_review.py::promote_tree()`**（2026-12-17 登記）。
+它把已核准的診所樹昇華為一般醫學共用樹，必須寫入 `review_status` / `reviewed_at` /
+`reviewed_by` 三個 `db_writer` 完全不處理的審核欄位，並依 `reviewed_by` 標記做佔位守衛
+（`general_slot_occupied`，避免覆寫他診所或原生的一般醫學內容），因此無法改走 `upsert_trees()`。
+**它仍須守住本規則要保護的三件事**，任一違反就是真的 bug：
+不得用 `INSERT OR REPLACE`、不得重置既有列的 `created_at`、`content_version` 只在內容真的變動時 +1。
+`scripts/check_invariants.sh` 會對這個例外逐條複驗，不是單純放行。
+**要新增其他例外，先問過再動。**
 
 **LLM 生成流程**：`src/pageindex/prompt_template.py` 提供 `build_prompt()` → `generate_tree()`（接收一個 `llm_call: Callable[[str], str]` 介面，與底層 LLM provider 解耦，Phase 02 本地 LLM 層完成後直接傳入即可）→ `parse_and_validate()`（強制驗證繁體中文、無價格洩漏、無保證療效用語、欄位齊全）→ `to_upsert_row()` → `db_writer.upsert_trees(conn, [row], source_type='llm_generated')`。任何驗證失敗的輸出**絕不能**寫入資料庫。
 
@@ -415,4 +425,5 @@ Phase 08 起之詳細模組規範（一般諮詢、夜間批次、SOAP 提煉、
 
 ## 子代理收尾規則（herdr）
 - 完成、失敗或阻斷任務後：(1) 把完整結果寫入派工指定的產出檔；(2) 依 `../skills/herdr/SKILL.md` 使用 herdr 回報 planner（pane 由派工訊息提供，不得寫死）；(3) 確認回報已記錄。
-- 完整規則見 `../AGENTS.md` §4.6；範本見 `../.claude/agents/herdr-worker.md`。
+- 完整規則見 `../AGENTS.md` §2.1「多代理協作」；範本見 `../.claude/agents/herdr-worker.md`。
+- 驗收：`../scripts/check-handoff.sh <phase 目錄>` 回 0。

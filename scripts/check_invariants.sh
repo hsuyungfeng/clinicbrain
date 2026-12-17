@@ -39,13 +39,34 @@ if [ -n "$OFFENDERS" ]; then
 else
   ok "沒有 INSERT OR REPLACE"
 fi
-WRITERS=$(grep -rlnE "INSERT INTO (page_index_trees|faq_cache)" --include=*.py src/ scripts/ 2>/dev/null \
+# 已登記的例外（AGENTS.md §2.2）：tree_review.py::promote_tree 要寫 db_writer 不處理的
+# review_status/reviewed_at/reviewed_by 與佔位守衛，無法改走 upsert_trees()。
+EXCEPTIONS="src/pageindex/tree_review.py"
+WRITERS=$(grep -rlE "INSERT INTO (page_index_trees|faq_cache)" --include=*.py src/ scripts/ 2>/dev/null \
           | grep -vE "src/pageindex/(db_writer|faq_writer)\.py|src/db/")
-if [ -n "$WRITERS" ]; then
-  bad "db_writer/faq_writer 以外的檔案直接 INSERT："; echo "$WRITERS" | sed 's/^/     /'
+UNREGISTERED=""
+for f in $WRITERS; do
+  case " $EXCEPTIONS " in *" $f "*) ;; *) UNREGISTERED="$UNREGISTERED $f";; esac
+done
+if [ -n "$UNREGISTERED" ]; then
+  bad "未登記的檔案直接 INSERT（要新增例外請先問）：$UNREGISTERED"
 else
-  ok "寫入只經由 db_writer.py / faq_writer.py"
+  ok "寫入只經由 db_writer.py / faq_writer.py（加上已登記例外）"
 fi
+
+# 例外不是放行：逐條複驗它該守住的三件事
+for f in $EXCEPTIONS; do
+  [ -f "$f" ] || continue
+  grep -qE "INSERT OR REPLACE" "$f" \
+    && bad "例外 $f 用了 INSERT OR REPLACE" \
+    || ok "例外 $f 未用 INSERT OR REPLACE"
+  grep -qE "(SET|,)\s*created_at\s*=" "$f" \
+    && bad "例外 $f 會重置 created_at" \
+    || ok "例外 $f 不碰 created_at"
+  grep -qE "content_version = content_version \+" "$f" \
+    && ok "例外 $f 的 content_version 是遞增而非重設" \
+    || bad "例外 $f 沒有遞增 content_version"
+done
 
 hr "黃金集與盲測集防篡改：golden/ 與 blind/ 必須唯讀"
 for d in golden blind; do
