@@ -40,7 +40,7 @@ def test_merge_topic_sources_deduplicates_and_truncates() -> None:
     assert merged[0] == "玻尿酸"
 
 
-def test_stage_plan_faq_wires_merge_only_when_web_discovery_enabled() -> None:
+def test_stage_plan_faq_merges_cache_misses_only_with_web_discovery_and_merges_gap() -> None:
     import sqlite3
     from pathlib import Path
     from types import SimpleNamespace
@@ -77,7 +77,9 @@ def test_stage_plan_faq_wires_merge_only_when_web_discovery_enabled() -> None:
     with patch("src.batch.runner.select_topics", return_value=fake_selection):
         ctx_off = _make_ctx(enable=False)
         _stage_plan_faq(ctx_off)
-        assert ctx_off.planned_topics == []
+        planned_off_keys = [st.topic.topic_key for st, _ in ctx_off.planned_topics]
+        assert "皮秒雷射" not in planned_off_keys
+        assert "音波拉提" in planned_off_keys
 
         ctx_on = _make_ctx(enable=True)
         _stage_plan_faq(ctx_on)
