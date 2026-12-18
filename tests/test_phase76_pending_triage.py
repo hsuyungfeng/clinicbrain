@@ -12,35 +12,77 @@ def test_visual_triage_score_threshold_and_compliance(monkeypatch):
         "title": "術後照護衛教",
         "scenes": [{"id": "s1", "title": "保持乾燥清潔", "duration_sec": 8}],
     }
-    monkeypatch.setattr(triage_mod, "validate_ir", lambda ir: [])
-    monkeypatch.setattr(triage_mod, "validate_visual_text", lambda txt: (True, []))
+    monkeypatch.setattr(triage_mod, "validate_ir", lambda ir: (True, "ok"))
+    monkeypatch.setattr(triage_mod, "validate_visual_text", lambda txt: (True, "ok"))
 
     # 0.84 -> yellow
-    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda ir, topic: {"score": 0.84, "neg_hits": 0})
+    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda tree, ir: {"score": 0.84, "neg_hits": 0})
     r_84 = classify_visual_triage(valid_ir, "術後照護")
     assert r_84["triage_tier"] == "yellow"
     assert r_84["alignment_score_raw"] == 0.84
     assert r_84["alignment_score"] == 84
 
     # 0.85 + compliance_ok -> green
-    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda ir, topic: {"score": 0.85, "neg_hits": 0})
+    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda tree, ir: {"score": 0.85, "neg_hits": 0})
     r_85 = classify_visual_triage(valid_ir, "術後照護")
     assert r_85["triage_tier"] == "green"
     assert r_85["compliance_ok"] is True
     assert r_85["alignment_score"] == 85
 
     # 0.95 但 neg_hits > 0 -> yellow
-    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda ir, topic: {"score": 0.95, "neg_hits": 1})
+    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda tree, ir: {"score": 0.95, "neg_hits": 1})
     r_neg = classify_visual_triage(valid_ir, "術後照護")
     assert r_neg["triage_tier"] == "yellow"
     assert r_neg["compliance_ok"] is False
 
     # 0.95 但 validate_ir 失敗 -> yellow
-    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda ir, topic: {"score": 0.95, "neg_hits": 0})
-    monkeypatch.setattr(triage_mod, "validate_ir", lambda ir: ["missing scenes"])
+    monkeypatch.setattr(triage_mod, "score_visual_ir_alignment", lambda tree, ir: {"score": 0.95, "neg_hits": 0})
+    monkeypatch.setattr(triage_mod, "validate_ir", lambda ir: (False, "missing scenes"))
     r_ir_err = classify_visual_triage(valid_ir, "術後照護")
     assert r_ir_err["triage_tier"] == "yellow"
     assert r_ir_err["compliance_ok"] is False
+
+
+def test_visual_triage_real_validate_ir_and_alignment_no_mock():
+    """不 mock validate_ir / score_visual_ir_alignment，確認真實介面回傳正確分數與綠燈判定。"""
+    from src.visual.blueprints import default_params
+
+    real_ir = {
+        "topic_key": "tree-icd-j0190-sinusitis",
+        "title": "急性鼻竇炎原理圖解",
+        "keywords": ["急性鼻竇炎", "鼻竇引流", "生理食鹽水洗鼻"],
+        "scenes": [
+            {
+                "blueprint": "process_diagram",
+                "title": "鼻竇引流受阻過程",
+                "caption": "當病毒或細菌感染鼻竇黏膜時，黏膜充血腫脹導致鼻竇開口阻塞，纖毛清除功能下降，分泌物積聚於鼻竇腔內引發臉部悶痛。",
+                "duration_sec": 8,
+                "labels": [{"text": "鼻竇黏膜腫脹", "tone": "warning"}, {"text": "開口引流受阻", "tone": "neutral"}],
+                "params": default_params("process_diagram"),
+            },
+            {
+                "blueprint": "contrast",
+                "title": "錯誤與正確照護對照",
+                "caption": "鼻塞時用力擤鼻涕會加重鼻竇開口腫脹，正確做法是以溫生理食鹽水溫和沖洗鼻腔，保持黏膜濕潤與引流通暢。",
+                "duration_sec": 8,
+                "labels": [{"text": "避免用力擤鼻", "tone": "warning"}, {"text": "溫鹽水溫和洗鼻", "tone": "optimal"}],
+                "params": default_params("contrast"),
+            },
+            {
+                "blueprint": "timeline",
+                "title": "照護與恢復階段",
+                "caption": "急性鼻竇炎需經歷黏膜消腫、引流改善與屏障修復等階段，若出現眼眶腫脹或劇烈頭痛請立即就醫，恢復因人而異由醫師評估。",
+                "duration_sec": 8,
+                "labels": [{"text": "黏膜消腫", "tone": "neutral"}, {"text": "引流恢復", "tone": "optimal"}],
+                "params": default_params("timeline"),
+            },
+        ],
+    }
+    res = classify_visual_triage(real_ir, "急性鼻竇炎原理圖解")
+    assert res["compliance_ok"] is True
+    assert res["alignment_score_raw"] >= 0.85
+    assert res["triage_tier"] == "green"
+    assert res["triage_reasons"] == []
 
 
 def test_faq_triage_calls_validate_with_strict_flags():
