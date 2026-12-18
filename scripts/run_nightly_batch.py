@@ -127,6 +127,11 @@ def create_parser() -> argparse.ArgumentParser:
         help="略過動態解說動畫影片佇列渲染階段",
     )
     parser.add_argument(
+        "--enable-video-render",
+        action="store_true",
+        help="顯式開啟夜間動態解說動畫影片佇列渲染階段",
+    )
+    parser.add_argument(
         "--video-render-limit",
         type=_positive_int,
         default=None,
@@ -135,13 +140,18 @@ def create_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--enable-visual-autodraft",
         action="store_true",
-        help="啟用夜間未建立視覺資產之已核准推理樹草擬階段",
+        help="（相容保留，預設已開啟）啟用夜間未建立視覺資產之已核准推理樹草擬階段",
+    )
+    parser.add_argument(
+        "--disable-visual-autodraft",
+        action="store_true",
+        help="關閉夜間未建立視覺資產之已核准推理樹草擬階段",
     )
     parser.add_argument(
         "--max-visual-autodraft",
         type=_positive_int,
-        default=3,
-        help="單次批次草擬之最大視覺資產數量上限",
+        default=5,
+        help="單次批次草擬之最大視覺資產數量上限（預設 5）",
     )
     soap_mode = parser.add_mutually_exclusive_group()
     soap_mode.add_argument(
@@ -387,9 +397,9 @@ def main(
             time_budget_seconds=args.time_budget_seconds,
             enable_patient_prefill=not args.skip_patient_prefill,
             include_pending_web=args.include_pending_web_prefill,
-            skip_video_render=args.skip_video_render,
+            skip_video_render=args.skip_video_render or (not args.enable_video_render),
             video_render_limit=args.video_render_limit,
-            enable_visual_autodraft=args.enable_visual_autodraft,
+            enable_visual_autodraft=not args.disable_visual_autodraft,
             max_visual_autodraft=args.max_visual_autodraft,
             enable_web_discovery=args.with_web_discovery,
             web_stage_owner=args.web_stage_owner,

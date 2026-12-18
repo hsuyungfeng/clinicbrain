@@ -326,6 +326,7 @@ async function loadReviewFaqs() {
     if (clinic) url += `&clinic_id=${encodeURIComponent(clinic)}`;
     if (category) url += `&category=${encodeURIComponent(category)}`;
     if (source) url += `&source_type=${encodeURIComponent(source)}`;
+    if (currentFaqTriage !== "all") url += `&triage=${encodeURIComponent(currentFaqTriage)}`;
 
     try {
         const resp = await fetch(url, { headers: getAuthHeaders() });
@@ -335,6 +336,33 @@ async function loadReviewFaqs() {
         }
         const data = await resp.json();
         const faqs = data.faqs || [];
+        renderTriageBar(
+            "faqTriageBar",
+            container,
+            data.triage_counts,
+            currentFaqTriage,
+            faqs,
+            (tier) => { currentFaqTriage = tier; loadReviewFaqs(); },
+            async (greenFaqs) => {
+                if (!greenFaqs.length) return;
+                const preview = greenFaqs.slice(0, 15).map((f, idx) => `${idx + 1}. ${f.question || f.topic_key}`).join("\n");
+                const more = greenFaqs.length > 15 ? `\n...等共 ${greenFaqs.length} 筆` : "";
+                if (!window.confirm(`確定要批次核准以下 ${greenFaqs.length} 筆綠燈 FAQ 嗎？\n\n${preview}${more}`)) return;
+                const ids = greenFaqs.map(f => f.id);
+                const r = await fetch("/api/v1/admin/review/faqs/batch", {
+                    method: "POST",
+                    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "approve", faq_ids: ids }),
+                });
+                const resData = await r.json().catch(() => ({}));
+                if (r.ok && (resData.success_count || 0) > 0) {
+                    showToast(`已成功批次核准 ${resData.success_count} 筆綠燈 FAQ`, "success");
+                    loadReviewFaqs();
+                } else {
+                    showToast("批次核准綠燈 FAQ 失敗", "error");
+                }
+            },
+        );
         if (faqs.length === 0) {
             setStatusBox(container, "🎉 當前無任何待簽核衛教草稿。", "empty");
             return;
@@ -353,6 +381,43 @@ async function loadReviewFaqs() {
         setStatusBox(container, "連線失敗", "error");
     }
 }
+
+function renderTriageBar(barId, container, counts, currentTriage, items, onFilter, onBatchApprove) {
+    let bar = document.getElementById(barId);
+    if (!bar) {
+        bar = el("div", "flex flex-wrap items-center gap-2 mb-3 p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs");
+        bar.id = barId;
+        container.parentNode.insertBefore(bar, container);
+    }
+    const greenCount = counts?.green ?? 0;
+    const yellowCount = counts?.yellow ?? 0;
+    const totalCount = greenCount + yellowCount;
+
+    const mkBtn = (label, active, cls, handler) => {
+        const b = el("button", `px-2.5 py-1 rounded-md font-medium border transition ${active ? cls : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"}`, label);
+        b.type = "button";
+        b.addEventListener("click", handler);
+        return b;
+    };
+
+    const nodes = [
+        mkBtn(`全部 (${totalCount})`, currentTriage === "all", "bg-slate-800 text-white border-slate-800", () => onFilter("all")),
+        mkBtn(`🟢 滿分無違規 (${greenCount})`, currentTriage === "green", "bg-emerald-600 text-white border-emerald-600", () => onFilter("green")),
+        mkBtn(`🟡 需醫師重點看過 (${yellowCount})`, currentTriage === "yellow", "bg-amber-500 text-white border-amber-500", () => onFilter("yellow")),
+    ];
+
+    if (greenCount > 0) {
+        const greenItems = items.filter(x => x.triage_tier === "green");
+        const approveBtn = el("button", "ml-auto px-3 py-1 rounded-md font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition", `🟢 一鍵批次核准目前綠燈項 (${greenItems.length})`);
+        approveBtn.type = "button";
+        approveBtn.addEventListener("click", () => onBatchApprove(greenItems));
+        nodes.push(approveBtn);
+    }
+    bar.replaceChildren(...nodes);
+}
+
+let currentFaqTriage = "all";
+let currentVisualTriage = "all";
 
 function badge(text, cls) {
     return el("span", "badge " + cls, text);
@@ -2182,6 +2247,7 @@ async function loadVisuals() {
 
     const params = new URLSearchParams({ status, scope, limit: "500" });
     if (clinic) params.set("clinic_id", clinic);
+    if (currentVisualTriage !== "all") params.set("triage", currentVisualTriage);
 
     try {
         const resp = await fetch(`/api/v1/admin/visuals?${params.toString()}`, {
@@ -2193,6 +2259,33 @@ async function loadVisuals() {
         }
         const data = await resp.json();
         const items = data.visuals || data.items || [];
+        renderTriageBar(
+            "visualsTriageBar",
+            container,
+            data.triage_counts,
+            currentVisualTriage,
+            items,
+            (tier) => { currentVisualTriage = tier; loadVisuals(); },
+            async (greenItems) => {
+                if (!greenItems.length) return;
+                const preview = greenItems.slice(0, 15).map((v, idx) => `${idx + 1}. ${v.topic_name || v.topic_key || v.doc_id}`).join("\n");
+                const more = greenItems.length > 15 ? `\n...等共 ${greenItems.length} 筆` : "";
+                if (!window.confirm(`確定要批次核准以下 ${greenItems.length} 筆綠燈視覺解說卡嗎？\n\n${preview}${more}`)) return;
+                const ids = greenItems.map(v => v.id);
+                const r = await fetch("/api/v1/admin/visuals/batch", {
+                    method: "POST",
+                    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "approve", asset_ids: ids }),
+                });
+                const resData = await r.json().catch(() => ({}));
+                if (r.ok && (resData.success_count || 0) > 0) {
+                    showToast(`已成功批次核准 ${resData.success_count} 筆綠燈視覺卡`, "success");
+                    loadVisuals();
+                } else {
+                    showToast("批次核准綠燈視覺卡失敗", "error");
+                }
+            },
+        );
         if (items.length === 0) {
             if (status === "pending") {
                 const emptyBox = el("div", "bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center my-6 shadow-sm");

@@ -45,11 +45,13 @@ def list_admin_visuals(
     status: Literal["pending", "approved", "rejected", "all"] = "pending",
     clinic_id: Optional[str] = Query(None, description="診所代碼篩選"),
     scope: Literal["all", "clinic", "general"] = "all",
+    triage: Literal["all", "green", "yellow"] = "all",
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
     conn: sqlite3.Connection = Depends(get_read_db),
 ):
     from src.visual.review import list_visual_assets
+    from src.visual.triage import classify_visual_triage
 
     items, total = list_visual_assets(
         conn,
@@ -59,10 +61,24 @@ def list_admin_visuals(
         limit=limit,
         offset=offset,
     )
+    triage_counts = {"green": 0, "yellow": 0}
+    enriched_items = []
+    for item in items:
+        triage_info = classify_visual_triage(
+            item.get("ir_json"),
+            item.get("topic_name") or item.get("doc_id") or "",
+        )
+        item.update(triage_info)
+        tier = triage_info["triage_tier"]
+        triage_counts[tier] = triage_counts.get(tier, 0) + 1
+        if triage == "all" or tier == triage:
+            enriched_items.append(item)
+
     return {
-        "visuals": items,
-        "items": items,
+        "visuals": enriched_items,
+        "items": enriched_items,
         "total": total,
+        "triage_counts": triage_counts,
         "limit": limit,
         "offset": offset,
     }

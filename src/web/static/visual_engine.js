@@ -60,6 +60,19 @@
       t = clampNumber(t, 0, 1);
       return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     },
+    easeOutExpo: function (t) {
+      t = clampNumber(t, 0, 1);
+      return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    },
+    easeInOutCubic: function (t) {
+      t = clampNumber(t, 0, 1);
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    },
+    subtitleSafeY: function (canvasHeight, lineCount) {
+      const h = Number(canvasHeight) || 434;
+      const lines = Math.max(1, Number(lineCount) || 1);
+      return Math.max(Math.round(h * 0.72), h - 28 - lines * 22);
+    },
     springGentle: function (t) {
       t = clampNumber(t, 0, 1);
       if (t === 0) return 0;

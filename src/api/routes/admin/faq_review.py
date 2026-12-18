@@ -46,6 +46,7 @@ def get_admin_review_faqs(
     category: Optional[str] = Query(None, pattern="^(special|general)$", description="special/general"),
     clinic_id: Optional[str] = Query(None),
     source_type: Optional[str] = Query(None),
+    triage: Literal["all", "green", "yellow"] = Query("all"),
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
     conn: sqlite3.Connection = Depends(get_read_db),
@@ -100,7 +101,10 @@ def get_admin_review_faqs(
         limit_sql="? OFFSET ?",
     )
 
+    from src.visual.triage import classify_faq_triage
+
     faqs = []
+    triage_counts = {"green": 0, "yellow": 0}
     for r in rows:
         item = dict(r)
         if has_meta and item.get("metadata"):
@@ -110,11 +114,17 @@ def get_admin_review_faqs(
             except Exception:
                 pass
         item["needs_answer"] = is_answer_thin(item.get("question"), item.get("answer"))
-        faqs.append(item)
+        triage_info = classify_faq_triage(item.get("question") or "", item.get("answer") or "")
+        item.update(triage_info)
+        tier = triage_info["triage_tier"]
+        triage_counts[tier] = triage_counts.get(tier, 0) + 1
+        if triage == "all" or tier == triage:
+            faqs.append(item)
 
     return {
         "faqs": faqs,
         "total": total,
+        "triage_counts": triage_counts,
         "limit": limit,
         "offset": offset,
     }

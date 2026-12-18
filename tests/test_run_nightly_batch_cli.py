@@ -125,6 +125,7 @@ def test_replica_end_to_end_execution(isolated_db_path: Path, tmp_path: Path):
             "--log-dir", str(log_dir),
             "--max-faq-topics", "1",
             "--max-trees", "1",
+            "--disable-visual-autodraft",
         ],
         llm_call=mock_llm,
         health_check=lambda: None,
@@ -150,6 +151,7 @@ def test_llm_unavailable_graceful_exit(isolated_db_path: Path, tmp_path: Path):
             "--db", str(isolated_db_path),
             "--seed-file", str(seed_file),
             "--log-dir", str(log_dir),
+            "--disable-visual-autodraft",
         ],
         llm_call=lambda p: "",
         health_check=mock_health_fail,
@@ -274,3 +276,39 @@ def test_resolve_log_dir_absolute(tmp_path: Path, monkeypatch):
     custom_dir = resolve_log_dir("custom_logs")
     assert custom_dir.is_absolute()
     assert str(custom_dir) == str((tmp_path / "custom_logs").resolve())
+
+
+def test_cli_visual_autodraft_default_and_disable_flag(isolated_db_path: Path, tmp_path: Path, monkeypatch):
+    """C2：不帶旗標時 CLI 預設 enable_visual_autodraft=True，帶 --disable-visual-autodraft 時為 False。"""
+    from unittest.mock import MagicMock
+    import scripts.run_nightly_batch as cli_mod
+
+    seed_file = _create_minimal_seed_file(tmp_path / "seed.json")
+    captured_cfgs = []
+
+    def fake_run_batch(conn, cfg, **kwargs):
+        captured_cfgs.append(cfg)
+        from src.batch.runner import BatchSummary
+        return BatchSummary(status="completed")
+
+    monkeypatch.setattr(cli_mod, "run_batch", fake_run_batch)
+
+    code1 = cli_main([
+        "--db", str(isolated_db_path),
+        "--seed-file", str(seed_file),
+        "--log-dir", str(tmp_path / "logs1"),
+    ], llm_call=lambda p: "[]", health_check=lambda: None)
+    assert code1 == 0
+    assert captured_cfgs[-1].enable_visual_autodraft is True
+    assert captured_cfgs[-1].skip_video_render is True
+
+    code2 = cli_main([
+        "--db", str(isolated_db_path),
+        "--seed-file", str(seed_file),
+        "--log-dir", str(tmp_path / "logs2"),
+        "--disable-visual-autodraft",
+        "--enable-video-render",
+    ], llm_call=lambda p: "[]", health_check=lambda: None)
+    assert code2 == 0
+    assert captured_cfgs[-1].enable_visual_autodraft is False
+    assert captured_cfgs[-1].skip_video_render is False

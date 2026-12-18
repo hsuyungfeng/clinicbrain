@@ -145,6 +145,58 @@ class DynamicBundleHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
 
+def _try_render_remotion(bundle_data: Dict[str, Any], out_mp4: Path, aspect: AspectType) -> bool:
+    """嘗試以 video_remotion/ 渲染 MP4；缺少 Node/依賴或 CLI 失敗時回傳 False 以觸發降級。"""
+    import logging
+    import subprocess
+    import tempfile
+
+    log = logging.getLogger(__name__)
+    remotion_dir = Path(__file__).resolve().parents[2] / "video_remotion"
+    if not shutil.which("npx") or not (remotion_dir / "node_modules").is_dir():
+        log.warning("remotion_unavailable_fallback_legacy: missing npx or video_remotion/node_modules")
+        return False
+
+    ir_obj = bundle_data.get("ir_json") or {}
+    if isinstance(ir_obj, str):
+        try:
+            ir_obj = json.loads(ir_obj)
+        except Exception:
+            ir_obj = {}
+    props = {
+        "title": ir_obj.get("title") or bundle_data.get("topic_name") or "臨床衛教解說",
+        "scenes": ir_obj.get("scenes") or [],
+    }
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=True) as tf:
+            json.dump(props, tf, ensure_ascii=False)
+            tf.flush()
+            proc = subprocess.run(
+                [
+                    "npx",
+                    "remotion",
+                    "render",
+                    "src/index.ts",
+                    "ClinicExplainer",
+                    str(out_mp4),
+                    f"--props={tf.name}",
+                    "--codec=h264",
+                    "--pixel-format=yuv420p",
+                ],
+                cwd=str(remotion_dir),
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+        if proc.returncode != 0 or not out_mp4.is_file():
+            log.warning("remotion_render_failed_fallback_legacy: rc=%s stderr=%s", proc.returncode, (proc.stderr or "")[:200])
+            return False
+        return True
+    except Exception as exc:
+        log.warning("remotion_render_exception_fallback_legacy: %s", exc)
+        return False
+
+
 def render_asset_to_video(
     conn: sqlite3.Connection,
     topic_key: str,
@@ -153,10 +205,25 @@ def render_asset_to_video(
     fps: int = 24,
     hold_sec: float = 2.5,
     force: bool = False,
+    backend: Optional[str] = None,
 ) -> Dict[str, Any]:
     """將資料庫指定主題渲染為 MP4 影片檔案。"""
+    import os
+
+    selected_backend = (backend or os.environ.get("CLINICBRAIN_VIDEO_BACKEND", "legacy")).strip().lower()
     out_dir = Path(output_dir) if output_dir else DEFAULT_VIDEO_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
+    if selected_backend == "remotion":
+        bundle_data = get_asset_bundle_data(conn, topic_key)
+        out_mp4 = out_dir / f"{topic_key}_{aspect}.mp4"
+        if _try_render_remotion(bundle_data, out_mp4, aspect):
+            return {
+                "status": "rendered",
+                "backend": "remotion",
+                "topic_key": topic_key,
+                "aspect": aspect,
+                "mp4_path": str(out_mp4),
+            }
 
     # 1. 檢查 ffmpeg 與 Playwright
     if not shutil.which("ffmpeg"):

@@ -169,6 +169,29 @@ def _ensure_llm_healthy(timeout: int = 5) -> str:
     return check_llm_health(timeout=timeout)
 
 
+def get_active_model_id(base_url: Optional[str] = None) -> Optional[str]:
+    """取得目前本地端點啟用中的模型 ID（重用 /v1/models TTL 快取；離線或失敗時回傳 None）。"""
+    if base_url is None:
+        try:
+            return _ensure_llm_healthy(timeout=5)
+        except Exception:
+            return None
+    normalized = base_url.rstrip("/")
+    models_endpoint = f"{normalized}/v1/models"
+    client = _get_http_client()
+    try:
+        response = client.get(models_endpoint, timeout=5)
+        if response.status_code != 200:
+            return None
+        data = response.json()
+        models = data.get("data", []) or data.get("models", [])
+        if models:
+            return models[0].get("id") or models[0].get("name") or None
+        return None
+    except Exception:
+        return None
+
+
 def local_llm_call(prompt: str, timeout: int = 420, sampling: Optional[dict] = None) -> str:
     """呼叫本機 llama-server，回傳 message.content（忽略 reasoning_content）。
 
