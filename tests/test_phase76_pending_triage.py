@@ -123,3 +123,34 @@ def test_faq_triage_yellow_boundaries():
     # 6. 過短／佔位答案
     r_thin = classify_faq_triage("術後照護？", "請回診。")
     assert r_thin["triage_tier"] == "yellow"
+
+
+def test_select_lessons_prevents_cross_specialty_false_positives():
+    """外科手術樹在術前／術後提及糖尿病或消化時，不應誤觸內科 primary_care 禁用詞教訓；真正內科樹仍正常命中。"""
+    from src.visual.harness_optimizer import select_lessons_for_tree
+
+    facelift_tree = {
+        "doc_id": "3503264627-full-deep-plane-facelift",
+        "title": "高位深層筋膜全臉拉皮手術",
+        "pre_op": "若有糖尿病或高血壓請提前告知醫師；術後請吃好消化的食物避免便秘。",
+    }
+    matched_facelift = {l["lesson_id"] for l in select_lessons_for_tree(facelift_tree)}
+    assert "lesson-pc-gi-tract" not in matched_facelift
+    assert "lesson-pc-vascular-metabolic" not in matched_facelift
+
+    paronychia_tree = {
+        "doc_id": "3503264627-paronychia-matrixectomy",
+        "title": "甲溝炎嵌甲甲床重整手術",
+        "pre_op": "糖尿病患者需特別留意傷口癒合與血糖控制。",
+    }
+    matched_paronychia = {l["lesson_id"] for l in select_lessons_for_tree(paronychia_tree)}
+    assert "lesson-pc-vascular-metabolic" not in matched_paronychia
+
+    htn_tree = {
+        "doc_id": "icd-i10-hypertension",
+        "title": "原發性高血壓",
+        "summary_text": "血壓長期偏高對血管壁之影響。",
+    }
+    matched_htn = {l["lesson_id"] for l in select_lessons_for_tree(htn_tree)}
+    assert "lesson-pc-vascular-metabolic" in matched_htn
+
