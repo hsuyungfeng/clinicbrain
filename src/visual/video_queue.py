@@ -157,15 +157,19 @@ def _try_render_remotion(bundle_data: Dict[str, Any], out_mp4: Path, aspect: Asp
         log.warning("remotion_unavailable_fallback_legacy: missing npx or video_remotion/node_modules")
         return False
 
-    ir_obj = bundle_data.get("ir_json") or {}
+    ir_obj = bundle_data.get("ir_json")
     if isinstance(ir_obj, str):
         try:
             ir_obj = json.loads(ir_obj)
         except Exception:
             ir_obj = {}
+    elif not isinstance(ir_obj, dict):
+        ir_obj = {}
+    scenes = ir_obj.get("scenes") or bundle_data.get("scenes") or []
+    title = ir_obj.get("title") or bundle_data.get("title") or bundle_data.get("topic_name") or "臨床衛教解說"
     props = {
-        "title": ir_obj.get("title") or bundle_data.get("topic_name") or "臨床衛教解說",
-        "scenes": ir_obj.get("scenes") or [],
+        "title": title,
+        "scenes": scenes,
     }
     try:
         with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=True) as tf:

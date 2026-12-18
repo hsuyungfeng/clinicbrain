@@ -2740,10 +2740,9 @@ function createVisualReviewCard(asset) {
                     }
                 }
                 const resp = await fetch(`/api/v1/admin/visuals/${asset.id}/reject`, {
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ reason_code, reason_text }),
                     method: "POST",
-                    headers: getAuthHeaders(),
+                    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ reason_code, reason_text }),
                 });
                 const resData = await resp.json().catch(() => ({}));
                 if (resp.ok) {
