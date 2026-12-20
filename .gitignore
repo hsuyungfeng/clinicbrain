@@ -20,3 +20,5 @@ data/videos/
 node_modules/
 scratch/
 data/backups/
+data/icd10/_nhi_edu_ingest_backup/
+data/nhi_pilot_review_中文.zip

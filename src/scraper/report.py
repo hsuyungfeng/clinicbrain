@@ -88,6 +88,7 @@ class BatchReport:
             if o.reason
             in (
                 "not_allowlisted",
+                "not_approved",
                 "skipped_by_policy",
                 "scheme",
                 "credentials",

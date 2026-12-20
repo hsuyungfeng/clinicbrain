@@ -314,7 +314,7 @@ def _process_one(
     html_bytes = len(fetch_res.html.encode("utf-8")) if fetch_res.html else 0
 
     if not fetch_res.ok:
-        status = "skipped" if fetch_res.reason == "not_allowlisted" else "failed"
+        status = "skipped" if fetch_res.reason in ("not_allowlisted", "not_approved") else "failed"
         outcome = UrlOutcome(
             host=host,
             path_hint=hint,

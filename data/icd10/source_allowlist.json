@@ -14,7 +14,9 @@
       "license": "NIH Public Domain",
       "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
       "crawl_delay_seconds": 0.5,
-      "language": "en"
+      "language": "en",
+      "review_status": "approved",
+      "reviewed_at": "2026-12-01"
     },
     {
       "host": "www.nhs.uk",
@@ -22,7 +24,9 @@
       "license": "UK Open Government Licence v3.0 (OGL)",
       "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
       "crawl_delay_seconds": 0.5,
-      "language": "en"
+      "language": "en",
+      "review_status": "approved",
+      "reviewed_at": "2026-12-01"
     },
     {
       "host": "health99.hpa.gov.tw",
@@ -30,7 +34,10 @@
       "license": "Taiwan HPA Public Health Education",
       "attribution": "資料來源：衛生福利部國民健康署健康九九+",
       "crawl_delay_seconds": 1.0,
-      "language": "zh-TW"
+      "language": "zh-TW",
+      "review_status": "approved",
+      "reviewed_at": "2026-12-01",
+      "review_note": "待收窄：path_prefixes 過寬"
     }
   ]
 }
