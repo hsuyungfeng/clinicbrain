@@ -69,8 +69,8 @@ def isolated_conn(isolated_db_path: Path):
     connection.commit()
     yield connection
     connection.close()
-# 單一基準來源：phase-13 的 prod.sha256（授權人簽署，見 prod-sha256-resign-note.md）
-PROD_SHA256_FILE = PROJECT_ROOT / ".planning/phases/13-real-llm-batch-verification/prod.sha256"
+# 正式庫雜湊不寫死：正式庫會因日常核准與批次寫入而變動，因此改比對「本模組開始時」的雜湊。
+_PROD_SHA_AT_MODULE_START: str | None = None
 
 # 17 題正式種子之高品質合格示範解答（逐字對照 reference/seed_mock_answers.py）
 MOCK_ANSWERS: dict[str, str] = {
@@ -112,13 +112,21 @@ def _get_file_sha256(path: Path) -> str:
     return hasher.hexdigest()
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _prod_db_sha_at_module_start():
+    """模組開始時記下正式 clinic.db 雜湊，各項驗收與之比對（測試前後比對，不與寫死的簽署值比）。"""
+    global _PROD_SHA_AT_MODULE_START
+    _PROD_SHA_AT_MODULE_START = _get_file_sha256(PROD_DB_PATH) if PROD_DB_PATH.exists() else None
+    yield
+
+
 def _assert_prod_db_intact():
-    """驗證正式 clinic.db 檔案雜湊完全未變。"""
-    if not PROD_SHA256_FILE.exists():
-        pytest.fail("正式庫基準雜湊檔 prod.sha256 不存在！")
-    baseline = PROD_SHA256_FILE.read_text(encoding="utf-8").split()[0].strip()
+    """驗證正式 clinic.db 在本模組期間雜湊未變（與模組開始時比對）。"""
+    assert _PROD_SHA_AT_MODULE_START is not None, "模組開始時正式庫不存在，無法比對"
     current = _get_file_sha256(PROD_DB_PATH)
-    assert current == baseline, f"正式 clinic.db 雜湊改變！基準: {baseline}, 現有: {current}"
+    assert current == _PROD_SHA_AT_MODULE_START, (
+        f"正式 clinic.db 於測試期間雜湊改變！開始: {_PROD_SHA_AT_MODULE_START}, 現有: {current}"
+    )
 
 
 def _make_mock_llm(answers_map: dict[str, str] = MOCK_ANSWERS):

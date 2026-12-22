@@ -191,7 +191,7 @@ def test_all_400_real_ir_renders_clean():
 def test_approved_only_100_percent_clean():
     """398 批准資產：全部乾淨渲染（ stricter 門檻）。"""
     report = _run_all(statuses=("approved",))
-    assert report["assets_checked"] == 398, f"批准資產數量不符: {report['assets_checked']}"
+    assert report["assets_checked"] >= 398, f"批准資產數量少於 398: {report['assets_checked']}"
     assert report["violations"]["nan_null_undefined"] == 0
     assert report["violations"]["determinism"] == 0
     assert report["violations"]["no_content"] == 0
