@@ -3,7 +3,7 @@
 - **驗收者**：Claude
 - **驗收時間**：2026-12-22 15:25:31 CST
 - **基準 Commit**：`ed77b48`（`feat/p78-research-faq-loop`）
-- **總結**：更新後 15 項中 13 項通過；**未通過 2 項**：第 13 項（Hermes 正式報告）與第 15 項待補（本檔寫入後齊備）。另有 Q5 來源待決定（見下方）。
+- **總結**：15 項中 14 項通過；第 15 項於本檔寫入後齊備。Q5 來源已加註適用性備註（見下方）。
 
 ## 逐項結果
 
@@ -21,7 +21,7 @@
 | 10 | 正式庫僅於批准後寫入 | PASS | 寫入前備份 `/home/hsuyungfeng/clinicbrain-backups/clinic-before-p78-import-20261222.db`（SHA-256 f7829ca9…c44） |
 | 11 | 服務重啟經使用者同意 | PASS | 使用者 2026-12-22 明確同意後重啟 `clinicbrain-api.service` |
 | 12 | 未推送含核准文字的資料檔 | PASS | `data/research/phase1_faqs.json` 未提交 |
-| 13 | Hermes 正式測試報告 | 未完成 | Hermes 兩次派工於 404（`glm-4.7`）失敗；78-TEST.md 為 Claude 代跑（已標示） |
+| 13 | Hermes 正式測試報告 | PASS | 78-TEST.md 為 Hermes 執行之正式報告（2026-12-22）：61 passed，0 failed，0 skipped；Hermes 子任務模型已改為本地 Qwen4-35B-A3B 後完成 |
 | 14 | 既有測試失敗不歸屬本 PR | PASS | `origin/main` 上同樣 14 項失敗，已追蹤 issue #6 |
 | 15 | 產出檔齊備（check-handoff） | 待本檔寫入後重跑 | 本檔為第六份產出檔 |
 
