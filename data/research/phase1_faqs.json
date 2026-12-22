@@ -1,0 +1,362 @@
+[
+ {
+  "question": "粉瘤是什麼？",
+  "answer": "粉瘤是皮膚下常見的良性囊狀病變。\n若腫塊快速變大、發紅、疼痛、流膿或有異味，或皮膚出現傷口，請儘速回診由醫師評估。",
+  "topic_key": "icd-l720-epidermal-cyst",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41769601/",
+     "title": "Surgical Excision Versus Incision and Drainage for Epidermoid (Sebaceous) Cysts: A Systematic Review.（Cureus）",
+     "published_date": "2026-Jan",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "粉瘤 粉瘤 1",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "粉瘤切除後會不會再長回來？",
+  "answer": "研究發現，把囊壁完整切除的做法，復發的機率比單純切開引流低。每個人的情況不同，是否手術、用哪種方式，請和醫師討論。\n若切除後傷口持續紅腫疼痛、流膿，或同一位置再次腫大，請回診評估。",
+  "topic_key": "icd-l720-epidermal-cyst",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41769601/",
+     "title": "Surgical Excision Versus Incision and Drainage for Epidermoid (Sebaceous) Cysts: A Systematic Review.（Cureus）",
+     "published_date": "2026-Jan",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "粉瘤 粉瘤 1；來源為 2026 年系統性回顧，比較完整切除與切開引流",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "什麼是退化性關節炎？",
+  "answer": "它是最常見的關節炎，通常和年紀增長或關節受傷有關。\n若膝關節持續紅腫熱痛、無法正常彎曲或伸直，請就醫評估。",
+  "topic_key": "icd-m179-knee-osteoarthritis",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/arthritis.html",
+     "title": "Arthritis",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "膝關節 膝關節 1",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "哪些因素會增加膝關節退化的風險？",
+  "answer": "家族史、年紀、性別、過去的關節受傷、肥胖，以及紅斑性狼瘡等疾病，都可能增加風險。\n若已有上述危險因子且膝蓋持續紅腫熱痛超過數週，或夜間痛醒、關節變形，請就醫評估。",
+  "topic_key": "icd-m179-knee-osteoarthritis",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/arthritis.html",
+     "title": "Arthritis",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "膝關節 膝關節 2",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "平常怎麼照顧膝蓋？",
+  "answer": "維持健康體重、保持身體活動、避免關節受傷，並減少反覆彎曲膝蓋的動作，有助於控制症狀。\n若膝蓋疼痛加劇、紅腫發熱，或影響日常走路與上下樓梯，請就醫評估。",
+  "topic_key": "icd-m179-knee-osteoarthritis",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/rheumatoidarthritis.html",
+     "title": "Rheumatoid Arthritis",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "膝關節 膝關節 5",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "膝蓋軟骨受損，手術效果如何？",
+  "answer": "研究比較三種軟骨手術，中長期追蹤的效果沒有明顯差別；但長期資料還有限。是否需要手術，請和醫師討論。\n若膝蓋突然卡住、無法完全伸直，或紅腫熱痛持續不退，請儘速就醫。",
+  "topic_key": "icd-m179-knee-osteoarthritis",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42743060/",
+     "title": "Short- to Midterm Clinical Outcomes After Autologous Minced Cartilage Implantation for Focal Chondral Defects of the Knee Are Comparable to Microfracture and Autologous Chondrocyte Implantation: A Systematic Review.（Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association）",
+     "published_date": "2026-Sep",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "膝關節 膝關節 7",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "痛風是什麼？",
+  "answer": "痛風是因為血中尿酸太高，導致關節急性發炎的疾病。\n若關節突然紅腫劇痛、發熱，或症狀持續數天未改善，請儘速就醫。",
+  "topic_key": "icd-m109-gout",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33517564/",
+     "title": "Both variants of A1CF and BAZ1B genes are associated with gout susceptibility: a replication study and meta-analysis in a Japanese population.（Human cell）",
+     "published_date": "2021-Mar",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "痛風 痛風 1",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "痛風跟基因有關嗎？",
+  "answer": "日本族群的研究發現，某些基因變異和痛風風險有關，這是成因之一，但不是唯一原因。\n若已確診痛風或家族有痛風史並出現關節紅腫熱痛，請就醫評估，不要自行判斷。",
+  "topic_key": "icd-m109-gout",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33517564/",
+     "title": "Both variants of A1CF and BAZ1B genes are associated with gout susceptibility: a replication study and meta-analysis in a Japanese population.（Human cell）",
+     "published_date": "2021-Mar",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "痛風 痛風 1",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "痛風會影響腎臟嗎？",
+  "answer": "高尿酸是慢性腎病可以改善的風險因子。研究發現，痛風病人把尿酸控制好，腎功能衰退的風險比較低。具體的尿酸目標與治療方式，請由醫師評估。\n若出現水腫、夜尿增多、尿量改變或血尿，請就醫檢查腎功能。",
+  "topic_key": "icd-m109-gout",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39551133/",
+     "title": "Post-hoc analysis of the CARES trial suggests delayed progression of chronic kidney disease in patients with gout during urate-lowering therapy.（Kidney international）",
+     "published_date": "2025-Mar",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "痛風 痛風 5",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "痛風要長期吃藥控制嗎？",
+  "answer": "這要由醫師依個人情況決定。2024 年中國的診療指引有提到長期尿酸管理的原則，但實際用藥與目標請諮詢醫師。\n若自行停藥或擅自增減藥物後出現關節紅腫熱痛，請儘速就醫。",
+  "topic_key": "icd-m109-gout",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40692263/",
+     "title": "2024 Update of Chinese Guidelines for Diagnosis and Treatment of Hyperuricemia and Gout Part I: Recommendations for General Patients.（International journal of rheumatic diseases）",
+     "published_date": "2025-Jul",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "痛風 痛風 6，內容只保留原則，未列劑量",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "哪些東西會誘發氣喘？",
+  "answer": "過敏原（例如塵蟎、黴菌、寵物、花粉、蟑螂與老鼠排泄物）、冷空氣、感冒流感、空氣汙染、菸草煙霧，以及空氣乾燥時的運動。每個人的誘發因子不一樣，而且可能會改變。\n若發作頻繁、夜間咳嗽或運動時喘鳴，請就醫評估。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/asthma.html",
+     "title": "Asthma",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 1",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "怎麼減少發作？",
+  "answer": "避開自己的誘發因子，例如不在家裡或車內吸菸、不讓別人在這些地方吸菸。也要隨身帶著急救用的吸入劑。\n若急救吸入劑使用次數增加、夜間咳嗽或呼吸困難，請儘速就醫。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/asthma.html",
+     "title": "Asthma",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 2",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "什麼情況要立刻就醫？",
+  "answer": "劇烈咳嗽、嚴重呼吸困難，或臉色、嘴唇、指甲變白或發藍，都要立刻就醫。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/asthmainchildren.html",
+     "title": "Asthma in Children",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 8",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "小孩也會得氣喘嗎？",
+  "answer": "會。氣喘常在五歲前開始，是兒童最常見的慢性疾病。\n若孩子出現咳嗽、喘鳴或呼吸費力，特別是夜間或運動後，請帶孩子就醫評估。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://medlineplus.gov/asthmainchildren.html",
+     "title": "Asthma in Children",
+     "published_date": "未標示",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 8",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "氣喘行動計畫有用嗎？",
+  "answer": "研究顯示，個人化的氣喘行動計畫可以提高病人按時用藥的程度。一項研究中，圖文式的行動計畫效果比文字式更好。\n若依行動計畫處理後仍喘鳴或呼吸困難、症狀未改善，請儘速就醫。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/43126907/",
+     "title": "Effectiveness of pictorial versus text-based personalised asthma action plans in Malaysian public primary care clinics: a randomised controlled trial.（NPJ primary care respiratory medicine）",
+     "published_date": "2026-Aug",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 5、7",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "花粉會增加氣喘風險嗎？",
+  "answer": "統合分析顯示，花粉暴露和兒童氣喘風險有關，其中樹花粉的關聯比較明顯。\n若花粉季節出現胸悶、喘鳴或呼吸困難，請就醫評估。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/40625390/",
+     "title": "The correlation between airborne pollen and asthma in children: a systematic review and meta-analysis.（Frontiers in pediatrics）",
+     "published_date": "2025",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 6",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "氣喘會影響上學嗎？",
+  "answer": "研究顯示，氣喘學童的缺課率約 29%，大約是沒有氣喘學童的三倍。\n若因氣喘常缺課，或夜間咳嗽、喘鳴影響睡眠與活動，請回診調整治療。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/41394393/",
+     "title": "Asthma-related school absenteeism: Prevalence, disparities, and the need for comprehensive management: A systematic review and meta-analysis.（Dialogues in health）",
+     "published_date": "2025-Dec",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 9",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ },
+ {
+  "question": "智慧吸入器能幫助學會正確吸藥嗎？",
+  "answer": "一項針對氣喘青少年的小型隨機試驗顯示，使用有即時回饋的智慧吸入器八週後，吸藥技巧比一般衛教組好；但肺功能沒有明顯差別。\n若吸入藥後仍有呼吸困難或胸悶，請就醫，不要自行增加用藥次數。",
+  "topic_key": "icd-j45909-asthma",
+  "metadata": {
+   "sources": [
+    {
+     "url": "https://pubmed.ncbi.nlm.nih.gov/42413691/",
+     "title": "Smart Inhaler Randomized Controlled Trial for Improving Inhaler Technique in Adolescents With Intellectual and Developmental Disabilities and Asthma.（Academic pediatrics）",
+     "published_date": "2026",
+     "evidence_level": ""
+    }
+   ],
+   "flags": [],
+   "claim_refs": "支氣管氣喘 支氣管氣喘 3",
+   "reviewed_by": "physician"
+  },
+  "warning_reviewed": true,
+  "warning_status": "approved"
+ }
+]
