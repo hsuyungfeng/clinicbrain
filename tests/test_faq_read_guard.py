@@ -31,6 +31,7 @@ FAQ_READ_WHITELIST: dict[str, str] = {
     "src/pageindex/answer_generator.py": "Phase 19 AI 答案生成：僅對待審來源（REVIEW_GATED_SOURCES）的 pending/rejected 草稿讀寫，生成後狀態維持 pending，不對外回傳未核准內容",
     "src/pageindex/batch_answer_job.py": "Phase 20 背景補齊：僅以 review_status=pending 與審核閘門來源篩出待補齊草稿 ID，供內部生成器逐題處理；不回傳內容給任何端點，產出仍為 pending",
     "scripts/verify_e2e_closed_loop.py": "端到端閉環實機驗證腳本，測試完成後清除範本資料",
+    "src/research/existing_faq.py": "Phase 77 證據包比對：以 mode=ro 唯讀連線查詢，所有查詢皆限 review_status='approved'，不回傳未核准內容",
 }
 
 
