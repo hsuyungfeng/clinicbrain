@@ -127,3 +127,42 @@ def test_import_rejects_unreviewed_proposed_warning(tmp_path: Path):
         assert count == 0
     finally:
         conn.close()
+
+
+def test_import_apply_and_approve_marks_rows_approved(tmp_path: Path, monkeypatch):
+    """--apply --approve 須把新列設為 approved（修正 set_review_status 不接受 reviewer 參數的錯誤）。"""
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "測試醫師")
+    conn = _init_temp_db(tmp_path / "approve.db")
+    try:
+        item = _valid_item()
+        item["answer"] = item["answer"] + "\n若出現紅腫熱痛，請盡速就醫。"
+        report = import_research_faqs(conn, [item], apply=True, approve=True)
+        conn.commit()
+        assert report["inserted"] == 1
+        assert report["approve_skipped"] == []
+        assert report["approved"] == 1
+        status = conn.execute("SELECT review_status FROM faq_cache").fetchone()[0]
+        assert status == "approved"
+    finally:
+        conn.close()
+
+
+def test_rerun_with_approve_approves_leftover_pending_rows(tmp_path: Path, monkeypatch):
+    """上次只寫入未核准（或中斷）後，重跑 --approve 須核准既有 pending 列，且不覆寫內容。"""
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "測試醫師")
+    conn = _init_temp_db(tmp_path / "rerun.db")
+    try:
+        item = _valid_item()
+        item["answer"] = item["answer"] + "\n若出現紅腫熱痛，請盡速就醫。"
+        import_research_faqs(conn, [item], apply=True, approve=False)
+        conn.commit()
+        assert conn.execute("SELECT review_status FROM faq_cache").fetchone()[0] == "pending"
+
+        report = import_research_faqs(conn, [item], apply=True, approve=True)
+        conn.commit()
+        assert report["inserted"] == 0
+        assert report["skipped_existing"] == 1
+        assert report["approved"] == 1
+        assert conn.execute("SELECT review_status FROM faq_cache").fetchone()[0] == "approved"
+    finally:
+        conn.close()

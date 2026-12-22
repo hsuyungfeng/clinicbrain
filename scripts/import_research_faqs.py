@@ -101,6 +101,8 @@ def import_research_faqs(
 
     inserted_ids: list[int] = []
 
+    pending_ids: list[int] = []
+
     for idx, item in enumerate(items):
         if not isinstance(item, dict):
             report["rejected"].append({"index": idx, "reason": "項目非 dict 格式"})
@@ -129,6 +131,8 @@ def import_research_faqs(
         existing_id = _row_exists(conn, None, topic_key, question)
         if existing_id is not None:
             report["skipped_existing"] += 1
+            # 上次匯入中斷時可能留下 pending 列：仍可由本次 --approve 補核准（不動已核准列）
+            pending_ids.append(existing_id)
             continue
 
         if not apply:
@@ -156,12 +160,11 @@ def import_research_faqs(
             inserted_ids.append(new_id)
         report["inserted"] += 1
 
-    if apply and approve and inserted_ids:
+    if apply and approve and (inserted_ids or pending_ids):
         res = set_review_status(
             conn,
-            inserted_ids,
+            inserted_ids + pending_ids,
             REVIEW_APPROVED,
-            reviewer=reviewer_name,
             enforce_general_warning=True,
         )
         report["approved"] = len(res.changed)
