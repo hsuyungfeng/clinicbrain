@@ -504,6 +504,39 @@ function createFaqReviewCard(faq) {
         body.appendChild(metaDiv);
     }
 
+    // 若有 Research 證據來源資訊（僅渲染 https 連結）
+    if (faq.metadata && typeof faq.metadata === "object" && (faq.metadata.source_kind === "research" || Array.isArray(faq.metadata.sources))) {
+        const sources = Array.isArray(faq.metadata.sources) ? faq.metadata.sources : [];
+        const flags = Array.isArray(faq.metadata.flags) ? faq.metadata.flags : [];
+        if (sources.length > 0 || flags.length > 0) {
+            const srcDiv = el("div", "faq-meta faq-research-sources");
+            srcDiv.appendChild(el("div", "meta-title", "📚 研究證據來源"));
+            sources.forEach((src) => {
+                if (!src || typeof src !== "object") return;
+                const url = typeof src.url === "string" ? src.url.trim() : "";
+                if (!url.startsWith("https://")) return;
+                const row = el("div", "faq-source-item");
+                const link = el("a", "", src.title || url);
+                link.href = url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                row.appendChild(document.createTextNode("• "));
+                row.appendChild(link);
+                const extras = [];
+                if (src.published_date) extras.push(src.published_date);
+                if (src.evidence_level) extras.push(src.evidence_level);
+                if (extras.length > 0) {
+                    row.appendChild(document.createTextNode(`（${extras.join(" / ")}）`));
+                }
+                srcDiv.appendChild(row);
+            });
+            if (flags.length > 0) {
+                srcDiv.appendChild(el("div", "faq-source-flags", `• 旗標：${flags.join("、")}`));
+            }
+            body.appendChild(srcDiv);
+        }
+    }
+
     const btnArea = el("div", "btn-row faq-actions");
     const btnGen = el("button", "btn btn-soft");
     const btnEdit = el("button", "btn btn-ghost", "✏️ 編輯");
