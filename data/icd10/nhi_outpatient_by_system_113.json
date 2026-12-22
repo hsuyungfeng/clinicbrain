@@ -1,0 +1,732 @@
+[
+ {
+  "icd10": "J06.9",
+  "count": 80270332,
+  "label": "感冒（急性上呼吸道感染）",
+  "system": "western",
+  "nhi_rank_in_system": 1,
+  "nhi_group": "急性上呼吸道感染和流行性感冒",
+  "nhi_group_range": "J00-J11",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "I10",
+  "count": 28517419,
+  "label": "原發性高血壓",
+  "system": "western",
+  "nhi_rank_in_system": 2,
+  "nhi_group": "高血壓性疾病",
+  "nhi_group_range": "I10-I15",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "E11.9",
+  "count": 22816373,
+  "label": "第二型糖尿病",
+  "system": "western",
+  "nhi_rank_in_system": 3,
+  "nhi_group": "糖尿病",
+  "nhi_group_range": "E08-E13",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J20.9",
+  "count": 21220832,
+  "label": "急性支氣管炎",
+  "system": "western",
+  "nhi_rank_in_system": 4,
+  "nhi_group": "其他急性下呼吸道感染",
+  "nhi_group_range": "J20-J22",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "L30.9",
+  "count": 16659442,
+  "label": "濕疹與皮膚炎",
+  "system": "western",
+  "nhi_rank_in_system": 5,
+  "nhi_group": "皮膚炎、濕疹和鱗屑性丘疹疾患",
+  "nhi_group_range": "L20-L45",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M79.1",
+  "count": 15933478,
+  "label": "肌肉痠痛",
+  "system": "western",
+  "nhi_rank_in_system": 6,
+  "nhi_group": "軟組織疾患",
+  "nhi_group_range": "M60-M79",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J30.9",
+  "count": 15401496,
+  "label": "過敏性鼻炎",
+  "system": "western",
+  "nhi_rank_in_system": 7,
+  "nhi_group": "其他上呼吸道疾病",
+  "nhi_group_range": "J30-J34, J36-J39",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K29.70",
+  "count": 11085106,
+  "label": "胃炎",
+  "system": "western",
+  "nhi_rank_in_system": 8,
+  "nhi_group": "消化不良和其他胃及十二指腸疾病",
+  "nhi_group_range": "K29-K31",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M47.812",
+  "count": 10315236,
+  "label": "頸椎退化（頸椎病）",
+  "system": "western",
+  "nhi_rank_in_system": 9,
+  "nhi_group": "變形性背部病變和脊椎病變",
+  "nhi_group_range": "M40-M49",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "F41.9",
+  "count": 9104920,
+  "label": "焦慮症",
+  "system": "western",
+  "nhi_rank_in_system": 10,
+  "nhi_group": "焦慮、解離、壓力相關、身體障礙和其他非精神病的精神疾患",
+  "nhi_group_range": "F40-F48",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N18.9",
+  "count": 7830111,
+  "label": "慢性腎臟病",
+  "system": "western",
+  "nhi_rank_in_system": 11,
+  "nhi_group": "急性腎衰竭和慢性腎臟病",
+  "nhi_group_range": "N17-N19",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K21.9",
+  "count": 7761370,
+  "label": "胃食道逆流",
+  "system": "western",
+  "nhi_rank_in_system": 12,
+  "nhi_group": "食道相關疾病",
+  "nhi_group_range": "K20-K23",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M54.50",
+  "count": 7503895,
+  "label": "下背痛",
+  "system": "western",
+  "nhi_rank_in_system": 13,
+  "nhi_group": "背痛",
+  "nhi_group_range": "M54",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "L03.90",
+  "count": 6514172,
+  "label": "蜂窩性組織炎",
+  "system": "western",
+  "nhi_rank_in_system": 14,
+  "nhi_group": "皮膚及皮下組織的感染",
+  "nhi_group_range": "L00-L08",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N39.0",
+  "count": 5713552,
+  "label": "泌尿道感染",
+  "system": "western",
+  "nhi_rank_in_system": 15,
+  "nhi_group": "其他泌尿系統疾病",
+  "nhi_group_range": "N25-N39",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "F32.9",
+  "count": 5545707,
+  "label": "憂鬱症",
+  "system": "western",
+  "nhi_rank_in_system": 16,
+  "nhi_group": "情緒障礙症",
+  "nhi_group_range": "F30-F39",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "I63.9",
+  "count": 5300962,
+  "label": "腦中風（腦梗塞）",
+  "system": "western",
+  "nhi_rank_in_system": 17,
+  "nhi_group": "腦血管疾病",
+  "nhi_group_range": "I60-I69",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K76.0",
+  "count": 4887085,
+  "label": "脂肪肝",
+  "system": "western",
+  "nhi_rank_in_system": 18,
+  "nhi_group": "其他肝臟疾病",
+  "nhi_group_range": "K71-K77",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K27.9",
+  "count": 4869950,
+  "label": "消化性潰瘍",
+  "system": "western",
+  "nhi_rank_in_system": 19,
+  "nhi_group": "消化性潰瘍",
+  "nhi_group_range": "K25-K28",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N40.0",
+  "count": 4509918,
+  "label": "良性攝護腺肥大",
+  "system": "western",
+  "nhi_rank_in_system": 20,
+  "nhi_group": "攝護腺增大",
+  "nhi_group_range": "N40",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "H25.9",
+  "count": 4433453,
+  "label": "老年性白內障",
+  "system": "western",
+  "nhi_rank_in_system": 21,
+  "nhi_group": "白內障",
+  "nhi_group_range": "H25-H26, H28",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "I25.10",
+  "count": 4428149,
+  "label": "冠狀動脈心臟病",
+  "system": "western",
+  "nhi_rank_in_system": 22,
+  "nhi_group": "其他缺血性心臟病",
+  "nhi_group_range": "I23-I25",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M17.9",
+  "count": 4370171,
+  "label": "膝關節退化",
+  "system": "western",
+  "nhi_rank_in_system": 23,
+  "nhi_group": "膝部骨關節炎",
+  "nhi_group_range": "M17",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N95.1",
+  "count": 4218864,
+  "label": "更年期症候群",
+  "system": "western",
+  "nhi_rank_in_system": 24,
+  "nhi_group": "月經、停經和其他女性生殖病況",
+  "nhi_group_range": "N91-N95",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K52.9",
+  "count": 4117601,
+  "label": "非感染性腸胃炎",
+  "system": "western",
+  "nhi_rank_in_system": 25,
+  "nhi_group": "其他及未明示非傳染性胃腸炎及結腸炎",
+  "nhi_group_range": "K52",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M51.26",
+  "count": 3840411,
+  "label": "腰椎椎間盤突出",
+  "system": "western",
+  "nhi_rank_in_system": 26,
+  "nhi_group": "椎間盤疾病",
+  "nhi_group_range": "M50-M51",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J45.909",
+  "count": 3692599,
+  "label": "氣喘",
+  "system": "western",
+  "nhi_rank_in_system": 27,
+  "nhi_group": "氣喘",
+  "nhi_group_range": "J45",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "R10.9",
+  "count": 3604961,
+  "label": "腹痛",
+  "system": "western",
+  "nhi_rank_in_system": 28,
+  "nhi_group": "腹痛及骨盆痛",
+  "nhi_group_range": "R10",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J44.9",
+  "count": 3471153,
+  "label": "慢性阻塞性肺病",
+  "system": "western",
+  "nhi_rank_in_system": 29,
+  "nhi_group": "慢性阻塞性肺疾病和支氣管擴張症",
+  "nhi_group_range": "J40-J44, J47",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "I48.91",
+  "count": 3448958,
+  "label": "心房顫動",
+  "system": "western",
+  "nhi_rank_in_system": 30,
+  "nhi_group": "傳導障礙及心臟節律不整",
+  "nhi_group_range": "I44-I49",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N76.0",
+  "count": 2889568,
+  "label": "陰道炎",
+  "system": "western",
+  "nhi_rank_in_system": 31,
+  "nhi_group": "女性骨盆腔器官炎性疾病",
+  "nhi_group_range": "N70-N77",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "C50.919",
+  "count": 2589251,
+  "label": "乳癌",
+  "system": "western",
+  "nhi_rank_in_system": 32,
+  "nhi_group": "乳房惡性腫瘤",
+  "nhi_group_range": "C50",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "R07.0",
+  "count": 2579760,
+  "label": "喉嚨痛",
+  "system": "western",
+  "nhi_rank_in_system": 33,
+  "nhi_group": "喉嚨痛與胸痛",
+  "nhi_group_range": "R07",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J18.9",
+  "count": 2550262,
+  "label": "肺炎",
+  "system": "western",
+  "nhi_rank_in_system": 34,
+  "nhi_group": "肺炎",
+  "nhi_group_range": "J12-J18",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "D50.9",
+  "count": 2444328,
+  "label": "缺鐵性貧血",
+  "system": "western",
+  "nhi_rank_in_system": 35,
+  "nhi_group": "貧血",
+  "nhi_group_range": "D50-D64",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "H40.9",
+  "count": 2367516,
+  "label": "青光眼",
+  "system": "western",
+  "nhi_rank_in_system": 36,
+  "nhi_group": "青光眼",
+  "nhi_group_range": "H40-H42",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M35.00",
+  "count": 2032486,
+  "label": "乾燥症",
+  "system": "western",
+  "nhi_rank_in_system": 37,
+  "nhi_group": "全身性結締組織疾患",
+  "nhi_group_range": "M30-M36",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K12.0",
+  "count": 1905445,
+  "label": "口腔潰瘍（口破）",
+  "system": "western",
+  "nhi_rank_in_system": 38,
+  "nhi_group": "其他口腔和唾液腺疾病",
+  "nhi_group_range": "K09-K14",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "F03.90",
+  "count": 1867700,
+  "label": "失智症",
+  "system": "western",
+  "nhi_rank_in_system": 39,
+  "nhi_group": "失智症",
+  "nhi_group_range": "F01-F03",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N20.0",
+  "count": 1827388,
+  "label": "腎結石",
+  "system": "western",
+  "nhi_rank_in_system": 40,
+  "nhi_group": "尿石症",
+  "nhi_group_range": "N20-N23",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J30.9",
+  "count": 4700014,
+  "label": "中醫調理過敏性鼻炎",
+  "system": "tcm",
+  "nhi_rank_in_system": 1,
+  "nhi_group": "其他上呼吸道疾病",
+  "nhi_group_range": "J30-J34, J36-J39",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K30",
+  "count": 3145943,
+  "label": "中醫調理消化不良",
+  "system": "tcm",
+  "nhi_rank_in_system": 2,
+  "nhi_group": "消化不良和其他胃及十二指腸疾病",
+  "nhi_group_range": "K29-K31",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M79.1",
+  "count": 2823327,
+  "label": "中醫調理肌肉痠痛",
+  "system": "tcm",
+  "nhi_rank_in_system": 3,
+  "nhi_group": "軟組織疾患",
+  "nhi_group_range": "M60-M79",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N92.6",
+  "count": 2718942,
+  "label": "中醫調理月經不規則",
+  "system": "tcm",
+  "nhi_rank_in_system": 4,
+  "nhi_group": "月經、停經和其他女性生殖病況",
+  "nhi_group_range": "N91-N95",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J06.9",
+  "count": 2478975,
+  "label": "中醫調理感冒",
+  "system": "tcm",
+  "nhi_rank_in_system": 5,
+  "nhi_group": "急性上呼吸道感染和流行性感冒",
+  "nhi_group_range": "J00-J11",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M54.50",
+  "count": 2136216,
+  "label": "中醫調理下背痛",
+  "system": "tcm",
+  "nhi_rank_in_system": 6,
+  "nhi_group": "背痛",
+  "nhi_group_range": "M54",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "L30.9",
+  "count": 2011658,
+  "label": "中醫調理濕疹",
+  "system": "tcm",
+  "nhi_rank_in_system": 7,
+  "nhi_group": "皮膚炎、濕疹和鱗屑性丘疹疾患",
+  "nhi_group_range": "L20-L45",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "I69.30",
+  "count": 819208,
+  "label": "中醫調理中風後遺症",
+  "system": "tcm",
+  "nhi_rank_in_system": 8,
+  "nhi_group": "腦血管疾病",
+  "nhi_group_range": "I60-I69",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "E11.9",
+  "count": 667406,
+  "label": "中醫調理第二型糖尿病",
+  "system": "tcm",
+  "nhi_rank_in_system": 9,
+  "nhi_group": "糖尿病",
+  "nhi_group_range": "E08-E13",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K21.9",
+  "count": 626407,
+  "label": "中醫調理胃食道逆流",
+  "system": "tcm",
+  "nhi_rank_in_system": 10,
+  "nhi_group": "食道相關疾病",
+  "nhi_group_range": "K20-K23",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "I10",
+  "count": 492707,
+  "label": "中醫調理高血壓",
+  "system": "tcm",
+  "nhi_rank_in_system": 11,
+  "nhi_group": "高血壓性疾病",
+  "nhi_group_range": "I10-I15",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "R07.0",
+  "count": 445320,
+  "label": "中醫調理喉嚨痛",
+  "system": "tcm",
+  "nhi_rank_in_system": 12,
+  "nhi_group": "喉嚨痛與胸痛",
+  "nhi_group_range": "R07",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "J44.9",
+  "count": 398853,
+  "label": "中醫調理慢性阻塞性肺病",
+  "system": "tcm",
+  "nhi_rank_in_system": 13,
+  "nhi_group": "慢性阻塞性肺疾病和支氣管擴張症",
+  "nhi_group_range": "J40-J44, J47",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "C50.919",
+  "count": 307729,
+  "label": "中醫輔助調理乳癌",
+  "system": "tcm",
+  "nhi_rank_in_system": 14,
+  "nhi_group": "乳房惡性腫瘤",
+  "nhi_group_range": "C50",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K12.0",
+  "count": 267895,
+  "label": "中醫調理口腔潰瘍",
+  "system": "tcm",
+  "nhi_rank_in_system": 15,
+  "nhi_group": "其他口腔和唾液腺疾病",
+  "nhi_group_range": "K09-K14",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N18.9",
+  "count": 244173,
+  "label": "中醫調理慢性腎臟病",
+  "system": "tcm",
+  "nhi_rank_in_system": 16,
+  "nhi_group": "急性腎衰竭和慢性腎臟病",
+  "nhi_group_range": "N17-N19",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "N39.0",
+  "count": 238134,
+  "label": "中醫調理泌尿道感染",
+  "system": "tcm",
+  "nhi_rank_in_system": 17,
+  "nhi_group": "其他泌尿系統疾病",
+  "nhi_group_range": "N25-N39",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K27.9",
+  "count": 227257,
+  "label": "中醫調理消化性潰瘍",
+  "system": "tcm",
+  "nhi_rank_in_system": 18,
+  "nhi_group": "消化性潰瘍",
+  "nhi_group_range": "K25-K28",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "M47.812",
+  "count": 202303,
+  "label": "中醫調理頸椎退化",
+  "system": "tcm",
+  "nhi_rank_in_system": 19,
+  "nhi_group": "變形性背部病變和脊椎病變",
+  "nhi_group_range": "M40-M49",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "R10.9",
+  "count": 192155,
+  "label": "中醫調理腹痛",
+  "system": "tcm",
+  "nhi_rank_in_system": 20,
+  "nhi_group": "腹痛及骨盆痛",
+  "nhi_group_range": "R10",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K05.30",
+  "count": 22386191,
+  "label": "牙周病（牙齦炎與牙周炎）",
+  "system": "dental",
+  "nhi_rank_in_system": 1,
+  "nhi_group": "齒齦炎及牙周疾病",
+  "nhi_group_range": "K05",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K02.9",
+  "count": 13377430,
+  "label": "齲齒（蛀牙）",
+  "system": "dental",
+  "nhi_rank_in_system": 2,
+  "nhi_group": "齲齒",
+  "nhi_group_range": "K02",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K04.0",
+  "count": 3017459,
+  "label": "牙髓炎（牙神經發炎）",
+  "system": "dental",
+  "nhi_rank_in_system": 3,
+  "nhi_group": "齒髓及根尖周圍組織疾病",
+  "nhi_group_range": "K04",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K12.1",
+  "count": 2021481,
+  "label": "口腔炎",
+  "system": "dental",
+  "nhi_rank_in_system": 4,
+  "nhi_group": "口腔炎及相關病灶",
+  "nhi_group_range": "K12",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K08.409",
+  "count": 1063469,
+  "label": "缺牙",
+  "system": "dental",
+  "nhi_rank_in_system": 5,
+  "nhi_group": "牙齒及支持性構造其他疾患",
+  "nhi_group_range": "K08",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K03.1",
+  "count": 851238,
+  "label": "牙齒磨耗（楔狀缺損）",
+  "system": "dental",
+  "nhi_rank_in_system": 6,
+  "nhi_group": "牙齒硬組織其他疾病",
+  "nhi_group_range": "K03",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K00.6",
+  "count": 507566,
+  "label": "牙齒萌發異常",
+  "system": "dental",
+  "nhi_rank_in_system": 7,
+  "nhi_group": "牙齒發育及萌發疾患",
+  "nhi_group_range": "K00",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K01.1",
+  "count": 295058,
+  "label": "阻生齒（智齒）",
+  "system": "dental",
+  "nhi_rank_in_system": 8,
+  "nhi_group": "埋伏及阻生齒",
+  "nhi_group_range": "K01",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K13.0",
+  "count": 199301,
+  "label": "唇炎",
+  "system": "dental",
+  "nhi_rank_in_system": 9,
+  "nhi_group": "唇及口腔黏膜其他疾病",
+  "nhi_group_range": "K13",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K06.0",
+  "count": 84173,
+  "label": "牙齦萎縮",
+  "system": "dental",
+  "nhi_rank_in_system": 10,
+  "nhi_group": "齒齦及無齒性齒槽骨其他疾患",
+  "nhi_group_range": "K06",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K09.0",
+  "count": 36633,
+  "label": "牙源性囊腫",
+  "system": "dental",
+  "nhi_rank_in_system": 11,
+  "nhi_group": "口腔部位囊腫，他處未歸類者",
+  "nhi_group_range": "K09",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K11.20",
+  "count": 30728,
+  "label": "唾液腺發炎",
+  "system": "dental",
+  "nhi_rank_in_system": 12,
+  "nhi_group": "唾液腺疾病",
+  "nhi_group_range": "K11",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ },
+ {
+  "icd10": "K14.0",
+  "count": 9200,
+  "label": "舌炎",
+  "system": "dental",
+  "nhi_rank_in_system": 13,
+  "nhi_group": "舌疾病",
+  "nhi_group_range": "K14",
+  "source": "衛福部 113年度全民健康保險醫療統計年報 表7 門診人次統計（按疾病別）"
+ }
+]

@@ -100,13 +100,29 @@ def do_rollback(tks: list[str]) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Phase 11 換上線（預設 dry-run）")
+    ap = argparse.ArgumentParser(description="Phase 11 換上線（預設 dry-run；可逐支選擇子集）")
     ap.add_argument("--apply", action="store_true", help="實際替換線上影片（需人工核准）")
     ap.add_argument("--rollback", action="store_true", help="從 _backup_pre_phase11 還原")
+    ap.add_argument("--approved-json", help="審查頁下載的 approved.json（topic_key 陣列），只換清單內的支")
+    ap.add_argument("--only", help="逗號分隔的 topic_key，只換這些支")
     args = ap.parse_args()
 
     tks = load_topic_keys()
-    print(f"Phase 11 換上線清單：{len(tks)} 支\n")
+    # 子集篩選：只處理使用者逐支勾選採用新版的支
+    subset: list[str] | None = None
+    if args.approved_json:
+        subset = json.loads(Path(args.approved_json).read_text(encoding="utf-8"))
+    elif args.only:
+        subset = [s.strip() for s in args.only.split(",") if s.strip()]
+    if subset is not None:
+        allowed = set(tks)
+        bad = [t for t in subset if t not in allowed]
+        if bad:
+            print(f"✗ 清單含不在 worklist 的 topic_key（拒絕）：{bad}"); return 2
+        tks = [t for t in tks if t in set(subset)]
+        if not tks:
+            print("✗ 子集為空，無可換上線的支。"); return 2
+    print(f"Phase 11 換上線清單：{len(tks)} 支" + ("（子集）\n" if subset is not None else "（全部）\n"))
 
     if args.rollback:
         return do_rollback(tks)

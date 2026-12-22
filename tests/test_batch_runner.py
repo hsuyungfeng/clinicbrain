@@ -425,13 +425,16 @@ def test_backlog_protection_skips_faq(isolated_conn, tmp_path: Path):
 
     assert called_faq_llm is False
     assert summary.faq_topics_processed == 0
-    assert summary.trees_rebuilt == 1
+    assert summary.trees_proposed == 1
 
 
 def test_tree_overwrote_handwritten_warning(isolated_conn, tmp_path: Path):
     """測試被重建的手寫樹觸發 tree_overwrote_handwritten 警告事件並記錄統計。"""
     seed_file = _create_test_seed_file(tmp_path / "seed.json")
     set_needs_regeneration(isolated_conn, ["hifu-lifting"], True)
+    before = isolated_conn.execute(
+        "SELECT summary_text, content_version, source_type FROM page_index_trees WHERE doc_id = 'hifu-lifting'"
+    ).fetchone()
 
     logger = RunLogger(tmp_path / "logs", echo=False)
     cfg = BatchConfig(
@@ -448,9 +451,14 @@ def test_tree_overwrote_handwritten_warning(isolated_conn, tmp_path: Path):
         logger=logger,
     )
 
-    assert summary.trees_rebuilt == 1
-    assert summary.trees_overwrote_handwritten == 1
-    assert any("tree_overwrote_handwritten" in l for l in logger.lines)
+    # Phase 70：夜間只產生候選，不覆寫手寫樹；覆寫只會發生在醫師核准時
+    assert summary.trees_proposed == 1
+    assert summary.trees_overwrote_handwritten == 0
+    assert not any("tree_overwrote_handwritten" in l for l in logger.lines)
+    after = isolated_conn.execute(
+        "SELECT summary_text, content_version, source_type FROM page_index_trees WHERE doc_id = 'hifu-lifting'"
+    ).fetchone()
+    assert after == before
 
 
 def test_run_logger_privacy_and_silencing(tmp_path: Path):

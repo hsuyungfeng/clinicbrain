@@ -508,3 +508,107 @@ Plans:
 - [ ] 57-03-PLAN.md — TTS 旁白、理解題與 A/B 設計（Wave 3，曝光需核准）
 - [ ] 57-04-PLAN.md — 渲染層遷移評估報告（Wave 4，不實作；待 57-03）
 
+
+### Phase 64: 閉環自我進化網路搜尋與夜間管線整合 (Closed-Loop Self-Evolving Web Discovery & Nightly Integration)
+
+**Goal:** 將目前單向的「網路搜尋 → 生成 → 人工簽核」管線改為閉環：以 sitemap 每日固定切片持續發現診所網站、以簽核/拒絕結果作為候選排序訊號、以未命中查詢與缺口檢查排定 FAQ 主題、把網路發現接進夜間鏈並共用時間預算、樹簽核後事件驅動渲染動畫、在 prompt 階段降低 `insufficient_evidence` 與 `dosage_or_prescription` 無效生成，並提供每日漏斗報表與連續兩晚為 0 的告警。所有生成內容仍須醫師簽核，不得自動核准；`ground truth` 維持唯讀。
+**Evidence:** 2026-12-04 調查：`web_research_cache` 僅 24 筆、`web_upload` 最後新增於 2026-10-28、候選池 7,202 間，每次 `limit: 10`、每週僅跑週三/週日；夜間批次 12/03 `faq_topics_planned=0`、`gap_checked=0`、`trees_planned=0`，12/04 `prefill_generated=2`（即目前待簽核 FAQ 的 2 筆）；`videos_skipped=398` 為快取跳過，無新樹故無動畫。
+**Depends on:** Phase 63
+**Requirements:** P64-SITEMAP-DISCOVERY, P64-DAILY-SLICE, P64-SIGNAL-RANKING, P64-DEMAND-TOPICS, P64-EVENT-RENDER, P64-NIGHTLY-CHAIN, P64-PROMPT-GUARD, P64-FUNNEL-REPORT, P64-AGY-EXECUTOR, P64-HERMES-VERIFIED
+**Plans:** 5 plans
+
+Plans:
+- [ ] 64-01-PLAN.md — 每日切片 sitemap 發現器與 `web_research_cache` 候選去重（Wave 1）
+- [ ] 64-02-PLAN.md — 審核結果標籤與候選排序權重（Wave 2）
+- [ ] 64-03-PLAN.md — 需求驅動主題排序、夜間鏈整合與共用時間預算（Wave 3）
+- [ ] 64-04-PLAN.md — 事件驅動渲染、prompt 前置限制與每日漏斗報表告警（Wave 4）
+- [ ] 64-05-PLAN.md — 核准後切換決策與 Hermes 獨立驗收 UAT（Wave 5，agy 負責執行 01–04）
+
+### Phase 65: 網路提煉品質修復：推理樹閘門、同義問題去重與計數對帳 (Web Distillation Quality: Tree Gate, Dedup & Count Reconciliation)
+
+**Goal:** 修復網路提煉路徑的三個缺口：(1) 推理樹為 0 的閘門與錯誤遮蔽，讓失敗原因可被看見並可被測試；(2) 入庫前對同義問題去重，避免審核者重複審同一主題；(3) 計數改以資料庫列數差與每列來源紀錄對帳，消除 37 vs 36 的口徑差異。所有寫入仍經 `upsert_faqs` / `upsert_trees`，全程 `pending`，不得自動核准。
+**Evidence:** 2026-12-04 試跑（排除後候選池）：12 頁、36 筆新 FAQ（日誌加總 37）、推理樹 0 棵；診斷：`dc/1`、`dc/8` 的 `trees_attempted=0`，錯誤 `skipped_no_procedure`；`dc/3` 重跑 `inserted=6, updated=1`，實際列數增加 6。
+**Depends on:** Phase 64
+**Requirements:** P65-TREE-GATE-VISIBLE, P65-TREE-GATE-POLICY, P65-ERROR-PERSIST, P65-SEMANTIC-DEDUP, P65-COUNT-RECONCILE, P65-PROVENANCE, P65-UAT-REPLICA, P65-HERMES-VERIFIED
+**Plans:** 4 plans
+
+Plans:
+- [ ] 65-01-PLAN.md — 推理樹閘門可觀測化與政策修正（Wave 1）
+- [ ] 65-02-PLAN.md — 入庫前同義問題去重（Wave 2）
+- [ ] 65-03-PLAN.md — 計數對帳與每列來源紀錄（Wave 3）
+- [ ] 65-04-PLAN.md — 副本端到端驗收與 Hermes UAT（Wave 4）
+
+### Phase 66: 正式庫建表審核與遷移（Prod Schema Review & Migration）
+
+**Goal:** 唯讀盤點正式庫與 schema 差異，於副本演練遷移，經使用者核准後才套用。
+**Depends on:** Phase 65
+**Status:** 待核准（見 `.planning/phases/66-prod-schema-review-and-migration/66-PLAN.md`）
+
+### Phase 67: 療程頁來源規劃（Procedure Page Sourcing）
+
+**Goal:** 以療程頁取代目錄頁作為 FAQ 與推理樹來源；先決定來源策略（平台通用 / 診所官網 / 併行）。
+**Depends on:** Phase 66
+**Status:** 規劃中（見 `.planning/phases/67-procedure-page-sourcing/67-PLAN.md`）
+
+### Phase 68: 醫師審核流程（Physician Review Workflow）
+
+**Goal:** 為醫師審核加入審核紀錄（審核者、時間、原因）與分批列出，讓待審內容可被有效且可追溯地處理。
+**Depends on:** Phase 66
+**Plans:** 2 plans
+
+Plans:
+- [ ] 68-01-PLAN.md — 審核紀錄表與必填參數（Wave 1）
+- [ ] 68-02-PLAN.md — 分批列出與來源篩選（Wave 2）
+
+### Phase 69: 網頁駁回必填原因（Web Reject Reason Required）
+
+**Goal:** 網頁單筆與批次駁回都必須填寫原因，後端同步拒絕沒有原因的駁回。
+**Depends on:** Phase 68
+**Status:** 規劃中（見 `.planning/phases/69-web-reject-reason/69-PLAN.md`）
+
+### Phase 72: 動畫引擎第二、三場景改版與皮節版型（Visual Engine Scene 2/3 Refresh）
+
+**Goal:** 第二場景以文字卡＋固定圖庫圖示取代綠點陣、第三場景加入就醫警訊卡與各階段說明、新增 `nerve_pathway` 版型供帶狀皰疹等神經沿線疾病使用，並讓動畫審核頁的駁回必填原因。
+**Depends on:** Phase 71
+**Status:** 完成並上線（2026-12-16）。squash 合併為單一 commit `50154fd` 以只觸發一次全站重渲染；UAT PASS（`72-UAT.md` 第四、五節）。
+**驗收摘要**
+- 回歸 285 passed，僅餘既有失敗 `test_approved_only_100_percent_clean`；瀏覽器測試 30 passed。
+- 15 個既有 blueprint 與 `8d41eea` 繪製結果逐字相同，約 400 張既有卡片不受影響；`nerve_pathway` 為純增量。
+- `refresh_video_cache_salt.py --apply` 已執行：406 份 meta 更新 3、保留 4（含新功能參數）、399 本就過期；備份 `backups/meta-20261216T1840Z/`。
+- `prefect.yaml` 的 `video_render_limit` 暫時由 10 提高到 30（commit `b74490a`）。
+
+**未結待辦**
+- [ ] 403 支影片重渲染完成（`data/videos` 無過期 meta）後，把 `video_render_limit` 調回 10。
+
+### Phase 73: 補 Phase 72 的瀏覽器測試缺口（Visual Engine Browser Test Gap）
+
+**Goal:** Phase 72 PLAN §3 要求的文字卡、警訊卡、`nerve_pathway` 繪製測試未交付，改以自動化測試補上，讓這三項日後能被 CI 擋下。
+**Depends on:** Phase 72
+**Status:** 完成並上線（2026-12-16，`origin/main`=`564b4bb`）。UAT PASS（`73-UAT.md`）。
+**驗收摘要**
+- 新增 `tests/test_visual_engine_phase72_browser.py`（4 項），回歸由 285 增為 289 passed。
+- 第一輪 T1 的圖示斷言為恆真（統計整張 SVG 可見圖形），第二輪 `bfd5bab` 改為精確比對 `iconPath` 的 `d` 值並加反向保護；Claude 以變異測試證實斷言非恆真。
+- T3 以 `rect[data-subtitle="1"]` 守住 72-UAT 發現、`778516a` 修正的紅框壓字幕瑕疵。
+- 全程未改動 `src/`。
+
+**未結待辦**
+- [ ] T4 記錄的現況：`timeline` 誤傳未知參數（如 `steps`）會靜默落回預設里程碑，不報錯。是否改為拒絕未知參數待使用者決定。
+
+### Phase 74: FAQ 管線零產出修復（FAQ Pipeline Stage Order & Dead Merge Path）
+
+**Goal:** 夜間批次連日 `faq_inserted: 0`。修復 gap 檢查找到的未覆蓋主題無法進入 FAQ 規劃的三個缺陷。
+**Depends on:** Phase 73
+**Status:** 完成並上線（2026-12-17，`origin/main`=`aa037ce`）。UAT PASS（`74-UAT.md`，程式面）。
+**修復內容**
+- 缺陷 B（死碼）：`GapCheckReport` 新增 `uncovered_topics`，`_stage_gap_check` 寫入 `ctx.gap_uncovered_topics`（先前全專案只有讀取、無人寫入）。
+- 缺陷 A（階段順序）：`plan_faq` 第 3 階段看不到 `gap_check` 第 9 階段結果。改為跨輪持久化至 `cfg.snapshot_dir/gap_uncovered_topics.json`，下一輪讀取。
+- 合併來源解耦：`cache_misses` 維持綁 `enable_web_discovery`；`gap_uncovered_topics` 改綁 `enable_gap_check`。
+- 驗證：Claude 以隔離 worktree 比對修正前基準 `e02bda2`（45 failed）與 HEAD `fa6698a`（45 failed），**新增 0 項**。
+
+**刻意取代的舊設計決定**
+- `test_stage_plan_faq_wires_merge_only_when_web_discovery_enabled` 鎖定「合併只在 web_discovery 啟用時發生」，與本 phase 目標牴觸，經 planner 裁示取代並改名，SUMMARY／UAT 均有記錄。
+
+**未結待辦（FAQ 仍不會產出）**
+- [ ] `faq_cache` 200 筆 pending 為**空殼**（40 主題 × 5 題，answer 全為佔位文字），佔滿 `max_pending=200` 形成自鎖：
+      空殼卡住 FAQ 生成，自己也等不到答案。
+- [ ] 待查：佔位文字稱「請由本地模型自動補齊」，該自動補答案步驟為何未執行。

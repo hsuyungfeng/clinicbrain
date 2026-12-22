@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-03T11:07:08+08:00",
+  "context": "default",
+  "context_note": "多條分支並行，無單一 active phase。見 .planning/.continue-here-2026-12-03.md。",
+  "status": "paused",
+  "checkout": {
+    "path": "/home/hsuyungfeng/DevSoft/clinicbrain",
+    "branch": "chore/track-clinic-sql-dump",
+    "head": "750af40"
+  },
+  "prs": [
+    {"number": 1, "branch": "feat/ai-disclosure-first-interaction", "head": "073192b", "state": "open", "status": "Phase 65 驗證摘要已加入；Hermes 獨立 UAT 已附；無 reviewer"},
+    {"number": 2, "branch": "feat/phase-64-daily-fetch", "head": "86f20d7", "state": "open", "status": "Phase 64 驗證摘要與全量比對已加入；Hermes UAT 已附；無 reviewer"},
+    {"number": 3, "branch": "chore/track-clinic-sql-dump", "head": "750af40", "state": "open", "status": "mergeable CLEAN、非 draft；無 check 執行；/steward 已回報 Ready；無 reviewer；等待使用者決定合併"}
+  ],
+  "branches_without_pr": [
+    {"branch": "fix/existing-test-failures", "head": "39c24f0", "note": "修正 Playwright fixture 範圍、ask-visual 的 ReferenceError、engine 路由；尚未開 PR"}
+  ],
+  "completed_tasks": [
+    {"id": "fix-dump-tool", "name": "clinic_db_dump 修正（索引、視圖、sqlite_sequence、CRLF、一致快照、還原覆寫保護）", "status": "done", "commit": "750af40"},
+    {"id": "pr3-body", "name": "PR #3 內文驗證範圍更正", "status": "done"},
+    {"id": "verify-64", "name": "Phase 64 手動驗證 64-VERIFICATION.md", "status": "done", "commit": "86f20d7"},
+    {"id": "verify-65", "name": "Phase 65 手動驗證 65-VERIFICATION.md", "status": "done", "commit": "073192b"},
+    {"id": "uat-hermes-pr2-pr3", "name": "Hermes 獨立 UAT：PR #2、#3", "status": "done", "commit": "7e171c8 / f7a57e2"},
+    {"id": "secure-flag", "name": "揭露 cookie Secure 旗標", "status": "done", "commit": "5da1936"},
+    {"id": "live-e2e", "name": "真實伺服器 E2E", "status": "done", "commit": "4192ce0"}
+  ],
+  "remaining_tasks": [
+    {"id": "pr3-merge-decision", "name": "PR #3 合併由使用者決定（本 session 不合併）", "status": "not_started", "blocked_by": "user"},
+    {"id": "reviewers", "name": "三個 PR 指定 reviewer", "status": "not_started", "blocked_by": "需使用者提供 GitHub 帳號；目前唯一協作者為擁有者，GitHub 不允許指定作者自己"},
+    {"id": "nhi400-decision", "name": "nhi400 眼科深度層序號：方案 A（改中文序號）或 B（放寬測試）", "status": "not_started", "blocked_by": "user"},
+    {"id": "existing-failures", "name": "既有測試失敗清理（剩餘約 30 項資料期望過時、tesseract 缺件、nhi400）", "status": "in_progress", "note": "已修三項，在 fix/existing-test-failures"},
+    {"id": "prod-guard", "name": "prod 雜湊守衛長期策略（更新基準或改快照比對）", "status": "not_started", "blocked_by": "user", "note": "目前記錄於 KNOWN-FAILURES.md（9 項）"},
+    {"id": "fix-existing-branch-pr", "name": "fix/existing-test-failures 開 PR", "status": "not_started", "blocked_by": "user"}
+  ],
+  "blockers": [
+    {"description": "三個 PR 尚無 reviewer；需使用者提供 GitHub 帳號", "type": "human_action"},
+    {"description": "PR #3 的 /steward 監看已結束（使用者輸入 /steward stop 後）；目前無自動檢查", "type": "external"}
+  ],
+  "human_actions_pending": [
+    {"action": "提供 reviewer 的 GitHub 帳號", "context": "三個 PR 都要加 reviewer", "blocking": false},
+    {"action": "決定 nhi400 方案 A 或 B", "context": "眼科深度層序號「1. 角膜前房」與測試禁止半形數字衝突", "blocking": false},
+    {"action": "決定 prod 雜湊守衛策略", "context": "clinic.db 由排程持續寫入，固定基準必然失效", "blocking": false}
+  ],
+  "decisions": [
+    {"decision": "揭露改為伺服器端 HttpOnly cookie（cb_ai_disclosed），前端不使用 sessionStorage", "rationale": "隱私守衛測試禁止前端儲存 API；伺服器端判斷無法被用戶端偽造", "phase": "65"},
+    {"decision": "Cookie Secure 旗標預設開啟，由 CLINICBRAIN_COOKIE_SECURE 控制", "rationale": "正式環境 HTTPS；純 HTTP 開發需設 false", "phase": "65"},
+    {"decision": "9 項 prod 雜湊守衛失敗維持現狀，記錄於 KNOWN-FAILURES.md", "rationale": "使用者決定；長期策略待定", "phase": "65"},
+    {"decision": "clinic.db 不進版控，改追蹤 db/clinic_dump.sql；三支排程批次成功後匯出", "rationale": "二進位檔每次寫入都使工作區髒；匯出檔可 diff", "phase": "chore"},
+    {"decision": "not_approved 的 URL 計為 skipped（不計 failed）", "rationale": "審核未通過屬政策擋下，非抓取失敗", "phase": "64"},
+    {"decision": "驗證檔由 Claude 手動撰寫並標明驗證者，不冒充 gsd-verifier", "rationale": "兩次 gsd-verifier 子代理未實際執行（工具呼叫 0 次、回傳損毀）", "phase": "64/65"}
+  ],
+  "uncommitted_files": [
+    "scripts/swap_phase11_restaged.py（修改，使用者的工作，不屬本 session）",
+    "data/icd10/_nhi_edu_ingest_backup/（未追蹤，已於 .gitignore）",
+    "data/nhi_pilot_review_中文.zip（未追蹤，已於 .gitignore）"
+  ],
+  "next_action": "等待使用者：(1) 決定 PR #3 是否合併；(2) 提供 reviewer 帳號；(3) 決定 nhi400 方案 A 或 B；(4) 決定 prod 守衛策略。完成後再處理 fix/existing-test-failures 的 PR。",
+  "context_notes": "本 session 的多數工作在 PR 分支上，主工作目錄停在 chore/track-clinic-sql-dump。scratchpad 下有 main-wt、pr2-wt、ai-wt、fix-wt、merge-test 等暫存 worktree（/tmp/claude-1000/.../scratchpad），下次若需要可 git worktree prune 後重建。",
+  "blocking_constraints": [
+    {"constraint": "先前宣稱的『往返一致』只比對列數與觸發器數，遺漏索引、視圖、計數器與 CRLF，被 code-review 重現後才發現", "severity": "blocking", "mitigation": "宣稱資料保真前，必須以結構性屬性（索引、唯一性、計數器、位元組）逐項比對，而非只比列數"},
+    {"constraint": "gsd-verifier 子代理未實際執行，回傳損毀內容", "severity": "advisory", "mitigation": "驗證結果需由實際指令輸出支持；子代理回傳不可直接採信"},
+    {"constraint": "Hermes 上下文在長任務中膨脹至 80–90%，回應變慢", "severity": "advisory", "mitigation": "派工要求把輸出寫入檔案、只回報 summary 行；必要時先 /new"}
+  ],
+  "required_reading": [
+    ".planning/PROJECT.md（若存在）",
+    "AGENTS.md §2.1（clinic.db 與 SQL 匯出流程）",
+    "KNOWN-FAILURES.md（Phase 65）",
+    "65-VERIFICATION.md 與 64-VERIFICATION.md（各自分支上）"
+  ]
+}

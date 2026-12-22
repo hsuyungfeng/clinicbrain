@@ -16,6 +16,24 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 
+@pytest.fixture(autouse=True)
+def _isolate_prefect_failure_log(tmp_path, monkeypatch):
+    """測試中的 Prefect 失敗告警不得寫入正式的 prefect_failures.log。"""
+    monkeypatch.setenv("CLINICBRAIN_FAILURE_LOG", str(tmp_path / "prefect_failures.log"))
+
+
+@pytest.fixture(autouse=True)
+def _isolate_nightly_log_dir(tmp_path, monkeypatch):
+    """測試中的夜間批次日誌不得寫入正式的 logs/nightly_batch（預設目錄改指向暫存目錄）。"""
+    monkeypatch.setenv("CLINICBRAIN_LOG_DIR", str(tmp_path / "nightly_batch_logs"))
+
+
+@pytest.fixture(autouse=True)
+def _isolate_review_physician(monkeypatch):
+    """測試固定使用假審核人，不依賴也不沿用執行者 shell 的 REVIEW_PHYSICIAN。"""
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "TEST-REVIEWER")
+
+
 
 def _ensure_faq_cache(db_path: Path):
     """確保測試複本資料庫具備 faq_cache 與其 FTS5 / Triggers 結構。"""
@@ -155,6 +173,10 @@ def isolated_db_path(tmp_path: Path) -> Path:
 def isolated_conn(isolated_db_path: Path):
     """Function 層級的獨立資料庫複本連線（供寫入、UPSERT 測試使用，測試後自動銷毀）。"""
     connection = sqlite3.connect(str(isolated_db_path))
+    # Phase 70：副本一律具備候選佇列表（僅作用於暫存副本，正式庫由遷移腳本另行處理）
+    from src.batch.tree_regen_queue import ensure_tree_regen_schema
+    ensure_tree_regen_schema(connection)
+    connection.commit()
     yield connection
     connection.close()
 
@@ -261,9 +283,13 @@ def _reset_patient_clinic_id(monkeypatch):
     monkeypatch.setattr(config, "patient_clinic_id", None)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def playwright_browser():
-    """Session 層級 Playwright Chromium 實例（不可用時自動 skip）。"""
+    """Module 層級 Playwright Chromium 實例（不可用時自動 skip）。
+
+    不可用 session 層級：sync_playwright 的事件迴圈會佔住主執行緒，直到 stop() 才釋放，
+    session 層級會讓之後模組內再次啟動 sync_playwright 的測試報 “inside the asyncio loop”。
+    """
     try:
         from playwright.sync_api import sync_playwright
         p = sync_playwright().start()

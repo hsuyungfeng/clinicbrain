@@ -73,6 +73,7 @@ def test_cli_print_banner_output(capsys):
 
 
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_phase05_full_e2e_workflow(api_client):
     """Phase 05 全系統端到端完整驗收流程：
     1. 服務根端點與健康診斷

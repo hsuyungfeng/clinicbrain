@@ -13,6 +13,7 @@ from src.utils.price_mask import deep_mask_prices
 from src.ingestion.convert_chinese import to_traditional
 from src.pageindex.llm_client import VISUAL_SAMPLING, local_llm_call
 from src.pageindex.prompt_template import _FORBIDDEN_PHRASES, _POLITICAL_STANCE_PHRASES
+from src.pageindex.faq_review import select_faq_rows
 from src.refresh.schema import ensure_refresh_tables
 from src.refresh.sources import SourceEvidence
 from src.visual.edu_schema import EduContent
@@ -118,10 +119,11 @@ def select_refresh_candidates(
     types = ["faq", "tree", "visual_edu"] if target_type == "all" else [target_type]
 
     if "faq" in types:
-        rows = conn.execute(
-            "SELECT id, clinic_id, topic_key, question, answer, category "
-            "FROM faq_cache WHERE review_status = 'approved'"
-        ).fetchall()
+        rows = select_faq_rows(
+            conn,
+            "id, clinic_id, topic_key, question, answer, category",
+            "review_status = 'approved'",
+        )
         for fid, cid, tk, q, a, cat in rows:
             key = str(fid)
             if topic_keys and (tk not in topic_keys and key not in topic_keys):

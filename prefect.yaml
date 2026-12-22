@@ -47,6 +47,24 @@ deployments:
       max_trees: 3
       time_budget_seconds: 3600.0
       include_pending_web_prefill: true
+      skip_faq: false
+      enable_visual_autodraft: true
+      max_visual_autodraft: 3
+      # Phase 72（2026-12-16）：引擎改版後 403 支影片待重新渲染，暫時由 10 提高到 30；
+      # 全部更新完（data/videos 無過期 meta）後調回 10。
+      video_render_limit: 30
+      # gap 檢查每日趨勢來源（2026-12-16）：依序擷取至題數上限，保健闢謠最適合衛教放最前
+      gap_trend_urls:
+        - "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1348&pid=7679"   # 國健署 保健闢謠
+        - "https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1" # 疾管署 新聞稿
+        - "https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=1348&pid=7677"   # 國健署 本署新聞
+        - "https://www.mohw.gov.tw/rss-16-1.html"                          # 衛福部 焦點新聞
+        - "https://www.fda.gov.tw/TC/rssNews.ashx"                         # 食藥署 本署新聞
+      gap_allowlist_path: "data/trends/trend_source_allowlist.json"
+      # 健保 113 年報門診人次：西醫 40＋中醫 20＋牙醫 13（牙醫表僅 13 類）；題數上限涵蓋全部 73 題，趨勢另計 10 則
+      gap_icd_json_path: "data/icd10/nhi_outpatient_by_system_113.json"
+      gap_max_topics: 80
+      gap_max_trend_items: 10
     schedules:
       - cron: "30 3 * * *"
         timezone: "Asia/Taipei"
@@ -68,7 +86,7 @@ deployments:
     schedules:
       - cron: "15 4 * * 3,0"
         timezone: "Asia/Taipei"
-        active: true
+        active: false
 
   - name: clinicbrain-daily-refresh
     version: "1.0.0"
@@ -85,5 +103,21 @@ deployments:
       dry_run: false
     schedules:
       - cron: "45 4 * * *"
+        timezone: "Asia/Taipei"
+        active: true
+  - name: clinicbrain-video-render
+    version: "1.0.0"
+    tags: ["clinicbrain", "video", "render"]
+    description: "每日 05:00 批次渲染已核准之衛教動畫（限量 5、橫式）"
+    entrypoint: src/batch/prefect_flows.py:video_render_flow
+    work_pool:
+      name: clinicbrain-pool
+      work_queue_name: default
+    parameters:
+      allow_prod_db: true
+      limit: 5
+      aspect: "landscape"
+    schedules:
+      - cron: "0 5 * * *"
         timezone: "Asia/Taipei"
         active: true

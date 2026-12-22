@@ -520,3 +520,78 @@ CREATE TABLE IF NOT EXISTS knowledge_refresh_log (
     last_source_url TEXT,
     PRIMARY KEY (target_type, target_key)
 );
+
+-- ===== Phase 64: 網路發現佇列表 =====
+CREATE TABLE IF NOT EXISTS web_discovery_queue (
+    url TEXT PRIMARY KEY,
+    clinic_name TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL DEFAULT 'candidate',
+    discovered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    last_attempted_at TIMESTAMP,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    priority REAL NOT NULL DEFAULT 0.0
+);
+
+-- ===== Phase 64-02: 來源訊號評分表 =====
+CREATE TABLE IF NOT EXISTS source_signals (
+    domain TEXT NOT NULL,
+    page_type TEXT NOT NULL,
+    topic_slug TEXT NOT NULL,
+    approved INTEGER NOT NULL DEFAULT 0,
+    rejected INTEGER NOT NULL DEFAULT 0,
+    score REAL NOT NULL DEFAULT 0.5,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (domain, page_type, topic_slug)
+);
+
+-- ===== Phase 64-04: 事件驅動影片渲染佇列表 =====
+CREATE TABLE IF NOT EXISTS video_render_queue (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    tree_id TEXT NOT NULL,
+    content_version INTEGER NOT NULL DEFAULT 1,
+    status TEXT NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(tree_id, content_version)
+);
+
+-- ===== Phase 65-01: 網路研究快取表（含錯誤持久化） =====
+CREATE TABLE IF NOT EXISTS web_research_cache (
+    url TEXT PRIMARY KEY,
+    clinic_name TEXT NOT NULL,
+    content_sha256 TEXT NOT NULL,
+    last_crawled_at TEXT NOT NULL,
+    status TEXT NOT NULL,
+    faq_inserted INTEGER NOT NULL DEFAULT 0,
+    trees_written INTEGER NOT NULL DEFAULT 0,
+    errors TEXT NOT NULL DEFAULT '[]'
+);
+
+-- ===== Phase 65-03: FAQ 來源追溯表 =====
+CREATE TABLE IF NOT EXISTS faq_provenance (
+    faq_id INTEGER PRIMARY KEY,
+    first_source_url TEXT NOT NULL,
+    last_touch_url TEXT NOT NULL,
+    touch_count INTEGER NOT NULL DEFAULT 1,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ===== Phase 65-02 Redesign: FAQ 語意分群關聯表 =====
+CREATE TABLE IF NOT EXISTS faq_cluster_link (
+    faq_id_a INTEGER NOT NULL,
+    faq_id_b INTEGER NOT NULL,
+    method TEXT NOT NULL,
+    score REAL NOT NULL DEFAULT 0.0,
+    judged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (faq_id_a, faq_id_b, method),
+    CHECK (faq_id_a < faq_id_b)
+);
+
+-- ===== Phase 68-01: 醫師審核紀錄表 =====
+CREATE TABLE IF NOT EXISTS faq_review_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    faq_id INTEGER NOT NULL,
+    action TEXT NOT NULL,
+    reviewer TEXT NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    acted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

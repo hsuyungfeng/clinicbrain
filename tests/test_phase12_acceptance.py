@@ -39,7 +39,38 @@ import scripts.review_faq as review_cli
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
-PROD_SHA256_FILE = PROJECT_ROOT / ".planning/phases/12-general-content-generation/prod.sha256"
+SCHEMA_SQL_PATH = PROJECT_ROOT / "src/db/clinic_schema.sql"
+
+
+# 乾淨隔離資料庫：由 schema 建立空白庫，不複製正式庫。
+# 原因：conftest 的 isolated_db_path 會複製正式 clinic.db，測試會依賴正式資料快照
+# （既有題目會導致 skipped_existing、核准狀態干擾），且正式庫每日改寫，結果不可重現。
+@pytest.fixture
+def isolated_db_path(tmp_path: Path) -> Path:
+    target_path = tmp_path / "clinic_clean.db"
+    conn = sqlite3.connect(str(target_path))
+    conn.executescript(SCHEMA_SQL_PATH.read_text(encoding="utf-8"))
+    # 測試使用的診所需存在於 clinic_info（外鍵）；名稱為中性測試值
+    conn.execute(
+        "INSERT OR IGNORE INTO clinic_info (clinic_id, name) VALUES (?, ?)",
+        ("3503190424", "測試診所"),
+    )
+    conn.commit()
+    conn.close()
+    return target_path
+
+
+@pytest.fixture
+def isolated_conn(isolated_db_path: Path):
+    from src.batch.tree_regen_queue import ensure_tree_regen_schema
+
+    connection = sqlite3.connect(str(isolated_db_path))
+    ensure_tree_regen_schema(connection)
+    connection.commit()
+    yield connection
+    connection.close()
+# 正式庫雜湊不寫死：正式庫會因日常核准與批次寫入而變動，因此改比對「本模組開始時」的雜湊。
+_PROD_SHA_AT_MODULE_START: str | None = None
 
 # 17 題正式種子之高品質合格示範解答（逐字對照 reference/seed_mock_answers.py）
 MOCK_ANSWERS: dict[str, str] = {
@@ -81,13 +112,21 @@ def _get_file_sha256(path: Path) -> str:
     return hasher.hexdigest()
 
 
+@pytest.fixture(scope="module", autouse=True)
+def _prod_db_sha_at_module_start():
+    """模組開始時記下正式 clinic.db 雜湊，各項驗收與之比對（測試前後比對，不與寫死的簽署值比）。"""
+    global _PROD_SHA_AT_MODULE_START
+    _PROD_SHA_AT_MODULE_START = _get_file_sha256(PROD_DB_PATH) if PROD_DB_PATH.exists() else None
+    yield
+
+
 def _assert_prod_db_intact():
-    """驗證正式 clinic.db 檔案雜湊完全未變。"""
-    if not PROD_SHA256_FILE.exists():
-        pytest.fail("正式庫基準雜湊檔 prod.sha256 不存在！")
-    baseline = PROD_SHA256_FILE.read_text(encoding="utf-8").split()[0].strip()
+    """驗證正式 clinic.db 在本模組期間雜湊未變（與模組開始時比對）。"""
+    assert _PROD_SHA_AT_MODULE_START is not None, "模組開始時正式庫不存在，無法比對"
     current = _get_file_sha256(PROD_DB_PATH)
-    assert current == baseline, f"正式 clinic.db 雜湊改變！基準: {baseline}, 現有: {current}"
+    assert current == _PROD_SHA_AT_MODULE_START, (
+        f"正式 clinic.db 於測試期間雜湊改變！開始: {_PROD_SHA_AT_MODULE_START}, 現有: {current}"
+    )
 
 
 def _make_mock_llm(answers_map: dict[str, str] = MOCK_ANSWERS):

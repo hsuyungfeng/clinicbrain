@@ -70,8 +70,8 @@ def test_search_faq_cache_gate_fts_and_like(isolated_conn):
         {
             "clinic_id": None,
             "topic_key": "zz-gate-g",
-            "question": "哨兵問句-音波拉提與拉皮的差異？",
-            "answer": "音波拉提屬於非侵入式保養療程，拉皮多為手術方式。",
+            "question": "哨兵問句-音波拉提與鑑哨的差異？",
+            "answer": "音波拉提屬於非侵入式保養療程，鑑哨多為手術方式。",
             "category": "general",
         }
     ]
@@ -85,7 +85,7 @@ def test_search_faq_cache_gate_fts_and_like(isolated_conn):
     hits_fts = search_faq_cache(isolated_conn, "音波拉提", category="general")
     assert not any(h.fields.get("topic_key") == "zz-gate-g" for h in hits_fts)
 
-    hits_like = search_faq_cache(isolated_conn, "拉皮", category="general")
+    hits_like = search_faq_cache(isolated_conn, "鑑哨", category="general")
     assert not any(h.fields.get("topic_key") == "zz-gate-g" for h in hits_like)
 
     # 2. approve 後：兩者皆可查到
@@ -93,7 +93,7 @@ def test_search_faq_cache_gate_fts_and_like(isolated_conn):
     hits_fts_app = search_faq_cache(isolated_conn, "音波拉提", category="general")
     assert any(h.fields.get("topic_key") == "zz-gate-g" for h in hits_fts_app)
 
-    hits_like_app = search_faq_cache(isolated_conn, "拉皮", category="general")
+    hits_like_app = search_faq_cache(isolated_conn, "鑑哨", category="general")
     assert any(h.fields.get("topic_key") == "zz-gate-g" for h in hits_like_app)
 
     # 3. reject 後：再次不可查
@@ -154,6 +154,11 @@ def test_search_faq_cache_zero_regression_on_prod_replica(conn, monkeypatch):
 
     import src.query.search as search_mod
 
+    # 記錄閘門下「可見」的 faq id 集合（在 monkeypatch 之前計算）
+    visible_ids = {
+        r[0] for r in conn.execute(f"SELECT id FROM faq_cache WHERE {search_mod.visible_faq_sql(conn)}").fetchall()
+    }
+
     # 1. 取得現行啟用閘門時的檢索序列
     results_with_gate: dict[str, list[int]] = {}
     for term in query_terms:
@@ -168,9 +173,11 @@ def test_search_faq_cache_zero_regression_on_prod_replica(conn, monkeypatch):
         hits = search_faq_cache(conn, term, limit=1000, clinic_id="3503190424")
         results_without_gate[term] = [h.row_id for h in hits]
 
-    # 斷言序列逐項完全相同
+    # 斷言：閘門只移除「不可見」的列，可見列的命中順序必須與關閉閘門時完全相同。
+    # （正式庫含夜間批次產生的 pending FAQ，閘門關閉時會出現，開啟時應被排除，這不是回歸。）
     for term in query_terms:
-        assert results_with_gate[term] == results_without_gate[term], f"關鍵字 '{term}' 檢索結果出現回歸差異！"
+        expected = [i for i in results_without_gate[term] if i in visible_ids]
+        assert results_with_gate[term] == expected, f"關鍵字 '{term}' 檢索結果出現回歸差異！"
 
     # 至少有一組關鍵字非空
     assert any(len(res) > 0 for res in results_with_gate.values())

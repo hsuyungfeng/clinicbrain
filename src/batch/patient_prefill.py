@@ -10,6 +10,27 @@
 
 from __future__ import annotations
 
+import re
+
+DOSAGE_BAN_PROMPT_CLAUSE = (
+    "【合規禁令】嚴禁出現任何具體藥物劑量（如 mg、ml、IU、單位）、用藥頻次（如每日幾次）或處方建議；"
+    "允許句型範例：「實際療程與用藥方式請由專業醫師依個人狀況現場評估後決定。」"
+)
+
+
+def has_sufficient_source(
+    text: str,
+    *,
+    min_sentences: int = 3,
+    min_chars: int = 120,
+) -> bool:
+    """生成前檢查來源充分性：句數 >= min_sentences 且字數 >= min_chars。"""
+    cleaned = (text or "").strip()
+    if len(cleaned) < min_chars:
+        return False
+    sentences = [s.strip() for s in re.split(r"[。！？.!?]+", cleaned) if s.strip()]
+    return len(sentences) >= min_sentences
+
 from dataclasses import dataclass
 from datetime import datetime
 import json
@@ -34,6 +55,7 @@ from src.general.answer_compose import (
     parse_model_output,
     validate_composed,
 )
+from src.pageindex.faq_review import count_faq_rows
 from src.pageindex.faq_writer import upsert_faqs
 from src.pageindex.llm_client import (
     LLMEmptyOutputError,
@@ -146,8 +168,7 @@ def run_prefill_stage(
         return res
 
     # 4. 檢查 pending 總數上限
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending'")
-    pending_count = cur.fetchone()[0]
+    pending_count = count_faq_rows(cur, "review_status = 'pending'")
     max_pending = getattr(cfg, "max_pending", 200)
     if pending_count >= max_pending:
         res.status = "pending_cap"
@@ -176,18 +197,29 @@ def run_prefill_stage(
                     logger.warning("budget_exhausted", stage="patient_prefill", topic_key=tp_plan.topic.topic_key)
                 return res
 
-            cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending'")
-            if cur.fetchone()[0] >= max_pending:
+            if count_faq_rows(cur, "review_status = 'pending'") >= max_pending:
                 res.status = "pending_cap"
                 if logger:
                     logger.warning("prefill_pending_cap_reached", cap_limit=max_pending)
                 return res
+
+            if not has_sufficient_source(tp_plan.topic.reference):
+                res.rejected_reasons["precheck_insufficient"] = res.rejected_reasons.get("precheck_insufficient", 0) + 1
+                if logger:
+                    logger.info(
+                        "prefill_item_skipped",
+                        topic_key=tp_plan.topic.topic_key,
+                        intent_code=item.intent,
+                        reason_code="precheck_insufficient",
+                    )
+                continue
 
             prompt = build_compose_prompt(
                 query=item.question,
                 evidence_blocks=[tp_plan.topic.reference],
                 intent=item.intent,
             )
+            prompt = f"{prompt}\n\n{DOSAGE_BAN_PROMPT_CLAUSE}"
 
             try:
                 raw_output = llm_call(prompt)

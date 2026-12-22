@@ -62,7 +62,11 @@ def notify_flow_failure(flow_obj: Any, flow_run: Any, state: Any) -> None:
     logger.error(summary)
 
     try:
-        log_file = PROJECT_ROOT / "logs" / "nightly_batch" / "prefect_failures.log"
+        # 測試以 CLINICBRAIN_FAILURE_LOG 導向暫存檔，避免污染正式失敗紀錄。
+        log_file = Path(
+            os.environ.get("CLINICBRAIN_FAILURE_LOG")
+            or PROJECT_ROOT / "logs" / "nightly_batch" / "prefect_failures.log"
+        )
         log_file.parent.mkdir(parents=True, exist_ok=True)
         with open(log_file, "a", encoding="utf-8") as fh:
             fh.write(summary + "\n")
@@ -112,8 +116,21 @@ def nightly_batch_task(
     time_budget_seconds: float = 3600.0,
     include_pending_web_prefill: bool = True,
     llm_lock_path: Optional[str] = None,
+    skip_faq: bool = False,
+    enable_visual_autodraft: bool = False,
+    max_visual_autodraft: int = 3,
+    video_render_limit: Optional[int] = None,
+    gap_icd_json_path: Optional[str] = None,
+    gap_trend_urls: Optional[list[str]] = None,
+    gap_allowlist_path: Optional[str] = None,
+    gap_max_topics: Optional[int] = None,
+    gap_max_trend_items: Optional[int] = None,
 ) -> int:
-    """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。"""
+    """執行 scripts/run_nightly_batch.py，受 local_llm_gpu 與 /tmp/local_llm_8080.lock 保護。
+
+    skip_faq=True 時傳入 --skip-faq，略過 FAQ 預生成階段（無來源輸入時使用）。
+    gap_* 為缺口檢查的輸入（ICD 聚合檔、趨勢 RSS、網域白名單）；skip_faq=True 時 gap 檢查不會執行。
+    """
     from scripts import run_nightly_batch
 
     in_blackout, reason = is_llm_blackout_window()
@@ -136,6 +153,23 @@ def nightly_batch_task(
         argv.append("--dry-run")
     if include_pending_web_prefill:
         argv.append("--include-pending-web-prefill")
+    if skip_faq:
+        argv.append("--skip-faq")
+    if enable_visual_autodraft:
+        argv.append("--enable-visual-autodraft")
+        argv.extend(["--max-visual-autodraft", str(max_visual_autodraft)])
+    if video_render_limit is not None:
+        argv.extend(["--video-render-limit", str(video_render_limit)])
+    if gap_icd_json_path:
+        argv.extend(["--gap-icd-json", gap_icd_json_path])
+    for url in gap_trend_urls or []:
+        argv.extend(["--gap-trend-url", url])
+    if gap_allowlist_path:
+        argv.extend(["--gap-allowlist", gap_allowlist_path])
+    if gap_max_topics is not None:
+        argv.extend(["--gap-max-topics", str(gap_max_topics)])
+    if gap_max_trend_items is not None:
+        argv.extend(["--gap-max-trend-items", str(gap_max_trend_items)])
 
     resolved_lock = Path(llm_lock_path) if llm_lock_path else DEFAULT_LLM_LOCK_PATH
     with concurrency("local_llm_gpu", occupy=1):
@@ -244,6 +278,15 @@ def nightly_batch_flow(
     time_budget_seconds: float = 3600.0,
     include_pending_web_prefill: bool = True,
     llm_lock_path: Optional[str] = None,
+    skip_faq: bool = False,
+    enable_visual_autodraft: bool = False,
+    max_visual_autodraft: int = 3,
+    video_render_limit: Optional[int] = None,
+    gap_icd_json_path: Optional[str] = None,
+    gap_trend_urls: Optional[list[str]] = None,
+    gap_allowlist_path: Optional[str] = None,
+    gap_max_topics: Optional[int] = None,
+    gap_max_trend_items: Optional[int] = None,
 ) -> int:
     """clinicbrain 03:30 夜間批次排程 Flow。"""
     return nightly_batch_task(
@@ -255,6 +298,15 @@ def nightly_batch_flow(
         time_budget_seconds=time_budget_seconds,
         include_pending_web_prefill=include_pending_web_prefill,
         llm_lock_path=llm_lock_path,
+        skip_faq=skip_faq,
+        enable_visual_autodraft=enable_visual_autodraft,
+        max_visual_autodraft=max_visual_autodraft,
+        video_render_limit=video_render_limit,
+        gap_icd_json_path=gap_icd_json_path,
+        gap_trend_urls=gap_trend_urls,
+        gap_allowlist_path=gap_allowlist_path,
+        gap_max_topics=gap_max_topics,
+        gap_max_trend_items=gap_max_trend_items,
     )
 
 
@@ -302,3 +354,29 @@ def daily_knowledge_refresh_flow(
         check_feeds=check_feeds,
         dry_run=dry_run,
     )
+
+
+@flow(
+    name="clinicbrain-video-render",
+    on_failure=[notify_flow_failure],
+)
+def video_render_flow(
+    db_path: Optional[str] = None,
+    allow_prod_db: bool = True,
+    limit: int = 5,
+    aspect: str = "landscape",
+) -> int:
+    """clinicbrain 每日 05:00 動畫渲染排程 Flow（限量、已核准資產）。"""
+    from scripts import run_video_render_batch
+
+    argv: list[str] = [
+        "--db",
+        db_path or str(PROJECT_ROOT / "clinic.db"),
+        "--limit",
+        str(limit),
+        "--aspect",
+        aspect,
+    ]
+    if allow_prod_db:
+        argv.append("--allow-prod-db")
+    return run_video_render_batch.main(argv)

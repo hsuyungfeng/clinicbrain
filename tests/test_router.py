@@ -168,6 +168,6 @@ def test_handle_query_special_missing_clinic_id_raises_value_error(conn):
     with pytest.raises(ValueError, match="special 路由查詢診所營運資訊需要提供 clinic_id"):
         handle_query(conn, "診所幾點開門？")
 
-    # 療程與備註查詢（需 clinic_custom_notes）
-    with pytest.raises(ValueError, match="special 路由查詢診所通用備註需要提供 clinic_id"):
-        handle_query(conn, "音波拉提會痛嗎？")
+    # 療程查詢缺 clinic_id：不再拋錯，且不附帶任何院所通用備註（2026-11-17 e8ba0d6 之設計）
+    resp = handle_query(conn, "音波拉提會痛嗎？")
+    assert resp.clinic_custom_notes == {}

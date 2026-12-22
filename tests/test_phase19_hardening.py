@@ -43,7 +43,7 @@ def _seed(db, topic, items, source="web_upload"):
 def test_batch_cannot_touch_authoritative_sources(client, db):
     """批量操作不得改動 manual／clinic_upload 等院所權威來源（含既有 40 筆正式 FAQ）。"""
     (man,) = _seed(db, "p19h-man", [("手寫來源題目？", "手寫答案請保持清潔並依醫囑回診。")], source="manual")
-    r = client.post("/api/v1/admin/review/batch", json={"action": "reject", "faq_ids": [man]}).json()
+    r = client.post("/api/v1/admin/review/batch", json={"action": "reject", "faq_ids": [man], "reason": "權威來源保護測試"}).json()
     assert r["success_count"] == 0 and r["failed_ids"] == [man]
     assert db.execute("SELECT review_status FROM faq_cache WHERE id=?", (man,)).fetchone()[0] == "approved"
 

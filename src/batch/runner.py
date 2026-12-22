@@ -23,7 +23,8 @@ from src.batch.faq_generator import (
 )
 from src.batch.run_log import RunLogger, content_loggers_silenced
 from src.batch.topic_sources import SelectedTopic, load_seed_file, select_topics
-from src.batch.tree_rebuild import find_marked_trees, rebuild_tree
+from src.batch.tree_rebuild import find_marked_trees
+from src.batch.tree_regen_queue import propose_tree_regen, tree_regen_table_exists
 from src.pageindex.faq_review import (
     count_by_status,
     has_review_status,
@@ -78,8 +79,13 @@ class BatchConfig:
     gap_trend_urls: tuple[str, ...] = ()
     gap_allowlist_path: Optional[Path] = None
     gap_max_topics: int = 10
+    gap_max_trend_items: Optional[int] = None
     enable_visual_autodraft: bool = False
-    max_visual_autodraft: int = 3
+    max_visual_autodraft: int = 5
+    visual_reserved_seconds: float = 600.0
+    enable_web_discovery: bool = False
+    web_stage_owner: str = "nightly"
+    web_daily_slice: int = 25
 
     def __post_init__(self) -> None:
         # 互斥旗標防護（CLI 之外的程式化呼叫同樣適用；矛盾組合直接拒絕，不靜默擇一）
@@ -115,6 +121,8 @@ class BatchSummary:
     trees_unchanged: int = 0
     trees_rejected: int = 0
     trees_skipped: int = 0
+    trees_proposed: int = 0
+    trees_already_pending: int = 0
     trees_overwrote_handwritten: int = 0
     prefill_topics_planned: int = 0
     prefill_generated: int = 0
@@ -157,10 +165,19 @@ class BatchContext:
     summary: BatchSummary = field(default_factory=BatchSummary)
     seed: Any = None
     planned_topics: list[tuple[SelectedTopic, list[str]]] = field(default_factory=list)
+    gap_uncovered_topics: list[str] = field(default_factory=list)
     planned_trees: list[tuple[dict, Optional[str]]] = field(default_factory=list)
+    pre_visual_budget_reached: bool = False
 
     def budget_exhausted(self) -> bool:
         return (self.clock() - self.start_time) >= self.cfg.time_budget_seconds
+
+    def llm_budget_exhausted(self) -> bool:
+        """前置 LLM 階段預算檢查：啟用 visual_autodraft 時保留時間窗，否則等價 budget_exhausted()。"""
+        if not self.cfg.enable_visual_autodraft:
+            return self.budget_exhausted()
+        reserved = min(max(0.0, self.cfg.visual_reserved_seconds), self.cfg.time_budget_seconds * 0.25)
+        return (self.clock() - self.start_time) >= (self.cfg.time_budget_seconds - reserved)
 
 
 @dataclass(frozen=True)
@@ -169,6 +186,7 @@ class BatchStage:
 
     name: str
     run: Callable[[BatchContext], bool]
+    always_run: bool = False
 
 
 def _stage_soap(ctx: BatchContext) -> bool:
@@ -231,6 +249,15 @@ def _stage_soap(ctx: BatchContext) -> bool:
         return True
 
     ctx.seed = load_seed_file(cfg.seed_path)
+    return False
+
+
+def _stage_web_discovery(ctx: BatchContext) -> bool:
+    """執行網路發現階段（預設關閉，需 --with-web-discovery 啟用）。"""
+    from src.batch.web_discovery_stage import run_web_discovery_stage
+
+    run_web_discovery_stage(ctx)
+    # 回傳 False 表示繼續後續階段；回傳 True 會讓 run_batch 提早結束並略過 batch_summary。
     return False
 
 
@@ -297,6 +324,54 @@ def _stage_plan_faq(ctx: BatchContext) -> bool:
         all_candidate_topics = [st for st in all_candidate_topics if st.topic.category == "general"]
     elif cfg.skip_general:
         all_candidate_topics = [st for st in all_candidate_topics if st.topic.category != "general"]
+
+    cache_misses = list(selection.unmapped_keywords or []) if cfg.enable_web_discovery else []
+    gap_uncovered: list[str] = []
+    if cfg.enable_gap_check or getattr(ctx, "gap_uncovered_topics", None):
+        import json as _json
+
+        gap_uncovered = list(getattr(ctx, "gap_uncovered_topics", []) or [])
+        if not gap_uncovered and cfg.snapshot_dir:
+            gap_file = Path(cfg.snapshot_dir) / "gap_uncovered_topics.json"
+            if gap_file.is_file():
+                try:
+                    loaded = _json.loads(gap_file.read_text(encoding="utf-8"))
+                    if isinstance(loaded, list):
+                        gap_uncovered = [str(x) for x in loaded if x]
+                except Exception:
+                    gap_uncovered = []
+
+    if cache_misses or gap_uncovered:
+        from src.batch.topic_sources import SeedTopic
+        from src.batch.patient_prefill_plan import merge_topic_sources
+
+        merged_keys = merge_topic_sources(
+            cache_misses,
+            gap_uncovered,
+            max_topics=cfg.max_faq_topics,
+        )
+        existing_keys = {st.topic.topic_key for st in all_candidate_topics}
+        for mk in merged_keys:
+            if mk in existing_keys:
+                continue
+            existing_keys.add(mk)
+            all_candidate_topics.append(
+                SelectedTopic(
+                    topic=SeedTopic(
+                        clinic_id=None,
+                        topic_key=mk,
+                        category="general",
+                        title=mk,
+                        keywords=[mk],
+                        always=False,
+                        tree_doc_id=None,
+                        questions=[f"請問{mk}的適應症、流程與注意事項為何？"],
+                    ),
+                    reason="demand_merged",
+                    hot_count=0,
+                )
+            )
+        all_candidate_topics = all_candidate_topics[: cfg.max_faq_topics]
 
     for st in all_candidate_topics:
         topic = st.topic
@@ -381,15 +456,19 @@ def _stage_health_check(ctx: BatchContext) -> bool:
 def _stage_generate_faq(ctx: BatchContext) -> bool:
     """5. FAQ 生成與寫入階段。"""
     cfg, conn, summary, logger = ctx.cfg, ctx.conn, ctx.summary, ctx.logger
-    if cfg.skip_faq:
+    if cfg.skip_faq or ctx.pre_visual_budget_reached:
         return False
 
     for st, _ in ctx.planned_topics:
-        if ctx.budget_exhausted():
-            logger.warning("budget_exhausted", stage="faq", topic_key=st.topic.topic_key)
-            summary.status = "budget_exhausted"
-            logger.info("batch_summary", **summary.as_dict())
-            return True
+        if ctx.llm_budget_exhausted():
+            if ctx.budget_exhausted():
+                logger.warning("budget_exhausted", stage="faq", topic_key=st.topic.topic_key)
+                summary.status = "budget_exhausted"
+                logger.info("batch_summary", **summary.as_dict())
+                return True
+            ctx.pre_visual_budget_reached = True
+            logger.info("llm_budget_reserved_for_visual", stage="faq", topic_key=st.topic.topic_key)
+            return False
 
         topic = st.topic
         try:
@@ -466,38 +545,46 @@ def _stage_rebuild_trees(ctx: BatchContext) -> bool:
             logger.info("tree_skipped", doc_id=doc_id, reason="missing_procedure_name")
             continue
 
-        if ctx.budget_exhausted():
-            logger.warning("budget_exhausted", stage="trees", doc_id=doc_id)
-            summary.status = "budget_exhausted"
-            logger.info("batch_summary", **summary.as_dict())
-            return True
+        if not tree_regen_table_exists(conn):
+            # 夜間批次不自行建表；遷移未經確認執行前，樹重建階段整段略過。
+            summary.errors += 1
+            logger.error("tree_regen_table_missing", hint="run scripts/migrate_tree_regen_proposals.py after confirmation")
+            return False
 
+        if ctx.pre_visual_budget_reached:
+            return False
+        if ctx.llm_budget_exhausted():
+            if ctx.budget_exhausted():
+                logger.warning("budget_exhausted", stage="trees", doc_id=doc_id)
+                summary.status = "budget_exhausted"
+                logger.info("batch_summary", **summary.as_dict())
+                return True
+            ctx.pre_visual_budget_reached = True
+            logger.info("llm_budget_reserved_for_visual", stage="trees", doc_id=doc_id)
+            return False
+
+        # Phase 70：所有待重建的樹只產生候選稿，醫師核准後才更新 live（見 tree_regen_queue）。
         try:
-            rebuild_res = rebuild_tree(conn, doc_id, proc_name, ctx.llm_call, snapshot_dir=cfg.snapshot_dir)
-            if rebuild_res.status == "rebuilt":
-                summary.trees_rebuilt += 1
-                if rebuild_res.previous_source_type in ("manual", "clinic_upload"):
-                    summary.trees_overwrote_handwritten += 1
-                    logger.warning(
-                        "tree_overwrote_handwritten",
-                        doc_id=doc_id,
-                        previous_source_type=rebuild_res.previous_source_type,
-                    )
-            elif rebuild_res.status == "unchanged":
+            res = propose_tree_regen(conn, doc_id, proc_name, ctx.llm_call)
+            if res.status == "proposed":
+                summary.trees_proposed += 1
+            elif res.status == "already_pending":
+                summary.trees_already_pending += 1
+            elif res.status == "unchanged":
                 summary.trees_unchanged += 1
-            elif rebuild_res.status == "rejected":
+            elif res.status == "rejected":
                 summary.trees_rejected += 1
-            elif rebuild_res.status == "error":
+            elif res.status == "skipped":
+                summary.trees_skipped += 1
+            elif res.status == "error":
                 summary.errors += 1
 
-            snapshot_name = Path(rebuild_res.snapshot_path).name if rebuild_res.snapshot_path else None
             logger.info(
                 "tree_done",
                 doc_id=doc_id,
-                status=rebuild_res.status,
-                reason=rebuild_res.reason,
-                changed_fields=rebuild_res.changed_fields,
-                snapshot_name=snapshot_name,
+                status=res.status,
+                reason=res.reason,
+                proposal_id=res.proposal_id,
             )
         except LocalLLMUnavailableError as e:
             logger.warning("llm_unavailable", error_type=type(e).__name__, doc_id=doc_id)
@@ -519,12 +606,19 @@ def _stage_autofill_answers(ctx: BatchContext) -> bool:
     from ..pageindex.answer_generator import GenerationError, generate_answer_for_faq
     from ..pageindex.batch_answer_job import get_pending_unanswered_ids
 
+    if ctx.pre_visual_budget_reached:
+        return False
+
     for u_id in get_pending_unanswered_ids(conn, limit=cfg.max_pending):
-        if ctx.budget_exhausted():
-            logger.warning("budget_exhausted", stage="autofill", faq_id=u_id)
-            summary.status = "budget_exhausted"
-            logger.info("batch_summary", **summary.as_dict())
-            return True
+        if ctx.llm_budget_exhausted():
+            if ctx.budget_exhausted():
+                logger.warning("budget_exhausted", stage="autofill", faq_id=u_id)
+                summary.status = "budget_exhausted"
+                logger.info("batch_summary", **summary.as_dict())
+                return True
+            ctx.pre_visual_budget_reached = True
+            logger.info("llm_budget_reserved_for_visual", stage="autofill", faq_id=u_id)
+            return False
         try:
             generate_answer_for_faq(conn, u_id, ctx.llm_call)
             summary.autofill_answers_count += 1
@@ -577,6 +671,10 @@ def _stage_patient_prefill(ctx: BatchContext) -> bool:
     summary.prefill_backlog = prefill_res.backlog
     summary.errors += prefill_res.errors
 
+    if prefill_res.status == "budget_exhausted" and cfg.enable_visual_autodraft and not ctx.budget_exhausted():
+        ctx.pre_visual_budget_reached = True
+        logger.info("llm_budget_reserved_for_visual", stage="patient_prefill")
+        return False
     if prefill_res.status in ("llm_unavailable", "budget_exhausted"):
         summary.status = prefill_res.status
         logger.info("batch_summary", **summary.as_dict())
@@ -692,12 +790,21 @@ def _stage_gap_check(ctx: BatchContext) -> bool:
             llm_call=None,
             dry_run=False,
             max_topics=cfg.gap_max_topics,
+            max_trend_items=cfg.gap_max_trend_items,
         )
         summary.gap_topics_checked = g_rep.total_topics
         summary.gap_covered = g_rep.covered
         summary.gap_partial = g_rep.partial
         summary.gap_uncovered = g_rep.uncovered
         summary.gap_inserted_pending = g_rep.inserted_pending
+        ctx.gap_uncovered_topics = list(getattr(g_rep, "uncovered_topics", []) or [])
+        if cfg.snapshot_dir:
+            snap_dir = Path(cfg.snapshot_dir)
+            snap_dir.mkdir(parents=True, exist_ok=True)
+            (snap_dir / "gap_uncovered_topics.json").write_text(
+                _json.dumps(ctx.gap_uncovered_topics, ensure_ascii=False),
+                encoding="utf-8",
+            )
         logger.info(
             "gap_check_stage_completed",
             checked=summary.gap_topics_checked,
@@ -714,17 +821,18 @@ def _stage_gap_check(ctx: BatchContext) -> bool:
 
 _BATCH_STAGES: tuple[BatchStage, ...] = (
     BatchStage("soap", _stage_soap),
+    BatchStage("web_discovery", _stage_web_discovery),
+    BatchStage("gap_check", _stage_gap_check),
     BatchStage("plan_faq", _stage_plan_faq),
     BatchStage("plan_trees", _stage_plan_trees),
     BatchStage("dry_run_check", _stage_dry_run_check),
     BatchStage("health_check", _stage_health_check),
     BatchStage("generate_faq", _stage_generate_faq),
     BatchStage("rebuild_trees", _stage_rebuild_trees),
-    BatchStage("gap_check", _stage_gap_check),
     BatchStage("autofill_answers", _stage_autofill_answers),
     BatchStage("patient_prefill", _stage_patient_prefill),
     BatchStage("visual_autodraft", _stage_visual_autodraft),
-    BatchStage("video_render", _stage_video_render),
+    BatchStage("video_render", _stage_video_render, always_run=True),
 )
 
 
@@ -762,9 +870,15 @@ def run_batch(
             time_budget_seconds=cfg.time_budget_seconds,
         )
 
+        early_exit = False
         for stage in _BATCH_STAGES:
+            if early_exit and not stage.always_run:
+                continue
             if stage.run(ctx):
-                return ctx.summary
+                early_exit = True
+
+        if early_exit:
+            return ctx.summary
 
         ctx.summary.status = "completed"
         logger.info("batch_summary", **ctx.summary.as_dict())

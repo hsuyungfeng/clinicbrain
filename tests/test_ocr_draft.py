@@ -115,6 +115,7 @@ def test_never_touches_database_or_writers():
 
 @pytest.mark.skipif(shutil.which("tesseract") is None, reason="本機未安裝 tesseract")
 def test_real_tesseract_english(tmp_path):
+    pytest.importorskip("PIL", reason="Pillow 未安裝（非必要相依）")
     from PIL import Image, ImageDraw, ImageFont
 
     img = Image.new("RGB", (600, 120), "white")

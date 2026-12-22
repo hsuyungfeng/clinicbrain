@@ -204,3 +204,155 @@ def test_notify_flow_failure_non_fatal_when_herdr_missing(
     state.message = "Simulated failure"
 
     prefect_flows.notify_flow_failure(flow_obj, flow_run, state)
+
+
+def test_nightly_batch_flow_skip_faq_passes_flag(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """skip_faq=True 應傳入 --skip-faq；預設 False 則不傳入。"""
+    from scripts import run_nightly_batch
+
+    captured_argv: list[list[str]] = []
+
+    def fake_main(argv=None) -> int:
+        captured_argv.append(list(argv or []))
+        return 0
+
+    monkeypatch.setattr(run_nightly_batch, "main", fake_main)
+    lock_file = tmp_path / "local_llm_8080.lock"
+
+    with prefect_test_harness():
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+            skip_faq=True,
+        )
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+        )
+
+    assert "--skip-faq" in captured_argv[0]
+    assert "--skip-faq" not in captured_argv[1]
+
+
+def test_nightly_batch_flow_visual_autodraft_flags(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """enable_visual_autodraft=True 應傳入 --enable-visual-autodraft 與上限；預設不傳入。"""
+    from scripts import run_nightly_batch
+
+    captured_argv: list[list[str]] = []
+
+    def fake_main(argv=None) -> int:
+        captured_argv.append(list(argv or []))
+        return 0
+
+    monkeypatch.setattr(run_nightly_batch, "main", fake_main)
+    lock_file = tmp_path / "local_llm_8080.lock"
+
+    with prefect_test_harness():
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+            enable_visual_autodraft=True,
+            max_visual_autodraft=3,
+        )
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+        )
+
+    argv_on = captured_argv[0]
+    assert "--enable-visual-autodraft" in argv_on
+    assert argv_on[argv_on.index("--max-visual-autodraft") + 1] == "3"
+    assert "--enable-visual-autodraft" not in captured_argv[1]
+
+
+
+def test_nightly_batch_flow_video_render_limit_flag(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """video_render_limit 有值時應傳入 --video-render-limit；未指定則不傳入。"""
+    from scripts import run_nightly_batch
+
+    captured_argv: list[list[str]] = []
+
+    def fake_main(argv=None) -> int:
+        captured_argv.append(list(argv or []))
+        return 0
+
+    monkeypatch.setattr(run_nightly_batch, "main", fake_main)
+    lock_file = tmp_path / "local_llm_8080.lock"
+
+    with prefect_test_harness():
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+            video_render_limit=10,
+        )
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+        )
+
+    argv_on = captured_argv[0]
+    assert argv_on[argv_on.index("--video-render-limit") + 1] == "10"
+    assert "--video-render-limit" not in captured_argv[1]
+
+
+def test_nightly_batch_flow_gap_check_inputs_flags(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """gap 檢查三項輸入有值時應傳入對應旗標（趨勢網址可多個）；未指定則不傳入。"""
+    from scripts import run_nightly_batch
+
+    captured_argv: list[list[str]] = []
+
+    def fake_main(argv=None) -> int:
+        captured_argv.append(list(argv or []))
+        return 0
+
+    monkeypatch.setattr(run_nightly_batch, "main", fake_main)
+    lock_file = tmp_path / "local_llm_8080.lock"
+
+    with prefect_test_harness():
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+            gap_icd_json_path="data/icd10/agg.json",
+            gap_trend_urls=["https://a.example/rss", "https://b.example/rss"],
+            gap_allowlist_path="data/trends/allow.json",
+            gap_max_topics=80,
+            gap_max_trend_items=10,
+        )
+        prefect_flows.nightly_batch_flow(
+            db_path=str(tmp_path / "test.db"),
+            allow_prod_db=False,
+            dry_run=True,
+            llm_lock_path=str(lock_file),
+        )
+
+    argv_on = captured_argv[0]
+    assert argv_on[argv_on.index("--gap-icd-json") + 1] == "data/icd10/agg.json"
+    assert argv_on[argv_on.index("--gap-allowlist") + 1] == "data/trends/allow.json"
+    urls = [argv_on[i + 1] for i, a in enumerate(argv_on) if a == "--gap-trend-url"]
+    assert urls == ["https://a.example/rss", "https://b.example/rss"]
+    assert argv_on[argv_on.index("--gap-max-topics") + 1] == "80"
+    assert argv_on[argv_on.index("--gap-max-trend-items") + 1] == "10"
+    for flag in ("--gap-icd-json", "--gap-trend-url", "--gap-allowlist", "--gap-max-topics", "--gap-max-trend-items"):
+        assert flag not in captured_argv[1]

@@ -15,6 +15,7 @@ _THINK_OPEN_RE = re.compile(r"<think>.*", re.DOTALL)
 _CODE_BLOCK_RE = re.compile(r"```(?:json)?\s*(.*?)\s*```", re.DOTALL)
 
 VALID_SCENE1_BLUEPRINTS = (
+    "nerve_pathway",
     "process_diagram",
     "skin_energy",
     "laser_action",
@@ -355,7 +356,33 @@ def _shape_dermal_support(raw_params: dict[str, Any]) -> Optional[dict[str, Any]
     }
 
 
+NERVE_PATHWAY_ENUM = ("dermatome_thoracic", "sciatic", "trigeminal", "median_carpal")
+
+
+def _shape_nerve_pathway(raw: dict[str, Any]) -> Optional[dict[str, Any]]:
+    nerve = raw.get("nerve", "dermatome_thoracic")
+    if nerve not in NERVE_PATHWAY_ENUM:
+        return None
+    out: dict[str, Any] = {"nerve": nerve}
+    for key in ("origin_label", "region_label", "lesion_label"):
+        val = raw.get(key)
+        if not isinstance(val, str) or not val.strip() or len(val.strip()) > 12:
+            return None
+        out[key] = val.strip()
+    steps = raw.get("step_labels")
+    if not isinstance(steps, list) or len(steps) != 3:
+        return None
+    shaped_steps: list[str] = []
+    for st in steps:
+        if not isinstance(st, str) or not st.strip() or len(st.strip()) > 12:
+            return None
+        shaped_steps.append(st.strip())
+    out["step_labels"] = shaped_steps
+    return out
+
+
 _SCENE1_SHAPERS: dict[str, Callable[[dict[str, Any]], Optional[dict[str, Any]]]] = {
+    "nerve_pathway": _shape_nerve_pathway,
     "process_diagram": _shape_process_diagram,
     "skin_energy": _shape_skin_energy,
     "cyst_excision": _shape_cyst_excision,
@@ -380,6 +407,22 @@ def shape_scene1_params(
         return pathology_shaper(raw_params)
     shaper = _SCENE1_SHAPERS.get(bp)
     return shaper(raw_params) if shaper else None
+
+
+CONTRAST_ICON_ENUM = (
+    "water_cup",
+    "breathable_wear",
+    "no_scratch",
+    "wash_hands",
+    "mask",
+    "ointment",
+    "rest",
+    "diet",
+    "exercise",
+    "doctor",
+    "thermometer",
+    "vaccine",
+)
 
 
 def shape_scene2_contrast_params(raw_params: dict[str, Any]) -> Optional[dict[str, Any]]:
@@ -414,25 +457,65 @@ def shape_scene2_contrast_params(raw_params: dict[str, Any]) -> Optional[dict[st
     if right_fill not in PALETTE_TOKENS:
         right_fill = "accent"
 
+    # 2026-12-16：超過字數上限不再硬切（曾把說明切成半句，如「黴菌容」），改回傳 None 讓模型重寫
+    limits = {"title": 8, "note": 14, "core_label": 8, "footnote": 16}
+    for side in (left, right):
+        for key, max_len in limits.items():
+            val = side.get(key)
+            if isinstance(val, str) and len(val.strip()) > max_len:
+                return None
+
+    left_icon = left.get("icon")
+    if left_icon is not None and left_icon not in CONTRAST_ICON_ENUM:
+        return None
+
+    right_points = right.get("points")
+    shaped_points: Optional[list[str]] = None
+    if right_points is not None:
+        if not isinstance(right_points, list) or not (2 <= len(right_points) <= 3):
+            return None
+        shaped_points = []
+        for pt in right_points:
+            if not isinstance(pt, str) or not pt.strip() or len(pt.strip()) > 12:
+                return None
+            shaped_points.append(pt.strip())
+
+    right_icons = right.get("icons")
+    shaped_icons: Optional[list[str]] = None
+    if right_icons is not None:
+        if not isinstance(right_icons, list) or any(ic not in CONTRAST_ICON_ENUM for ic in right_icons):
+            return None
+        shaped_icons = list(right_icons)
+
+    left_out: dict[str, Any] = {
+        "title": left["title"].strip()[:8],
+        "note": left["note"].strip()[:14],
+        "mode": left_mode,
+        "core_effect": left_effect,
+        "core_label": left["core_label"].strip()[:8],
+        "footnote": left["footnote"].strip()[:16],
+        "unit_fill": left_fill,
+    }
+    if left_icon is not None:
+        left_out["icon"] = left_icon
+
+    right_out: dict[str, Any] = {
+        "title": right["title"].strip()[:8],
+        "note": right["note"].strip()[:14],
+        "mode": right_mode,
+        "rows": int(rows) if isinstance(rows, int) and not isinstance(rows, bool) and 1 <= rows <= 4 else 3,
+        "per_row": int(per_row) if isinstance(per_row, int) and not isinstance(per_row, bool) and 3 <= per_row <= 8 else 5,
+        "footnote": right["footnote"].strip()[:16],
+        "unit_fill": right_fill,
+    }
+    if shaped_points is not None:
+        right_out["points"] = shaped_points
+    if shaped_icons is not None:
+        right_out["icons"] = shaped_icons
+
     return {
-        "left": {
-            "title": left["title"].strip()[:8],
-            "note": left["note"].strip()[:14],
-            "mode": left_mode,
-            "core_effect": left_effect,
-            "core_label": left["core_label"].strip()[:8],
-            "footnote": left["footnote"].strip()[:16],
-            "unit_fill": left_fill,
-        },
-        "right": {
-            "title": right["title"].strip()[:8],
-            "note": right["note"].strip()[:14],
-            "mode": right_mode,
-            "rows": int(rows) if isinstance(rows, int) and not isinstance(rows, bool) and 1 <= rows <= 4 else 3,
-            "per_row": int(per_row) if isinstance(per_row, int) and not isinstance(per_row, bool) and 3 <= per_row <= 8 else 5,
-            "footnote": right["footnote"].strip()[:16],
-            "unit_fill": right_fill,
-        },
+        "left": left_out,
+        "right": right_out,
     }
 
 
@@ -458,10 +541,33 @@ def shape_scene3_timeline_params(
     unit_fill = raw_params.get("unit_fill", "accent")
     if unit_fill not in PALETTE_TOKENS:
         unit_fill = "accent"
-    return {
+    out: dict[str, Any] = {
         "milestones": [m_item.strip()[:8] for m_item in milestones],
         "unit_effect": unit_effect,
         "connectors": connectors,
         "units": int(units) if isinstance(units, int) and not isinstance(units, bool) and 2 <= units <= 5 else 3,
         "unit_fill": unit_fill,
     }
+    red_flags = raw_params.get("red_flags")
+    if red_flags is not None:
+        if not isinstance(red_flags, list) or not (1 <= len(red_flags) <= 3):
+            return None
+        shaped_rf: list[str] = []
+        for rf in red_flags:
+            if not isinstance(rf, str) or not rf.strip() or len(rf.strip()) > 10:
+                return None
+            shaped_rf.append(rf.strip())
+        out["red_flags"] = shaped_rf
+
+    stage_notes = raw_params.get("stage_notes")
+    if stage_notes is not None:
+        if not isinstance(stage_notes, list) or len(stage_notes) != 3:
+            return None
+        shaped_sn: list[str] = []
+        for sn in stage_notes:
+            if not isinstance(sn, str) or not sn.strip() or len(sn.strip()) > 24:
+                return None
+            shaped_sn.append(sn.strip())
+        out["stage_notes"] = shaped_sn
+
+    return out

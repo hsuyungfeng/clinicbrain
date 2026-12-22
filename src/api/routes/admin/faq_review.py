@@ -18,7 +18,7 @@ from src.ingestion.url_guard import UnsafeUrlError, validate_public_url
 from src.pageindex import batch_answer_job
 from src.pageindex.rag_ask import ask_with_data
 from src.pageindex.answer_generator import GenerationError, generate_answer_for_faq, is_answer_thin
-from src.pageindex.faq_review import MAX_BATCH_SIZE, batch_review_faqs, get_faq, has_metadata_column, has_review_status, set_review_status, update_faq_content
+from src.pageindex.faq_review import MAX_BATCH_SIZE, batch_review_faqs, count_faq_rows, select_faq_rows, get_faq, has_metadata_column, has_review_status, set_review_status, update_faq_content
 from src.pageindex.faq_writer import upsert_faqs
 from src.pageindex.web_source_adapter import UrlFetchDeps, UrlFetchError, build_service_text, fetch_clinic_page, get_shared_robots, get_shared_throttle, optional_missing_fields
 from src.scraper.fetch import build_user_agent
@@ -46,6 +46,7 @@ def get_admin_review_faqs(
     category: Optional[str] = Query(None, pattern="^(special|general)$", description="special/general"),
     clinic_id: Optional[str] = Query(None),
     source_type: Optional[str] = Query(None),
+    triage: Literal["all", "green", "yellow"] = Query("all"),
     limit: int = Query(50, ge=1, le=200),
     offset: int = Query(0, ge=0),
     conn: sqlite3.Connection = Depends(get_read_db),
@@ -79,26 +80,31 @@ def get_admin_review_faqs(
     where_sql = ("WHERE " + " AND ".join(where_clauses)) if where_clauses else ""
 
     cur = conn.cursor()
-    cur.execute(f"SELECT COUNT(*) FROM faq_cache {where_sql}", tuple(params))
-    total = cur.fetchone()[0]
+    where_cond = " AND ".join(where_clauses) or "1=1"
+    total = count_faq_rows(cur, where_cond, tuple(params))
 
     has_meta = has_metadata_column(conn)
     select_meta = ", metadata" if has_meta else ""
 
-    query_sql = f"""
-        SELECT id, clinic_id, topic_key, question, answer, category,
-               source_type, content_version, needs_regeneration,
-               review_status, reviewed_at, created_at, updated_at{select_meta}
-        FROM faq_cache
-        {where_sql}
-        ORDER BY id DESC
-        LIMIT ? OFFSET ?
-    """
+    select_list = (
+        "id, clinic_id, topic_key, question, answer, category, "
+        "source_type, content_version, needs_regeneration, "
+        f"review_status, reviewed_at, created_at, updated_at{select_meta}"
+    )
     query_params = list(params) + [limit, offset]
-    cur.execute(query_sql, tuple(query_params))
-    rows = cur.fetchall()
+    rows = select_faq_rows(
+        cur,
+        select_list,
+        where_cond,
+        tuple(query_params),
+        order_sql="id DESC",
+        limit_sql="? OFFSET ?",
+    )
+
+    from src.visual.triage import classify_faq_triage
 
     faqs = []
+    triage_counts = {"green": 0, "yellow": 0}
     for r in rows:
         item = dict(r)
         if has_meta and item.get("metadata"):
@@ -108,11 +114,17 @@ def get_admin_review_faqs(
             except Exception:
                 pass
         item["needs_answer"] = is_answer_thin(item.get("question"), item.get("answer"))
-        faqs.append(item)
+        triage_info = classify_faq_triage(item.get("question") or "", item.get("answer") or "")
+        item.update(triage_info)
+        tier = triage_info["triage_tier"]
+        triage_counts[tier] = triage_counts.get(tier, 0) + 1
+        if triage == "all" or tier == triage:
+            faqs.append(item)
 
     return {
         "faqs": faqs,
         "total": total,
+        "triage_counts": triage_counts,
         "limit": limit,
         "offset": offset,
     }
@@ -124,7 +136,10 @@ def approve_admin_faq(
     conn: sqlite3.Connection = Depends(get_write_db),
 ):
     """將指定 ID 之待審 FAQ 核准發布，使其在快取短路與自然語言查詢中生效。"""
-    res = set_review_status(conn, [faq_id], "approved", enforce_general_warning=True)
+    try:
+        res = set_review_status(conn, [faq_id], "approved", enforce_general_warning=True)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     if faq_id in res.changed:
         return {"status": "ok", "message": f"FAQ {faq_id} 已核准發布", "id": faq_id}
     else:
@@ -137,13 +152,29 @@ def approve_admin_faq(
         )
 
 
+def _validate_reject_reason(reason: Optional[str]) -> str:
+    cleaned = (reason or "").strip()
+    if len(cleaned) < 4:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="駁回原因為必填，且至少需 4 個字元",
+        )
+    return cleaned
+
+
 @router.post("/review/faqs/{faq_id}/reject", summary="駁回指定 FAQ 草稿")
 def reject_admin_faq(
     faq_id: int,
+    payload: Optional[dict[str, Any]] = None,
     conn: sqlite3.Connection = Depends(get_write_db),
 ):
     """將指定 ID 之待審 FAQ 標記為駁回 (rejected)。"""
-    res = set_review_status(conn, [faq_id], "rejected")
+    raw_reason = payload.get("reason") if isinstance(payload, dict) else None
+    reason = _validate_reject_reason(str(raw_reason) if raw_reason is not None else None)
+    try:
+        res = set_review_status(conn, [faq_id], "rejected", reason=reason)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)) from exc
     if faq_id in res.changed:
         return {"status": "ok", "message": f"FAQ {faq_id} 已駁回", "id": faq_id}
     else:
@@ -162,23 +193,17 @@ def get_admin_review_summary(
 ):
     """提供 Web 儀表板關鍵指標數字。"""
     cur = conn.cursor()
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending'")
-    pending_total = cur.fetchone()[0]
+    pending_total = count_faq_rows(cur, "review_status = 'pending'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending' AND category = 'special'")
-    pending_special = cur.fetchone()[0]
+    pending_special = count_faq_rows(cur, "review_status = 'pending' AND category = 'special'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending' AND category = 'general'")
-    pending_general = cur.fetchone()[0]
+    pending_general = count_faq_rows(cur, "review_status = 'pending' AND category = 'general'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'pending' AND source_type = 'soap_distilled'")
-    pending_soap_distilled = cur.fetchone()[0]
+    pending_soap_distilled = count_faq_rows(cur, "review_status = 'pending' AND source_type = 'soap_distilled'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'approved'")
-    approved_total = cur.fetchone()[0]
+    approved_total = count_faq_rows(cur, "review_status = 'approved'")
 
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status = 'rejected'")
-    rejected_total = cur.fetchone()[0]
+    rejected_total = count_faq_rows(cur, "review_status = 'rejected'")
 
     soap_records_total = 0
     try:
@@ -265,7 +290,10 @@ def batch_admin_review(
     if not has_review_status(conn):
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="資料庫尚未建立審核欄位")
     try:
-        result = batch_review_faqs(conn, req.faq_ids, req.action)
+        clean_reason = _validate_reject_reason(getattr(req, "reason", None)) if req.action == "reject" else ""
+        result = batch_review_faqs(conn, req.faq_ids, req.action, reason=clean_reason)
+    except RuntimeError as e:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(e)) from e
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e)) from e
     return {"status": "ok", "action": req.action, **result}

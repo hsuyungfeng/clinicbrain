@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-12-16T10:11:17.287Z",
+  "session_id": "23bb4382-8adb-4743-bea1-0fc4840e4319",
+  "role": null,
+  "role_id": null,
+  "phase": "72",
+  "phase_name": "visual-engine-scene23-refresh",
+  "phase_dir": ".planning/phases/72-visual-engine-scene23-refresh",
+  "plan": 1,
+  "task": 7,
+  "total_tasks": 8,
+  "status": "paused",
+  "completed_tasks": [
+    {"id": 1, "name": "第一場景規則（目錄鎖定、ICD 器官、invalid_organ_system、scene1_mismatch、missing_red_flag、contrast 不截斷）", "status": "done", "commit": "8d41eea（已 push main）"},
+    {"id": 2, "name": "72-PLAN 撰寫、PLANCHECK/PRECHECK PASS（agy）、D1–D5 收斂", "status": "done"},
+    {"id": 3, "name": "agy 執行 T1–T5 第一至六輪（worktree 分支 phase72-engine）", "status": "done"},
+    {"id": 4, "name": "Claude 驗收截圖：第二場景文字卡＋SVG、第三場景警訊卡置頂、帶狀皰疹 nerve_pathway", "status": "done"},
+    {"id": 5, "name": "舊 IR 相容：5 支已核准動畫新舊引擎 mp4 逐位元相同", "status": "done"},
+    {"id": 6, "name": "快取紀錄更新腳本 scripts/refresh_video_cache_salt.py＋3 測試", "status": "done", "commit": "255cdd6（分支）"},
+    {"id": 7, "name": "agy 第七輪：清除 11 個非既有測試失敗", "status": "in_progress", "progress": "agy 已 commit 778516a（nerve_pathway 座標）、b8e3210（admin api 測試）；tests/test_visual_phase72_scene23.py 尚有未 commit 修改"}
+  ],
+  "remaining_tasks": [
+    {"id": 7, "name": "等 agy 在 SUMMARY 寫『第七輪』", "status": "in_progress"},
+    {"id": 8, "name": "Claude UAT 重跑三條驗收指令 → 合併 main → push → refresh_video_cache_salt --apply → prefect deploy", "status": "not_started"}
+  ],
+  "blockers": [
+    {"description": "第六輪後仍有 11 個非既有測試失敗（e2e parse、nerve_pathway、engine safe-zone/geometry、admin api）", "type": "technical", "workaround": "已派 agy 第七輪"},
+    {"description": "主機 ECC 未啟用（JGINYUE X99-TI D3 PLUS；BIOS 改了沒生效），下午兩次無紀錄硬當機；換 4×32GB 後 40 分鐘穩定", "type": "human_action", "workaround": "使用者查 BIOS / 精粵客服 / memtest86+"}
+  ],
+  "async_jobs": [],
+  "human_actions_pending": [
+    {"action": "BIOS 開啟 ECC 或確認主機板不支援；跑 memtest86+", "context": "下午 15:46、16:32 兩次無紀錄硬當機，ECC is disabled", "blocking": false},
+    {"action": "審核今天重產的 3 支動畫（已核准）與 gap check 產生的待審 FAQ（第一晚上限 200）", "context": "03:30 夜間批次", "blocking": false}
+  ],
+  "decisions": [
+    {"decision": "agy 用 Gemini 4 Hydrogen 是對的", "rationale": "使用者確認", "phase": "72"},
+    {"decision": "帶狀皰疹改 nerve_pathway（只改 36 病目錄這一筆）", "rationale": "使用者同意 D1", "phase": "72"},
+    {"decision": "舊動畫不重做；不把每晚渲染上限調到 30", "rationale": "新舊引擎對舊 IR 輸出逐位元相同；399 支 stale 是 12/15 9dbe116 改版造成，本來就需重渲染", "phase": "72"},
+    {"decision": "Phase 72 工作只在 worktree 分支 phase72-engine，驗收通過前不碰 main", "rationale": "Prefect 夜間批次直接跑 clinicbrain 工作目錄", "phase": "72"}
+  ],
+  "uncommitted_files": [" M db/clinic_dump.sql（main，非本 session 改動，需另以 chore(db) 提交）", " M tests/test_visual_phase72_scene23.py（worktree clinicbrain-wt-p72，agy 第七輪進行中）"],
+  "next_action": "讀 .planning/phases/72-visual-engine-scene23-refresh/72-SUMMARY.md 的『第七輪』；在 /home/hsuyungfeng/DevSoft/clinicbrain-wt-p72 的 HEAD 自己重跑三條驗收指令（見 72-UAT.md），只容許 2 個既有失敗；通過才合併",
+  "context_notes": "agy 多次回報『通過』但無法在 HEAD 重現，Claude 必須親自重跑測試並看圖；Hermes 在 herdr pane wB:pK 待命。"
+}

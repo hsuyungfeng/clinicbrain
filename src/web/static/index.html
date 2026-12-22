@@ -35,6 +35,9 @@
             <button class="nav-tab py-4 px-2 font-medium text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent" data-tab="tab-trees">
                 🌳 臨床推理樹簽核
             </button>
+            <button class="nav-tab py-4 px-2 font-medium text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent" data-tab="tab-tree-regen">
+                🧬 推理樹重建候選
+            </button>
             <button class="nav-tab py-4 px-2 font-medium text-sm text-gray-500 hover:text-gray-700 border-b-2 border-transparent flex items-center gap-1.5" data-tab="tab-visuals">
                 🎬 醫學動畫管理
                 <span id="navVisualsBadge" class="bg-indigo-100 text-indigo-700 text-xs px-2 py-0.5 rounded-full font-bold">--</span>
@@ -307,6 +310,26 @@
                 <div class="skeleton"></div>
                 <div class="skeleton"></div>
             </div>
+        </section>
+
+        <!-- 頁籤：推理樹重建候選審核 (Phase 70)：醫師核准後才覆寫 live 內容 -->
+        <section id="tab-tree-regen" class="tab-content hidden">
+            <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-800">推理樹重建候選審核</h2>
+                    <p class="text-xs text-gray-500 mt-1">夜間重建產生的候選稿，核准後才會覆寫線上內容並遞增版本；駁回則線上內容不變。</p>
+                </div>
+                <div class="flex space-x-3 items-center flex-wrap gap-2">
+                    <select id="treeRegenFilterStatus" aria-label="候選狀態" class="text-sm border border-gray-300 rounded px-3 py-1.5 bg-white">
+                        <option value="pending" selected>待審 (pending)</option>
+                        <option value="approved">已核准 (approved)</option>
+                        <option value="rejected">已駁回 (rejected)</option>
+                        <option value="all">全部 (all)</option>
+                    </select>
+                    <button id="btnRefreshTreeRegen" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-4 py-1.5 rounded transition">重新整理</button>
+                </div>
+            </div>
+            <div id="treeRegenContainer" class="space-y-6"></div>
         </section>
 
         <!-- 頁籤：醫學解說動畫管理 (Phase 31 & Phase 39) -->
@@ -640,7 +663,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="/admin/visual_engine.js?v=20261113-7"></script>
     <script type="module" src="/admin/anatomy_viewer.js?v=20261113-7"></script>
-    <script src="/admin/app.js?v=20261113-7"></script>
+    <script src="/admin/app.js?v=20261208-1"></script>
     <!-- 共用：新增診所對話框（任一機構代碼下拉選單選「＋ 新增診所」時開啟） -->
     <div id="clinicCreateModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true" aria-labelledby="clinicCreateTitle">
         <form id="clinicCreateForm" class="bg-white rounded-lg shadow-xl border border-gray-200 w-full max-w-lg p-6 space-y-3">

@@ -24,7 +24,7 @@ from typing import Any, Iterable, Optional, Sequence, Union
 from src.general.answer_compose import clip_at_sentence
 from src.ingestion.convert_chinese import to_traditional
 from src.ingestion.generate_faq import validate_single_faq
-from src.pageindex.faq_review import visible_faq_sql
+from src.pageindex.faq_review import select_faq_rows, visible_faq_sql
 from src.pageindex.tree_review import visible_tree_sql
 from src.query.router import mask_prices
 
@@ -297,18 +297,14 @@ def enumerate_prefill_topics(
             continue
 
         # 查詢已核准之同 topic_key FAQ（排除 pending 或 rejected）
-        cur.execute(
-            f"""
-            SELECT id, content_version, question, answer
-            FROM faq_cache
-            WHERE clinic_id IS NULL AND topic_key = ?
-              AND {faq_vis}
-              AND (review_status IS NULL OR review_status NOT IN ('pending', 'rejected'))
-            ORDER BY id
-            """,
+        faq_rows = select_faq_rows(
+            cur,
+            "id, content_version, question, answer",
+            f"clinic_id IS NULL AND topic_key = ? AND {faq_vis}"
+            " AND (review_status IS NULL OR review_status NOT IN ('pending', 'rejected'))",
             (st_key,),
+            order_sql="id",
         )
-        faq_rows = cur.fetchall()
         if not faq_rows:
             # 無已核准資料者不列入（不憑空生成）
             continue
@@ -337,6 +333,30 @@ def enumerate_prefill_topics(
         ))
 
     return results
+
+
+def merge_topic_sources(
+    cache_misses: list[tuple[str, int]],
+    gap_uncovered: list[str],
+    *,
+    max_topics: int = 5,
+) -> list[str]:
+    """合併 cache_stats 未命中查詢與缺口檢查 uncovered 主題，去重後依需求×缺口排序截斷。"""
+    if max_topics <= 0:
+        return []
+    gap_set = {t.strip() for t in gap_uncovered if t and t.strip()}
+    scores: dict[str, float] = {}
+    for topic, freq in cache_misses:
+        t = topic.strip()
+        if not t:
+            continue
+        gap_weight = 2.0 if t in gap_set else 1.0
+        scores[t] = max(scores.get(t, 0.0), (max(0, int(freq)) + 1) * gap_weight)
+    for t in gap_set:
+        if t not in scores:
+            scores[t] = 2.0
+    ordered = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    return [t for t, _ in ordered[:max_topics]]
 
 
 def _parse_iso_datetime(val: Any) -> Optional[datetime]:
@@ -394,13 +414,12 @@ def plan_prefill(
             clinic_cond = "clinic_id = ?"
             params = [topic.clinic_id, f"{topic.topic_key}-%"]
 
-        query = f"""
-            SELECT id, topic_key, question, {status_select}, {meta_select}
-            FROM faq_cache
-            WHERE {clinic_cond} AND topic_key LIKE ?
-        """
-        cur.execute(query, params)
-        rows = cur.fetchall()
+        rows = select_faq_rows(
+            cur,
+            f"id, topic_key, question, {status_select}, {meta_select}",
+            f"{clinic_cond} AND topic_key LIKE ?",
+            params,
+        )
 
         existing_by_intent: dict[str, dict[str, Any]] = {}
         for r in rows:

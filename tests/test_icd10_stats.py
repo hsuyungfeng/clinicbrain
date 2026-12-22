@@ -199,3 +199,75 @@ def test_get_top_clinic_diseases_combines_sources():
     assert res[0]["count"] == 5
     assert res[0]["source"] == "mixed"
     assert res[1]["icd10"] == "J11.1"
+
+
+def _add_catalog_row(conn, index_no, system, name, icd10, topic_key):
+    conn.execute(
+        "INSERT INTO nhi_catalog_1_400 (index_no, id, system, category, name, icd10, alias, keywords, "
+        "clinical_feature, topic_key, visual_available) VALUES (?, ?, ?, '', ?, ?, '[]', '[]', '', ?, 1)",
+        (index_no, f"x{index_no}", system, name, icd10, topic_key),
+    )
+
+
+def test_aggregated_system_hint_avoids_prefix_and_cross_system_matches():
+    """帶 system 的聚合項目只在同科別做精確比對；不走前 3 碼／病名退回，未命中即用自身 label。"""
+    conn = _make_db()
+    _add_catalog_row(conn, 378, "dental", "全口放射線治療後猛暴性齲齒", "K02.61", "nhi-d378-k02-61")
+    _add_catalog_row(conn, 341, "tcm", "中醫慢性頑固性濕疹", "L30.9", "nhi-c341-l30-9")
+    conn.commit()
+    items = [
+        {"icd10": "K02.9", "count": 300, "label": "齲齒（蛀牙）", "system": "dental"},
+        {"icd10": "L30.9", "count": 200, "label": "濕疹與皮膚炎", "system": "western"},
+        {"icd10": "J06.9", "count": 100, "label": "感冒", "system": "western"},
+    ]
+    by_code = {d["icd10"]: d for d in get_top_clinic_diseases(conn, aggregated_counts=items, limit=10)}
+
+    # K02.9：不得因前 3 碼對到冷門的放射性齲齒
+    assert by_code["K02.9"]["catalog_matched"] is False
+    assert by_code["K02.9"]["disease_name"] == "齲齒（蛀牙）"
+    # L30.9（西醫）：不得精確對到中醫主題
+    assert by_code["L30.9"]["catalog_matched"] is False
+    assert by_code["L30.9"]["disease_name"] == "濕疹與皮膚炎"
+    # J06.9（西醫）：同科別精確命中仍沿用既有主題
+    assert by_code["J06.9"]["topic_key"] == "nhi-w001-j06-9"
+
+
+def test_aggregated_without_system_keeps_legacy_prefix_fallback():
+    """未帶 system 的聚合項目維持原有比對行為（前 3 碼退回）。"""
+    conn = _make_db()
+    _add_catalog_row(conn, 378, "dental", "全口放射線治療後猛暴性齲齒", "K02.61", "nhi-d378-k02-61")
+    conn.commit()
+    res = get_top_clinic_diseases(
+        conn, aggregated_counts=[{"icd10": "K02.9", "count": 5, "label": "齲齒"}], limit=5
+    )
+    assert res[0]["topic_key"] == "nhi-d378-k02-61"
+
+
+def test_same_code_in_different_systems_stays_separate():
+    """同一代碼分屬西醫與中醫時應各自成題（不合併次數），未命中題目的 topic_key 帶科別以免互相覆蓋。"""
+    conn = _make_db()
+    items = [
+        {"icd10": "I10", "count": 500, "label": "原發性高血壓", "system": "western"},
+        {"icd10": "I10", "count": 40, "label": "中醫調理高血壓", "system": "tcm"},
+    ]
+    res = get_top_clinic_diseases(conn, aggregated_counts=items, limit=10)
+    assert [(d["icd10"], d["count"], d["disease_name"]) for d in res] == [
+        ("I10", 500, "原發性高血壓"),
+        ("I10", 40, "中醫調理高血壓"),
+    ]
+    assert res[0]["topic_key"] != res[1]["topic_key"]
+    assert res[1]["topic_key"] == "icd10-tcm-i10"
+
+
+def test_system_tagged_exact_match_keeps_own_label_as_title():
+    """帶 system 的項目精確命中同科別冷門主題時，題目名稱仍用自身 label（保留既有 topic_key 關聯）。"""
+    conn = _make_db()
+    _add_catalog_row(conn, 341, "tcm", "中醫慢性頑固性濕疹（濕熱內蘊日久血虛風燥）", "L30.9", "nhi-c341-l30-9")
+    conn.commit()
+    res = get_top_clinic_diseases(
+        conn,
+        aggregated_counts=[{"icd10": "L30.9", "count": 9, "label": "中醫調理濕疹", "system": "tcm"}],
+        limit=5,
+    )
+    assert res[0]["disease_name"] == "中醫調理濕疹"
+    assert res[0]["topic_key"] == "nhi-c341-l30-9"

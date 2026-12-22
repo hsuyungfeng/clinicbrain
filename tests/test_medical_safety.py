@@ -486,3 +486,21 @@ def test_user_approved_symptoms_persistent_pain_and_abnormal_swelling():
     assert has_doctor_warning("若症狀加重請回診。") is False
     assert has_doctor_warning("若感覺不舒服請盡速就醫。") is False
 
+
+
+# ---- 治療結果描述豁免（2026-12-15）：治療週期／療程間隔不應被 DX-4 擋下，但給藥指示仍必須攔截 ----
+
+def test_treatment_outcome_dependence_not_flagged():
+    """「減少口服止痛藥依賴」「拉長間隔」描述治療結果，不是給藥指示，應放行。"""
+    from src.ingestion.medical_safety import check_dosage_prescription
+
+    text = "許多病患日後可逐漸拉長間隔或減少口服止痛藥依賴，治療後可拉長間隔。"
+    assert check_dosage_prescription(text) is None
+
+
+def test_dosing_instruction_near_outcome_wording_still_blocked():
+    """結果描述字眼不得讓給藥指示漏網：含用量、停藥等指示字眼者仍須攔截。"""
+    from src.ingestion.medical_safety import check_dosage_prescription
+
+    assert check_dosage_prescription("請逐漸減少止痛藥的用量，每天服用兩次。") is not None
+    assert check_dosage_prescription("逐漸停止口服止痛藥。") == "DX-4"

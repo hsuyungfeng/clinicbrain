@@ -100,6 +100,8 @@ class BatchReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["approve", "reject"]
     faq_ids: list[StrictInt] = Field(..., min_length=1, max_length=MAX_BATCH_SIZE)
+    # 駁回時必填（由路由以 _validate_reject_reason 驗證）；核准時忽略
+    reason: Optional[str] = Field(None, max_length=500)
 
 
 class ClinicCreateRequest(BaseModel):
@@ -173,6 +175,8 @@ class VisualBatchReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     action: Literal["approve", "reject"]
     asset_ids: list[StrictInt] = Field(..., min_length=1, max_length=200)
+    reason_code: Optional[str] = None
+    reason_text: str = ""
 
 
 

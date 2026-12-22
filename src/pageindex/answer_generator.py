@@ -16,6 +16,10 @@ from typing import Callable, Optional
 from .faq_review import REVIEW_GATED_SOURCES, has_metadata_column, has_review_status
 
 PLACEHOLDER_QUESTION_PREFIX = "【診所文件】"
+GAP_PLACEHOLDER_ANSWER = (
+    "此為系統依高頻診斷碼或近期醫療趨勢預先建立之待審衛教題目，"
+    "請由本地模型自動補齊或醫師審核編修後再行發布。"
+)
 MIN_ANSWER_CHARS = 100
 MAX_ANSWER_CHARS = 600
 THIN_ANSWER_CHARS = 30  # 低於此長度視為「尚未補齊」
@@ -85,7 +89,7 @@ def is_answer_thin(question: str, answer: str) -> bool:
     - 非佔位題：答案不足 THIN_ANSWER_CHARS 字即待補齊。
     """
     a = (answer or "").strip()
-    if not a:
+    if not a or a == GAP_PLACEHOLDER_ANSWER:
         return True
     q = question or ""
     if q.startswith(PLACEHOLDER_QUESTION_PREFIX):

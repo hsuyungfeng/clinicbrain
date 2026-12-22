@@ -308,13 +308,14 @@ def test_admin_visual_approve_and_reject(test_client, isolated_db_path):
     assert res_get.json()["review_status"] == "approved"
 
     # 駁回
-    res_rej = test_client.post(f"/api/v1/admin/visuals/{asset_id}/reject")
+    assert test_client.post(f"/api/v1/admin/visuals/{asset_id}/reject", json={}).status_code == 422
+    res_rej = test_client.post(f"/api/v1/admin/visuals/{asset_id}/reject", json={"reason_code": "first_scene_mismatch"})
     assert res_rej.status_code == 200
     assert res_rej.json()["review_status"] == "rejected"
 
     # 404 測試
     assert test_client.post("/api/v1/admin/visuals/999999/approve").status_code == 404
-    assert test_client.post("/api/v1/admin/visuals/999999/reject").status_code == 404
+    assert test_client.post("/api/v1/admin/visuals/999999/reject", json={"reason_code": "first_scene_mismatch"}).status_code == 404
 
 
 def test_admin_visual_autodraft_flow(test_client, isolated_db_path, monkeypatch):
@@ -421,7 +422,7 @@ def test_admin_visuals_batch_review(test_client, isolated_db_path):
     assert set(data_app["processed_ids"]) == set(ids)
 
     # 2. 批量駁回
-    res_rej = test_client.post("/api/v1/admin/visuals/batch", json={"action": "reject", "asset_ids": ids})
+    res_rej = test_client.post("/api/v1/admin/visuals/batch", json={"action": "reject", "asset_ids": ids, "reason_code": "first_scene_mismatch"})
     assert res_rej.status_code == 200
     data_rej = res_rej.json()
     assert data_rej["status"] == "ok"

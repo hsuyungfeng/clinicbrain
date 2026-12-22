@@ -75,6 +75,21 @@ class LLMEmptyOutputError(RuntimeError):
 class LLMTruncatedError(LLMEmptyOutputError):
     """本地 LLM 輸出達 max_tokens 被截斷，視為失敗。"""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        usage: Optional[dict] = None,
+        completion_tokens: int = 0,
+        content_len: int = 0,
+        reasoning_len: int = 0,
+    ) -> None:
+        super().__init__(message)
+        self.usage = usage
+        self.completion_tokens = completion_tokens
+        self.content_len = content_len
+        self.reasoning_len = reasoning_len
+
 
 # 忠實引用資料的任務（RAG 提問）：單次請求關閉重複懲罰並降低溫度，避免模型為了「不重複」而改字、掉字
 FAITHFUL_SAMPLING = {
@@ -154,6 +169,29 @@ def _ensure_llm_healthy(timeout: int = 5) -> str:
     return check_llm_health(timeout=timeout)
 
 
+def get_active_model_id(base_url: Optional[str] = None) -> Optional[str]:
+    """取得目前本地端點啟用中的模型 ID（重用 /v1/models TTL 快取；離線或失敗時回傳 None）。"""
+    if base_url is None:
+        try:
+            return _ensure_llm_healthy(timeout=5)
+        except Exception:
+            return None
+    normalized = base_url.rstrip("/")
+    models_endpoint = f"{normalized}/v1/models"
+    client = _get_http_client()
+    try:
+        response = client.get(models_endpoint, timeout=5)
+        if response.status_code != 200:
+            return None
+        data = response.json()
+        models = data.get("data", []) or data.get("models", [])
+        if models:
+            return models[0].get("id") or models[0].get("name") or None
+        return None
+    except Exception:
+        return None
+
+
 def local_llm_call(prompt: str, timeout: int = 420, sampling: Optional[dict] = None) -> str:
     """呼叫本機 llama-server，回傳 message.content（忽略 reasoning_content）。
 
@@ -167,11 +205,12 @@ def local_llm_call(prompt: str, timeout: int = 420, sampling: Optional[dict] = N
     _ensure_llm_healthy(timeout=5)
     base_url, llm_endpoint, _ = _resolve_endpoints()
 
+    # 不預設送 reasoning_effort：伺服器若以 --reasoning off 啟動，模板會拒絕
+    # 「思考設定衝突」並回 500（2026-12-14 實測）。需要時由 sampling 明確指定。
     payload = {
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.2,
         "max_tokens": 6144,
-        "reasoning_effort": "low",
     }
     if sampling:
         payload.update(sampling)
@@ -209,9 +248,17 @@ def local_llm_call(prompt: str, timeout: int = 420, sampling: Optional[dict] = N
     first_choice = choices[0]
     fr = first_choice.get("finish_reason")
     if fr == "length":
-        usage = resp_json.get("usage", {})
+        usage = resp_json.get("usage", {}) or {}
+        msg = first_choice.get("message") or {}
+        content_len = len(msg.get("content") or "")
+        reasoning_len = len(msg.get("reasoning_content") or "")
+        completion_tokens = int(usage.get("completion_tokens") or 0)
         raise LLMTruncatedError(
-            f"本地 LLM 輸出達長度限制被截斷（finish_reason=length, usage={usage}）"
+            f"本地 LLM 輸出達長度限制被截斷（finish_reason=length, usage={usage}）",
+            usage=usage,
+            completion_tokens=completion_tokens,
+            content_len=content_len,
+            reasoning_len=reasoning_len,
         )
 
     message = first_choice.get("message", {})

@@ -294,7 +294,8 @@ def test_conftest_isolated_conn_has_review_status(isolated_conn):
     """測試 conftest 提供的 isolated_conn 已包含審核欄位且既有資料全為 approved。"""
     assert has_review_status_column(isolated_conn)
     cur = isolated_conn.cursor()
-    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status != 'approved'")
+    # 正式庫會有夜間批次產生的 pending 草稿，故不再假設全部 approved；只驗證值域合法
+    cur.execute("SELECT COUNT(*) FROM faq_cache WHERE review_status IS NULL OR review_status NOT IN ('pending','approved','rejected')")
     assert cur.fetchone()[0] == 0
     cur.execute("SELECT COUNT(*) FROM faq_cache")
     assert cur.fetchone()[0] >= 40
@@ -385,7 +386,10 @@ def test_alter_follows_schema_definition(tmp_path: Path):
         conn.close()
 
     orig_schema = SCHEMA_PATH.read_text(encoding="utf-8")
-    mod_schema = orig_schema.replace("DEFAULT 'approved' CHECK", "DEFAULT 'pending' CHECK", 1)
+    # 只改 faq_cache 區塊內的預設值（page_index_trees 同樣有 DEFAULT 'approved'，不可誤改）
+    head, sep, tail = orig_schema.partition("CREATE TABLE IF NOT EXISTS faq_cache (")
+    assert sep, "schema 中找不到 faq_cache 定義"
+    mod_schema = head + sep + tail.replace("DEFAULT 'approved' CHECK", "DEFAULT 'pending' CHECK", 1)
     assert mod_schema != orig_schema
 
     tmp_schema_file = tmp_path / "modified_schema.sql"

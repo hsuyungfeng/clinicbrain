@@ -8,6 +8,7 @@
 4. SQLite FTS5 trigram 全文檢索雙向檢索驗證。
 """
 
+import pytest
 from pathlib import Path
 import sqlite3
 import sys
@@ -75,6 +76,7 @@ class TestVendomeDistillation(unittest.TestCase):
     def tearDown(self):
         self.conn.close()
 
+    @pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
     def test_vendome_trees_count_and_structure(self):
         """驗證 27 棵專屬推理樹存在且具備標準四段式結構與合法欄位。"""
         doc_ids = [f"{CLINIC_ID}-{slug}" for slug in EXPECTED_VENDOME_PROCEDURES]
@@ -113,6 +115,7 @@ class TestVendomeDistillation(unittest.TestCase):
             self.assertEqual(src, "clinic_upload")
             self.assertEqual(rev, "approved")
 
+    @pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
     def test_vendome_faqs_count_and_relevance(self):
         """驗證 54 筆高頻口語 FAQ 存在且每療程至少 2 筆。"""
         self.cur.execute(
@@ -142,6 +145,7 @@ class TestVendomeDistillation(unittest.TestCase):
             tk = f"{CLINIC_ID}-{slug}"
             self.assertEqual(topic_counts.get(tk, 0), 2, f"主題 {tk} 的 FAQ 數量非 2 筆")
 
+    @pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
     def test_vendome_data_compliance(self):
         """驗證所有樹與 FAQ 零價格洩漏、零保證療效、零政治爭議與零簡體字。"""
         # 檢查推理樹

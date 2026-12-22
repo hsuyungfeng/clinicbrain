@@ -110,9 +110,9 @@ def validate_catalog_entry(entry: dict[str, Any]) -> tuple[bool, str]:
 
     # Phase 35-02：Scene 1 必須為 pathology_mechanism，且器官系統與專科一一對應
     scene1 = ir["scenes"][0]
-    if scene1["blueprint"] != "pathology_mechanism":
+    if scene1["blueprint"] not in ("pathology_mechanism", "nerve_pathway"):
         return False, "scene1_blueprint"
-    if scene1["params"].get("organ_system") != SYSTEM_BY_SPECIALTY[entry["specialty"]]:
+    if scene1["blueprint"] == "pathology_mechanism" and scene1["params"].get("organ_system") != SYSTEM_BY_SPECIALTY[entry["specialty"]]:
         return False, "organ_system_mismatch"
 
     # Phase 35-03：場景 2 必須為基層誘因對照模式，場景 3 必須為基層病程模式

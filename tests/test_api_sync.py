@@ -30,6 +30,7 @@ def api_client(isolated_db_path, monkeypatch):
         yield client
 
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_sync_export_all_entities(api_client, isolated_db_path):
     """測試匯出所有實體（trees, faqs, notes, hours），驗證資料結構與筆數。"""
     payload = {

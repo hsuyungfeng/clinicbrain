@@ -1,0 +1,9 @@
+{
+  "purpose": "gap_check 每日趨勢 RSS 白名單（只抓標題轉成 pending 待審題目，不抓內文）",
+  "allowed_domains": [
+    {"host": "www.mohw.gov.tw", "path_prefixes": ["/rss-"], "name": "衛生福利部"},
+    {"host": "www.fda.gov.tw", "path_prefixes": ["/TC/rss"], "name": "食品藥物管理署"},
+    {"host": "www.cdc.gov.tw", "path_prefixes": ["/RSS/RssXml/"], "name": "疾病管制署"},
+    {"host": "www.hpa.gov.tw", "path_prefixes": ["/Pages/Detail.aspx"], "name": "國民健康署"}
+  ]
+}

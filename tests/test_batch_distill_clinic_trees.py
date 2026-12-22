@@ -3,6 +3,7 @@
 單元測試：門診 8 大核心手術臨床推理樹與動畫草稿批次提煉驗證。
 """
 
+import pytest
 import json
 from pathlib import Path
 import sqlite3
@@ -68,6 +69,7 @@ class TestBatchDistillClinicTrees(unittest.TestCase):
     def tearDown(self):
         self.conn.close()
 
+    @pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
     def test_page_index_trees_count_and_preserved(self):
         """驗證推理樹總數至少 14 筆（緻妍 14 筆且涵蓋其他診所通用樹），且既有 6 筆醫美樹完好無損。"""
         self.cur.execute("SELECT count(*) FROM page_index_trees")
@@ -85,6 +87,7 @@ class TestBatchDistillClinicTrees(unittest.TestCase):
         found_preserved = {r[0] for r in self.cur.fetchall()}
         self.assertEqual(found_preserved, set(PRESERVED_DOC_IDS))
 
+    @pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
     def test_distilled_trees_fields_and_compliance(self):
         """驗證 8 筆核心手術推理樹欄位完整且符合醫療法規規範。"""
         self.cur.execute(
@@ -158,6 +161,7 @@ class TestBatchDistillClinicTrees(unittest.TestCase):
             self.assertTrue(bool(info.get("title")), f"{doc_id} 的 blueprint 資訊缺少 title")
             self.assertTrue(bool(info.get("params_template")), f"{doc_id} 的 blueprint 資訊缺少 params_template")
 
+    @pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
     def test_polymorphic_scene2_and_scene3(self):
         """驗證場景 2 與場景 3 具備多型態幾何，不再全體固定為 mass/layered/none。"""
         expected_keys = [f"tree-{doc_id}" for doc_id in TARGET_DOC_IDS]

@@ -457,3 +457,28 @@ def test_runner_visual_autodraft_single_failure_does_not_halt_batch(tmp_path: Pa
     assert conn.execute("SELECT COUNT(*) FROM visual_assets WHERE review_status = 'approved'").fetchone()[0] == 0
 
     conn.close()
+
+
+def test_autodraft_rejects_dosage_prescription_text_and_writes_nothing(tmp_path: Path):
+    """醫療安全：草稿文字含用藥劑量或處方建議（DX 規則）時不得寫入 visual_assets。"""
+    conn = _init_test_db(tmp_path / "test_safety.db")
+    tree = {
+        "id": 2,
+        "doc_id": "unsafe-dose",
+        "title": "用藥說明",
+        "summary_text": "用藥說明",
+        "review_status": "approved",
+    }
+    unsafe_title = "每天服用兩次，每次一顆，劑量加倍效果更好"
+    data = json.loads(VALID_MODEL_JSON)
+    data["topic_key"] = "tree-unsafe-dose"
+    data["title"] = unsafe_title
+    fake_llm = Mock(return_value="```json\n" + json.dumps(data, ensure_ascii=False) + "\n```")
+
+    res = autodraft_tree_to_pending(conn, tree, fake_llm)
+
+    assert res["status"] != "ok", "含用藥劑量的草稿不得通過"
+    count = conn.execute(
+        "SELECT COUNT(*) FROM visual_assets WHERE topic_key = 'tree-unsafe-dose'"
+    ).fetchone()[0]
+    assert count == 0, "違規草稿不得寫入 visual_assets"

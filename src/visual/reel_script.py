@@ -183,10 +183,15 @@ def build_fallback_reel_script(conn: sqlite3.Connection, topic_key: str) -> Reel
 
 
 def _default_ornith_call(prompt: str, llm_url: str, timeout_sec: float) -> str:
+    from src.pageindex.llm_client import get_active_model_id
+
+    model_id = get_active_model_id()
+    if not model_id:
+        raise RuntimeError("local_llm_unavailable: no active model")
     resp = httpx.post(
         llm_url,
         json={
-            "model": "Ornith-1.5-35B",
+            "model": model_id,
             "messages": [
                 {
                     "role": "system",

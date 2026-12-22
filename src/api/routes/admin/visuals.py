@@ -45,11 +45,13 @@ def list_admin_visuals(
     status: Literal["pending", "approved", "rejected", "all"] = "pending",
     clinic_id: Optional[str] = Query(None, description="診所代碼篩選"),
     scope: Literal["all", "clinic", "general"] = "all",
+    triage: Literal["all", "green", "yellow"] = "all",
     limit: int = Query(100, ge=1, le=500),
     offset: int = Query(0, ge=0),
     conn: sqlite3.Connection = Depends(get_read_db),
 ):
     from src.visual.review import list_visual_assets
+    from src.visual.triage import classify_visual_triage
 
     items, total = list_visual_assets(
         conn,
@@ -59,10 +61,24 @@ def list_admin_visuals(
         limit=limit,
         offset=offset,
     )
+    triage_counts = {"green": 0, "yellow": 0}
+    enriched_items = []
+    for item in items:
+        triage_info = classify_visual_triage(
+            item.get("ir_json"),
+            item.get("topic_name") or item.get("doc_id") or "",
+        )
+        item.update(triage_info)
+        tier = triage_info["triage_tier"]
+        triage_counts[tier] = triage_counts.get(tier, 0) + 1
+        if triage == "all" or tier == triage:
+            enriched_items.append(item)
+
     return {
-        "visuals": items,
-        "items": items,
+        "visuals": enriched_items,
+        "items": enriched_items,
         "total": total,
+        "triage_counts": triage_counts,
         "limit": limit,
         "offset": offset,
     }
@@ -166,6 +182,7 @@ def approve_admin_visual(
             detail="資料庫尚未建立 visual_assets 資料表",
         )
 
+
     # 若核准目標為 -v2 平行候選列，一鍵晉升取代 V1 並清理 -v2 暫存列
     row = conn.execute("SELECT topic_key FROM visual_assets WHERE id = ?", (asset_id,)).fetchone()
     if row is not None and str(row[0] or "").endswith("-v2"):
@@ -190,9 +207,73 @@ def approve_admin_visual(
     }
 
 
+VISUAL_REJECT_REASONS = (
+    "first_scene_mismatch",
+    "wrong_organ_or_region",
+    "text_truncated_or_overlap",
+    "medical_content_error",
+    "missing_or_wrong_red_flag",
+    "other",
+)
+
+
+class VisualRejectRequest(BaseModel):
+    reason_code: Literal[
+        "first_scene_mismatch",
+        "wrong_organ_or_region",
+        "text_truncated_or_overlap",
+        "medical_content_error",
+        "missing_or_wrong_red_flag",
+        "other",
+    ]
+    reason_text: str = ""
+
+
+def _append_visual_reject_reason(
+    conn: sqlite3.Connection,
+    asset_id: int,
+    reason_code: str,
+    reason_text: str,
+) -> None:
+    import os
+    from datetime import datetime, timezone
+
+    if reason_code == "other" and len((reason_text or "").strip()) < 4:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="選擇「其他」時，reason_text 必填且至少 4 個字元",
+        )
+
+    row = conn.execute("SELECT metadata FROM visual_assets WHERE id = ?", (asset_id,)).fetchone()
+    if row is None:
+        return
+    try:
+        meta = json.loads(row[0]) if row[0] else {}
+        if not isinstance(meta, dict):
+            meta = {}
+    except Exception:
+        meta = {}
+    reasons = meta.get("review_reasons")
+    if not isinstance(reasons, list):
+        reasons = []
+    reasons.append({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "reason_code": reason_code,
+        "reason_text": (reason_text or "").strip(),
+        "reviewer": os.getenv("REVIEW_PHYSICIAN", "unknown"),
+    })
+    meta["review_reasons"] = reasons
+    conn.execute(
+        "UPDATE visual_assets SET metadata = ? WHERE id = ?",
+        (json.dumps(meta, ensure_ascii=False), asset_id),
+    )
+    conn.commit()
+
+
 @router.post("/visuals/{asset_id}/reject", summary="醫師駁回視覺解說卡")
 def reject_admin_visual(
     asset_id: int,
+    req: VisualRejectRequest,
     conn: sqlite3.Connection = Depends(get_write_db),
 ):
     from src.visual.review import set_review_status
@@ -204,10 +285,17 @@ def reject_admin_visual(
             detail="資料庫尚未建立 visual_assets 資料表",
         )
 
+    if req.reason_code == "other" and len((req.reason_text or "").strip()) < 4:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="選擇「其他」時，reason_text 必填且至少 4 個字元",
+        )
+
     res = set_review_status(conn, "", "rejected", asset_id=asset_id)
     if res.get("status") == "not_found":
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="找不到指定的視覺資產")
 
+    _append_visual_reject_reason(conn, asset_id, req.reason_code, req.reason_text)
     return {"status": "ok", "id": asset_id, "review_status": "rejected"}
 
 
@@ -226,6 +314,18 @@ def batch_admin_visuals_review(
             detail="資料庫尚未建立 visual_assets 資料表",
         )
 
+    if req.action == "reject":
+        if req.reason_code not in VISUAL_REJECT_REASONS:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="批次駁回必須提供有效的 reason_code",
+            )
+        if req.reason_code == "other" and len((req.reason_text or "").strip()) < 4:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail="選擇「其他」時，reason_text 必填且至少 4 個字元",
+            )
+
     processed_ids = []
     failed_reasons = {}
 
@@ -239,6 +339,8 @@ def batch_admin_visuals_review(
                     res = set_review_status(conn, "", "approved", asset_id=asset_id, commit=False)
             else:
                 res = set_review_status(conn, "", "rejected", asset_id=asset_id, commit=False)
+                if res.get("status") == "ok":
+                    _append_visual_reject_reason(conn, asset_id, req.reason_code, req.reason_text)
 
             if res.get("status") == "ok":
                 processed_ids.append(asset_id)

@@ -102,8 +102,8 @@ def test_handle_query_ambiguous_not_truncated_by_limit(isolated_conn):
 
 
 def test_handle_query_special_missing_clinic_id_raises_value_error(isolated_conn):
-    """測試 special 路由缺少 clinic_id 時仍拋出 ValueError，短路不繞過必填檢查。"""
-    q = "音波拉提術後照護重點有哪些？"
+    """診所營運問句缺少 clinic_id 時仍拋出 ValueError，快取短路不得繞過必填檢查。"""
+    q = "診所幾點開門？"
     _insert_test_faq(isolated_conn, q, "冰敷並保濕。", "t-cache-err")
 
     with pytest.raises(ValueError) as exc_info:
@@ -338,6 +338,7 @@ def test_adversarial_integration_broad_queries(conn, q_broad):
 # 3. 真實資料庫回歸測試
 # ==============================================================================
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_real_database_faq_self_hit_regression(conn):
     """真實資料回歸：正式庫中分類為 special 且標準化問句全庫唯一之 FAQ，自我查詢必須短路。"""
     cur = conn.cursor()

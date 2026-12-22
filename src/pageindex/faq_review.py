@@ -77,6 +77,8 @@ def list_faqs(
     topic_key: Optional[str] = None,
     source_type: Optional[str] = None,
     category: Optional[str] = None,
+    batch: Optional[int] = None,
+    source_kind: Optional[str] = None,
 ) -> list[dict[str, Any]]:
     """列出指定審核狀態的 FAQ 列表（依 id 升冪排列）。可選 topic_key, source_type, category 篩選。"""
     if not has_review_status(conn):
@@ -98,8 +100,21 @@ def list_faqs(
         where_clauses.append("category = ?")
         params.append(category)
 
+    if source_kind is not None:
+        if source_kind in ("", "empty"):
+            where_clauses.append("COALESCE(json_extract(metadata, '$.source_kind'), '') = ''")
+        else:
+            where_clauses.append("json_extract(metadata, '$.source_kind') = ?")
+            params.append(source_kind)
+
     where_sql = " AND ".join(where_clauses)
-    params.extend([limit, offset])
+    effective_limit = batch if batch is not None else limit
+    params.extend([effective_limit, offset])
+    order_sql = (
+        "ORDER BY COALESCE(topic_key, '') ASC, id ASC"
+        if (batch is not None or source_kind is not None)
+        else "ORDER BY id ASC"
+    )
 
     has_meta = has_metadata_column(conn)
     select_meta = ", metadata" if has_meta else ""
@@ -118,7 +133,7 @@ def list_faqs(
                review_status, reviewed_at, created_at, updated_at{select_meta}
         FROM faq_cache
         WHERE {where_sql}
-        ORDER BY id ASC
+        {order_sql}
         LIMIT ? OFFSET ?
         """,
         tuple(params),
@@ -312,12 +327,23 @@ def regen_marked_rows(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     ]
 
 
+def get_review_physician() -> str:
+    """讀取設定之單一審核醫師名稱（REVIEW_PHYSICIAN），未設定時拒絕執行。"""
+    import os
+
+    physician = os.environ.get("REVIEW_PHYSICIAN", "").strip()
+    if not physician:
+        raise RuntimeError("REVIEW_PHYSICIAN 未設定，拒絕執行審核狀態變更")
+    return physician
+
+
 def set_review_status(
     conn: sqlite3.Connection,
     faq_ids: list[int],
     new_status: str,
     *,
     enforce_general_warning: bool = False,
+    reason: str = "",
 ) -> ReviewResult:
     """
     修改指定 FAQ 之審核狀態。
@@ -338,6 +364,10 @@ def set_review_status(
         raise RuntimeError(
             "資料庫尚未建立審核欄位，請先執行 scripts/migrate_faq_review_status.py 遷移腳本！"
         )
+
+    reviewer: Optional[str] = None
+    if new_status in (REVIEW_APPROVED, REVIEW_REJECTED):
+        reviewer = get_review_physician()
 
     changed: list[int] = []
     skipped: list[tuple[int, str]] = []
@@ -432,6 +462,26 @@ def set_review_status(
                 )
 
         changed.append(faq_id)
+        if reviewer is not None:
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS faq_review_log (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    faq_id INTEGER NOT NULL,
+                    action TEXT NOT NULL,
+                    reviewer TEXT NOT NULL,
+                    reason TEXT NOT NULL DEFAULT '',
+                    acted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+                """
+            )
+            cur.execute(
+                """
+                INSERT INTO faq_review_log (faq_id, action, reviewer, reason)
+                VALUES (?, ?, ?, ?)
+                """,
+                (faq_id, new_status, reviewer, reason or ""),
+            )
 
     conn.commit()
     return ReviewResult(changed=changed, skipped=skipped)
@@ -454,7 +504,13 @@ def sanitize_faq_text(text: str) -> str:
     return cleaned if isinstance(cleaned, str) else str(cleaned)
 
 
-def batch_review_faqs(conn: sqlite3.Connection, faq_ids: list[int], action: str) -> dict:
+def batch_review_faqs(
+    conn: sqlite3.Connection,
+    faq_ids: list[int],
+    action: str,
+    *,
+    reason: str = "",
+) -> ReviewResult:
     """批量核准／駁回：單一交易、單一權威路徑（set_review_status）。
 
     - action 僅限 approve／reject；ID 去重後最多 MAX_BATCH_SIZE 筆（呼叫端另做型別驗證）。
@@ -470,7 +526,7 @@ def batch_review_faqs(conn: sqlite3.Connection, faq_ids: list[int], action: str)
         raise ValueError(f"單次批次最多 {MAX_BATCH_SIZE} 筆")
     new_status = REVIEW_APPROVED if action == "approve" else REVIEW_REJECTED
     try:
-        res = set_review_status(conn, ids, new_status, enforce_general_warning=True)
+        res = set_review_status(conn, ids, new_status, enforce_general_warning=True, reason=reason)
     except Exception:
         conn.rollback()
         raise
@@ -556,3 +612,78 @@ def update_faq_content(
         raise ValueError("同診所同主題已有相同題目") from e
     conn.commit()
     return True
+
+
+# ---------------------------------------------------------------------------
+# 受控存取 helper（faq_read_guard 白名單模組）
+#
+# 其他模組一律透過以下函式讀寫 faq_cache，不得自行撰寫 FROM faq_cache。
+# where_sql 由呼叫端組出（例如 visible_faq_sql / 審核條件），本模組只負責表名與執行。
+# db 可為 sqlite3.Connection 或 Cursor（兩者皆提供 execute）。
+# ---------------------------------------------------------------------------
+
+
+def select_faq_rows(
+    db: Any,
+    select_list: str,
+    where_sql: str,
+    params: Any = (),
+    order_sql: str = "",
+    limit_sql: str = "",
+) -> list[tuple]:
+    """執行 SELECT {select_list} FROM faq_cache WHERE {where_sql}，回傳全部列。"""
+    sql = f"SELECT {select_list} FROM faq_cache WHERE {where_sql}"
+    if order_sql:
+        sql += f" ORDER BY {order_sql}"
+    if limit_sql:
+        sql += f" LIMIT {limit_sql}"
+    return db.execute(sql, params).fetchall()
+
+
+def count_faq_rows(db: Any, where_sql: str, params: Any = ()) -> int:
+    """回傳符合條件的 faq_cache 列數。"""
+    return int(db.execute(f"SELECT COUNT(*) FROM faq_cache WHERE {where_sql}", params).fetchone()[0])
+
+
+def select_all_faq_rows(db: Any, select_list: str) -> list[tuple]:
+    """全表讀取（僅供已受控的全量掃描，例如新知偵測）。"""
+    return db.execute(f"SELECT {select_list} FROM faq_cache").fetchall()
+
+
+def delete_faq_row(db: Any, faq_id: int) -> None:
+    """刪除單一 faq_cache 列（呼叫端須先確認來源可被刪除）。"""
+    db.execute("DELETE FROM faq_cache WHERE id = ?", (faq_id,))
+
+
+def find_faq_id(db: Any, clinic_id: Any, topic_key: Any, question: str, source_type: str) -> Optional[int]:
+    """依 (clinic_id, topic_key, question) 找出列；同來源優先，回傳 id 或 None。"""
+    row = db.execute(
+        """
+        SELECT id FROM faq_cache
+        WHERE clinic_id IS ? AND topic_key IS ? AND question = ?
+        ORDER BY (source_type = ?) DESC, id
+        LIMIT 1
+        """,
+        (clinic_id, topic_key, question, source_type),
+    ).fetchone()
+    return int(row[0]) if row else None
+
+
+def mark_faq_approved(db: Any, faq_id: int) -> None:
+    """將單一列標記為 approved（以 id 限定，不連帶同題其他列）。"""
+    db.execute(
+        "UPDATE faq_cache SET review_status = 'approved', reviewed_at = CURRENT_TIMESTAMP WHERE id = ?",
+        (faq_id,),
+    )
+
+
+def count_all_faq_rows(db: Any) -> int:
+    """回傳 faq_cache 全表列數（統計用途）。"""
+    return int(db.execute("SELECT COUNT(*) FROM faq_cache").fetchone()[0])
+
+
+def count_faq_fts_matches(db: Any, term: str) -> int:
+    """回傳 FTS 索引（trigram）對單一詞的命中數，僅供同步驗證使用。"""
+    return int(db.execute(
+        "SELECT count(*) FROM faq_cache_fts WHERE faq_cache_fts MATCH ?", (term,)
+    ).fetchone()[0])

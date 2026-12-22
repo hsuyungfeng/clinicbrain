@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initDashboard();
     initReviewSection();
     initTreesSection();
+initTreeRegenSection();
     initVisualsSection();
     initUploadSection();
     initSoapSection();
@@ -94,6 +95,7 @@ function initTabNavigation() {
             if (targetId === "tab-dashboard") loadDashboardSummary();
             if (targetId === "tab-review") loadReviewFaqs();
             if (targetId === "tab-trees") loadTrees();
+            if (targetId === "tab-tree-regen") loadTreeRegen();
             if (targetId === "tab-visuals") {
                 const sel = document.getElementById("visualsFilterStatus");
                 const pendText = document.getElementById("statVisualsPendingTotal")?.textContent || "0";
@@ -324,6 +326,7 @@ async function loadReviewFaqs() {
     if (clinic) url += `&clinic_id=${encodeURIComponent(clinic)}`;
     if (category) url += `&category=${encodeURIComponent(category)}`;
     if (source) url += `&source_type=${encodeURIComponent(source)}`;
+    if (currentFaqTriage !== "all") url += `&triage=${encodeURIComponent(currentFaqTriage)}`;
 
     try {
         const resp = await fetch(url, { headers: getAuthHeaders() });
@@ -333,6 +336,33 @@ async function loadReviewFaqs() {
         }
         const data = await resp.json();
         const faqs = data.faqs || [];
+        renderTriageBar(
+            "faqTriageBar",
+            container,
+            data.triage_counts,
+            currentFaqTriage,
+            faqs,
+            (tier) => { currentFaqTriage = tier; loadReviewFaqs(); },
+            async (greenFaqs) => {
+                if (!greenFaqs.length) return;
+                const preview = greenFaqs.slice(0, 15).map((f, idx) => `${idx + 1}. ${f.question || f.topic_key}`).join("\n");
+                const more = greenFaqs.length > 15 ? `\n...等共 ${greenFaqs.length} 筆` : "";
+                if (!window.confirm(`確定要批次核准以下 ${greenFaqs.length} 筆綠燈 FAQ 嗎？\n\n${preview}${more}`)) return;
+                const ids = greenFaqs.map(f => f.id);
+                const r = await fetch("/api/v1/admin/review/faqs/batch", {
+                    method: "POST",
+                    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "approve", faq_ids: ids }),
+                });
+                const resData = await r.json().catch(() => ({}));
+                if (r.ok && (resData.success_count || 0) > 0) {
+                    showToast(`已成功批次核准 ${resData.success_count} 筆綠燈 FAQ`, "success");
+                    loadReviewFaqs();
+                } else {
+                    showToast("批次核准綠燈 FAQ 失敗", "error");
+                }
+            },
+        );
         if (faqs.length === 0) {
             setStatusBox(container, "🎉 當前無任何待簽核衛教草稿。", "empty");
             return;
@@ -351,6 +381,43 @@ async function loadReviewFaqs() {
         setStatusBox(container, "連線失敗", "error");
     }
 }
+
+function renderTriageBar(barId, container, counts, currentTriage, items, onFilter, onBatchApprove) {
+    let bar = document.getElementById(barId);
+    if (!bar) {
+        bar = el("div", "flex flex-wrap items-center gap-2 mb-3 p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs");
+        bar.id = barId;
+        container.parentNode.insertBefore(bar, container);
+    }
+    const greenCount = counts?.green ?? 0;
+    const yellowCount = counts?.yellow ?? 0;
+    const totalCount = greenCount + yellowCount;
+
+    const mkBtn = (label, active, cls, handler) => {
+        const b = el("button", `px-2.5 py-1 rounded-md font-medium border transition ${active ? cls : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"}`, label);
+        b.type = "button";
+        b.addEventListener("click", handler);
+        return b;
+    };
+
+    const nodes = [
+        mkBtn(`全部 (${totalCount})`, currentTriage === "all", "bg-slate-800 text-white border-slate-800", () => onFilter("all")),
+        mkBtn(`🟢 滿分無違規 (${greenCount})`, currentTriage === "green", "bg-emerald-600 text-white border-emerald-600", () => onFilter("green")),
+        mkBtn(`🟡 需醫師重點看過 (${yellowCount})`, currentTriage === "yellow", "bg-amber-500 text-white border-amber-500", () => onFilter("yellow")),
+    ];
+
+    if (greenCount > 0) {
+        const greenItems = items.filter(x => x.triage_tier === "green");
+        const approveBtn = el("button", "ml-auto px-3 py-1 rounded-md font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition", `🟢 一鍵批次核准目前綠燈項 (${greenItems.length})`);
+        approveBtn.type = "button";
+        approveBtn.addEventListener("click", () => onBatchApprove(greenItems));
+        nodes.push(approveBtn);
+    }
+    bar.replaceChildren(...nodes);
+}
+
+let currentFaqTriage = "all";
+let currentVisualTriage = "all";
 
 function badge(text, cls) {
     return el("span", "badge " + cls, text);
@@ -435,6 +502,39 @@ function createFaqReviewCard(faq) {
         if (faq.metadata.condition) metaDiv.appendChild(el("div", "", `• 標的疾病：${faq.metadata.condition}`));
         if (faq.metadata.record_count) metaDiv.appendChild(el("div", "", `• 參考臨床病歷數：${faq.metadata.record_count} 筆`));
         body.appendChild(metaDiv);
+    }
+
+    // 若有 Research 證據來源資訊（僅渲染 https 連結）
+    if (faq.metadata && typeof faq.metadata === "object" && (faq.metadata.source_kind === "research" || Array.isArray(faq.metadata.sources))) {
+        const sources = Array.isArray(faq.metadata.sources) ? faq.metadata.sources : [];
+        const flags = Array.isArray(faq.metadata.flags) ? faq.metadata.flags : [];
+        if (sources.length > 0 || flags.length > 0) {
+            const srcDiv = el("div", "faq-meta faq-research-sources");
+            srcDiv.appendChild(el("div", "meta-title", "📚 研究證據來源"));
+            sources.forEach((src) => {
+                if (!src || typeof src !== "object") return;
+                const url = typeof src.url === "string" ? src.url.trim() : "";
+                if (!url.startsWith("https://")) return;
+                const row = el("div", "faq-source-item");
+                const link = el("a", "", src.title || url);
+                link.href = url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                row.appendChild(document.createTextNode("• "));
+                row.appendChild(link);
+                const extras = [];
+                if (src.published_date) extras.push(src.published_date);
+                if (src.evidence_level) extras.push(src.evidence_level);
+                if (extras.length > 0) {
+                    row.appendChild(document.createTextNode(`（${extras.join(" / ")}）`));
+                }
+                srcDiv.appendChild(row);
+            });
+            if (flags.length > 0) {
+                srcDiv.appendChild(el("div", "faq-source-flags", `• 旗標：${flags.join("、")}`));
+            }
+            body.appendChild(srcDiv);
+        }
     }
 
     const btnArea = el("div", "btn-row faq-actions");
@@ -775,12 +875,66 @@ function removeCard(id) {
     reviewState.selected.delete(id);
 }
 
-async function processReview(faqId, action) {
-    try {
-        const resp = await fetch(`/api/v1/admin/review/faqs/${faqId}/${action}`, {
-            method: "POST",
-            headers: getAuthHeaders(),
+function promptRejectReason(targetLabel) {
+    return new Promise((resolve) => {
+        const overlay = document.createElement("div");
+        overlay.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:9999;";
+        const box = document.createElement("div");
+        box.style.cssText = "background:#fff;padding:20px;border-radius:10px;width:min(420px,92vw);box-shadow:0 8px 24px rgba(0,0,0,0.2);";
+        // 以 DOM API 建立元素並用 textContent 填入文字，targetLabel 一律當純文字處理
+        const title = document.createElement("h3");
+        title.style.cssText = "margin:0 0 8px;font-size:16px;";
+        title.textContent = `請填寫駁回原因（${targetLabel}）`;
+        const hint = document.createElement("p");
+        hint.style.cssText = "margin:0 0 10px;font-size:13px;color:#555;";
+        hint.textContent = "至少需 4 個字元，將記錄於審核紀錄中。";
+        const input = document.createElement("textarea");
+        input.id = "rejectReasonInput";
+        input.rows = 3;
+        input.style.cssText = "width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px;";
+        input.placeholder = "請輸入駁回原因（至少 4 字）";
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;justify-content:flex-end;gap:8px;margin-top:12px;";
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.id = "rejectCancelBtn";
+        cancelBtn.style.cssText = "padding:6px 14px;";
+        cancelBtn.textContent = "取消";
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.id = "rejectConfirmBtn";
+        confirmBtn.disabled = true;
+        confirmBtn.style.cssText = "padding:6px 14px;background:#dc2626;color:#fff;border:none;border-radius:6px;opacity:0.5;";
+        confirmBtn.textContent = "確認駁回";
+        actions.append(cancelBtn, confirmBtn);
+        box.append(title, hint, input, actions);
+        overlay.appendChild(box);
+        document.body.appendChild(overlay);
+        const cleanup = (val) => { overlay.remove(); resolve(val); };
+        input.addEventListener("input", () => {
+            const ok = input.value.trim().length >= 4;
+            confirmBtn.disabled = !ok;
+            confirmBtn.style.opacity = ok ? "1" : "0.5";
         });
+        cancelBtn.addEventListener("click", () => cleanup(null));
+        confirmBtn.addEventListener("click", () => cleanup(input.value.trim()));
+        input.focus();
+    });
+}
+
+async function processReview(faqId, action) {
+    let fetchOpts = { method: "POST", headers: getAuthHeaders() };
+    if (action === "reject") {
+        const reason = await promptRejectReason("1 筆草稿");
+        if (!reason) return;
+        fetchOpts = {
+            method: "POST",
+            headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+            body: JSON.stringify({ reason }),
+        };
+    }
+    try {
+        const resp = await fetch(`/api/v1/admin/review/faqs/${faqId}/${action}`, fetchOpts);
         const data = await resp.json().catch(() => ({}));
         if (resp.ok) {
             removeCard(faqId);
@@ -800,6 +954,12 @@ async function runBatch(action) {
     const ids = Array.from(reviewState.selected);
     if (ids.length === 0) return;
     const label = action === "approve" ? "核准發布" : "駁回";
+    let rejectReason = "";
+    if (action === "reject") {
+        const reason = await promptRejectReason(`所選 ${ids.length} 筆草稿`);
+        if (!reason) return;
+        rejectReason = reason;
+    }
     if (!window.confirm(`確定要批量${label}所選的 ${ids.length} 筆草稿嗎？`)) return;
     reviewState.busy = true;
     document.getElementById("btnBatchApprove").disabled = true;
@@ -809,10 +969,13 @@ async function runBatch(action) {
     try {
         for (let k = 0; k < ids.length; k += 100) {   // 後端單次上限 100 筆
             const chunk = ids.slice(k, k + 100);
+            const payload = action === "reject"
+                ? { action, faq_ids: chunk, reason: rejectReason }
+                : { action, faq_ids: chunk };
             const resp = await fetch("/api/v1/admin/review/batch", {
                 method: "POST",
                 headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
-                body: JSON.stringify({ action, faq_ids: chunk }),
+                body: JSON.stringify(payload),
             });
             const data = await resp.json().catch(() => ({}));
             if (!resp.ok) {
@@ -1463,7 +1626,7 @@ function buildAskVisualPlayer(visual) {
     askVisualStop = stopPlayback;
     renderFrame(0);
 
-    if (v && v.topic_key) {
+    if (visual && visual.topic_key) {
         const eduBox = el("div", "ask-edu-panel hidden");
         const eduActions = el("div", "flex items-center justify-between gap-2 mt-2");
         const eduDetails = document.createElement("details");
@@ -1473,14 +1636,14 @@ function buildAskVisualPlayer(visual) {
         eduDetails.appendChild(eduSummary);
         eduDetails.appendChild(eduBody);
         const shareLink = el("a", "text-xs text-sky-400 underline ml-2 shrink-0", "↗ 獨立分享 / A4 列印");
-        shareLink.href = "/edu/" + encodeURIComponent(v.topic_key);
+        shareLink.href = "/edu/" + encodeURIComponent(visual.topic_key);
         shareLink.target = "_blank";
         eduActions.appendChild(eduDetails);
         eduActions.appendChild(shareLink);
         eduBox.appendChild(eduActions);
         wrap.appendChild(eduBox);
 
-        fetch("/api/v1/visual/edu/" + encodeURIComponent(v.topic_key))
+        fetch("/api/v1/visual/edu/" + encodeURIComponent(visual.topic_key))
             .then(r => (r.ok ? r.json() : null))
             .then(res => {
                 if (!res || !res.edu) return;
@@ -2117,6 +2280,7 @@ async function loadVisuals() {
 
     const params = new URLSearchParams({ status, scope, limit: "500" });
     if (clinic) params.set("clinic_id", clinic);
+    if (currentVisualTriage !== "all") params.set("triage", currentVisualTriage);
 
     try {
         const resp = await fetch(`/api/v1/admin/visuals?${params.toString()}`, {
@@ -2128,6 +2292,33 @@ async function loadVisuals() {
         }
         const data = await resp.json();
         const items = data.visuals || data.items || [];
+        renderTriageBar(
+            "visualsTriageBar",
+            container,
+            data.triage_counts,
+            currentVisualTriage,
+            items,
+            (tier) => { currentVisualTriage = tier; loadVisuals(); },
+            async (greenItems) => {
+                if (!greenItems.length) return;
+                const preview = greenItems.slice(0, 15).map((v, idx) => `${idx + 1}. ${v.topic_name || v.topic_key || v.doc_id}`).join("\n");
+                const more = greenItems.length > 15 ? `\n...等共 ${greenItems.length} 筆` : "";
+                if (!window.confirm(`確定要批次核准以下 ${greenItems.length} 筆綠燈視覺解說卡嗎？\n\n${preview}${more}`)) return;
+                const ids = greenItems.map(v => v.id);
+                const r = await fetch("/api/v1/admin/visuals/batch", {
+                    method: "POST",
+                    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "approve", asset_ids: ids }),
+                });
+                const resData = await r.json().catch(() => ({}));
+                if (r.ok && (resData.success_count || 0) > 0) {
+                    showToast(`已成功批次核准 ${resData.success_count} 筆綠燈視覺卡`, "success");
+                    loadVisuals();
+                } else {
+                    showToast("批次核准綠燈視覺卡失敗", "error");
+                }
+            },
+        );
         if (items.length === 0) {
             if (status === "pending") {
                 const emptyBox = el("div", "bg-emerald-50 border border-emerald-200 rounded-xl p-8 text-center my-6 shadow-sm");
@@ -2562,9 +2753,29 @@ function createVisualReviewCard(asset) {
         btnReject.addEventListener("click", async () => {
             if (!confirm(`確定駁回動畫「${asset.title || asset.topic_key}」草稿嗎？`)) return;
             try {
+                const codeInput = window.prompt(
+                    "請選擇駁回原因代碼：\n1) first_scene_mismatch\n2) wrong_organ_or_region\n3) text_truncated_or_overlap\n4) medical_content_error\n5) missing_or_wrong_red_flag\n6) other",
+                    "first_scene_mismatch"
+                );
+                if (!codeInput) return;
+                const reasonMap = {
+                    "1": "first_scene_mismatch", "2": "wrong_organ_or_region",
+                    "3": "text_truncated_or_overlap", "4": "medical_content_error",
+                    "5": "missing_or_wrong_red_flag", "6": "other"
+                };
+                const reason_code = reasonMap[codeInput.trim()] || codeInput.trim();
+                let reason_text = "";
+                if (reason_code === "other") {
+                    reason_text = window.prompt("請輸入其他駁回原因（至少 4 個字）：", "") || "";
+                    if (reason_text.trim().length < 4) {
+                        alert("選擇「其他」時，原因至少需 4 個字元");
+                        return;
+                    }
+                }
                 const resp = await fetch(`/api/v1/admin/visuals/${asset.id}/reject`, {
                     method: "POST",
-                    headers: getAuthHeaders(),
+                    headers: { ...getAuthHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ reason_code, reason_text }),
                 });
                 const resData = await resp.json().catch(() => ({}));
                 if (resp.ok) {
@@ -3123,5 +3334,145 @@ async function runManualRefresh() {
         showToast("巡檢請求失敗", "error");
     } finally {
         if (btn) btn.disabled = false;
+    }
+}
+
+// ---- Phase 70：推理樹重建候選審核（醫師核准後才覆寫 live）----
+function initTreeRegenSection() {
+    const btn = document.getElementById("btnRefreshTreeRegen");
+    if (btn) btn.addEventListener("click", loadTreeRegen);
+    const sel = document.getElementById("treeRegenFilterStatus");
+    if (sel) sel.addEventListener("change", loadTreeRegen);
+}
+
+async function loadTreeRegen() {
+    const container = document.getElementById("treeRegenContainer");
+    if (!container) return;
+    const status = document.getElementById("treeRegenFilterStatus").value;
+    container.replaceChildren(el("div", "skeleton"));
+    try {
+        const resp = await fetch(`/api/v1/admin/review/trees/regen?status=${encodeURIComponent(status)}&limit=100`, { headers: getAuthHeaders() });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+            setStatusBox(container, apiErrorText(data, `無法載入候選列表 (HTTP ${resp.status})`), "error");
+            return;
+        }
+        const items = data.items || [];
+        if (items.length === 0) {
+            setStatusBox(container, "目前沒有符合條件的推理樹重建候選", "");
+            return;
+        }
+        container.replaceChildren(...items.map(createTreeRegenCard));
+    } catch (err) {
+        setStatusBox(container, "網路錯誤，無法載入候選列表", "error");
+    }
+}
+
+function createTreeRegenCard(item) {
+    const card = el("div", "bg-white rounded-lg border border-slate-200 shadow-sm p-4");
+    const scope = item.clinic_id ? `診所 ${item.clinic_id}` : "通用庫";
+    const head = el("div", "flex justify-between items-center flex-wrap gap-2 mb-2",
+        `#${item.id} · ${item.doc_id} · ${scope} · 狀態 ${item.status} · 基準版本 v${item.base_content_version}`);
+    card.appendChild(head);
+
+    const msg = el("div", "text-xs mt-2");
+    const detailBox = el("div", "mt-3 space-y-2");
+    card.appendChild(detailBox);
+
+    const viewBtn = el("button", "text-xs px-3 py-1 rounded border border-slate-300 hover:bg-slate-50", "檢視差異");
+    viewBtn.type = "button";
+    viewBtn.addEventListener("click", () => loadTreeRegenDiff(item.id, detailBox, msg));
+    card.appendChild(viewBtn);
+
+    if (item.status === "pending") {
+        const actions = el("div", "mt-3 flex flex-wrap gap-2 items-start");
+
+        const approveBtn = el("button", "text-xs px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white", "核准並生效");
+        approveBtn.type = "button";
+        const confirmBtn = el("button", "text-xs px-3 py-1 rounded bg-red-600 hover:bg-red-700 text-white hidden", "確認核准（將覆寫線上內容）");
+        confirmBtn.type = "button";
+        approveBtn.addEventListener("click", () => {
+            approveBtn.classList.add("hidden");
+            confirmBtn.classList.remove("hidden");
+        });
+        confirmBtn.addEventListener("click", async () => {
+            confirmBtn.disabled = true;
+            const res = await postTreeRegen(item.id, "approve");
+            msg.textContent = res.message;
+            msg.className = res.ok ? "text-xs mt-2 text-emerald-700" : "text-xs mt-2 text-red-600";
+            if (res.ok) loadTreeRegen();
+            else confirmBtn.disabled = false;
+        });
+
+        const reasonInput = el("input", "text-xs border border-slate-300 rounded px-2 py-1 w-64");
+        reasonInput.type = "text";
+        reasonInput.placeholder = "駁回原因（至少 4 字）";
+        reasonInput.maxLength = 500;
+        const rejectBtn = el("button", "text-xs px-3 py-1 rounded border border-red-300 text-red-700 hover:bg-red-50", "駁回");
+        rejectBtn.type = "button";
+        rejectBtn.addEventListener("click", async () => {
+            const reason = reasonInput.value.trim();
+            if (reason.length < 4) {
+                msg.textContent = "駁回原因至少需 4 個字元";
+                msg.className = "text-xs mt-2 text-red-600";
+                return;
+            }
+            rejectBtn.disabled = true;
+            const res = await postTreeRegen(item.id, "reject", { reason });
+            msg.textContent = res.message;
+            msg.className = res.ok ? "text-xs mt-2 text-emerald-700" : "text-xs mt-2 text-red-600";
+            if (res.ok) loadTreeRegen();
+            else rejectBtn.disabled = false;
+        });
+
+        actions.append(approveBtn, confirmBtn, reasonInput, rejectBtn);
+        card.appendChild(actions);
+    }
+    card.appendChild(msg);
+    return card;
+}
+
+async function loadTreeRegenDiff(id, box, msg) {
+    box.replaceChildren(el("div", "text-xs text-slate-500", "載入差異中…"));
+    try {
+        const resp = await fetch(`/api/v1/admin/review/trees/regen/${id}`, { headers: getAuthHeaders() });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+            box.replaceChildren(el("div", "text-xs text-red-600", apiErrorText(data, `無法載入差異 (HTTP ${resp.status})`)));
+            return;
+        }
+        const rows = [];
+        if (data.stale) {
+            rows.push(el("div", "text-xs font-semibold text-amber-700",
+                `線上版本已由 v${data.base_content_version} 變為 v${data.current_content_version}，此候選已過期，核准會被拒絕。`));
+        }
+        for (const [field, d] of Object.entries(data.diff || {})) {
+            if (d.current === d.proposed) continue;
+            rows.push(el("div", "text-xs font-semibold text-slate-700 mt-2", field));
+            rows.push(el("div", "text-xs text-slate-500", `線上：${d.current ?? ""}`));
+            rows.push(el("div", "text-xs text-emerald-800", `候選：${d.proposed ?? ""}`));
+        }
+        if (rows.length === 0) rows.push(el("div", "text-xs text-slate-500", "候選與線上內容相同"));
+        box.replaceChildren(...rows);
+    } catch (err) {
+        msg.textContent = "網路錯誤，無法載入差異";
+        msg.className = "text-xs mt-2 text-red-600";
+    }
+}
+
+async function postTreeRegen(id, action, body) {
+    const headers = Object.assign({}, getAuthHeaders());
+    const opts = { method: "POST", headers };
+    if (body) {
+        headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(body);
+    }
+    try {
+        const resp = await fetch(`/api/v1/admin/review/trees/regen/${id}/${action}`, opts);
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok) return { ok: false, message: apiErrorText(data, `操作失敗 (HTTP ${resp.status})`) };
+        return { ok: true, message: data.message || "完成" };
+    } catch (err) {
+        return { ok: false, message: "網路錯誤，操作未完成" };
     }
 }

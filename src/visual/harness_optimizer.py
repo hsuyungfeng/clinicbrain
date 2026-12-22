@@ -93,13 +93,24 @@ def select_lessons_for_tree(
     lessons: Optional[list[dict[str, Any]]] = None,
     max_lessons: int = 3,
 ) -> list[dict[str, Any]]:
-    """依推理樹文字命中 match_terms 數量，回傳最相關的前 max_lessons 條教訓（命中數 0 者不回傳）。"""
+    """依推理樹文字命中 match_terms 數量，回傳最相關的前 max_lessons 條教訓（命中數 0 者不回傳）。
+
+    防跨科別誤殺：
+    - scope='primary_care' 教訓僅比對主題標題與 doc_id（避免外科術前／術後衛教順口提及「糖尿病」「消化」誤中內科教訓）。
+    - 若教訓之 negative_terms 直接命中推理樹自身標題，代表明確跨科衝突，直接排除。
+    """
     pool = lessons if lessons is not None else load_harness_lessons()
-    text = _tree_text(tree) + "\n" + str(tree.get("doc_id") or "")
-    text_lower = text.lower()
+    title_text = str(tree.get("title") or "")
+    primary_text = f"{title_text}\n{tree.get('procedure_name') or ''}\n{tree.get('doc_id') or ''}".lower()
+    full_text = (_tree_text(tree) + "\n" + str(tree.get("doc_id") or "")).lower()
+
     scored: list[tuple[int, str, dict[str, Any]]] = []
     for lesson in pool:
-        hits = sum(1 for term in lesson.get("match_terms", []) if term and term.lower() in text_lower)
+        neg_terms = lesson.get("negative_terms") or []
+        if title_text and any(term and term in title_text for term in neg_terms):
+            continue
+        target_text = primary_text if lesson.get("scope") == "primary_care" else full_text
+        hits = sum(1 for term in lesson.get("match_terms", []) if term and term.lower() in target_text)
         if hits > 0:
             scored.append((hits, str(lesson.get("lesson_id")), lesson))
     scored.sort(key=lambda item: (-item[0], item[1]))

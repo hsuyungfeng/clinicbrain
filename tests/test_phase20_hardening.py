@@ -362,7 +362,16 @@ def test_thread_start_failure_releases_lock(isolated_db_path, monkeypatch):
 # ---------------- 5. 輪詢端點輕量化（只讀記憶體快照，不碰資料庫） ----------------
 def test_status_endpoint_has_no_db_dependency(client, monkeypatch):
     # 直接檢視 admin router 上的路由與其依賴（app.routes 會把子路由包進 Mount，不便比對）
-    matches = [r for r in admin_mod.router.routes if getattr(r, "path", "").endswith("/review/batch-generate/status")]
+    def _flatten(routes):
+        # FastAPI 以 include_router 掛入子路由時會包成 _IncludedRouter，需展開 original_router 才能看到實際路由
+        for r in routes:
+            inner = getattr(r, "original_router", None)
+            if inner is not None:
+                yield from _flatten(inner.routes)
+            else:
+                yield r
+
+    matches = [r for r in _flatten(admin_mod.router.routes) if getattr(r, "path", "").endswith("/review/batch-generate/status")]
     assert matches, "找不到狀態端點"
     dep_names = {d.call.__name__ for d in matches[0].dependant.dependencies if getattr(d, "call", None)}
     assert "get_read_db" not in dep_names and "get_write_db" not in dep_names

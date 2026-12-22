@@ -17,8 +17,10 @@ import sqlite3
 from typing import Any, Iterable, Optional
 
 try:
+    from .faq_dedup import group_semantic_duplicates, trigram_jaccard
     from .faq_review import REVIEW_GATED_SOURCES, has_review_status
 except ImportError:
+    from src.pageindex.faq_dedup import group_semantic_duplicates, trigram_jaccard
     from src.pageindex.faq_review import REVIEW_GATED_SOURCES, has_review_status
 
 CONTENT_FIELDS = ("question", "answer", "category", "topic_key")
@@ -34,12 +36,101 @@ def has_metadata_column(conn: sqlite3.Connection) -> bool:
     return "metadata" in cols
 
 
+def _record_provenance(cursor: sqlite3.Cursor, faq_id: int, source_url: Optional[str]) -> None:
+    """若提供 source_url，寫入或更新 faq_provenance 來源追溯紀錄。"""
+    if not source_url:
+        return
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS faq_provenance (
+            faq_id INTEGER PRIMARY KEY,
+            first_source_url TEXT NOT NULL,
+            last_touch_url TEXT NOT NULL,
+            touch_count INTEGER NOT NULL DEFAULT 1,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+    cursor.execute(
+        """
+        INSERT INTO faq_provenance (faq_id, first_source_url, last_touch_url, touch_count)
+        VALUES (?, ?, ?, 1)
+        ON CONFLICT(faq_id) DO UPDATE SET
+            last_touch_url = excluded.last_touch_url,
+            touch_count = faq_provenance.touch_count + 1,
+            updated_at = CURRENT_TIMESTAMP
+        """,
+        (faq_id, source_url, source_url),
+    )
+
+
+def _link_faq_cluster(
+    cursor: sqlite3.Cursor,
+    faq_id: int,
+    question: str,
+    clinic_id: Optional[str],
+    category: str,
+    topic_key: Optional[str],
+    threshold: float,
+    enable_llm_dedup: bool,
+    llm_judge: Optional[Any],
+) -> int:
+    """將寫入之 FAQ 與同 (clinic_id, category, topic_key) 既有列比對分群，不跳過入庫。"""
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS faq_cluster_link (
+            faq_id_a INTEGER NOT NULL,
+            faq_id_b INTEGER NOT NULL,
+            method TEXT NOT NULL,
+            score REAL NOT NULL DEFAULT 0.0,
+            judged_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (faq_id_a, faq_id_b, method),
+            CHECK (faq_id_a < faq_id_b)
+        )
+        """
+    )
+    rows = cursor.execute(
+        """
+        SELECT id, question FROM faq_cache
+        WHERE id != ? AND clinic_id IS ? AND category = ? AND topic_key IS ?
+        ORDER BY id ASC
+        """,
+        (faq_id, clinic_id, category, topic_key),
+    ).fetchall()
+    linked = 0
+    for existing_id, existing_q in rows:
+        sim = trigram_jaccard(question, existing_q)
+        method: Optional[str] = None
+        if sim >= threshold:
+            method = "trigram"
+        elif enable_llm_dedup and llm_judge is not None:
+            if llm_judge(question, existing_q):
+                method = "llm_intent"
+        if method is not None:
+            cursor.execute(
+                """
+                INSERT OR IGNORE INTO faq_cluster_link (faq_id_a, faq_id_b, method, score)
+                VALUES (?, ?, ?, ?)
+                """,
+                (min(faq_id, existing_id), max(faq_id, existing_id), method, sim),
+            )
+            linked += 1
+            break
+    return linked
+
+
 def upsert_faqs(
     conn: sqlite3.Connection,
     faqs: Iterable[dict[str, Any]],
     source_type: str,
     commit: bool = True,
-) -> tuple[int, int, int]:
+    *,
+    dedup_threshold: float = 0.8,
+    return_stats: bool = False,
+    source_url: Optional[str] = None,
+    enable_llm_dedup: bool = False,
+    llm_judge: Optional[Any] = None,
+) -> tuple[int, int, int] | dict[str, int]:
     """增量寫入或更新 faq_cache 資料表記錄。
 
     faqs: list of dict，每個 dict 欄位規範：
@@ -82,7 +173,9 @@ def upsert_faqs(
     inserted = 0
     updated = 0
     unchanged = 0
+    dedup_skipped = 0
 
+    validated_faqs: list[dict[str, Any]] = []
     for idx, faq in enumerate(faqs):
         question = (faq.get("question") or "").strip()
         answer = (faq.get("answer") or "").strip()
@@ -109,6 +202,23 @@ def upsert_faqs(
             clinic_id = str(clinic_id).strip() if clinic_id else None
 
         topic_key = str(topic_key).strip() if topic_key else None
+        validated_faqs.append(
+            {
+                **faq,
+                "question": question,
+                "answer": answer,
+                "category": category,
+                "clinic_id": clinic_id,
+                "topic_key": topic_key,
+            }
+        )
+
+    for faq in validated_faqs:
+        question = faq["question"]
+        answer = faq["answer"]
+        category = faq["category"]
+        clinic_id = faq["clinic_id"]
+        topic_key = faq["topic_key"]
         metadata = faq.get("metadata")
 
         # 以 (clinic_id, topic_key, question) 進行比對
@@ -177,6 +287,20 @@ def upsert_faqs(
                         source_type,
                     ),
                 )
+            if cursor.lastrowid is not None:
+                new_id = int(cursor.lastrowid)
+                _record_provenance(cursor, new_id, source_url)
+                _link_faq_cluster(
+                    cursor,
+                    new_id,
+                    question,
+                    clinic_id,
+                    category,
+                    topic_key,
+                    dedup_threshold,
+                    enable_llm_dedup,
+                    llm_judge,
+                )
             inserted += 1
         else:
             existing_id, existing_q, existing_a, existing_cat, existing_topic, existing_version = existing
@@ -190,6 +314,7 @@ def upsert_faqs(
                         "UPDATE faq_cache SET metadata = ? WHERE id = ? AND metadata IS NOT ?",
                         (metadata, existing_id, metadata),
                     )
+                _record_provenance(cursor, int(existing_id), source_url)
                 unchanged += 1
                 continue
 
@@ -261,8 +386,16 @@ def upsert_faqs(
                         existing_id,
                     ),
                 )
+            _record_provenance(cursor, int(existing_id), source_url)
             updated += 1
 
     if commit:
         conn.commit()
+    if return_stats:
+        return {
+            "inserted": inserted,
+            "updated": updated,
+            "unchanged": unchanged,
+            "dedup_skipped": dedup_skipped,
+        }
     return inserted, updated, unchanged

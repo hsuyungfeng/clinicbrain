@@ -15,6 +15,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from src.refresh.detector import evaluate_and_propose, select_refresh_candidates
 from src.refresh.schema import ensure_refresh_tables
+from scripts.clinic_db_dump import export_default_dump
 from src.refresh.sources import fetch_official_feeds, fetch_pubmed_evidence
 
 
@@ -69,6 +70,8 @@ def main() -> int:
 
     conn.close()
     print(f"=== 巡檢完成｜{stats} ===")
+    if not args.dry_run and export_default_dump(Path(args.db)) != 0:
+        return 1
     return 0
 
 

@@ -65,11 +65,29 @@ def test_general_expansion_e2e_lifecycle(client, isolated_db_path, capsys, tmp_p
 
     try:
         # 1. 執行 --general-only 夜間批次
+        # 測試專用種子：正式種子的一般題目已全部有 FAQ（夜間批次會正確跳過），故自備一個新題目
+        seed_file = tmp_path / "general_expansion_seed.json"
+        seed_file.write_text(json.dumps({
+            "schema_version": 1,
+            "description": "test-only general expansion seed",
+            "tree_procedure_names": {},
+            "topics": [{
+                "topic_key": "zz-general-expansion-e2e",
+                "title": "蟹足腫居家照護",
+                "category": "general",
+                "clinic_id": None,
+                "keywords": ["蟹足腫"],
+                "always": True,  # 測試題目每次都納入候選（不依賴需求訊號）
+                "tree_doc_id": None,
+                "questions": ["鑑哨試驗之後的居家照護要點為何？"],  # 含唯一詞，避免命中正式庫既有 FAQ
+            }],
+        }, ensure_ascii=False), encoding="utf-8")
         b_config = BatchConfig(
-            seed_path=Path("data/batch/faq_seeds.json"),
+            seed_path=seed_file,
             snapshot_dir=tmp_path / "snapshots",
             general_only=True,
-            max_faq_topics=1,
+            # 放寬上限：正式種子的一般題目已被涵蓋，需讓測試題目進入候選（否則會被截斷掉）
+            max_faq_topics=20,
         )
         summary = run_batch(
             conn,

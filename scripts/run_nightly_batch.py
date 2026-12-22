@@ -28,14 +28,21 @@ from src.batch.runner import (
     run_batch,
 )
 from src.batch.topic_sources import SeedFileError
+from scripts.clinic_db_dump import export_default_dump
 
 PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 DEFAULT_SEED_PATH = PROJECT_ROOT / "data" / "batch" / "faq_seeds.json"
 
 
 def resolve_log_dir(arg: Optional[str]) -> Path:
-    """解析日誌目錄：預設為專案根目錄下的絕對路徑 logs/nightly_batch。"""
+    """解析日誌目錄：未指定時依序採用環境變數 CLINICBRAIN_LOG_DIR，否則為專案根目錄下的 logs/nightly_batch。
+
+    環境變數僅供測試隔離使用；正式環境未設定時行為不變。
+    """
     if arg is None:
+        override = os.environ.get("CLINICBRAIN_LOG_DIR")
+        if override:
+            return Path(override).resolve()
         return PROJECT_ROOT / "logs" / "nightly_batch"
     return Path(arg).resolve()
 
@@ -120,15 +127,31 @@ def create_parser() -> argparse.ArgumentParser:
         help="略過動態解說動畫影片佇列渲染階段",
     )
     parser.add_argument(
+        "--enable-video-render",
+        action="store_true",
+        help="顯式開啟夜間動態解說動畫影片佇列渲染階段",
+    )
+    parser.add_argument(
+        "--video-render-limit",
+        type=_positive_int,
+        default=None,
+        help="單次批次渲染動畫數量上限（未指定則不限制）",
+    )
+    parser.add_argument(
         "--enable-visual-autodraft",
         action="store_true",
-        help="啟用夜間未建立視覺資產之已核准推理樹草擬階段",
+        help="（相容保留，預設已開啟）啟用夜間未建立視覺資產之已核准推理樹草擬階段",
+    )
+    parser.add_argument(
+        "--disable-visual-autodraft",
+        action="store_true",
+        help="關閉夜間未建立視覺資產之已核准推理樹草擬階段",
     )
     parser.add_argument(
         "--max-visual-autodraft",
         type=_positive_int,
-        default=3,
-        help="單次批次草擬之最大視覺資產數量上限",
+        default=5,
+        help="單次批次草擬之最大視覺資產數量上限（預設 5）",
     )
     soap_mode = parser.add_mutually_exclusive_group()
     soap_mode.add_argument(
@@ -217,6 +240,48 @@ def create_parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         help="執行日誌儲存目錄（預設為 logs/nightly_batch）",
+    )
+    parser.add_argument(
+        "--gap-icd-json",
+        type=str,
+        default=None,
+        help="gap 檢查用的去識別化 ICD-10 聚合清單 JSON（[{icd10, count, label}]）",
+    )
+    parser.add_argument(
+        "--gap-trend-url",
+        action="append",
+        default=[],
+        help="gap 檢查用的每日趨勢 RSS 網址（可重複指定；依序擷取至題數上限）",
+    )
+    parser.add_argument(
+        "--gap-allowlist",
+        type=str,
+        default=None,
+        help="趨勢網址的網域白名單 JSON",
+    )
+    parser.add_argument(
+        "--gap-max-topics",
+        type=_positive_int,
+        default=10,
+        help="gap 檢查的診斷碼題數上限（未指定 --gap-max-trend-items 時亦為總題數上限）",
+    )
+    parser.add_argument(
+        "--gap-max-trend-items",
+        type=_positive_int,
+        default=None,
+        help="gap 檢查的趨勢題數上限（指定時總題數為兩者相加）",
+    )
+    parser.add_argument(
+        "--with-web-discovery",
+        action="store_true",
+        default=False,
+        help="於夜間批次中啟用網路發現階段（預設關閉）",
+    )
+    parser.add_argument(
+        "--web-stage-owner",
+        choices=["nightly", "prefect"],
+        default="nightly",
+        help="網路發現階段擁有者（prefect 時夜間階段略過）",
     )
     return parser
 
@@ -332,9 +397,17 @@ def main(
             time_budget_seconds=args.time_budget_seconds,
             enable_patient_prefill=not args.skip_patient_prefill,
             include_pending_web=args.include_pending_web_prefill,
-            skip_video_render=args.skip_video_render,
-            enable_visual_autodraft=args.enable_visual_autodraft,
+            skip_video_render=args.skip_video_render or (not args.enable_video_render),
+            video_render_limit=args.video_render_limit,
+            enable_visual_autodraft=not args.disable_visual_autodraft,
             max_visual_autodraft=args.max_visual_autodraft,
+            enable_web_discovery=args.with_web_discovery,
+            web_stage_owner=args.web_stage_owner,
+            gap_icd_json_path=Path(args.gap_icd_json) if args.gap_icd_json else None,
+            gap_trend_urls=tuple(args.gap_trend_url),
+            gap_allowlist_path=Path(args.gap_allowlist) if args.gap_allowlist else None,
+            gap_max_topics=args.gap_max_topics,
+            gap_max_trend_items=args.gap_max_trend_items,
             prefill_llm_call=prefill_llm,
         )
 
@@ -361,6 +434,21 @@ def main(
             print(f"⚠️ 注意：共有 {summary.trees_overwrote_handwritten} 棵手寫或上傳之推理樹被重建覆蓋")
         print(f"錯誤數：{summary.errors}")
         print("======================================================")
+        try:
+            from datetime import date as _date
+            from scripts.report_pipeline_funnel import generate_funnel_report
+
+            _, funnel_alerts = generate_funnel_report(
+                log_dir=log_dir,
+                out_dir=PROJECT_ROOT / "logs" / "funnel",
+                report_date=_date.today().isoformat(),
+            )
+            if funnel_alerts:
+                logger.warning("funnel_alert", stages=funnel_alerts)
+        except Exception as exc:
+            logger.warning("funnel_report_failed", error_type=type(exc).__name__)
+        if not args.dry_run and export_default_dump(db_path) != 0:
+            return 1
         return 0
 
     except SeedFileError as e:

@@ -317,12 +317,13 @@ def test_parse_pathology_mechanism_shapes_to_registered_spec():
     assert set(p) == {"organ_system", "organ_label", "lesion_label", "trigger_label", "defense_label", "severity_level", "accent_fill", "step_labels"}
 
 
-def test_parse_pathology_mechanism_falls_back_on_bad_organ():
+def test_parse_pathology_mechanism_rejects_bad_organ():
+    """2026-12-16 起：無效器官不再默默退回 respiratory_mucosa（曾讓腸胃炎標成呼吸道黏膜），改為要求重寫。"""
     raw = json.loads(_pathology_raw_json())
     raw["scenes"][0]["params"]["organ_system"] = "not_an_organ"
     ir, code = parse_and_build_tree_ir(json.dumps(raw, ensure_ascii=False), topic_key="tree-gerd", fallback_title="x")
-    assert code == "ok"
-    assert ir["scenes"][0]["params"]["organ_system"] == "respiratory_mucosa"
+    assert ir is None
+    assert code == "invalid_organ_system"
 
 
 def test_unknown_blueprint_message_lists_pathology():

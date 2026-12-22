@@ -72,6 +72,22 @@ BLUEPRINTS: dict[str, dict[str, Any]] = {
             "step_labels": ["微創抽取", "離心分層", "保留純化脂肪"],
         },
     },
+    "nerve_pathway": {
+        "params": {
+            "nerve": {"type": "enum", "values": ("dermatome_thoracic", "sciatic", "trigeminal", "median_carpal")},
+            "origin_label": {"type": "text", "max_len": 12},
+            "region_label": {"type": "text", "max_len": 12},
+            "lesion_label": {"type": "text", "max_len": 12},
+            "step_labels": {"type": "list", "min": 3, "max": 3, "item": {"type": "text", "max_len": 12}},
+        },
+        "defaults": {
+            "nerve": "dermatome_thoracic",
+            "origin_label": "脊髓神經節",
+            "region_label": "單側胸腹皮節",
+            "lesion_label": "帶狀群聚水泡",
+            "step_labels": ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"],
+        },
+    },
     "contrast": {
         "params": {
             "left": {
@@ -96,6 +112,7 @@ BLUEPRINTS: dict[str, dict[str, Any]] = {
                     "core_label": {"type": "text", "max_len": 8},
                     "footnote": {"type": "text", "max_len": 16},
                     "unit_fill": {"type": "palette"},
+                    "icon": {"type": "enum", "optional": True, "values": ("water_cup", "breathable_wear", "no_scratch", "wash_hands", "mask", "ointment", "rest", "diet", "exercise", "doctor", "thermometer", "vaccine")},
                 },
             },
             "right": {
@@ -120,6 +137,8 @@ BLUEPRINTS: dict[str, dict[str, Any]] = {
                     "per_row": {"type": "int", "min": 3, "max": 8},
                     "footnote": {"type": "text", "max_len": 16},
                     "unit_fill": {"type": "palette"},
+                    "points": {"type": "list", "optional": True, "min": 2, "max": 3, "item": {"type": "text", "max_len": 12}},
+                    "icons": {"type": "list", "optional": True, "min": 1, "max": 3, "item": {"type": "enum", "values": ("water_cup", "breathable_wear", "no_scratch", "wash_hands", "mask", "ointment", "rest", "diet", "exercise", "doctor", "thermometer", "vaccine")}},
                 },
             },
         },
@@ -168,6 +187,7 @@ BLUEPRINTS: dict[str, dict[str, Any]] = {
             "units": {"type": "int", "min": 2, "max": 5},
             "unit_fill": {"type": "palette"},
         },
+        "optional_params": ("red_flags", "stage_notes"),
         "defaults": {
             "milestones": ["術後初期", "微血管長入", "狀態穩定"],
             "unit_effect": "mature",
@@ -627,7 +647,7 @@ def _validate_value(spec: dict[str, Any], value: Any, is_merged_check: bool = Fa
         # 若是合併後的檢查，所有 required 欄位必須到齊
         if is_merged_check:
             for fk in fields.keys():
-                if fk not in value:
+                if fk not in value and not fields[fk].get("optional"):
                     return False, "param_error"
 
         for k, v in value.items():
@@ -654,6 +674,26 @@ def _validate_value(spec: dict[str, Any], value: Any, is_merged_check: bool = Fa
 
 # Phase 49：向後相容選填進階參數（僅在明確提供時驗證，不寫入 defaults 以維持既有 IR 零遷移）
 OPTIONAL_EXTRA_PARAMS: dict[str, dict[str, dict[str, Any]]] = {
+    "timeline": {
+        "red_flags": {"type": "list", "min": 1, "max": 3, "item": {"type": "text", "max_len": 10}},
+        "stage_notes": {"type": "list", "min": 3, "max": 3, "item": {"type": "text", "max_len": 24}},
+    },
+    "nerve_pathway": {
+        "params": {
+            "nerve": {"type": "enum", "values": ("dermatome_thoracic", "sciatic", "trigeminal", "median_carpal")},
+            "origin_label": {"type": "text", "max_len": 12},
+            "region_label": {"type": "text", "max_len": 12},
+            "lesion_label": {"type": "text", "max_len": 12},
+            "step_labels": {"type": "list", "min": 3, "max": 3, "item": {"type": "text", "max_len": 12}},
+        },
+        "defaults": {
+            "nerve": "dermatome_thoracic",
+            "origin_label": "脊髓神經節",
+            "region_label": "單側胸腹皮節",
+            "lesion_label": "帶狀群聚水泡",
+            "step_labels": ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"],
+        },
+    },
     "contrast": {
         "contrast_layout": {
             "type": "enum",

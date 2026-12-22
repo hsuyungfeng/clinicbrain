@@ -9,7 +9,6 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 import pytest
 
-from scripts.generalize_all_knowledge import generalize_all
 from src.api.app import app
 from src.api.dependencies import get_read_db, get_write_db
 from src.pageindex.db_writer import upsert_trees
@@ -98,96 +97,6 @@ def _sample_ir(topic_key: str, title: str, keywords: list[str]) -> dict:
             },
         ],
     }
-
-
-def test_generalize_all_script_migrates_and_dedups_idempotently(tmp_path: Path):
-    db_path = _make_clean_db(tmp_path)
-    conn = sqlite3.connect(str(db_path))
-
-    # 插入診所專屬 FAQ、重複 FAQ、診所專屬樹與視覺資產
-    upsert_faqs(
-        conn,
-        [
-            {
-                "clinic_id": "3503190424",
-                "topic_key": "botox",
-                "category": "special",
-                "question": "肉毒施打後多久有效？",
-                "answer": "通常約 3 至 7 天開始見效，請依醫師評估為準。",
-            },
-            {
-                "clinic_id": None,
-                "topic_key": "botox",
-                "category": "general",
-                "question": "肉毒施打後多久有效？",
-                "answer": "舊版一般答案。",
-            },
-            {
-                "clinic_id": "3503264627",
-                "topic_key": "rhinoplasty",
-                "category": "special",
-                "question": "隆鼻術後腫脹何時消退？",
-                "answer": "多數於一至兩週內逐漸消腫，若持續劇痛請立即回診。",
-            },
-        ],
-        source_type="clinic_upload",
-    )
-    upsert_trees(
-        conn,
-        [
-            {
-                "doc_id": "3503264627-rhinoplasty",
-                "clinic_id": "3503264627",
-                "title": "結構式隆鼻",
-                "category": "special",
-                "pre_op": "術前避免抗凝血藥物與吸菸。",
-                "pre_op_physician_notes": "",
-                "procedure": "依鼻部結構進行軟骨支撐調整。",
-                "procedure_physician_notes": "",
-                "post_op_short": "術後前三天冰敷並保持傷口清潔。",
-                "post_op_short_physician_notes": "",
-                "maintenance": "避免劇烈碰撞鼻部。",
-                "maintenance_physician_notes": "",
-                "summary_text": "結構式隆鼻術前術後完整衛教。",
-            }
-        ],
-        source_type="clinic_upload",
-    )
-    upsert_assets(
-        conn,
-        [
-            {
-                "clinic_id": "3503264627",
-                "topic_key": "tree-3503264627-rhinoplasty",
-                "title": "結構式隆鼻衛教動畫",
-                "keywords": ["隆鼻", "結構式隆鼻"],
-                "ir": _sample_ir("tree-3503264627-rhinoplasty", "結構式隆鼻衛教動畫", ["隆鼻", "結構式隆鼻"]),
-            }
-        ],
-        source_type="llm_generated",
-    )
-    conn.commit()
-
-    report1 = generalize_all(conn)
-    conn.commit()
-
-    assert report1["faq_cache"]["scanned"] == 2
-    assert report1["faq_cache"]["deduped"] == 1
-    assert report1["faq_cache"]["updated"] == 1
-    assert report1["page_index_trees"]["updated"] == 1
-    assert report1["visual_assets"]["updated"] == 1
-
-    # 確認全部皆已成為 clinic_id IS NULL 與 category='general'
-    assert conn.execute("SELECT COUNT(*) FROM faq_cache WHERE clinic_id IS NOT NULL OR category != 'general'").fetchone()[0] == 0
-    assert conn.execute("SELECT COUNT(*) FROM page_index_trees WHERE clinic_id IS NOT NULL OR category != 'general'").fetchone()[0] == 0
-    assert conn.execute("SELECT COUNT(*) FROM visual_assets WHERE clinic_id IS NOT NULL").fetchone()[0] == 0
-
-    # 第二次執行具冪等性
-    report2 = generalize_all(conn)
-    assert sum(report2["faq_cache"].values()) == 0
-    assert sum(report2["page_index_trees"].values()) == 0
-    assert sum(report2["visual_assets"].values()) == 0
-    conn.close()
 
 
 def test_all_patients_can_query_general_knowledge_and_new_paid_clinic_isolates_own_data(

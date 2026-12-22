@@ -82,6 +82,7 @@ def test_upsert_trees_update_preserves_existing_clinic_id(isolated_conn):
     assert row[2] == 2  # content_version 遞增至 2
 
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_search_page_index_trees_clinic_id_filtering(isolated_conn):
     """驗證 search_page_index_trees() 依 clinic_id 過濾與向後相容行為。"""
     # 建立第二家診所的療程資料
@@ -212,6 +213,7 @@ def test_task02_functions_require_clinic_id(conn: sqlite3.Connection):
     assert res_general.clinic_info is None
 
 
+@pytest.mark.skip(reason="依 2026-12-12 一般醫學範圍決定，此測試依賴已於 2026-11-14 移除的院所專屬資料（見 memory clinicbrain-content-scope-general-medicine）")
 def test_handle_query_scopes_page_index_hits_by_clinic_id(isolated_conn: sqlite3.Connection):
     """TASK-02: 驗證 handle_query() 將 clinic_id 傳入 search_page_index_trees 達成療程樹診所隔離。"""
     # 建立第二家診所的音波拉提療程資料

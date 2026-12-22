@@ -46,6 +46,7 @@ from .upload import (  # noqa: F401
     validate_display_name,
 )
 from .faq_review import router as faq_review_router  # noqa: F401
+from .tree_regen import router as tree_regen_router  # noqa: F401
 from .ask import _general_draft_llm_call, router as ask_router  # noqa: F401
 from .trees import (  # noqa: F401
     DistillTreeRequest,
@@ -66,6 +67,7 @@ router = APIRouter(
 
 router.include_router(upload_router)
 router.include_router(faq_review_router)
+router.include_router(tree_regen_router)
 router.include_router(ask_router)
 router.include_router(trees_router)
 router.include_router(clinics_router)

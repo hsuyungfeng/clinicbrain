@@ -73,6 +73,7 @@ def memory_db():
             doc_id TEXT UNIQUE,
             clinic_id TEXT,
             category TEXT,
+            title TEXT,
             pre_op TEXT,
             procedure TEXT,
             post_op_short TEXT,

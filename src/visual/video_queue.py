@@ -145,6 +145,62 @@ class DynamicBundleHandler(http.server.SimpleHTTPRequestHandler):
         super().do_GET()
 
 
+def _try_render_remotion(bundle_data: Dict[str, Any], out_mp4: Path, aspect: AspectType) -> bool:
+    """嘗試以 video_remotion/ 渲染 MP4；缺少 Node/依賴或 CLI 失敗時回傳 False 以觸發降級。"""
+    import logging
+    import subprocess
+    import tempfile
+
+    log = logging.getLogger(__name__)
+    remotion_dir = Path(__file__).resolve().parents[2] / "video_remotion"
+    if not shutil.which("npx") or not (remotion_dir / "node_modules").is_dir():
+        log.warning("remotion_unavailable_fallback_legacy: missing npx or video_remotion/node_modules")
+        return False
+
+    ir_obj = bundle_data.get("ir_json")
+    if isinstance(ir_obj, str):
+        try:
+            ir_obj = json.loads(ir_obj)
+        except Exception:
+            ir_obj = {}
+    elif not isinstance(ir_obj, dict):
+        ir_obj = {}
+    scenes = ir_obj.get("scenes") or bundle_data.get("scenes") or []
+    title = ir_obj.get("title") or bundle_data.get("title") or bundle_data.get("topic_name") or "臨床衛教解說"
+    props = {
+        "title": title,
+        "scenes": scenes,
+    }
+    try:
+        with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8", delete=True) as tf:
+            json.dump(props, tf, ensure_ascii=False)
+            tf.flush()
+            proc = subprocess.run(
+                [
+                    "npx",
+                    "remotion",
+                    "render",
+                    "src/index.ts",
+                    "ClinicExplainer",
+                    str(out_mp4),
+                    f"--props={tf.name}",
+                    "--codec=h264",
+                    "--pixel-format=yuv420p",
+                ],
+                cwd=str(remotion_dir),
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+        if proc.returncode != 0 or not out_mp4.is_file():
+            log.warning("remotion_render_failed_fallback_legacy: rc=%s stderr=%s", proc.returncode, (proc.stderr or "")[:200])
+            return False
+        return True
+    except Exception as exc:
+        log.warning("remotion_render_exception_fallback_legacy: %s", exc)
+        return False
+
+
 def render_asset_to_video(
     conn: sqlite3.Connection,
     topic_key: str,
@@ -153,10 +209,25 @@ def render_asset_to_video(
     fps: int = 24,
     hold_sec: float = 2.5,
     force: bool = False,
+    backend: Optional[str] = None,
 ) -> Dict[str, Any]:
     """將資料庫指定主題渲染為 MP4 影片檔案。"""
+    import os
+
+    selected_backend = (backend or os.environ.get("CLINICBRAIN_VIDEO_BACKEND", "legacy")).strip().lower()
     out_dir = Path(output_dir) if output_dir else DEFAULT_VIDEO_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
+    if selected_backend == "remotion":
+        bundle_data = get_asset_bundle_data(conn, topic_key)
+        out_mp4 = out_dir / f"{topic_key}_{aspect}.mp4"
+        if _try_render_remotion(bundle_data, out_mp4, aspect):
+            return {
+                "status": "rendered",
+                "backend": "remotion",
+                "topic_key": topic_key,
+                "aspect": aspect,
+                "mp4_path": str(out_mp4),
+            }
 
     # 1. 檢查 ffmpeg 與 Playwright
     if not shutil.which("ffmpeg"):
@@ -332,22 +403,33 @@ def batch_render_queue(
     force: bool = False,
     only_topic_keys: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
-    """批次掃描已核准的視覺資產並排程自動渲染。"""
+    """批次掃描已核准與待審（pending）的視覺資產並排程自動渲染。
+
+    pending 草稿也渲染，供醫師核准前預覽；公開路由仍只提供 approved 資產的影片，渲染不等於發布。
+    """
     cursor = conn.cursor()
     if only_topic_keys:
         placeholders = ",".join("?" for _ in only_topic_keys)
         cursor.execute(
-            f"SELECT topic_key FROM visual_assets WHERE topic_key IN ({placeholders}) AND review_status = 'approved'",
+            f"SELECT topic_key FROM visual_assets WHERE topic_key IN ({placeholders}) "
+            "AND review_status IN ('approved', 'pending')",
             only_topic_keys,
         )
     else:
-        cursor.execute("SELECT topic_key FROM visual_assets WHERE review_status = 'approved' ORDER BY id ASC")
+        cursor.execute(
+            "SELECT topic_key FROM visual_assets WHERE review_status IN ('approved', 'pending') ORDER BY id ASC"
+        )
 
     rows = cursor.fetchall()
     topic_keys = [r[0] for r in rows]
 
     if limit and limit > 0:
-        topic_keys = topic_keys[:limit]
+        # 限量時優先排入尚未有 mp4 的資產（例如新草稿），再輪到既有快取；同組內維持原順序
+        video_dir = output_dir if output_dir else DEFAULT_VIDEO_DIR
+        topic_keys = sorted(
+            topic_keys,
+            key=lambda tk: 0 if not (video_dir / f"{tk}_landscape.mp4").exists() else 1,
+        )[:limit]
 
     aspects_to_run: List[AspectType] = []
     if aspect == "both":
@@ -394,3 +476,58 @@ def batch_render_queue(
         "failed": failed_count,
         "details": results,
     }
+
+
+def consume_render_queue(
+    conn: sqlite3.Connection,
+    output_dir: Optional[Path] = None,
+    limit: Optional[int] = None,
+    aspect: AspectType = "landscape",
+    force: bool = False,
+) -> Dict[str, Any]:
+    """依 video_render_queue 逐列渲染：推理樹 id → doc_id → 已核准視覺資產。
+
+    尚無已核准資產的列保留為 pending 等待下次；渲染失敗標記 failed。
+    """
+    cursor = conn.cursor()
+    sql = (
+        "SELECT q.id, q.tree_id, t.doc_id FROM video_render_queue q "
+        "LEFT JOIN page_index_trees t ON CAST(t.id AS TEXT) = q.tree_id "
+        "WHERE q.status = 'pending' ORDER BY q.id ASC"
+    )
+    rows = cursor.execute(sql).fetchall()
+    if limit and limit > 0:
+        rows = rows[:limit]
+
+    stats: Dict[str, Any] = {"considered": len(rows), "rendered": 0, "waiting_asset": 0, "failed": 0, "details": []}
+    for queue_id, tree_id, doc_id in rows:
+        candidates = [k for k in (f"tree-{doc_id}", doc_id) if k]
+        topic_key = None
+        if doc_id:
+            for cand in candidates:
+                hit = cursor.execute(
+                    "SELECT 1 FROM visual_assets WHERE topic_key = ? AND review_status = 'approved'",
+                    (cand,),
+                ).fetchone()
+                if hit:
+                    topic_key = cand
+                    break
+        if topic_key is None:
+            stats["waiting_asset"] += 1
+            stats["details"].append({"queue_id": queue_id, "tree_id": tree_id, "status": "waiting_asset"})
+            continue
+        try:
+            res = render_asset_to_video(
+                conn=conn, topic_key=topic_key, output_dir=output_dir, aspect=aspect, force=force
+            )
+            cursor.execute("UPDATE video_render_queue SET status = 'rendered' WHERE id = ?", (queue_id,))
+            conn.commit()
+            stats["rendered"] += 1
+            stats["details"].append({"queue_id": queue_id, "topic_key": topic_key, "status": res.get("status")})
+        except Exception as exc:  # noqa: BLE001
+            cursor.execute("UPDATE video_render_queue SET status = 'failed' WHERE id = ?", (queue_id,))
+            conn.commit()
+            stats["failed"] += 1
+            stats["details"].append({"queue_id": queue_id, "topic_key": topic_key, "status": "failed", "error": str(exc)[:200]})
+            logger.error(f"佇列 {queue_id} 渲染失敗: {exc}")
+    return stats

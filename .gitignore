@@ -1,4 +1,5 @@
 clinic_*.db
+/clinic.db
 seed_database.log
 __pycache__/
 *.pyc

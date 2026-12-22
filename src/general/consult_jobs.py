@@ -18,7 +18,7 @@ import threading
 import time
 from typing import Any, Callable, Optional
 
-from src.api.routes.query import deep_mask_prices
+from src.utils.price_mask import deep_mask_prices
 from src.general.disclaimer import AI_DISCLOSURE_TEXT, RED_FLAG_DISCLAIMER_TEXT, message_for_red_flag
 from src.general.patient_clinic import resolve_patient_clinic
 from src.general.patient_consult import (

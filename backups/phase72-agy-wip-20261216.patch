@@ -1,0 +1,544 @@
+data/icd10/primary_care_36_catalog.json |  12 ++++
+ src/api/routes/admin/visuals.py         |  71 +++++++++++++++++++++
+ src/visual/autodraft.py                 |   5 +-
+ src/visual/autodraft_ir.py              | 110 ++++++++++++++++++++++++++------
+ src/visual/blueprints.py                |  33 ++++++++++
+ src/web/static/visual_engine.js         |  40 +++++++++++-
+ 6 files changed, 249 insertions(+), 22 deletions(-)
+
+--- Changes ---
+
+data/icd10/primary_care_36_catalog.json
+  @@ -3255,6 +3255,18 @@
+  +    },
+  +    "scene1_blueprint": "nerve_pathway",
+  +    "scene1_params": {
+  +      "nerve": "dermatome_thoracic",
+  +      "origin_label": "脊髓神經節",
+  +      "region_label": "單側胸腹皮節",
+  +      "lesion_label": "帶狀群聚水泡",
+  +      "step_labels": [
+  +        "病毒潛伏神經節",
+  +        "沿感覺神經擴散",
+  +        "單側帶狀水泡"
+  +      ]
+       }
+     },
+     {
+  +12 -0
+
+src/api/routes/admin/visuals.py
+  @@ -190,9 +190,73 @@ def approve_admin_visual(
+  +VISUAL_REJECT_REASONS = (
+  +    "first_scene_mismatch",
+  +    "wrong_organ_or_region",
+  +    "text_truncated_or_overlap",
+  +    "medical_content_error",
+  +    "missing_or_wrong_red_flag",
+  +    "other",
+  +)
+  +
+  +
+  +class VisualRejectRequest(BaseModel):
+  +    reason_code: Literal[
+  +        "first_scene_mismatch",
+  +        "wrong_organ_or_region",
+  +        "text_truncated_or_overlap",
+  +        "medical_content_error",
+  +        "missing_or_wrong_red_flag",
+  +        "other",
+  +    ]
+  +    reason_text: str = ""
+  +
+  +
+  +def _append_visual_reject_reason(
+  +    conn: sqlite3.Connection,
+  +    asset_id: int,
+  +    reason_code: str,
+  +    reason_text: str,
+  +) -> None:
+  +    import os
+  +    from datetime import datetime, timezone
+  +
+  +    if reason_code == "other" and len((reason_text or "").strip()) < 4:
+  +        raise HTTPException(
+  +            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+  +            detail="選擇「其他」時，reason_text 必填且至少 4 個字元",
+  +        )
+  +
+  +    row = conn.execute("SELECT metadata FROM visual_assets WHERE id = ?", (asset_id,)).fetchone()
+  +    if row is None:
+  +        return
+  +    try:
+  +        meta = json.loads(row[0]) if row[0] else {}
+  +        if not isinstance(meta, dict):
+  +            meta = {}
+  +    except Exception:
+  +        meta = {}
+  +    reasons = meta.get("review_reasons")
+  +    if not isinstance(reasons, list):
+  +        reasons = []
+  +    reasons.append({
+  +        "timestamp": datetime.now(timezone.utc).isoformat(),
+  +        "reason_code": reason_code,
+  +        "reason_text": (reason_text or "").strip(),
+  +        "reviewer": os.getenv("REVIEW_PHYSICIAN", "unknown"),
+  +    })
+  +    meta["review_reasons"] = reasons
+  +    conn.execute(
+  +        "UPDATE visual_assets SET metadata = ? WHERE id = ?",
+  +        (json.dumps(meta, ensure_ascii=False), asset_id),
+  +    )
+  +    conn.commit()
+  +
+  +
+   @router.post("/visuals/{asset_id}/reject", summary="醫師駁回視覺解說卡")
+   def reject_admin_visual(
+       asset_id: int,
+  +    req: VisualRejectRequest,
+       conn: sqlite3.Connection = Depends(get_write_db),
+   ):
+       from src.visual.review import set_review_status
+  @@ -204,10 +268,17 @@ def reject_admin_visual(
+  +    if req.reason_code == "other" and len((req.reason_text or "").strip()) < 4:
+  +        raise HTTPException(
+  +            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+  +            detail="選擇「其他」時，reason_text 必填且至少 4 個字元",
+  +        )
+  +
+       res = set_review_status(conn, "", "rejected", asset_id=asset_id)
+       if res.get("status") == "not_found":
+           raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="找不到指定的視覺資產")
+   
+  +    _append_visual_reject_reason(conn, asset_id, req.reason_code, req.reason_text)
+       return {"status": "ok", "id": asset_id, "review_status": "rejected"}
+   
+   
+  +71 -0
+
+src/visual/autodraft.py
+  @@ -1292,8 +1292,9 @@ def enforce_scene1(ir: dict[str, Any], tree: dict[str, Any]) -> Tuple[Optional[d
+  -    # 疾病主題第三幕必須有就醫警訊標籤（醫師覆寫模板只影響第一幕，此項仍檢查）
+  -    if _icd_from_doc_id(doc_id) and not any(lb.get("tone") == "warning" for lb in ir["scenes"][2].get("labels") or []):
+  +    # 疾病主題第三幕必須有就醫警訊（red_flags 或 warning 標籤）
+  +    scene3_params = ir["scenes"][2].get("params") or {}
+  +    if (_icd_from_doc_id(doc_id) or tree.get("icd_code")) and not scene3_params.get("red_flags"):
+           return None, "missing_red_flag"
+       return ir, "ok"
+   
+  +3 -2
+
+src/visual/autodraft_ir.py
+  @@ -15,6 +15,7 @@ _THINK_OPEN_RE = re.compile(r"<think>.*", re.DOTALL)
+  +    "nerve_pathway",
+       "process_diagram",
+       "skin_energy",
+       "laser_action",
+  @@ -382,6 +383,22 @@ def shape_scene1_params(
+  +CONTRAST_ICON_ENUM = (
+  +    "water_cup",
+  +    "breathable_wear",
+  +    "no_scratch",
+  +    "wash_hands",
+  +    "mask",
+  +    "ointment",
+  +    "rest",
+  +    "diet",
+  +    "exercise",
+  +    "doctor",
+  +    "thermometer",
+  +    "vaccine",
+  +)
+  +
+  +
+   def shape_scene2_contrast_params(raw_params: dict[str, Any]) -> Optional[dict[str, Any]]:
+       """Scene 2 (contrast) 參數驗證與塑形。"""
+       left = raw_params.get("left")
+  @@ -422,25 +439,57 @@ def shape_scene2_contrast_params(raw_params: dict[str, Any]) -> Optional[dict[st
+  +    left_icon = left.get("icon")
+  +    if left_icon is not None and left_icon not in CONTRAST_ICON_ENUM:
+  +        return None
+  +
+  +    right_points = right.get("points")
+  +    shaped_points: Optional[list[str]] = None
+  +    if right_points is not None:
+  +        if not isinstance(right_points, list) or not (2 <= len(right_points) <= 3):
+  +            return None
+  +        shaped_points = []
+  +        for pt in right_points:
+  +            if not isinstance(pt, str) or not pt.strip() or len(pt.strip()) > 12:
+  +                return None
+  +            shaped_points.append(pt.strip())
+  +
+  +    right_icons = right.get("icons")
+  +    shaped_icons: Optional[list[str]] = None
+  +    if right_icons is not None:
+  +        if not isinstance(right_icons, list) or any(ic not in CONTRAST_ICON_ENUM for ic in right_icons):
+  +            return None
+  +        shaped_icons = list(right_icons)
+  +
+  +    left_out: dict[str, Any] = {
+  +        "title": left["title"].strip()[:8],
+  +        "note": left["note"].strip()[:14],
+  +        "mode": left_mode,
+  +        "core_effect": left_effect,
+  +        "core_label": left["core_label"].strip()[:8],
+  +        "footnote": left["footnote"].strip()[:16],
+  +        "unit_fill": left_fill,
+  +    }
+  +    if left_icon is not None:
+  +        left_out["icon"] = left_icon
+  +
+  +    right_out: dict[str, Any] = {
+  +        "title": right["title"].strip()[:8],
+  +        "note": right["note"].strip()[:14],
+  +        "mode": right_mode,
+  +        "rows": int(rows) if isinstance(rows, int) and not isinstance(rows, bool) and 1 <= rows <= 4 else 3,
+  +        "per_row": int(per_row) if isinstance(per_row, int) and not isinstance(per_row, bool) and 3 <= per_row <= 8 else 5,
+  +        "footnote": right["footnote"].strip()[:16],
+  +        "unit_fill": right_fill,
+  +    }
+  +    if shaped_points is not None:
+  +        right_out["points"] = shaped_points
+  +    if shaped_icons is not None:
+  +        right_out["icons"] = shaped_icons
+  +
+       return {
+  -        "left": {
+  -            "title": left["title"].strip()[:8],
+  -            "note": left["note"].strip()[:14],
+  -            "mode": left_mode,
+  -            "core_effect": left_effect,
+  -            "core_label": left["core_label"].strip()[:8],
+  -            "footnote": left["footnote"].strip()[:16],
+  -            "unit_fill": left_fill,
+  -        },
+  -        "right": {
+  -            "title": right["title"].strip()[:8],
+  -            "note": right["note"].strip()[:14],
+  -            "mode": right_mode,
+  -            "rows": int(rows) if isinstance(rows, int) and not isinstance(rows, bool) and 1 <= rows <= 4 else 3,
+  -            "per_row": int(per_row) if isinstance(per_row, int) and not isinstance(per_row, bool) and 3 <= per_row <= 8 else 5,
+  -            "footnote": right["footnote"].strip()[:16],
+  -            "unit_fill": right_fill,
+  -        },
+  +        "left": left_out,
+  +        "right": right_out,
+       }
+   
+   
+  @@ -466,10 +515,33 @@ def shape_scene3_timeline_params(
+  -    return {
+  +    out: dict[str, Any] = {
+           "milestones": [m_item.strip()[:8] for m_item in milestones],
+           "unit_effect": unit_effect,
+           "connectors": connectors,
+           "units": int(units) if isinstance(units, int) and not isinstance(units, bool) and 2 <= units <= 5 else 3,
+           "unit_fill": unit_fill,
+       }
+  +    red_flags = raw_params.get("red_flags")
+  +    if red_flags is not None:
+  +        if not isinstance(red_flags, list) or not (1 <= len(red_flags) <= 3):
+  +            return None
+  +        shaped_rf: list[str] = []
+  +        for rf in red_flags:
+  +            if not isinstance(rf, str) or not rf.strip() or len(rf.strip()) > 10:
+  +                return None
+  +            shaped_rf.append(rf.strip())
+  +        out["red_flags"] = shaped_rf
+  +
+  +    stage_notes = raw_params.get("stage_notes")
+  +    if stage_notes is not None:
+  +        if not isinstance(stage_notes, list) or len(stage_notes) != 3:
+  +            return None
+  +        shaped_sn: list[str] = []
+  +        for sn in stage_notes:
+  +            if not isinstance(sn, str) or not sn.strip() or len(sn.strip()) > 24:
+  +                return None
+  +            shaped_sn.append(sn.strip())
+  +        out["stage_notes"] = shaped_sn
+  +
+  +    return out
+  +91 -19
+
+src/visual/blueprints.py
+  @@ -72,6 +72,22 @@ BLUEPRINTS: dict[str, dict[str, Any]] = {
+  +    "nerve_pathway": {
+  +        "params": {
+  +            "nerve": {"type": "enum", "values": ("dermatome_thoracic", "sciatic", "trigeminal", "median_carpal")},
+  +            "origin_label": {"type": "text", "max_len": 12},
+  +            "region_label": {"type": "text", "max_len": 12},
+  +            "lesion_label": {"type": "text", "max_len": 12},
+  +            "step_labels": {"type": "list", "min": 3, "max": 3, "item": {"type": "text", "max_len": 12}},
+  +        },
+  +        "defaults": {
+  +            "nerve": "dermatome_thoracic",
+  +            "origin_label": "脊髓神經節",
+  +            "region_label": "單側胸腹皮節",
+  +            "lesion_label": "帶狀群聚水泡",
+  +            "step_labels": ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"],
+  +        },
+  +    },
+       "contrast": {
+           "params": {
+               "left": {
+  @@ -168,6 +184,7 @@ BLUEPRINTS: dict[str, dict[str, Any]] = {
+  +        "optional_params": ("red_flags", "stage_notes"),
+           "defaults": {
+               "milestones": ["術後初期", "微血管長入", "狀態穩定"],
+               "unit_effect": "mature",
+  @@ -654,6 +671,22 @@ def _validate_value(spec: dict[str, Any], value: Any, is_merged_check: bool = Fa
+  +    "nerve_pathway": {
+  +        "params": {
+  +            "nerve": {"type": "enum", "values": ("dermatome_thoracic", "sciatic", "trigeminal", "median_carpal")},
+  +            "origin_label": {"type": "text", "max_len": 12},
+  +            "region_label": {"type": "text", "max_len": 12},
+  +            "lesion_label": {"type": "text", "max_len": 12},
+  +            "step_labels": {"type": "list", "min": 3, "max": 3, "item": {"type": "text", "max_len": 12}},
+  +        },
+  +        "defaults": {
+  +            "nerve": "dermatome_thoracic",
+  +            "origin_label": "脊髓神經節",
+  +            "region_label": "單側胸腹皮節",
+  +            "lesion_label": "帶狀群聚水泡",
+  +            "step_labels": ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"],
+  +        },
+  +    },
+       "contrast": {
+           "contrast_layout": {
+               "type": "enum",
+  +33 -0
+
+src/web/static/visual_engine.js
+  @@ -1096,7 +1096,8 @@
+  -      ctx.text({ x: 180, y: 205, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fde047" }, "感覺神經主幹");
+  +      ctx.rect({ x: 132, y: 240, width: 96, height: 20, rx: 4, fill: "#0f172a", opacity: 0.9 });
+  +      ctx.text({ x: 180, y: 254, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fde047" }, "感覺神經主幹");
+   
+         // 右側 4 個感覺感受小體
+         const receptorYs = [170, 205, 245, 280];
+  @@ -3590,6 +3591,43 @@
+  +    nerve_pathway: function drawNervePathway(ctx, params, u) {
+  +      const nerve = (params && params.nerve) || "dermatome_thoracic";
+  +      const originLabel = (params && params.origin_label) || "脊髓神經節";
+  +      const regionLabel = (params && params.region_label) || "單側胸腹皮節";
+  +      const lesionLabel = (params && params.lesion_label) || "帶狀群聚水泡";
+  +      const steps = (params && Array.isArray(params.step_labels) && params.step_labels.length === 3)
+  +        ? params.step_labels
+  +        : ["病毒潛伏神經節", "沿感覺神經擴散", "單側帶狀水泡"];
+  +
+  +      ctx.rect({ x: 40, y: 40, width: 720, height: 390, rx: 16, fill: "#0f172a", stroke: "#334155", "stroke-width": 1.5 });
+  +      // 人體輪廓簡圖（左側）
+  +      ctx.circle({ cx: 180, cy: 115, r: 28, fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+  +      ctx.rect({ x: 140, y: 150, width: 80, height: 150, rx: 24, fill: "#1e293b", stroke: "#64748b", "stroke-width": 2 });
+  +      // 神經節起點與走向
+  +      ctx.circle({ cx: 180, cy: 195, r: 9, fill: "#f59e0b" });
+  +      ctx.text({ x: 180, y: 175, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fde047" }, originLabel);
+  +
+  +      const pathD = nerve === "sciatic"
+  +        ? "M 180 195 Q 200 260 205 330"
+  +        : nerve === "trigeminal"
+  +        ? "M 180 120 Q 210 115 225 130"
+  +        : nerve === "median_carpal"
+  +        ? "M 180 175 Q 235 205 260 245"
+  +        : "M 180 195 Q 230 200 265 220";
+  +      ctx.path({ d: pathD, fill: "none", stroke: "#ef4444", "stroke-width": 4, "stroke-linecap": "round" });
+  +      ctx.rect({ x: 260, y: 198, width: 130, height: 42, rx: 8, fill: "#450a0a", stroke: "#ef4444", "stroke-width": 1.5 });
+  +      ctx.text({ x: 325, y: 216, "text-anchor": "middle", "font-size": 12, "font-weight": "bold", fill: "#fecaca" }, regionLabel);
+  +      ctx.text({ x: 325, y: 233, "text-anchor": "middle", "font-size": 11, fill: "#fca5a5" }, lesionLabel);
+  +
+  +      // 右側三步驟
+  +      for (let i = 0; i < 3; i++) {
+  +        const sy = 110 + i * 88;
+  +        const active = u >= i * 0.3;
+  +        ctx.rect({ x: 430, y: sy, width: 290, height: 64, rx: 10, fill: active ? "#1e293b" : "#0f172a", stroke: active ? "#38bdf8" : "#334155", "stroke-width": 1.5 });
+  +        ctx.text({ x: 452, y: sy + 38, "font-size": 15, "font-weight": "bold", fill: active ? "#f8fafc" : "#64748b" }, `${i + 1}. ${steps[i]}`);
+  +      }
+  +    },
+       joint_spine: pmJoint,
+       uro_pelvic: pmUro,
+       dental_oral: pmDental,
+  +39 -1
+diff --git a/tests/test_visual_phase72_scene23.py b/tests/test_visual_phase72_scene23.py
+new file mode 100644
+index 0000000..3d6c3bf
+--- /dev/null
++++ b/tests/test_visual_phase72_scene23.py
+@@ -0,0 +1,86 @@
++"""Phase 72 T1-T4 單元測試（先寫測試再修）。"""
++
++from __future__ import annotations
++
++from src.visual import autodraft, autodraft_ir, blueprints
++
++
++def test_t1_contrast_points_and_icons_shaping():
++    valid = {
++        "right": {
++            "title": "正確做法",
++            "note": "溫和清潔",
++            "footnote": "遵從醫囑",
++            "points": ["少量多次喝電解質水", "避免油膩刺激飲食"],
++            "icons": ["water_cup", "diet"],
++        },
++        "left": {
++            "title": "錯誤做法",
++            "note": "用力抓",
++            "core_label": "傷口惡化",
++            "footnote": "易感染",
++            "icon": "no_scratch",
++        },
++    }
++    shaped = autodraft_ir.shape_scene2_contrast_params(valid)
++    assert shaped is not None
++    assert shaped["right"]["points"] == ["少量多次喝電解質水", "避免油膩刺激飲食"]
++    assert shaped["right"]["icons"] == ["water_cup", "diet"]
++    assert shaped["left"]["icon"] == "no_scratch"
++
++    # 超過 12 字必須退回 None，不得截斷
++    too_long = {
++        "left": {"title": "錯誤", "note": "抓", "core_label": "惡化", "footnote": "危險"},
++        "right": {"title": "正確", "note": "擦", "footnote": "安全", "points": ["這是一段超過十二個字的做法說明文字", "第二句"]},
++    }
++    assert autodraft_ir.shape_scene2_contrast_params(too_long) is None
++
++    # 非法 icon 必須退回 None
++    bad_icon = {
++        "left": {"title": "錯誤", "note": "抓", "core_label": "惡化", "footnote": "危險", "icon": "unknown_icon"},
++        "right": {"title": "正確", "note": "擦", "footnote": "安全", "points": ["多喝水", "多休息"]},
++    }
++    assert autodraft_ir.shape_scene2_contrast_params(bad_icon) is None
++
++
++def test_t1_old_ir_without_points_compatible():
++    old = {
++        "left": {"title": "錯誤做法", "note": "用力抓", "core_label": "傷口惡化", "footnote": "易感染"},
++        "right": {"title": "正確做法", "note": "溫和清潔", "footnote": "遵從醫囑"},
++    }
++    shaped = autodraft_ir.shape_scene2_contrast_params(old)
++    assert shaped is not None
++    assert "points" not in shaped["right"]
++
++
++def test_t2_timeline_red_flags_and_stage_notes_in_blueprints():
++    bp = blueprints.BLUEPRINTS["timeline"]
++    assert "red_flags" in bp["optional_params"]
++    assert "stage_notes" in bp["optional_params"]
++
++
++def test_t2_enforce_scene1_requires_red_flags_for_disease():
++    ir = {
++        "version": "1.0",
++        "title": "急性腸胃炎",
++        "scenes": [
++            {"id": "s1", "blueprint": "organ_zoom", "params": {"organ": "stomach", "label": "胃腸"}},
++            {"id": "s2", "blueprint": "contrast", "params": {"left": {"label": "錯", "items": ["a"]}, "right": {"label": "對", "items": ["b"]}}},
++            {"id": "s3", "blueprint": "timeline", "params": {"connectors": "none", "steps": [{"label": "1"}, {"label": "2"}, {"label": "3"}]}},
++        ],
++    }
++    tree = {"doc_id": "tree-icd-a09-gastroenteritis", "icd_code": "A09", "category": "general"}
++    fixed, code = autodraft.enforce_scene1(ir, tree)
++    assert fixed is None
++    assert code == "missing_red_flag"
++
++
++def test_t4_nerve_pathway_registered_and_shingles_catalog():
++    assert "nerve_pathway" in autodraft_ir.VALID_SCENE1_BLUEPRINTS
++    assert "nerve_pathway" in blueprints.BLUEPRINTS
++    catalog = autodraft._scene1_catalog()
++    shingles = catalog.get("icd-b029-herpes-zoster") or catalog.get("tree-icd-b029-herpes-zoster")
++    assert shingles is not None
++    assert (shingles.get("scene1_blueprint") or shingles.get("blueprint")) == "nerve_pathway"
++    params = shingles.get("scene1_params") or shingles.get("params") or {}
++    assert params.get("nerve") == "dermatome_thoracic"
+diff --git a/tests/test_visual_reject_reasons.py b/tests/test_visual_reject_reasons.py
+new file mode 100644
+index 0000000..b4d7d9e
+--- /dev/null
++++ b/tests/test_visual_reject_reasons.py
+@@ -0,0 +1,85 @@
++"""Phase 72 T5 單元測試：動畫駁回原因 API（422 守護、metadata 紀錄）與 autodraft 自癒提示。"""
++
++from __future__ import annotations
++
++import json
++import sqlite3
++from pathlib import Path
++
++from fastapi.testclient import TestClient
++
++from src.api.dependencies import get_read_db, get_write_db, verify_admin_key
++from src.api.app import app
++from src.visual import autodraft
++
++
++def _setup_visual_db(tmp_path: Path) -> sqlite3.Connection:
++    conn = sqlite3.connect(str(tmp_path / "test_visual.db"), check_same_thread=False)
++    conn.execute(
++        """
++        CREATE TABLE visual_assets (
++            id INTEGER PRIMARY KEY AUTOINCREMENT,
++            clinic_id TEXT,
++            topic_key TEXT NOT NULL,
++            title TEXT NOT NULL,
++            keywords TEXT,
++            ir_json TEXT NOT NULL,
++            source_type TEXT DEFAULT 'llm_generated',
++            review_status TEXT DEFAULT 'pending',
++            reviewed_at TEXT,
++            content_version INTEGER DEFAULT 1,
++            metadata TEXT,
++            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
++            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
++            template_override TEXT,
++            edu_json TEXT,
++            edu_updated_at TEXT
++        )
++        """
++    )
++    conn.execute(
++        "INSERT INTO visual_assets (topic_key, title, ir_json, review_status) VALUES (?, ?, ?, ?)",
++        ("icd-a09-gastroenteritis", "急性腸胃炎", '{"version":"1.0","scenes":[]}', "pending"),
++    )
++    conn.commit()
++    return conn
++
++
++def test_t5_reject_requires_reason_code_422_and_saves_metadata(tmp_path: Path, monkeypatch):
++    conn = _setup_visual_db(tmp_path)
++    app.dependency_overrides[get_read_db] = lambda: conn
++    app.dependency_overrides[get_write_db] = lambda: conn
++    app.dependency_overrides[verify_admin_key] = lambda: "admin"
++    monkeypatch.setenv("REVIEW_PHYSICIAN", "Dr.Test")
++
++    try:
++        client = TestClient(app)
++
++        # 缺 reason_code → 422 且 DB 不變
++        r1 = client.post("/api/v1/admin/visuals/1/reject", json={})
++        assert r1.status_code == 422
++        row = conn.execute("SELECT review_status, metadata FROM visual_assets WHERE id = 1").fetchone()
++        assert row[0] == "pending"
++        assert row[1] is None
++
++        # reason_code="other" 但 reason_text 不足 4 字 → 422
++        r2 = client.post(
++            "/api/v1/admin/visuals/1/reject",
++            json={"reason_code": "other", "reason_text": "太短"},
++        )
++        assert r2.status_code == 422
++
++        # 合法 reason_code → 200 且 metadata 寫入 review_reasons
++        r3 = client.post(
++            "/api/v1/admin/visuals/1/reject",
++            json={"reason_code": "wrong_organ_or_region", "reason_text": "器官標示錯誤"},
++        )
++        assert r3.status_code == 200
++        row2 = conn.execute("SELECT review_status, metadata FROM visual_assets WHERE id = 1").fetchone()
++        assert row2[0] == "rejected"
++        meta = json.loads(row2[1])
++        assert len(meta["review_reasons"]) == 1
++        assert meta["review_reasons"][0]["reason_code"] == "wrong_organ_or_region"
++    finally:
++        app.dependency_overrides.clear()
++        conn.close()

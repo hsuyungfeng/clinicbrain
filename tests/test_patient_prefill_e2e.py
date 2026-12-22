@@ -63,14 +63,14 @@ def _setup_tree(conn, doc_id="e2e-tree", title="玻尿酸填充注射", category
         "clinic_id": clinic_id,
         "category": category,
         "title": title,
-        "summary_text": f"{title}的臨床摘要與療程細節說明，請洽診所。",
-        "pre_op": "術前諮詢與身體狀況評估。",
+        "summary_text": f"{title}的臨床摘要與療程細節說明，請洽診所。醫師會依個人狀況評估，並於諮詢時說明注意事項與風險。",
+        "pre_op": "術前諮詢與身體狀況評估。醫師會依個人狀況評估，並於諮詢時說明注意事項與風險。",
         "pre_op_physician_notes": "",
-        "procedure": "臨床專業標準作業程序處置。",
+        "procedure": "臨床專業標準作業程序處置。醫師會依個人狀況評估，並於諮詢時說明注意事項與風險。",
         "procedure_physician_notes": "",
-        "post_op_short": "術後短期照護注意事項。",
+        "post_op_short": "術後短期照護注意事項。醫師會依個人狀況評估，並於諮詢時說明注意事項與風險。",
         "post_op_short_physician_notes": "",
-        "maintenance": "長期日常維護保健要點。",
+        "maintenance": "長期日常維護保健要點。醫師會依個人狀況評估，並於諮詢時說明注意事項與風險。",
         "maintenance_physician_notes": "",
         "version": 1,
         "status": "approved",
@@ -239,7 +239,7 @@ def test_4_general_tree_approved_hit_no_llm_call(isolated_conn, tmp_path):
         INSERT INTO page_index_trees (
             doc_id, clinic_id, category, title, summary_text, pre_op, procedure,
             post_op_short, maintenance, version, content_version, source_type, review_status
-        ) VALUES (?, NULL, 'general', '感冒居家衛教', '感冒多喝水休息衛教說明。', '', '', '', '', 1, 1, 'manual', 'approved')
+        ) VALUES (?, NULL, 'general', '感冒居家衛教', '感冒多喝水休息衛教說明。感冒期間應多補充水分並充分休息，避免過度勞累。發燒時可依醫囑使用退燒藥物，並注意體溫變化。保持室內空氣流通並配戴口罩，可減少傳染風險。若出現呼吸急促、胸痛或持續高燒超過三天，請儘速就醫。飲食宜清淡並以溫熱食物為主，避免生冷刺激腸胃。一般情況下數日內多可自行緩解，但仍需留意症狀變化。', '', '', '', '', 1, 1, 'manual', 'approved')
         """,
         (doc_id,),
     )
