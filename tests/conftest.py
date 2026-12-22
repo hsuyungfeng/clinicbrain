@@ -28,6 +28,12 @@ def _isolate_nightly_log_dir(tmp_path, monkeypatch):
     monkeypatch.setenv("CLINICBRAIN_LOG_DIR", str(tmp_path / "nightly_batch_logs"))
 
 
+@pytest.fixture(autouse=True)
+def _isolate_review_physician(monkeypatch):
+    """測試固定使用假審核人，不依賴也不沿用執行者 shell 的 REVIEW_PHYSICIAN。"""
+    monkeypatch.setenv("REVIEW_PHYSICIAN", "TEST-REVIEWER")
+
+
 
 def _ensure_faq_cache(db_path: Path):
     """確保測試複本資料庫具備 faq_cache 與其 FTS5 / Triggers 結構。"""
