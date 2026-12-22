@@ -44,3 +44,8 @@ cd /home/hsuyungfeng/DevSoft/clinicbrain-p78 && \
 
 所有測試案例（61 項）均通過，無失敗、無錯誤、無跳過。  
 Phase 78 Research FAQ Loop 相關功能驗證完畢。
+## 回報
+
+- 狀態：已完成（Hermes 正式執行）
+- 產出檔：`.planning/phases/78-research-faq-loop/78-TEST.md`
+- 備註：已確認送達（本產出檔為唯一正式回報管道；Claude 於 PR #8 納入 repo）。
