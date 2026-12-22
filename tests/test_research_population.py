@@ -70,9 +70,9 @@ class TestPopulationFilter(unittest.TestCase):
         self.assertTrue(SKIN_POP.rejects_text("板障型表皮囊腫的復發率較高"))
         self.assertFalse(SKIN_POP.rejects_text("粉瘤手術後需要注意傷口"))
 
-    def test_pubmed_clause_is_restricted_to_title_and_abstract(self):
+    def test_pubmed_clause_is_restricted_to_title(self):
         clause = SKIN_POP.pubmed_clause()
-        self.assertEqual(clause, "(skin[tiab] OR cutaneous[tiab] OR subcutaneous[tiab] OR sebaceous[tiab])")
+        self.assertEqual(clause, "(skin[ti] OR cutaneous[ti] OR subcutaneous[ti] OR sebaceous[ti])")
         # 不放 NOT：PubMed 會靜默丟掉含 NOT 的族群條件，排除改在 Python 端做
         self.assertNotIn("NOT", clause)
         self.assertNotIn("intradiploic", clause)
@@ -81,7 +81,7 @@ class TestPopulationFilter(unittest.TestCase):
     def test_build_term_adds_population_clause(self):
         t = build_pubmed_term("epidermoid cyst", recent_years=0, evidence_filter=False, population_clause=SKIN_POP.pubmed_clause())
         self.assertIn("(epidermoid cyst)", t)
-        self.assertIn("skin[tiab]", t)
+        self.assertIn("skin[ti]", t)
         self.assertNotIn("NOT", t)
         self.assertEqual(build_pubmed_term("epidermoid cyst", recent_years=0, evidence_filter=False), "(epidermoid cyst) AND english[la]")
 
@@ -89,6 +89,20 @@ class TestPopulationFilter(unittest.TestCase):
         clause = SKIN_POP.pubmed_clause()
         self.assertNotIn("板障", clause)
         self.assertNotIn("陰蒂", clause)
+
+
+class TestTitleInclude(unittest.TestCase):
+    def test_include_must_be_in_title(self):
+        pop = PopulationFilter(include=("gout",), exclude=())
+        # 只在摘要提到痛風的研究不應通過
+        self.assertFalse(pop.accepts_record("Hyperuricemia and heart failure trial", "Gout prevalence was 49%."))
+        self.assertTrue(pop.accepts_record("Gout flares: a guideline", "Colchicine is used."))
+
+    def test_exclude_checks_title_and_abstract(self):
+        pop = PopulationFilter(include=("asthma",), exclude=("COPD",))
+        self.assertTrue(pop.accepts_record("Asthma in children", "no mention"))
+        self.assertFalse(pop.accepts_record("Asthma and COPD overlap", ""))
+        self.assertFalse(pop.accepts_record("Asthma in adults", "patients with COPD were excluded"))
 
 
 class TestPubMedPopulation(unittest.TestCase):
@@ -108,7 +122,7 @@ class TestPubMedPopulation(unittest.TestCase):
         docs = p.search(rq, 3)
         self.assertEqual([d.url for d in docs], ["https://pubmed.ncbi.nlm.nih.gov/11111111/"])
         self.assertEqual(p.last_dropped, 2)
-        self.assertIn("skin[tiab]", terms[0])
+        self.assertIn("skin[ti]", terms[0])
         self.assertNotIn("NOT", terms[0])
 
     def test_without_population_nothing_is_filtered(self):

@@ -219,8 +219,8 @@ class PubMedProvider:
             url = f"https://pubmed.ncbi.nlm.nih.gov/{r['pmid']}/"
             if not self.allowlist.is_allowed(url) or not r["abstract"]:
                 continue
-            # 雙保險：查詢已限定 [tiab]，這裡再以題名＋摘要檢查一次，確保非目標族群不進證據包
-            if pop and not pop.accepts_source(f"{r['title']}\n{r['abstract']}"):
+            # 雙保險：查詢已限定 [ti]，這裡再檢查一次（include 須在題名；exclude 在題名或摘要），非目標族群不進證據包
+            if pop and not pop.accepts_record(r["title"], r["abstract"]):
                 self.last_dropped += 1
                 continue
             meta = self.allowlist.meta_for(url) or {}

@@ -59,7 +59,7 @@ class PopulationFilter:
         return _pattern(self.exclude)
 
     def pubmed_clause(self) -> str:
-        """PubMed 查詢片段：只放目標族群的 include 詞（題名與摘要）。
+        """PubMed 查詢片段：只放目標族群的 include 詞，限定題名（[ti]）。
 
         不放 NOT：實測 PubMed 會把含 "AND NOT (...)" 的整段族群條件靜默丟掉（回傳 0 筆，
         querytranslation 只剩主題詞）。排除一律在 Python 端以 accepts_source 做。
@@ -67,10 +67,21 @@ class PopulationFilter:
         inc = [t for t in self.include if _is_ascii_term(t)]
         if not inc:
             return ""
-        return "(" + " OR ".join(f"{t}[tiab]" for t in inc) + ")"
+        # 限定題名（[ti]）：只在摘要提到的文獻（如痛風試驗的併發症分析）常跑偏題
+        return "(" + " OR ".join(f"{t}[ti]" for t in inc) + ")"
+
+    def accepts_record(self, title: str, abstract: str = "") -> bool:
+        """PubMed 紀錄是否符合：include 必須出現在題名；exclude 出現在題名或摘要即排除。"""
+        inc = self._include_re()
+        exc = self._exclude_re()
+        if inc is not None and not inc.search(title or ""):
+            return False
+        if exc is not None and exc.search(f"{title or ''}\n{abstract or ''}"):
+            return False
+        return True
 
     def accepts_source(self, text: str) -> bool:
-        """來源（題名＋摘要）是否符合目標族群。"""
+        """通用版（不限題名）：文字中須含 include 詞，且不含 exclude 詞。"""
         inc = self._include_re()
         exc = self._exclude_re()
         if inc is not None and not inc.search(text or ""):
