@@ -166,5 +166,18 @@ class TestPlannerAttachesPopulation(unittest.TestCase):
         self.assertIs(qs[0].population, SKIN_POP)
 
 
+class TestPackSerialization(unittest.TestCase):
+    def test_pack_with_population_is_json_serializable(self):
+        from src.research.evidence_pack import build_pack
+        from src.research.recurse import ResearchResult
+
+        rq = ResearchQuery("epidermoid cyst", "粉瘤", "目標", population=SKIN_POP)
+        result = ResearchResult(topic="粉瘤", topic_en="cutaneous epidermoid cyst", breadth=2, depth=1, queries=[rq], learnings=[])
+        pack = build_pack(_ctx({}, SKIN_POP), result, faqs=[], suggested_questions=[], params={"population": {"include": ["skin"]}}, model_id="m")
+        dumped = json.dumps(pack, ensure_ascii=False)
+        self.assertIn("epidermoid cyst", dumped)
+        self.assertNotIn("PopulationFilter", dumped)
+
+
 if __name__ == "__main__":
     unittest.main()

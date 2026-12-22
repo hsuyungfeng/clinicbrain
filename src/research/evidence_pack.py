@@ -98,7 +98,11 @@ def build_pack(
             "dropped": dict(ctx.dropped),
             "errors": list(ctx.errors),
         },
-        "queries": [q.__dict__ for q in result.queries],
+        # 不直接 dump __dict__：population 是物件，目標族群已記在 params["population"]
+        "queries": [
+            {"query_en": q.query_en, "query_zh": q.query_zh, "goal": q.goal, "depth_level": q.depth_level}
+            for q in result.queries
+        ],
         "learnings": [l.to_dict() for l in result.learnings],
         "sources": sources,
         "existing_faqs": [{"id": f["id"], "topic_key": f.get("topic_key"), "question": f["question"]} for f in faqs],
