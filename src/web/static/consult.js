@@ -15,6 +15,7 @@
     var resultLabel = document.getElementById("resultLabel");
     var resultMessage = document.getElementById("resultMessage");
     var resultDisclaimer = document.getElementById("resultDisclaimer");
+
     var followupChipsContainer = document.getElementById("followupChipsContainer");
     var followupChipsList = document.getElementById("followupChipsList");
     var bookingContainer = document.getElementById("bookingContainer");
@@ -868,6 +869,12 @@
         } else {
             resultDisclaimer.textContent = "";
             resultDisclaimer.style.display = "none";
+        }
+
+        // AI 助理揭露：由伺服器依 cookie 決定是否回傳（首次互動）
+        if (data.ai_disclosure) {
+            resultDisclaimer.textContent = (resultDisclaimer.textContent ? resultDisclaimer.textContent + "\n" : "") + data.ai_disclosure;
+            resultDisclaimer.style.display = "block";
         }
 
         var url = data.booking_url || "https://doctor-toolbox.com/";
