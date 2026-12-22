@@ -11,6 +11,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Optional
 
+from src.research.population import PopulationFilter
+
 # 證據等級：數字越小越權威
 EVIDENCE_TIER: dict[str, int] = {
     "guideline": 1,
@@ -85,6 +87,7 @@ class ResearchQuery:
     query_zh: str
     goal: str
     depth_level: int = 0
+    population: Optional[PopulationFilter] = None  # 目標族群（None 表示不過濾）
 
 
 @dataclass

@@ -41,6 +41,9 @@ def gather_sources(ctx: ResearchContext, rq: ResearchQuery) -> list[SourceDoc]:
         except Exception as e:  # 單一來源失敗不影響其他來源
             ctx.errors.append(f"{provider.name} 搜尋失敗（{rq.query_en}）：{type(e).__name__}: {e}")
             continue
+        dropped = int(getattr(provider, "last_dropped", 0) or 0)
+        if dropped:
+            ctx.note_drop("非目標族群", dropped)
         for d in docs:
             if not ctx.allowlist.is_allowed(d.url):
                 ctx.note_drop("非白名單網址")

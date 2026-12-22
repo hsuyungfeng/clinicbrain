@@ -1,5 +1,7 @@
 [
-  {"topic": "粉瘤", "topic_en": "epidermoid cyst", "keywords": ["表皮囊腫", "皮脂腺囊腫"]},
+  {"topic": "粉瘤", "topic_en": "cutaneous epidermoid cyst", "keywords": ["表皮囊腫", "皮脂腺囊腫"],
+   "population": {"include": ["skin", "cutaneous", "subcutaneous", "sebaceous"],
+                  "exclude": ["intradiploic", "intracranial", "skull", "calvarial", "intracerebral", "spinal", "intraspinal", "conus", "medullaris", "clitoral", "paraclitoral", "vulvar", "genital", "dental", "radicular", "odontogenic", "dermoid", "板障", "顱內", "顱骨", "脊髓", "陰蒂", "外陰", "牙根"]}},
   {"topic": "拉皮術後照護", "topic_en": "facelift postoperative care", "keywords": ["拉皮", "術後"]},
   {"topic": "（請換成你選的健保題目一）", "topic_en": "", "keywords": []},
   {"topic": "（請換成你選的健保題目二）", "topic_en": "", "keywords": []},

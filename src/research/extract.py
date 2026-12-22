@@ -95,6 +95,10 @@ def extract_learnings(
         if len(claim) < 6:
             ctx.note_drop("內容過短")
             continue
+        # 12/22 教訓：LLM 會把別部位的說法（板障型囊腫）標成本題，說法或摘錄含排除詞即丟棄
+        if ctx.population is not None and (ctx.population.rejects_text(claim) or ctx.population.rejects_text(quote)):
+            ctx.note_drop("非目標族群")
+            continue
         l = Learning(claim_zh=claim, category=category, quote=quote[:400], source_url=src.url, query=rq.query_en)
         l.flags = learning_flags(l, src)
         learnings.append(l)

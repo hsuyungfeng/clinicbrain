@@ -93,13 +93,22 @@ def level_from_publication_types(types: list[str]) -> str:
     return "other"
 
 
-def build_pubmed_term(query_en: str, *, recent_years: int, evidence_filter: bool, now_year: Optional[int] = None) -> str:
+def build_pubmed_term(
+    query_en: str,
+    *,
+    recent_years: int,
+    evidence_filter: bool,
+    now_year: Optional[int] = None,
+    population_clause: str = "",
+) -> str:
     q = re.sub(r"[^\w\s\-'/,]", " ", query_en or "").strip()
     q = re.sub(r"\s+", " ", q)
     if not q or q.replace(" ", "").isdigit():
         # 12/14 教訓：純數字會被 PubMed 當成文獻編號
         return ""
     parts = [f"({q})"]
+    if population_clause:
+        parts.append(f"({population_clause})")
     if evidence_filter:
         parts.append(EVIDENCE_FILTER)
     if recent_years > 0:
@@ -167,9 +176,17 @@ class PubMedProvider:
         self.request_interval = request_interval
         self.sleep = sleep
         self.last_term = ""
+        self.last_dropped = 0  # 上一次 search 因非目標族群被丟棄的筆數
 
     def search(self, rq: ResearchQuery, limit: int) -> list[SourceDoc]:
-        term = build_pubmed_term(rq.query_en, recent_years=self.recent_years, evidence_filter=self.evidence_filter)
+        self.last_dropped = 0
+        pop = rq.population
+        term = build_pubmed_term(
+            rq.query_en,
+            recent_years=self.recent_years,
+            evidence_filter=self.evidence_filter,
+            population_clause=pop.pubmed_clause() if pop else "",
+        )
         self.last_term = term
         if not term:
             return []
@@ -189,6 +206,10 @@ class PubMedProvider:
         for r in records:
             url = f"https://pubmed.ncbi.nlm.nih.gov/{r['pmid']}/"
             if not self.allowlist.is_allowed(url) or not r["abstract"]:
+                continue
+            # 雙保險：查詢已限定 [tiab]，這裡再以題名＋摘要檢查一次，確保非目標族群不進證據包
+            if pop and not pop.accepts_source(f"{r['title']}\n{r['abstract']}"):
+                self.last_dropped += 1
                 continue
             meta = self.allowlist.meta_for(url) or {}
             journal = f"（{r['journal']}）" if r["journal"] else ""

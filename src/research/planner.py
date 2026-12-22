@@ -44,7 +44,9 @@ def plan_queries(
         if not (q_en or q_zh) or key in seen:
             continue
         seen.add(key)
-        out.append(ResearchQuery(query_en=q_en, query_zh=q_zh, goal=goal, depth_level=depth_level))
+        out.append(
+            ResearchQuery(query_en=q_en, query_zh=q_zh, goal=goal, depth_level=depth_level, population=ctx.population)
+        )
         if len(out) >= breadth:
             break
     ctx.logger(f"[research] 第 {depth_level} 層產生 {len(out)} 組搜尋詞：{[q.query_en for q in out]}")

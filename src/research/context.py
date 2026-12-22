@@ -9,6 +9,7 @@ from typing import Callable, Optional
 from src.research.allowlist import ResearchAllowlist
 from src.research.llm import LLMCall, log
 from src.research.models import BudgetExhausted, ResearchBudget, SourceDoc
+from src.research.population import PopulationFilter
 from src.research.providers import SourceProvider
 
 
@@ -22,6 +23,7 @@ class ResearchContext:
     logger: Callable[[str], None] = log
     lessons: str = ""
     results_per_provider: int = 3
+    population: Optional[PopulationFilter] = None  # 本題的目標族群（None 表示不過濾）
 
     started_at: float = 0.0
     llm_calls: int = 0
