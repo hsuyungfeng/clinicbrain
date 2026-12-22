@@ -167,6 +167,44 @@ class TestPlannerAttachesPopulation(unittest.TestCase):
         self.assertIs(qs[0].population, SKIN_POP)
 
 
+class TestPubMedFallback(unittest.TestCase):
+    def test_zero_hits_retry_once_with_topic_term(self):
+        terms: list[str] = []
+
+        def fake_get(url, timeout):
+            if "esearch" in url:
+                term = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["term"][0]
+                terms.append(term)
+                # 長搜尋詞查無結果；只有主題詞能找到
+                if "management treatment guidelines" in term:
+                    return json.dumps({"esearchresult": {"idlist": []}})
+                return json.dumps({"esearchresult": {"idlist": ["11111111"]}})
+            return EFETCH_XML
+
+        p = PubMedProvider(ResearchAllowlist(), http_get=fake_get, sleep=lambda s: None)
+        rq = ResearchQuery("epidermoid cyst management treatment guidelines", "粉瘤", "g", population=SKIN_POP, fallback_en="cutaneous epidermoid cyst")
+        docs = p.search(rq, 3)
+        self.assertEqual(len(terms), 2)
+        self.assertIn("management treatment guidelines", terms[0])
+        self.assertIn("cutaneous epidermoid cyst", terms[1])
+        self.assertTrue(p.last_fallback)
+        self.assertEqual([d.url for d in docs], ["https://pubmed.ncbi.nlm.nih.gov/11111111/"])
+
+    def test_no_retry_when_query_already_hit(self):
+        terms: list[str] = []
+
+        def fake_get(url, timeout):
+            if "esearch" in url:
+                terms.append(url)
+                return json.dumps({"esearchresult": {"idlist": ["11111111"]}})
+            return EFETCH_XML
+
+        p = PubMedProvider(ResearchAllowlist(), http_get=fake_get, sleep=lambda s: None)
+        p.search(ResearchQuery("epidermoid cyst", "粉瘤", "g", population=SKIN_POP, fallback_en="cutaneous epidermoid cyst"), 3)
+        self.assertEqual(len(terms), 1)
+        self.assertFalse(p.last_fallback)
+
+
 class TestPackSerialization(unittest.TestCase):
     def test_pack_with_population_is_json_serializable(self):
         from src.research.evidence_pack import build_pack

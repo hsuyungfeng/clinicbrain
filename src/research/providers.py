@@ -177,12 +177,11 @@ class PubMedProvider:
         self.sleep = sleep
         self.last_term = ""
         self.last_dropped = 0  # 上一次 search 因非目標族群被丟棄的筆數
+        self.last_fallback = False  # 上一次 search 是否改用主題詞才找到結果
 
-    def search(self, rq: ResearchQuery, limit: int) -> list[SourceDoc]:
-        self.last_dropped = 0
-        pop = rq.population
+    def _esearch(self, query_en: str, pop, fetch_n: int) -> list[str]:
         term = build_pubmed_term(
-            rq.query_en,
+            query_en,
             recent_years=self.recent_years,
             evidence_filter=self.evidence_filter,
             population_clause=pop.pubmed_clause() if pop else "",
@@ -191,13 +190,24 @@ class PubMedProvider:
         if not term:
             return []
         base = f"https://{PUBMED_API_HOST}/entrez/eutils"
-        # 多抓幾筆：目標族群過濾在 Python 端做，丟掉的部分要有候補
-        fetch_n = int(limit) * 3 if pop else int(limit)
         esearch = f"{base}/esearch.fcgi?db=pubmed&retmode=json&tool=clinicbrain&retmax={fetch_n}&term={urllib.parse.quote_plus(term)}"
         import json
 
         ids = (json.loads(self.http_get(esearch, 20.0)).get("esearchresult") or {}).get("idlist") or []
-        ids = [i for i in ids if str(i).isdigit()][:fetch_n]
+        return [i for i in ids if str(i).isdigit()][:fetch_n]
+
+    def search(self, rq: ResearchQuery, limit: int) -> list[SourceDoc]:
+        self.last_dropped = 0
+        self.last_fallback = False
+        pop = rq.population
+        # 多抓幾筆：目標族群過濾在 Python 端做，丟掉的部分要有候補
+        fetch_n = int(limit) * 3 if pop else int(limit)
+        base = f"https://{PUBMED_API_HOST}/entrez/eutils"
+        ids = self._esearch(rq.query_en, pop, fetch_n)
+        # LLM 產生的長搜尋詞會被 PubMed 逐字 AND，加上族群條件後常為 0 筆；改用主題英文詞重試一次
+        if not ids and rq.fallback_en and rq.fallback_en.strip().lower() != rq.query_en.strip().lower():
+            ids = self._esearch(rq.fallback_en, pop, fetch_n)
+            self.last_fallback = bool(ids)
         if not ids:
             return []
         self.sleep(self.request_interval)

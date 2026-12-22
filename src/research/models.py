@@ -88,6 +88,7 @@ class ResearchQuery:
     goal: str
     depth_level: int = 0
     population: Optional[PopulationFilter] = None  # 目標族群（None 表示不過濾）
+    fallback_en: str = ""  # 查無結果時改用的英文主題詞（通常是 topic_en）
 
 
 @dataclass

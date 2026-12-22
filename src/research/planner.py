@@ -45,7 +45,14 @@ def plan_queries(
             continue
         seen.add(key)
         out.append(
-            ResearchQuery(query_en=q_en, query_zh=q_zh, goal=goal, depth_level=depth_level, population=ctx.population)
+            ResearchQuery(
+                query_en=q_en,
+                query_zh=q_zh,
+                goal=goal,
+                depth_level=depth_level,
+                population=ctx.population,
+                fallback_en=topic_en,
+            )
         )
         if len(out) >= breadth:
             break
