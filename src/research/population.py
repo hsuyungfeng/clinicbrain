@@ -59,15 +59,15 @@ class PopulationFilter:
         return _pattern(self.exclude)
 
     def pubmed_clause(self) -> str:
-        """PubMed 查詢片段（只限題名與摘要）。只放英文詞：中文詞對 PubMed 無意義，留給萃取階段檢查。"""
+        """PubMed 查詢片段：只放目標族群的 include 詞（題名與摘要）。
+
+        不放 NOT：實測 PubMed 會把含 "AND NOT (...)" 的整段族群條件靜默丟掉（回傳 0 筆，
+        querytranslation 只剩主題詞）。排除一律在 Python 端以 accepts_source 做。
+        """
         inc = [t for t in self.include if _is_ascii_term(t)]
-        exc = [t for t in self.exclude if _is_ascii_term(t)]
-        parts = []
-        if inc:
-            parts.append("(" + " OR ".join(f"{t}[tiab]" for t in inc) + ")")
-        if exc:
-            parts.append("NOT (" + " OR ".join(f"{t}[tiab]" for t in exc) + ")")
-        return " AND ".join(parts)
+        if not inc:
+            return ""
+        return "(" + " OR ".join(f"{t}[tiab]" for t in inc) + ")"
 
     def accepts_source(self, text: str) -> bool:
         """來源（題名＋摘要）是否符合目標族群。"""

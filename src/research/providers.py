@@ -191,11 +191,13 @@ class PubMedProvider:
         if not term:
             return []
         base = f"https://{PUBMED_API_HOST}/entrez/eutils"
-        esearch = f"{base}/esearch.fcgi?db=pubmed&retmode=json&tool=clinicbrain&retmax={int(limit)}&term={urllib.parse.quote_plus(term)}"
+        # 多抓幾筆：目標族群過濾在 Python 端做，丟掉的部分要有候補
+        fetch_n = int(limit) * 3 if pop else int(limit)
+        esearch = f"{base}/esearch.fcgi?db=pubmed&retmode=json&tool=clinicbrain&retmax={fetch_n}&term={urllib.parse.quote_plus(term)}"
         import json
 
         ids = (json.loads(self.http_get(esearch, 20.0)).get("esearchresult") or {}).get("idlist") or []
-        ids = [i for i in ids if str(i).isdigit()][:limit]
+        ids = [i for i in ids if str(i).isdigit()][:fetch_n]
         if not ids:
             return []
         self.sleep(self.request_interval)
@@ -227,7 +229,7 @@ class PubMedProvider:
                     language="en",
                 )
             )
-        return docs
+        return docs[: int(limit)]
 
 
 # ---------------------------------------------------------------- MedlinePlus

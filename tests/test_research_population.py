@@ -72,16 +72,17 @@ class TestPopulationFilter(unittest.TestCase):
 
     def test_pubmed_clause_is_restricted_to_title_and_abstract(self):
         clause = SKIN_POP.pubmed_clause()
-        self.assertIn("(skin[tiab] OR cutaneous[tiab] OR subcutaneous[tiab] OR sebaceous[tiab])", clause)
-        self.assertIn("NOT (intradiploic[tiab] OR intracranial[tiab] OR vulvar[tiab] OR vulva[tiab])", clause)
-        self.assertTrue(clause.startswith("(skin[tiab]"))
+        self.assertEqual(clause, "(skin[tiab] OR cutaneous[tiab] OR subcutaneous[tiab] OR sebaceous[tiab])")
+        # 不放 NOT：PubMed 會靜默丟掉含 NOT 的族群條件，排除改在 Python 端做
+        self.assertNotIn("NOT", clause)
+        self.assertNotIn("intradiploic", clause)
         self.assertEqual(PopulationFilter().pubmed_clause(), "")
 
     def test_build_term_adds_population_clause(self):
         t = build_pubmed_term("epidermoid cyst", recent_years=0, evidence_filter=False, population_clause=SKIN_POP.pubmed_clause())
         self.assertIn("(epidermoid cyst)", t)
         self.assertIn("skin[tiab]", t)
-        self.assertIn("NOT (intradiploic[tiab]", t)
+        self.assertNotIn("NOT", t)
         self.assertEqual(build_pubmed_term("epidermoid cyst", recent_years=0, evidence_filter=False), "(epidermoid cyst) AND english[la]")
 
     def test_chinese_terms_stay_out_of_the_pubmed_query(self):
@@ -108,7 +109,7 @@ class TestPubMedPopulation(unittest.TestCase):
         self.assertEqual([d.url for d in docs], ["https://pubmed.ncbi.nlm.nih.gov/11111111/"])
         self.assertEqual(p.last_dropped, 2)
         self.assertIn("skin[tiab]", terms[0])
-        self.assertIn("NOT (", terms[0])
+        self.assertNotIn("NOT", terms[0])
 
     def test_without_population_nothing_is_filtered(self):
         p = self._provider([])
