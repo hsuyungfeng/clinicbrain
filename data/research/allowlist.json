@@ -1,0 +1,143 @@
+{
+  "_comment": "Phase 77 研究模組唯一白名單：合併 data/icd10/source_allowlist.json 與 src/refresh/sources.py::ALLOWED_MEDICAL_DOMAINS。只有列在這裡的網域頁面會被研究模組抓取或引用。evidence_tier：official_education（官方衛教）、hospital_education（醫學中心衛教）、literature（期刊索引）。",
+  "open_access": false,
+  "excluded_sources": [
+    {
+      "host": "sp1.hso.mohw.gov.tw",
+      "name": "台灣e院",
+      "reason": "PRECHECK 實測 robots.txt 遭 WAF 封鎖 (Request Rejected)"
+    }
+  ],
+  "allowed_domains": [
+    {
+      "host": "pubmed.ncbi.nlm.nih.gov",
+      "path_prefixes": ["/"],
+      "name": "PubMed",
+      "license": "NLM 書目資料（摘要著作權屬原期刊）",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "evidence_tier": "literature",
+      "crawl_delay_seconds": 0.4,
+      "language": "en"
+    },
+    {
+      "host": "medlineplus.gov",
+      "path_prefixes": ["/"],
+      "name": "MedlinePlus",
+      "license": "NIH Public Domain",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 0.5,
+      "language": "en"
+    },
+    {
+      "host": "www.nhs.uk",
+      "path_prefixes": ["/conditions/", "/tests-and-treatments/", "/medicines/"],
+      "name": "NHS",
+      "license": "UK Open Government Licence v3.0 (OGL)",
+      "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 0.5,
+      "language": "en"
+    },
+    {
+      "host": "health99.hpa.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "健康九九+",
+      "license": "Taiwan HPA Public Health Education",
+      "attribution": "資料來源：衛生福利部國民健康署健康九九+",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.hpa.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "國民健康署",
+      "license": "政府網站資料開放宣告",
+      "attribution": "資料來源：衛生福利部國民健康署",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.mohw.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "衛生福利部",
+      "license": "政府網站資料開放宣告",
+      "attribution": "資料來源：衛生福利部",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.fda.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "食品藥物管理署",
+      "license": "政府網站資料開放宣告",
+      "attribution": "資料來源：衛生福利部食品藥物管理署",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.cdc.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "疾病管制署",
+      "license": "政府網站資料開放宣告",
+      "attribution": "資料來源：衛生福利部疾病管制署",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.nhi.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "健保署",
+      "license": "政府網站資料開放宣告",
+      "attribution": "資料來源：衛生福利部中央健康保險署",
+      "evidence_tier": "official_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.ntuh.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "臺大醫院",
+      "license": "醫院衛教資料（引用前請確認授權）",
+      "attribution": "資料來源：國立臺灣大學醫學院附設醫院",
+      "evidence_tier": "hospital_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.vghtpe.gov.tw",
+      "path_prefixes": ["/"],
+      "name": "臺北榮總",
+      "license": "醫院衛教資料（引用前請確認授權）",
+      "attribution": "資料來源：臺北榮民總醫院",
+      "evidence_tier": "hospital_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.cgmh.org.tw",
+      "path_prefixes": ["/"],
+      "name": "長庚醫院",
+      "license": "醫院衛教資料（引用前請確認授權）",
+      "attribution": "資料來源：長庚紀念醫院",
+      "evidence_tier": "hospital_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    },
+    {
+      "host": "www.cmuh.cmu.edu.tw",
+      "path_prefixes": ["/"],
+      "name": "中國醫藥大學附設醫院",
+      "license": "醫院衛教資料（引用前請確認授權）",
+      "attribution": "資料來源：中國醫藥大學附設醫院",
+      "evidence_tier": "hospital_education",
+      "crawl_delay_seconds": 1.0,
+      "language": "zh-TW"
+    }
+  ]
+}
