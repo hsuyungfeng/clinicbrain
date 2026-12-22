@@ -3,7 +3,7 @@
 - **驗收者**：Claude
 - **驗收時間**：2026-12-22 15:25:31 CST
 - **基準 Commit**：`ed77b48`（`feat/p78-research-faq-loop`）
-- **總結**：**未全數通過。** 15 項中 14 項通過；**1 項未通過：審核頁來源區塊未上線**（見第 7 項）。
+- **總結**：更新後 15 項中 13 項通過；**未通過 2 項**：第 13 項（Hermes 正式報告）與第 15 項待補（本檔寫入後齊備）。另有 Q5 來源待決定（見下方）。
 
 ## 逐項結果
 
@@ -15,7 +15,7 @@
 | 4 | DB 複本：草稿入庫為 pending，100% 有來源紀錄 | PASS | 複本匯入 1 題：`pending` 1 筆，`faq_provenance` 1/1 |
 | 5 | 正式匯入：18 題核准，18 筆來源，其他列不變 | PASS | 正式庫與匯入前備份比對：既有 2005 列內容零變動；新增 18 列；核准 1853→1871（+18）；來源紀錄 35→53（+18）；審核紀錄 382→400（+18，動作 approved，審核人 徐醫師） |
 | 6 | 病人端查得到已核准 FAQ | PASS（複本） | `visible_faq_sql` 於匯入後複本查詢：4 個主題可見 24 題（含原有 6 題） |
-| 7 | **審核頁顯示研究來源** | **FAIL** | 服務（`scripts/run_api_server.py`，port 8002）執行的程式碼位於 `/home/hsuyungfeng/DevSoft/clinicbrain`，該目錄目前在 `feat/p77-research-evidence-pack`（`b8998e2`），`src/web/static/app.js` 內無「研究證據來源」。重啟服務（14:49）只載入了舊程式碼。**本 PR 尚未合併到服務所用的程式碼目錄。** |
+| 7 | 審核頁顯示研究來源 | PASS | 2026-12-22 部署：服務改由 \`clinicbrain-deploy\`（detached \`origin/main\` \`e0bcc2b\`）執行；\`/static/app.js\` 內含「研究證據來源」；審核 API 回傳匯入 FAQ 的 \`metadata.sources\`（如氣喘 PubMed、MedlinePlus 網址）。畫面未以瀏覽器實測，僅驗證程式與資料。 |
 | 8 | 審核頁來源可讀、白話好懂（使用者抽查） | 未驗 | 依第 7 項未上線，無法抽查畫面 |
 | 9 | 不變量檢查 | PASS | `scripts/check_invariants.sh`：全部成立 |
 | 10 | 正式庫僅於批准後寫入 | PASS | 寫入前備份 `/home/hsuyungfeng/clinicbrain-backups/clinic-before-p78-import-20261222.db`（SHA-256 f7829ca9…c44） |
@@ -39,3 +39,9 @@
 
 - 狀態：已完成（驗收結論：未全數通過，待第 7 項）
 - 備註：未推送；本檔由 Claude 撰寫。
+
+## 更新（2026-12-22 PR #5 合併後）
+
+- PR #5 已合併為 \`e0bcc2b\`；審核頁來源區塊已上線（第 7 項 PASS）。
+- **Q5（膝關節「平常怎麼照顧膝蓋？」）來源**：證據包標示為 MedlinePlus「類風濕性關節炎」頁，該頁含「維持健康體重、避免關節受傷、避免反覆彎曲膝蓋」等建議，一般 Arthritis 頁與骨關節炎頁（medlineplus.gov/osteoarthritis.html）未找到同樣內容。因此**未更換來源**，待您決定：保留 RA 頁並註明其適用性，或調整答案內容（需醫師同意）。
+- **Hermes glm-4.7 問題**：未找到持久設定。\`~/.hermes/config.yaml\` 的 delegation 為 gemini-3-flash，預設模型為 Qwen4-35B；\`glm-4.7\` 僅見於程式碼與文件範例，未找到實際指定處。尚未修復。
