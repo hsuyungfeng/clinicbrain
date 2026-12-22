@@ -89,10 +89,13 @@
      "url": "https://medlineplus.gov/rheumatoidarthritis.html",
      "title": "Rheumatoid Arthritis",
      "published_date": "未標示",
-     "evidence_level": ""
+     "evidence_level": "",
+     "note": "此來源為 MedlinePlus「類風濕性關節炎」頁；頁中的照護建議（健康體重、避免關節受傷、避免反覆彎曲膝蓋）同樣適用於膝關節退化，但該頁並非專門針對骨關節炎。"
     }
    ],
-   "flags": [],
+   "flags": [
+    "source_is_related_condition"
+   ],
    "claim_refs": "膝關節 膝關節 5",
    "reviewed_by": "physician"
   },
