@@ -50,7 +50,10 @@ def test_nightly_service_template():
     assert "--allow-prod-db" in exec_start
     assert "--dry-run" not in exec_start
 
-    assert svc.get("workingdirectory") == str(REPO_ROOT)
+    # 範本路徑依部署位置而定，不寫死主目錄；驗證範本內部一致：ExecStart 的腳本位於 WorkingDirectory 之下。
+    workdir = svc.get("workingdirectory", "")
+    assert workdir, "缺少 WorkingDirectory"
+    assert f"{workdir}/scripts/run_nightly_batch.py" in exec_start
     assert "PYTHONUNBUFFERED=1" in svc.get("environment", "")
     assert svc.get("nice") is not None
     assert svc.get("ioschedulingclass") is not None

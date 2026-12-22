@@ -32,9 +32,23 @@ from src.ingestion.generate_faq import validate_single_faq
 
 PROD_DB_PATH = Path(__file__).resolve().parent.parent / "clinic.db"
 CLINIC_ID = "3503190424"
-# 單一基準來源：phase-13 的 prod.sha256（授權人簽署），不在測試檔內寫死
-_PROD_SHA256_FILE = Path(__file__).resolve().parent.parent / ".planning/phases/13-real-llm-batch-verification/prod.sha256"
-EXPECTED_DB_SHA256 = _PROD_SHA256_FILE.read_text(encoding="utf-8").split()[0]
+
+
+def _sha256_of(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(65536):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _prod_db_sha_at_module_start():
+    """模組開始時記下正式庫雜湊，模組結束時再比對一次（不與寫死或簽署的值比；正式庫會因日常作業變動）。"""
+    start = _sha256_of(PROD_DB_PATH) if PROD_DB_PATH.exists() else None
+    yield start
+    if start is not None:
+        assert _sha256_of(PROD_DB_PATH) == start, "正式 clinic.db 於本模組測試期間被改動！"
 
 
 def test_paronychia_retrieval_contains_home_care():
@@ -168,17 +182,12 @@ def test_web_ui_ask_rendering_and_xss_protection():
     assert not re.search(r"innerHTML|insertAdjacentHTML|document\.write|outerHTML|eval\(", ask_section)
 
 
-def test_db_sha256_unmodified():
-    """驗證正式庫 clinic.db SHA-256 恆定未變，完全零資料污染。"""
+def test_db_sha256_unmodified(_prod_db_sha_at_module_start):
+    """驗證正式庫 clinic.db 在本模組開始至此期間雜湊未變（與模組開始時比對）。"""
     if not PROD_DB_PATH.exists():
         pytest.skip("clinic.db 不存在")
-
-    h = hashlib.sha256()
-    with open(PROD_DB_PATH, "rb") as f:
-        while chunk := f.read(65536):
-            h.update(chunk)
-    current_sha256 = h.hexdigest()
-
-    assert current_sha256 == EXPECTED_DB_SHA256, (
-        f"正式資料庫 SHA-256 遭改動！\n預期：{EXPECTED_DB_SHA256}\n實際：{current_sha256}"
+    assert _prod_db_sha_at_module_start is not None, "模組開始時正式庫不存在，無法比對"
+    current_sha256 = _sha256_of(PROD_DB_PATH)
+    assert current_sha256 == _prod_db_sha_at_module_start, (
+        f"正式資料庫 SHA-256 於測試期間遭改動！\n開始：{_prod_db_sha_at_module_start}\n實際：{current_sha256}"
     )

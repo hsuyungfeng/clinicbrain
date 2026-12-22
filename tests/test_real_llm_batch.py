@@ -166,18 +166,23 @@ def test_real_llm_faq_generation(isolated_conn, tmp_path: Path):
         assert len(answer) >= 15, f"生成答案字數過短：{answer}"
 
     # 3. 檢驗可見性防禦（審核閘門）：未核准前對外不可見
+    # 正式庫已有其他已核准 FAQ 時，整體結果可能為 answered；此處只檢驗「本批 pending 內容」不外露。
+    pending_questions = {r[1] for r in rows}
+    pending_answers = {r[2] for r in rows}
     sample_q = rows[0][1]
     consult_res = consult_general(isolated_conn, sample_q)
-    # pending FAQ 不得被 consult_general 命中（應回傳 no_match）
-    assert consult_res.status == "no_match", (
-        f"未核准之 FAQ 竟然被 consult_general 檢索命中！status={consult_res.status}"
-    )
+    leaked = [
+        h for h in consult_res.faq_hits
+        if h.get("question") in pending_questions or h.get("answer") in pending_answers
+    ]
+    assert not leaked, f"未核准之 FAQ 竟然被 consult_general 檢索命中！{leaked}"
 
     query_res = handle_query(isolated_conn, sample_q, clinic_id=None)
     # 自然語言統一查詢亦不得走 cache 短路命中未審核項目
     assert query_res.source != "cache", (
         f"未核准之 FAQ 竟然觸發了快取短路！source={query_res.source}"
     )
+    assert query_res.cache_answer not in pending_answers, "未核准之 FAQ 答案竟被回傳！"
 
 
 def test_real_llm_tree_rebuild(isolated_conn, tmp_path: Path, monkeypatch):

@@ -29,6 +29,17 @@ PROD_DB_PATH = PROJECT_ROOT / "clinic.db"
 CLI = PROJECT_ROOT / "scripts" / "seed_icd10_primary_care.py"
 DIGIT_RE = re.compile(r"\d")
 
+# Phase 72 刻意把神經路徑主題的第 1 幕改為 nerve_pathway（見 commit 50154fd）；其餘主題仍須為 pathology_mechanism。
+NERVE_PATHWAY_TOPICS = frozenset({"icd-b029-herpes-zoster"})
+
+
+def _expected_scene1_blueprint(entry) -> str:
+    return "nerve_pathway" if entry["topic_key"] in NERVE_PATHWAY_TOPICS else "pathology_mechanism"
+
+
+def _is_pathology(entry) -> bool:
+    return _expected_scene1_blueprint(entry) == "pathology_mechanism"
+
 
 @pytest.fixture(scope="module")
 def catalog():
@@ -81,7 +92,7 @@ def test_no_entry_uses_surgical_action(catalog):
         assert "surgical_action" not in blueprints, entry["topic_key"]
         assert blueprints[1] == "contrast", entry["topic_key"]
         assert blueprints[2] == "timeline", entry["topic_key"]
-        assert blueprints[0] == "pathology_mechanism", entry["topic_key"]
+        assert blueprints[0] == _expected_scene1_blueprint(entry), entry["topic_key"]
 
 
 def test_every_entry_has_two_faqs_passing_validate_single_faq(catalog):
@@ -224,9 +235,10 @@ from src.visual.icd10_enrichment import (  # noqa: E402
 def test_all_scene1_are_pathology_with_matching_organ_system(catalog):
     for entry in catalog:
         scene1 = entry["ir"]["scenes"][0]
-        assert scene1["blueprint"] == "pathology_mechanism", entry["topic_key"]
-        assert scene1["params"]["organ_system"] == SYSTEM_BY_SPECIALTY[entry["specialty"]], entry["topic_key"]
-    organs = {e["ir"]["scenes"][0]["params"]["organ_system"] for e in catalog}
+        assert scene1["blueprint"] == _expected_scene1_blueprint(entry), entry["topic_key"]
+        if _is_pathology(entry):
+            assert scene1["params"]["organ_system"] == SYSTEM_BY_SPECIALTY[entry["specialty"]], entry["topic_key"]
+    organs = {e["ir"]["scenes"][0]["params"]["organ_system"] for e in catalog if _is_pathology(e)}
     assert organs == set(SYSTEM_BY_SPECIALTY.values())
 
 
@@ -241,7 +253,12 @@ def test_every_entry_has_four_part_clinical_summary(catalog):
 def test_organ_labels_are_within_limits_and_digit_free(catalog):
     for entry in catalog:
         params = entry["ir"]["scenes"][0]["params"]
-        for key in ("organ_label", "lesion_label", "trigger_label", "defense_label"):
+        keys = (
+            ("organ_label", "lesion_label", "trigger_label", "defense_label")
+            if _is_pathology(entry)
+            else ("origin_label", "region_label", "lesion_label")
+        )
+        for key in keys:
             assert 1 <= len(params[key]) <= 8, (entry["topic_key"], key)
             assert not DIGIT_RE.search(params[key]), (entry["topic_key"], key)
 
