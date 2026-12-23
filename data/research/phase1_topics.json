@@ -1,0 +1,119 @@
+[
+  {
+    "topic": "粉瘤",
+    "topic_en": "cutaneous epidermoid cyst",
+    "keywords": [
+      "表皮囊腫",
+      "皮脂腺囊腫"
+    ],
+    "population": {
+      "include": [
+        "skin",
+        "cutaneous",
+        "subcutaneous",
+        "sebaceous"
+      ],
+      "exclude": [
+        "intradiploic",
+        "intracranial",
+        "skull",
+        "calvarial",
+        "intracerebral",
+        "spinal",
+        "intraspinal",
+        "conus",
+        "medullaris",
+        "clitoral",
+        "paraclitoral",
+        "vulvar",
+        "genital",
+        "dental",
+        "radicular",
+        "odontogenic",
+        "dermoid",
+        "板障",
+        "顱內",
+        "顱骨",
+        "脊髓",
+        "陰蒂",
+        "外陰",
+        "牙根"
+      ]
+    }
+  },
+  {
+    "topic": "拉皮術後照護",
+    "topic_en": "facelift postoperative care",
+    "keywords": [
+      "拉皮",
+      "術後"
+    ]
+  },
+  {
+    "topic": "膝關節退化性關節炎",
+    "topic_en": "knee osteoarthritis",
+    "keywords": [
+      "膝關節退化",
+      "退化性關節炎"
+    ],
+    "population": {
+      "include": [
+        "knee"
+      ],
+      "exclude": [
+        "hip",
+        "spine",
+        "lumbar",
+        "cervical",
+        "rheumatoid",
+        "temporomandibular",
+        "髖",
+        "脊椎",
+        "類風濕",
+        "meniscus",
+        "meniscal",
+        "cartilage defect",
+        "cartilage defects"
+      ]
+    }
+  },
+  {
+    "topic": "痛風性關節炎",
+    "topic_en": "gout",
+    "keywords": [
+      "痛風",
+      "高尿酸"
+    ],
+    "population": {
+      "include": [
+        "gout",
+        "gouty"
+      ],
+      "exclude": [
+        "pseudogout",
+        "calcium pyrophosphate",
+        "CPPD",
+        "chondrocalcinosis",
+        "假性痛風"
+      ]
+    }
+  },
+  {
+    "topic": "支氣管氣喘",
+    "topic_en": "asthma",
+    "keywords": [
+      "氣喘",
+      "吸入性類固醇"
+    ],
+    "population": {
+      "include": [
+        "asthma"
+      ],
+      "exclude": [
+        "COPD",
+        "chronic obstructive",
+        "慢性阻塞"
+      ]
+    }
+  }
+]

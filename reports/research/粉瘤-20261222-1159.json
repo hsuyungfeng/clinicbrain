@@ -1,0 +1,159 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "粉瘤",
+  "topic_en": "cutaneous epidermoid cyst",
+  "generated_at": "2026-12-22T03:59:29+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000,
+    "population": {
+      "include": [
+        "skin",
+        "cutaneous",
+        "subcutaneous",
+        "sebaceous"
+      ],
+      "exclude": [
+        "intradiploic",
+        "intracranial",
+        "skull",
+        "calvarial",
+        "intracerebral",
+        "spinal",
+        "intraspinal",
+        "conus",
+        "medullaris",
+        "clitoral",
+        "paraclitoral",
+        "vulvar",
+        "genital",
+        "dental",
+        "radicular",
+        "odontogenic",
+        "dermoid",
+        "板障",
+        "顱內",
+        "顱骨",
+        "脊髓",
+        "陰蒂",
+        "外陰",
+        "牙根"
+      ]
+    }
+  },
+  "run": {
+    "llm_calls": 1,
+    "elapsed_seconds": 10.8,
+    "sources_seen": 0,
+    "sources_cited": 0,
+    "stop_reason": "正常完成",
+    "dropped": {},
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "epidermoid cyst management treatment guidelines",
+      "query_zh": "粉瘤 治療 臨床指引",
+      "goal": "確認粉瘤的標準治療選項（觀察、手術切除、類固醇注射等）及其療效比較；找到結果後追蹤是否有隨機分派試驗比較不同治療方式的復發率與併發症差異。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "epidermoid cyst complications infection recurrence prevention",
+      "query_zh": "粉瘤 併發症 感染 復發 預防",
+      "goal": "瞭解粉瘤可能引起的併發症（感染、破裂、發炎反應）風險、術後照護要點及何時需要就醫的指標；找到結果後追蹤術後照護的實證建議與病人自我觀察重點。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [],
+  "sources": [],
+  "existing_faqs": [
+    {
+      "id": 20,
+      "topic_key": "insurance-diagnosis-certificates",
+      "question": "粉瘤可以怎麼治療？"
+    },
+    {
+      "id": 44,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤什麼情況下需要考慮手術切除？"
+    },
+    {
+      "id": 45,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 5"
+    },
+    {
+      "id": 46,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 6"
+    },
+    {
+      "id": 47,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤沒有發炎時，日常要注意什麼？"
+    },
+    {
+      "id": 113,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "關於「未感染粉瘤微創吸引切割刀手術應用」有哪些重點？"
+    },
+    {
+      "id": 114,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "未感染粉瘤的微創吸引切割刀手術是什麼？"
+    },
+    {
+      "id": 115,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 3"
+    },
+    {
+      "id": 118,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 6"
+    },
+    {
+      "id": 119,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 7"
+    },
+    {
+      "id": 120,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 8"
+    },
+    {
+      "id": 121,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 9"
+    },
+    {
+      "id": 122,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 10"
+    },
+    {
+      "id": 123,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 11"
+    },
+    {
+      "id": 124,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 12"
+    }
+  ],
+  "suggested_questions": [],
+  "db_writes": 0
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "粉瘤",
+  "topic_en": "cutaneous epidermoid cyst",
+  "generated_at": "2026-12-22T03:15:07+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000
+  },
+  "run": {
+    "llm_calls": 4,
+    "elapsed_seconds": 64.5,
+    "sources_seen": 5,
+    "sources_cited": 3,
+    "stop_reason": "正常完成",
+    "dropped": {
+      "已處理過的網址": 1
+    },
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "epidermoid cyst etiology pathogenesis",
+      "query_zh": "粉瘤 成因 致病機轉",
+      "goal": "瞭解表皮囊腫（粉瘤）的成因與致病機轉，包括囊壁來源、是否與遺傳或皮膚外傷有關；找到結果後追問哪些因子會增加復發機率。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "epidermoid cyst treatment excision outcomes",
+      "query_zh": "粉瘤 治療 手術切除 術後照護 感染 何時就醫",
+      "goal": "瞭解粉瘤的治療選項（觀察、切除手術、合併感染時的處理）、術後照護要點、可能的風險與副作用，以及什麼情況下需要盡早就醫（如紅腫熱痛、快速增大）；找到結果後追問完整切除與僅引流的復發率差異。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "表皮囊腫（粉瘤）可為自發性形成，也可由先前外傷或手術所引起；一篇涵蓋46篇研究、共162位病人的系統性回顧指出，外傷或手術史（如外陰部位）是重要的致病因子，術後仍需追蹤以偵測可能的復發。",
+      "category": "定義與成因",
+      "quote": "Clitoral epidermal cysts are very uncommon and can be spontaneous or caused by a prior surgical operation, usually female genital mutilation. Surgical removal of the cyst is the preferred treatment, and it is associated with excellent postoperative results.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40142331/",
+      "query": "epidermoid cyst etiology pathogenesis",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 均未提及外傷或手術史是粉瘤的致病因子，也未提及術後需追蹤以偵測復發。此係統性回顧（涵蓋46篇研究、162位病人）提供了這方面的實證依據。"
+    },
+    {
+      "claim_zh": "系統性回顧結論指出，臨床診斷表皮囊腫時應將外傷、手術史（尤其外陰部位）納入鑑別診斷的考量，術後需持續追蹤以偵測可能的復發情形。",
+      "category": "定義與成因",
+      "quote": "It is important to include these lesions in the differential diagnosis of congenital clitoromegaly and clitoral mass, especially in the case of history of FGM, trauma, or surgery in the genital area.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40142331/",
+      "query": "epidermoid cyst etiology pathogenesis",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及臨床診斷時應將外傷、手術史納入鑑別診斷考量，也未提及術後持續追蹤復發的建議。與 L1 相呼應，屬系統性回顧的臨床結論。"
+    },
+    {
+      "claim_zh": "一項納入94篇研究、共127位患者的系統性回顧顯示，板障型表皮囊腫（粉瘤）完整切除（gross total resection）後的復發率為4%，而次全切除（subtotal resection）的復發率高達57%（p < 0.001）；若囊壁完全移除，復發率僅2%，囊壁未完全移除則高達66%（p < 0.001），顯示完整切除連同囊壁移除是降低復發的關鍵。",
+      "category": "療效",
+      "quote": "The rate of recurrence was significantly lower in those who received a GTR versus a subtotal resection (4% vs. 57%, p < 0.001) and in cases where the capsule was completely versus incompletely removed (2% vs. 66%, p < 0.001).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40938443/",
+      "query": "epidermoid cyst treatment excision outcomes",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 雖提及完整切除（F20），但未提供具體復發率資料。此係統性回顧（94篇研究、127位患者）明確指出完整切除連同囊壁移除後復發率僅 2–4%，次全切除則高達 57–66%，為現有內容補充了重要的實證資料。"
+    },
+    {
+      "claim_zh": "該系統性回顧指出，板障型表皮囊腫的治療目標為完整手術切除並移除全部囊壁；對於次全切除的病灶，仍需密切的長期追蹤監測。最常見的臨床表現為頭痛（50%）及可觸控的腫塊（48%），約半數患者有頭部外傷病史。",
+      "category": "治療選項",
+      "quote": "Complete surgical excision with total cyst capsule removal is the goal for IEC management. Close long-term monitoring remains essential, particularly in lesions that have been subtotally resected.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40938443/",
+      "query": "epidermoid cyst treatment excision outcomes",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及板障型表皮囊腫的特定臨床表現（頭痛 50%、可觸控腫塊 48%）及約半數患者有頭部外傷病史。亦未提及次全切除後需長期追蹤監測的建議。"
+    },
+    {
+      "claim_zh": "在一項包含9位板障內腫塊患者的病例系列與系統性回顧中，有4位患者（44.4%）—including 2例表皮囊腫—選擇保守治療而未進行手術，顯示部分粉瘤可在醫師評估下選擇觀察而非立即手術。",
+      "category": "治療選項",
+      "quote": "Notably, four patients (44.4%), including those with epidermoid cysts (n = 2), dermoid cyst (n = 1), and arachnoid cyst (n = 1), were managed conservatively without surgical intervention.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/41145125/",
+      "query": "epidermoid cyst treatment excision outcomes",
+      "flags": [],
+      "faq_status": "consistent",
+      "faq_id": 44,
+      "faq_note": "F44 已提及「粉瘤若未造成困擾，通常可先觀察」，與 L5 所述部分粉瘤可在醫師評估下選擇觀察而非立即手術的結論一致。惟 L5 的病例系列規模較小（9位患者），僅供參考。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41253728/",
+      "title": "From Quiescence to Proliferation: Molecular Mechanisms Driving Malassez Epithelial Cell Activation and Proliferation Into Inflammatory Radicular Cystic Transformation.（International endodontic journal）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Mar",
+      "fetched_at": "2026-12-22T03:14:11+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41123613/",
+      "title": "Conus medullaris epidermoid cyst: a rare cause of chronic Conus medullaris Syndrome: case report and systematic review.（European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Jun",
+      "fetched_at": "2026-12-22T03:14:11+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40142331/",
+      "title": "Paraclitoral Epidermal Cysts: A Literature Systematic Review.（Medicina (Kaunas, Lithuania)）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2025-Mar",
+      "fetched_at": "2026-12-22T03:14:11+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41145125/",
+      "title": "Radiological and Surgical Findings of Patients with Intradiploic Mass Lesion: Case Series and Systematic Review.（Journal of neurological surgery. Part A, Central European neurosurgery）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Aug",
+      "fetched_at": "2026-12-22T03:14:30+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40938443/",
+      "title": "A systematic review of clinical features of intradiploic epidermoid cysts and strategies for patient management.（Neurosurgical review）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2025-Sep",
+      "fetched_at": "2026-12-22T03:14:30+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 20,
+      "topic_key": "insurance-diagnosis-certificates",
+      "question": "粉瘤可以怎麼治療？"
+    },
+    {
+      "id": 44,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤什麼情況下需要考慮手術切除？"
+    },
+    {
+      "id": 45,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 5"
+    },
+    {
+      "id": 46,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 6"
+    },
+    {
+      "id": 47,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤沒有發炎時，日常要注意什麼？"
+    },
+    {
+      "id": 113,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "關於「未感染粉瘤微創吸引切割刀手術應用」有哪些重點？"
+    },
+    {
+      "id": 114,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "未感染粉瘤的微創吸引切割刀手術是什麼？"
+    },
+    {
+      "id": 115,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 3"
+    },
+    {
+      "id": 118,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 6"
+    },
+    {
+      "id": 119,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 7"
+    },
+    {
+      "id": 120,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 8"
+    },
+    {
+      "id": 121,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 9"
+    },
+    {
+      "id": 122,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 10"
+    },
+    {
+      "id": 123,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 11"
+    },
+    {
+      "id": 124,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 12"
+    }
+  ],
+  "suggested_questions": [
+    "粉瘤是怎麼形成的？外傷或手術會導致粉瘤嗎？",
+    "粉瘤手術後為什麼需要定期回診追蹤？",
+    "粉瘤完整切除與沒有切乾淨，復發機率差多少？",
+    "粉瘤一定要開刀嗎？哪些情況下可以先觀察不治療？",
+    "粉瘤切除後如果沒有完全移除囊壁，後續該怎麼處理？"
+  ],
+  "db_writes": 0
+}

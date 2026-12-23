@@ -1,0 +1,307 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "痛風性關節炎",
+  "topic_en": "gout",
+  "generated_at": "2026-12-22T05:12:40+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000,
+    "population": {
+      "include": [
+        "gout",
+        "gouty"
+      ],
+      "exclude": [
+        "pseudogout",
+        "calcium pyrophosphate",
+        "CPPD",
+        "chondrocalcinosis",
+        "假性痛風"
+      ]
+    }
+  },
+  "run": {
+    "llm_calls": 4,
+    "elapsed_seconds": 47.0,
+    "sources_seen": 6,
+    "sources_cited": 5,
+    "stop_reason": "正常完成",
+    "dropped": {
+      "非目標族群": 3
+    },
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "gout pathophysiology hyperuricemia causes",
+      "query_zh": "痛風 高尿酸血症 成因 機轉",
+      "goal": "瞭解痛風的成因（尿酸結晶沉積機轉）、哪些因素會提高尿酸濃度（飲食、藥物、腎功能、遺傳），找到結果後追蹤不同危險因子的相對重要性，以及哪些病人族群需要特別注意。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "gout management treatment guidelines",
+      "query_zh": "痛風 急性發作 長期治療 臨床指引",
+      "goal": "瞭解急性發作期與長期降尿酸治療的指引建議（藥物選項、第一線用藥、何時開始藥物治療），找到結果後追蹤各藥物的常見副作用、病人居家照護與飲食建議，以及何時應轉介風濕科。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "在高尿酸血症患者中，使用異嘌呤醇或非布司他進行降尿酸治療時，平均血清尿酸濃度每升高 1 mg/dL，腎絲球過濾率（eGFR）年變化率顯著下降；將血清尿酸維持在 6 mg/dL 以下與較低的慢性腎病進展風險相關（校正勝算比 0.66）。",
+      "category": "風險與副作用",
+      "quote": "Increased average sUA levels were significantly associated with declines in eGFR slope (per 1 mg/dL increase, (adjusted beta of -0.1912). Propensity score matched analysis demonstrated a significant association between low average sUA levels below 6 mg/dL during ULT and a reduced risk of eGFR decline (adjusted odds ratio: 0.66, 95% confidence interval 0.57-0.77).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/39551133/",
+      "query": "gout pathophysiology hyperuricemia causes",
+      "flags": [
+        "證據等級不足：風險與副作用類說法目前只有「隨機對照試驗」來源",
+        "含劑量或用藥頻率，需特別確認"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 僅提及痛風與腎功能相關（F1192、F1385），但未具體說明血清尿酸濃度與 eGFR 年變化率的關聯，亦未提及將尿酸維持在 6 mg/dL 以下可降低慢性腎病進展風險（校正勝算比 0.66）之研究資料。"
+    },
+    {
+      "claim_zh": "在高尿酸血症的定義上，女性血清尿酸濃度高於 5.7 mg/dL、男性高於 7.0 mg/dL 即屬高尿酸血症；在射血分數保留型心臟衰竭患者中，高尿酸血症盛行率高達 49%，且與較嚴重的心衰竭及較高的不良結果風險相關。",
+      "category": "定義與成因",
+      "quote": "Hyperuricemia (SUA >5.7 mg/dL for women, >7.0 mg/dL for men) was prevalent in 49% of patients. Elevated SUA (highest tertile SUA 8.8 ± 1.4 g/dL) was associated with advanced HF severity and with higher risk of adverse outcome",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/39453357/",
+      "query": "gout pathophysiology hyperuricemia causes",
+      "flags": [
+        "含劑量或用藥頻率，需特別確認"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提供高尿酸血症的具體血清尿酸定義數值（女性 >5.7 mg/dL、男性 >7.0 mg/dL），也未提及高尿酸血症與心臟衰竭盛行率及不良結果的關聯。"
+    },
+    {
+      "claim_zh": "統合分析收納 16 項隨機對照試驗顯示，非布司他（febuxostat）與對照組相比可顯著降低腎臟事件風險（相對風險 0.56），並減緩 eGFR 下降速率（加權平均差 0.90 mL/min/1.73 m²），同時降低尿白蛋白/肌酐比值。",
+      "category": "療效",
+      "quote": "the patients who received febuxostat showed a reduced risk of kidney events (RR = 0.56, 95% CI 0.37-0.84, p = 0.006) and a slower decline in eGFR (WMD = 0.90 mL/min/1.73 m2, 95% CI 0.31-1.48, p = 0.003). The pooled results also revealed that febuxostat use reduced the urine albumin to creatinine ratio",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38738384/",
+      "query": "gout pathophysiology hyperuricemia causes",
+      "flags": [
+        "含劑量或用藥頻率，需特別確認"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未涵蓋非布司他（febuxostat）的統合分析證據，包括降低腎臟事件風險（RR 0.56）、減緩 eGFR 下降速率及降低尿白蛋白/肌酐比值等結果。"
+    },
+    {
+      "claim_zh": "2024年中國高尿酸血症與痛風診療指引更新版建議，慢性痛風的長期尿酸過低治療（ULT）應將血清尿酸維持在180至300 μmol/L之間，並可採用小劑量糖皮質激素緩慢遞減合併秋水仙鹼的方案；尿液p值低於6.0時，建議優先使用枸櫞酸鹽而非碳酸氫鈉進行尿液鹼化。",
+      "category": "用藥與劑量",
+      "quote": "Chronic gout management includes maintaining serum urate levels between 180 and 300 μmol/L and prolonged glucocorticoid tapering in combination with colchicine. Alkalinization with citrate is preferred over sodium bicarbonate for patients with urine pH < 6.0.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40692263/",
+      "query": "gout management treatment guidelines",
+      "flags": [
+        "含劑量或用藥頻率，需特別確認"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及慢性痛風長期ULT的血清尿酸目標值（180–300 μmol/L）、小劑量糖皮質激素緩慢遞減合併秋水仙鹼方案，以及尿液pH低於6.0時優先使用枸櫞酸鹽而非碳酸氫鈉進行尿液鹼化的建議。"
+    },
+    {
+      "claim_zh": "2024年中國指引更新版建議，痛風合併心血管疾病的患者應優先使用關節腔內注射曲安奈德（triamcinolone）而非全身性糖皮質激素來控制急性發作；合併慢性腎病（CKD 3期以上）的患者則須嚴格控制血清尿酸目標值以阻止疾病進展。",
+      "category": "治療選項",
+      "quote": "In patients with CVD or diabetes, intra-articular triamcinolone is preferred over systemic glucocorticoids. Key recommendations include the maintenance of strict serum urate targets, particularly for patients with CKD stage ≥ 3, chronic gouty arthritis, and OA, in order to prevent disease progression.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40851321/",
+      "query": "gout management treatment guidelines",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未涵蓋痛風合併心血管疾病時優先使用關節腔內注射曲安奈德而非全身性糖皮質激素的建議，也未提及CKD 3期以上患者須嚴格控制血清尿酸目標值。"
+    },
+    {
+      "claim_zh": "2024年中國指引更新版建議非布司他（febuxostat）可作為無症狀高尿酸血症患者降尿酸治療的第一線用藥，但孕期與哺乳期應謹慎使用；降尿酸藥物應根據高尿酸血症的病理生理分型進行個人化調整。",
+      "category": "治療選項",
+      "quote": "It recommends febuxostat as a first-line ULT for asymptomatic hyperuricemia and using it with caution during pregnancy and lactation. ULT should be customized according to the pathophysiologic type of hyperuricemia.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40692263/",
+      "query": "gout management treatment guidelines",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及非布司他可作為無症狀高尿酸血症降尿酸治療的第一線用藥、孕期與哺乳期應謹慎使用，以及降尿酸藥物應根據病理生理分型進行個人化調整等內容。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39551133/",
+      "title": "Post-hoc analysis of the CARES trial suggests delayed progression of chronic kidney disease in patients with gout during urate-lowering therapy.（Kidney international）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "rct",
+      "published_at": "2025-Mar",
+      "fetched_at": "2026-12-22T05:11:59+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "隨機對照試驗",
+      "tier": 3,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39453357/",
+      "title": "Uric Acid and SGLT2 Inhibition With Empagliflozin in Heart Failure With Preserved Ejection Fraction: The EMPEROR-Preserved Trial.（JACC. Heart failure）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "rct",
+      "published_at": "2024-Dec",
+      "fetched_at": "2026-12-22T05:11:59+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "隨機對照試驗",
+      "tier": 3,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38738384/",
+      "title": "Febuxostat provides renoprotection in patients with hyperuricemia or gout: a systematic review and meta-analysis of randomized controlled trials.（Annals of medicine）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2024-Dec",
+      "fetched_at": "2026-12-22T05:11:59+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41472487/",
+      "title": "Association between ABCG2 polymorphisms and allopurinol response in gout patients: a systematic review and meta-analysis.（Pharmacogenomics）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2025",
+      "fetched_at": "2026-12-22T05:12:15+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40851321/",
+      "title": "2024 Update of Chinese Guidelines for Management of Hyperuricemia and Gout Part II: Recommendations for Patients With Common Comorbidities.（International journal of rheumatic diseases）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "guideline",
+      "published_at": "2025-Aug",
+      "fetched_at": "2026-12-22T05:12:15+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "臨床指引",
+      "tier": 1,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40692263/",
+      "title": "2024 Update of Chinese Guidelines for Diagnosis and Treatment of Hyperuricemia and Gout Part I: Recommendations for General Patients.（International journal of rheumatic diseases）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "guideline",
+      "published_at": "2025-Jul",
+      "fetched_at": "2026-12-22T05:12:15+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "臨床指引",
+      "tier": 1,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 1038,
+      "topic_key": "icd-m109-gout",
+      "question": "痛風發作時可以做什麼？"
+    },
+    {
+      "id": 1039,
+      "topic_key": "icd-m109-gout",
+      "question": "高尿酸一定會發生痛風嗎？"
+    },
+    {
+      "id": 1192,
+      "topic_key": "gout-basics",
+      "question": "什麼是痛風？"
+    },
+    {
+      "id": 1193,
+      "topic_key": "gout-basics",
+      "question": "痛風常見症狀有哪些？"
+    },
+    {
+      "id": 1194,
+      "topic_key": "gout-basics",
+      "question": "痛風什麼時候需要就醫？"
+    },
+    {
+      "id": 1215,
+      "topic_key": "gout-basics",
+      "question": "痛風患者在家要如何照護？"
+    },
+    {
+      "id": 1385,
+      "topic_key": "prefill-gout-basics-what",
+      "question": "痛風基本衛教是什麼？"
+    },
+    {
+      "id": 1386,
+      "topic_key": "prefill-gout-basics-suitable",
+      "question": "痛風基本衛教適合哪些族群評估進行？"
+    },
+    {
+      "id": 1387,
+      "topic_key": "prefill-gout-basics-risk",
+      "question": "痛風基本衛教有哪些風險與注意事項？"
+    },
+    {
+      "id": 1388,
+      "topic_key": "prefill-gout-basics-recovery",
+      "question": "痛風基本衛教術後或日常照護應注意哪些重點？"
+    },
+    {
+      "id": 1389,
+      "topic_key": "prefill-gout-basics-when_to_see_doctor",
+      "question": "痛風基本衛教出現哪些異常情況時需要儘速就醫？"
+    },
+    {
+      "id": 1534,
+      "topic_key": "prefill-icd-m109-gout-what",
+      "question": "高尿酸血症與痛風是什麼？"
+    },
+    {
+      "id": 1535,
+      "topic_key": "prefill-icd-m109-gout-risk",
+      "question": "高尿酸血症與痛風有哪些風險與注意事項？"
+    },
+    {
+      "id": 1536,
+      "topic_key": "prefill-icd-m109-gout-recovery",
+      "question": "高尿酸血症與痛風術後或日常照護應注意哪些重點？"
+    },
+    {
+      "id": 1537,
+      "topic_key": "prefill-icd-m109-gout-when_to_see_doctor",
+      "question": "高尿酸血症與痛風出現哪些異常情況時需要儘速就醫？"
+    }
+  ],
+  "suggested_questions": [
+    "痛風患者需要把血中尿酸控制到多少？長期目標為何？",
+    "痛風患者同時有腎臟問題時，尿酸控制上有什麼特別需要注意的？",
+    "痛風急性發作時，關節腔內注射類固醇與口服類固醇有什麼差別？",
+    "痛風患者日常需要追蹤尿液酸鹼值嗎？尿液過酸時該怎麼處理？",
+    "痛風或高尿酸血症患者合併心臟疾病時用藥上有什麼需要特別留意的？"
+  ],
+  "db_writes": 0
+}

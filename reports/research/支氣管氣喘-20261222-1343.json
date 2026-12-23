@@ -1,0 +1,384 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "支氣管氣喘",
+  "topic_en": "asthma",
+  "generated_at": "2026-12-22T05:43:36+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000,
+    "population": {
+      "include": [
+        "asthma"
+      ],
+      "exclude": [
+        "COPD",
+        "chronic obstructive",
+        "慢性阻塞"
+      ]
+    }
+  },
+  "run": {
+    "llm_calls": 4,
+    "elapsed_seconds": 239.3,
+    "sources_seen": 9,
+    "sources_cited": 7,
+    "stop_reason": "正常完成",
+    "dropped": {
+      "非目標族群": 1
+    },
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "asthma triggers prevention management",
+      "query_zh": "氣喘 誘發因子 預防 控制",
+      "goal": "找出氣喘的常見誘發因子（過敏原、空氣汙染、運動、感染等）與居家環境控制策略；找到結果後追蹤各大臨床指引（GINA）對環境控制的實證建議強度，以及病人最常忽略的誘發面向。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "asthma inhaler technique adherence outcomes",
+      "query_zh": "氣喘 吸入器 使用技巧 服藥順從性 療效",
+      "goal": "瞭解常用吸入型類固醇與支氣管擴張劑的正確使用方式、常見使用錯誤、以及服藥順從性對控制成效的影響；找到結果後追蹤不同吸入裝置的比較研究與病人錯誤使用率的系統性回顧。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "氣喘的誘發因子可分為過敏性（塵蟎、黴菌、寵物、花粉、蟑螂與老鼠排洩物）與非過敏性（冷空氣、某些藥物、居家化學物質、感冒與流感等感染、室外空氣汙染、菸草煙霧），此外運動誘發性氣喘在空氣乾燥時特別容易發生；每位病人的誘發因子不盡相同且會隨時間改變。",
+      "category": "定義與成因",
+      "quote": "Allergic asthma is caused by allergens. Allergens are substances that cause an allergic reaction. They can include: Dust mites Mold Pets Pollen from grass, trees, and weeds Waste from pests such as cockroaches and mice Nonallergic asthma is caused by triggers that are not allergens, such as: Breathing in cold air Certain medicines Household chemicals Infections such as colds and the flu Outdoor ai",
+      "source_url": "https://medlineplus.gov/asthma.html",
+      "query": "asthma triggers prevention management",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1191,
+      "faq_note": "F1191 已提及氣喘發作與塵蟎、花粉、煙霧等環境因素相關，F1165 亦提及遠離菸煙、灰塵、毛髮等誘因，與 L1 所述誘發因子分類方向一致。但現有 FAQ 未區分過敏性與非過敏性誘發因子，也未提及每位病人誘發因子不同且會隨時間改變。"
+    },
+    {
+      "claim_zh": "統合分析（9篇文獻、87,270名兒童）顯示空氣中花粉暴露與兒童氣喘風險顯著相關（OR=1.23, 95% CI: 1.13-1.33），其中樹花粉的關聯性最強（OR=1.56），且當同時考慮空氣汙染與氣候因素時，花粉與氣喘的關聯更加明顯（OR=1.35）。",
+      "category": "風險與副作用",
+      "quote": "The pooled analysis showed that airborne pollen exposure was significantly associated with the risk of childhood asthma (OR = 1.23, 95% CI: 1.13-1.33, P < 0.001). Subgroup analysis showed that the combined effect size of tree pollen exposure was OR = 1.56 (95% CI: 0.99-2.12, P < 0.001)",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40625390/",
+      "query": "asthma triggers prevention management",
+      "flags": [
+        "證據等級不足：風險與副作用類說法目前只有「其他」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 僅簡略提及花粉為環境因素之一，未提及花粉暴露與兒童氣喘風險的統合分析證據，亦未區分樹花粉等特定花粉種類的關聯強度。"
+    },
+    {
+      "claim_zh": "針對224名非裔美國兒童的隨機對照試驗再分析顯示，住宅週邊二氧化氮（NO₂）暴露過高會顯著削弱吸入性皮質類固醇（ICS）合併長效乙型致效劑（LABA）對肺功能的改善效果，提示空氣汙染可能影響氣喘藥物的治療反應。",
+      "category": "療效",
+      "quote": "Residential high NO2 exposure may significantly attenuate the efficacy of ICS+LABA therapy on lung function in Black children. These findings suggest the need to consider environmental factors in clinical trials and asthma management strategies.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40245951/",
+      "query": "asthma triggers prevention management",
+      "flags": [
+        "證據等級不足：療效類說法目前只有「隨機對照試驗」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 完全未提及空氣汙染（如二氧化氮）可能影響氣喘藥物治療反應的內容。"
+    },
+    {
+      "claim_zh": "系統性回顧與統合分析（24篇研究）顯示氣喘相關缺課率為29%，氣喘學童的缺課率是無氣喘學童的3.08倍，平均缺課天數為4.15天；預防性藥物使用率僅39%，急診就診率24%，住院率7%，凸顯氣喘控制的不足。",
+      "category": "其他",
+      "quote": "Our analysis revealed a prevalence of asthma-related absenteeism of 29 %, with absenteeism among asthmatic students being 3.08 times higher than non-asthmatic students (p = 0.0040). The average duration of asthma-related absenteeism was 4.15 days (p = 0.0068). The rate of preventive drug use, ED admissions, and hospitalization were estimated to be 39 %, 24 %, and 7 %, respectively.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/41394393/",
+      "query": "asthma triggers prevention management",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及氣喘對學童缺課率的影響、預防性藥物使用率不足或急診與住院率等流行病學資料。"
+    },
+    {
+      "claim_zh": "氣喘治療計畫中的環境控制策略強調避免誘發因子，例如若香菸煙霧為誘發因子，病人應避免自己吸菸或允許他人在家中或車內吸菸；同時需隨身攜帶急性緩解吸入劑以備氣喘發作時使用。",
+      "category": "治療選項",
+      "quote": "Strategies to avoid triggers . For example, if tobacco smoke is a trigger for you, you should not smoke or allow other people to smoke in your home or car. Short-term relief medicines, also called quick-relief medicines. They help prevent symptoms or relieve symptoms during an asthma attack. They include an inhaler to carry with you all the time.",
+      "source_url": "https://medlineplus.gov/asthma.html",
+      "query": "asthma triggers prevention management",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1165,
+      "faq_note": "F1165 已提及遠離菸煙等誘因及遵照醫囑用藥，與 L5 環境控制策略及避免香菸煙霧的原則一致。但 F1165 未明確提及應隨身攜帶急性緩解吸入劑以備發作時使用。"
+    },
+    {
+      "claim_zh": "氣喘常在5歲前開始，是兒童最常見的慢性疾病；兒童氣喘嚴重發作的警訊包括劇烈咳嗽、嚴重呼吸困難、以及臉色、嘴唇或指甲轉為蒼白或發藍，出現這些症狀須立即就醫。",
+      "category": "就醫時機",
+      "quote": "Warning signs of a severe attack include severe coughing, serious breathing problems, and turning very pale or blue in the face, lips and/or fingernails. If your child has those symptoms, get medical help right away.",
+      "source_url": "https://medlineplus.gov/asthmainchildren.html",
+      "query": "asthma triggers prevention management",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1191,
+      "faq_note": "F1191 已提及嚴重呼吸困難、嘴唇或指甲發紫為需立即就醫的警訊，與 L6 所述兒童氣喘嚴重發作警訊一致。但現有 FAQ 未提及氣喘常在 5 歲前開始及為兒童最常見慢性疾病等流行病學資訊。"
+    },
+    {
+      "claim_zh": "一項馬來西亞隨機對照試驗顯示，使用個人化氣喘行動計畫（PAAP）的成人氣喘病人，控制類固醇藥物的服藥順從性在3個月及12個月後顯著提升（基期約34.4%，12個月時圖文式PAAP組達65.9%、文字式PAAP組達67.9%），且兩組的氣喘控制皆隨時間改善。",
+      "category": "用藥與劑量",
+      "quote": "Controller medication adherence increased significantly at 3- and 12-month in both groups (baseline, 3- and 12-month: text-PAAP: 34.4, 63.3, 67.9%, pictorial-PAAP: 34.4, 70.1, 65.9%; p < 0.05).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43126907/",
+      "query": "asthma inhaler technique adherence outcomes",
+      "flags": [
+        "證據等級不足：用藥與劑量類說法目前只有「隨機對照試驗」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及個人化氣喘行動計畫（PAAP）對服藥順從性及氣喘控制改善的效果。"
+    },
+    {
+      "claim_zh": "在12個月追蹤時，使用圖文式（pictorial）氣喘行動計畫的病人達成良好控制的機率顯著高於文字式行動計畫（OR = 2.645, 95% CI: 1.232–5.679, p = 0.013），且兩組在氣喘急性發作、急診就診、住院及請假比例上皆較基期顯著下降。",
+      "category": "療效",
+      "quote": "Generalized estimating equation analysis showed a higher likelihood of achieving good control in the pictorial-PAAP group than the text-PAAP group at 12-month follow-up (OR = 2.645, 95%CI:1.232-5.679, p = 0.013).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43126907/",
+      "query": "asthma inhaler technique adherence outcomes",
+      "flags": [
+        "證據等級不足：療效類說法目前只有「隨機對照試驗」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及圖文式與文字式氣喘行動計畫的比較及其對氣喘控制達成率的差異。"
+    },
+    {
+      "claim_zh": "一項針對10至17歲智慧與發展障礙氣喘青少年的先導隨機對照試驗顯示，使用具即時影音回饋功能的智慧吸入器8週後，觀察者評定的吸入技術分數顯著優於接受標準氣喘教育的對照組（平均差異1.5分；95% CI: 0.4–2.6; P = .02），但肺功能指標未見顯著組間差異。",
+      "category": "治療選項",
+      "quote": "The intervention group demonstrated significantly greater improvement in observer-rated Inhaler Proficiency Scale scores from baseline to week 8 compared to the control group (mean difference 1.5 points; 95% CI: 0.4-2.6; P = .02).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42413691/",
+      "query": "asthma inhaler technique adherence outcomes",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 僅提及學習正確吸入器使用方式，未提及智慧吸入器（具即時影音回饋功能）對吸入技術的改善效果。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41394393/",
+      "title": "Asthma-related school absenteeism: Prevalence, disparities, and the need for comprehensive management: A systematic review and meta-analysis.（Dialogues in health）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2025-Dec",
+      "fetched_at": "2026-12-22T05:39:46+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40625390/",
+      "title": "The correlation between airborne pollen and asthma in children: a systematic review and meta-analysis.（Frontiers in pediatrics）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "other",
+      "published_at": "2025",
+      "fetched_at": "2026-12-22T05:39:46+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "其他",
+      "tier": 5,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40245951/",
+      "title": "Asthma treatment response modified by fine particulate matter, nitrogen dioxide, and ozone among Black children: A reanalysis of the AsthmaNet Best African American Response to Asthma Drugs trial.（The Journal of allergy and clinical immunology）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "rct",
+      "published_at": "2025-Aug",
+      "fetched_at": "2026-12-22T05:39:46+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "隨機對照試驗",
+      "tier": 3,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/asthma.html",
+      "title": "Asthma",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:39:47+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/asthmainchildren.html",
+      "title": "Asthma in Children",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:39:47+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/copd.html",
+      "title": "COPD",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:39:47+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43126907/",
+      "title": "Effectiveness of pictorial versus text-based personalised asthma action plans in Malaysian public primary care clinics: a randomised controlled trial.（NPJ primary care respiratory medicine）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "rct",
+      "published_at": "2026-Aug",
+      "fetched_at": "2026-12-22T05:40:54+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "隨機對照試驗",
+      "tier": 3,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42961876/",
+      "title": "Nurse-Led treatment strategy based on asthma score and oxygen requirement in children with acute reversible bronchoconstriction: A randomised controlled non-inferiority trial.（PloS one）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "rct",
+      "published_at": "2026",
+      "fetched_at": "2026-12-22T05:40:54+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "隨機對照試驗",
+      "tier": 3,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42413691/",
+      "title": "Smart Inhaler Randomized Controlled Trial for Improving Inhaler Technique in Adolescents With Intellectual and Developmental Disabilities and Asthma.（Academic pediatrics）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "rct",
+      "published_at": "2026",
+      "fetched_at": "2026-12-22T05:40:54+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "隨機對照試驗",
+      "tier": 3,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 1106,
+      "topic_key": "allergic-rhinitis",
+      "question": "過敏性鼻炎什麼時候需要就醫？"
+    },
+    {
+      "id": 1191,
+      "topic_key": "asthma-home-care",
+      "question": "什麼是氣喘？"
+    },
+    {
+      "id": 1304,
+      "topic_key": "prefill-allergic-rhinitis-when_to_see_doctor",
+      "question": "過敏性鼻炎基本衛教出現哪些異常情況時需要儘速就醫？"
+    },
+    {
+      "id": 1030,
+      "topic_key": "icd-j45909-asthma",
+      "question": "氣喘可以根治嗎？"
+    },
+    {
+      "id": 1031,
+      "topic_key": "icd-j45909-asthma",
+      "question": "氣喘發作時該怎麼辦？"
+    },
+    {
+      "id": 1163,
+      "topic_key": "asthma-home-care",
+      "question": "氣喘常見症狀有哪些？"
+    },
+    {
+      "id": 1164,
+      "topic_key": "asthma-home-care",
+      "question": "氣喘什麼時候需要就醫？"
+    },
+    {
+      "id": 1165,
+      "topic_key": "asthma-home-care",
+      "question": "氣喘患者在家要如何照護？"
+    },
+    {
+      "id": 1339,
+      "topic_key": "prefill-asthma-home-care-what",
+      "question": "氣喘日常照護與基本衛教是什麼？"
+    },
+    {
+      "id": 1340,
+      "topic_key": "prefill-asthma-home-care-suitable",
+      "question": "氣喘日常照護與基本衛教適合哪些族群評估進行？"
+    },
+    {
+      "id": 1341,
+      "topic_key": "prefill-asthma-home-care-risk",
+      "question": "氣喘日常照護與基本衛教有哪些風險與注意事項？"
+    },
+    {
+      "id": 1342,
+      "topic_key": "prefill-asthma-home-care-recovery",
+      "question": "氣喘日常照護與基本衛教術後或日常照護應注意哪些重點？"
+    },
+    {
+      "id": 1343,
+      "topic_key": "prefill-asthma-home-care-when_to_see_doctor",
+      "question": "氣喘日常照護與基本衛教出現哪些異常情況時需要儘速就醫？"
+    },
+    {
+      "id": 1476,
+      "topic_key": "prefill-icd-j45909-asthma-what",
+      "question": "氣喘與慢性氣道發炎是什麼？"
+    },
+    {
+      "id": 1477,
+      "topic_key": "prefill-icd-j45909-asthma-suitable",
+      "question": "氣喘與慢性氣道發炎適合哪些族群評估進行？"
+    }
+  ],
+  "suggested_questions": [
+    "氣喘有哪些常見的誘發因子？如何確認自己的誘發因子？",
+    "什麼是氣喘行動計畫（Asthma Action Plan）？使用行動計畫對控制氣喘有幫助嗎？",
+    "空氣汙染（如二氧化氮、懸浮微粒）會不會影響氣喘藥物的治療效果？",
+    "氣喘對學童的學習和學校生活有什麼影響？",
+    "氣喘患者是否需要隨身攜帶急性緩解吸入劑？什麼時候該用？"
+  ],
+  "db_writes": 0
+}

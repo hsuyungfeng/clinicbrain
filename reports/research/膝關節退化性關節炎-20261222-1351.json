@@ -1,0 +1,344 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "膝關節退化性關節炎",
+  "topic_en": "knee osteoarthritis",
+  "generated_at": "2026-12-22T05:51:13+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000,
+    "population": {
+      "include": [
+        "knee"
+      ],
+      "exclude": [
+        "hip",
+        "spine",
+        "lumbar",
+        "cervical",
+        "rheumatoid",
+        "temporomandibular",
+        "髖",
+        "脊椎",
+        "類風濕",
+        "meniscus",
+        "meniscal",
+        "cartilage defect",
+        "cartilage defects"
+      ]
+    }
+  },
+  "run": {
+    "llm_calls": 4,
+    "elapsed_seconds": 50.2,
+    "sources_seen": 9,
+    "sources_cited": 6,
+    "stop_reason": "正常完成",
+    "dropped": {
+      "非目標族群": 6
+    },
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "knee osteoarthritis causes risk factors",
+      "query_zh": "膝關節退化性關節炎 成因 危險因子",
+      "goal": "確認膝關節退化性關節炎的主要危險因子（肥胖、老化、創傷、遺傳等），找到結果後追蹤哪些因子是可介入的、以及介入後對病程的影響。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "knee osteoarthritis treatment guidelines",
+      "query_zh": "膝關節退化性關節炎 治療指引",
+      "goal": "查詢各大臨床指引（OARSI、ACR、EULAR）對膝退化性關節炎的治療建議順序，包含運動治療、減重、藥物、注射治療與手術的建議強度，找到結果後比對各指引差異並確認病人衛教可用的實證等級。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "退化性關節炎是最常見的關節炎型別，通常與老化或關節外傷有關。",
+      "category": "定義與成因",
+      "quote": "Osteoarthritis is the most common type of arthritis. It's often related to aging or injury.",
+      "source_url": "https://medlineplus.gov/arthritis.html",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1538,
+      "faq_note": "F1538 提及軟骨隨年齡磨損，與 L1 所述退化性關節炎最常見且與老化相關一致；但 F1538 未提及 L1 所述「關節外傷」也是常見成因。"
+    },
+    {
+      "claim_zh": "關節炎的主要危險因子包括家族史、年齡增長、性別，以及既往關節創傷、肥胖或紅斑性狼瘡等共病症。",
+      "category": "定義與成因",
+      "quote": "Other factors that might increase your risk of getting arthritis include having a previous joint injury, obesity, or lupus.",
+      "source_url": "https://medlineplus.gov/arthritis.html",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 僅提及年齡與負重，未涵蓋家族史、性別、既往關節創傷、肥胖及紅斑性狼瘡等共病症等危險因子。"
+    },
+    {
+      "claim_zh": "除了傳統的關節退化模型外，愈來愈多研究指出全身性免疫代謝異常、慢性低度發炎及代謝症候群在膝關節退化性關節炎的發生與進展中扮演關鍵角色。",
+      "category": "定義與成因",
+      "quote": "accumulating evidence increasingly supports a critical role for immunometabolic dysfunction, chronic low-grade inflammation, and systemic metabolic alterations in disease initiation and progression.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42824162/",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 均以軟骨磨損為主軸，未提及全身性免疫代謝異常、慢性低度發炎及代謝症候群在退化性關節炎中的角色。"
+    },
+    {
+      "claim_zh": "針對代謝功能異常、發炎訊號及免疫路徑的介入策略，是膝關節退化性關節炎未來風險分層、預防及個人化治療的重要研究方向。",
+      "category": "治療選項",
+      "quote": "integrated approaches for risk stratification, prevention, and personalized management strategies involving targeting metabolic dysfunction, inflammatory signaling, and immune-mediated pathways in osteoarthritis.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42824162/",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 無關於代謝功能異常、發炎訊號及免疫路徑作為未來風險分層與個人化治療方向的內容。"
+    },
+    {
+      "claim_zh": "維持健康體重、保持身體活動、避免關節外傷及減少重複性動作（例如反覆彎曲膝蓋），有助於控制關節炎症狀。",
+      "category": "治療選項",
+      "quote": "Are physically active Keep a healthy weight Avoid injuries to your joints Avoid activities that have repetitive motions, like bending your knee over and over",
+      "source_url": "https://medlineplus.gov/rheumatoidarthritis.html",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1541,
+      "faq_note": "F1541 提及控制體重與低衝擊運動，與 L5 維持健康體重及保持身體活動一致；但 F1541 未提及 L5 所述「避免關節外傷」及「減少重複性動作（如反覆彎曲膝蓋）」。"
+    },
+    {
+      "claim_zh": "一項系統性回顧與統合分析（含1017位患者）顯示，關節腔內注射2.5%聚丙烯醯胺水凝膠（PAAG）在約12個月時可改善膝退化性關節炎的疼痛、僵硬與功能（WOMAC疼痛平均分數改善15.15分），部分追蹤報告改善可持續至5年；但注射後疼痛、積液與腫脹發生率為10.7%至16.6%，淺層及深層感染率分別為1.0%與0.6%，且目前證據品質偏低（Level IV），尚無法確認其優於其他關節腔內注射治療。",
+      "category": "療效",
+      "quote": "Meta-analysis of four studies demonstrated improvements at 12 months in WOMAC pain (mean change [MC], -15.15; 95% confidence interval [CI], -20.13 to -10.18; I 2 = 82.2%), stiffness (MC, -12.46; 95% CI, -17.95 to -6.96; I 2 = 72.3%), and physical function (MC, -12.95; 95% CI, -19.03 to -6.87; I 2 = 84.4%).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43054745/",
+      "query": "knee osteoarthritis treatment guidelines",
+      "flags": [
+        "證據等級不足：療效類說法目前只有「文獻回顧」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 無任何關於聚丙烯醯胺水凝膠（PAAG）關節腔內注射的內容。"
+    },
+    {
+      "claim_zh": "一項涵蓋78項隨機對照試驗、共8515位患者的系統性回顧（Level I證據）顯示，全膝關節置換術後使用多模式藥物關節週邊浸潤注射（PAI），與安慰劑相比可一致地降低術後疼痛與鴉片類藥物使用量並改善早期功能恢復；但不同藥物組合配方之間尚無一致的最佳方案，含皮質類固醇的雞尾酒配方可能額外有益。",
+      "category": "術後照護",
+      "quote": "Compared to placebo, PAI cocktails consistently reduced postoperative pain and opioid consumption and improved early functional outcomes. In comparisons with nerve blocks, pain control was generally equivalent, though opioid use slightly favored nerve blocks.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42767519/",
+      "query": "knee osteoarthritis treatment guidelines",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 無關於全膝關節置換術後多模式藥物關節週邊浸潤注射（PAI）的內容。"
+    },
+    {
+      "claim_zh": "一項系統性回顧（41項研究、2116位患者）比較自體碎軟骨移植術（AMCI）、微骨折術（MFX）與自體軟骨細胞植入術（ACI/MACI）治療膝關節區域性軟骨缺損，發現三者在術後中長期追蹤的國際膝蓋 Documentation Committee 分數、疼痛視覺類比量表等指標上無顯著差異；AMCI的失敗率最低（0%），但長期追蹤資料仍有限。",
+      "category": "療效",
+      "quote": "Overall, there were no significant differences between International Knee Documentation Committee, Knee Injury and Osteoarthritis Outcome Score subscores, Lysholm, Tegner, and Visual Analog Scale pain at postoperative follow-up after ACI, MACI, MFX, and AMCI.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42743060/",
+      "query": "knee osteoarthritis treatment guidelines",
+      "flags": [
+        "證據等級不足：療效類說法目前只有「文獻回顧」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 無關於自體碎軟骨移植術（AMCI）、微骨折術（MFX）或自體軟骨細胞植入術（ACI/MACI）治療軟骨缺損的比較內容。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43001024/",
+      "title": "Incidence of adverse events with topical and oral nonsteroidal anti-inflammatory drugs for chronic knee pain: a systematic review with meta-analysis and meta-regression.（Pain management）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2026-Nov",
+      "fetched_at": "2026-12-22T05:50:30+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42824162/",
+      "title": "Immunometabolic crosstalk in knee osteoarthritis: a bibliometric and translational analysis (2000-2025).（Frontiers in immunology）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026",
+      "fetched_at": "2026-12-22T05:50:30+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41836166/",
+      "title": "Comparative efficacy of different doses of mesenchymal stem cells derived from different tissue sources for knee osteoarthritis: a systematic review and network meta-analysis of randomized controlled trials.（PeerJ）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026",
+      "fetched_at": "2026-12-22T05:50:30+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://medlineplus.gov/rheumatoidarthritis.html",
+      "title": "Rheumatoid Arthritis",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:50:31+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/arthritis.html",
+      "title": "Arthritis",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:50:31+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/hipinjuriesanddisorders.html",
+      "title": "Hip Injuries and Disorders",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:50:31+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43054745/",
+      "title": "Clinical outcomes and safety of intra-articular 2.5% polyacrylamide hydrogel for knee osteoarthritis: A systematic review and meta-analysis.（Journal of experimental orthopaedics）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2026-Oct",
+      "fetched_at": "2026-12-22T05:50:45+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42767519/",
+      "title": "Periarticular Injection Cocktails for Pain Management After Total Knee Arthroplasty: A Systematic Review of Randomized Controlled Trials.（The Journal of arthroplasty）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "other",
+      "published_at": "2026-Sep",
+      "fetched_at": "2026-12-22T05:50:45+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "其他",
+      "tier": 5,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42743060/",
+      "title": "Short- to Midterm Clinical Outcomes After Autologous Minced Cartilage Implantation for Focal Chondral Defects of the Knee Are Comparable to Microfracture and Autologous Chondrocyte Implantation: A Systematic Review.（Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2026-Sep",
+      "fetched_at": "2026-12-22T05:50:45+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 1538,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-what",
+      "question": "膝關節退化性關節炎是什麼？"
+    },
+    {
+      "id": 1539,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-suitable",
+      "question": "膝關節退化性關節炎適合哪些族群評估進行？"
+    },
+    {
+      "id": 1540,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-risk",
+      "question": "膝關節退化性關節炎有哪些風險與注意事項？"
+    },
+    {
+      "id": 1541,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-recovery",
+      "question": "膝關節退化性關節炎術後或日常照護應注意哪些重點？"
+    },
+    {
+      "id": 1542,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-when_to_see_doctor",
+      "question": "膝關節退化性關節炎出現哪些異常情況時需要儘速就醫？"
+    },
+    {
+      "id": 1072,
+      "topic_key": "icd-m179-knee-osteoarthritis",
+      "question": "膝關節退化一定要開刀嗎？"
+    },
+    {
+      "id": 1960,
+      "topic_key": "trend-aa28daf0",
+      "question": "每天通勤走很多路，還需要額外運動嗎？適合哪些族群評估進行？"
+    },
+    {
+      "id": 1396,
+      "topic_key": "prefill-hao-prolotherapy-prp-suitable",
+      "question": "骨科再生醫學增生與PRP注射治療適合哪些族群評估進行？"
+    }
+  ],
+  "suggested_questions": [
+    "膝關節退化性關節炎的危險因子有哪些？除了年齡和體重外還有哪些需要注意？",
+    "代謝症候群或慢性發炎與膝關節退化性關節炎有關係嗎？",
+    "退化性關節炎除了軟骨磨損外，還有哪些機轉可能參與？",
+    "膝關節置換術後有哪些輔助治療方式可以加速恢復？",
+    "膝關節軟骨缺損有哪些手術治療方式？彼此效果有何差異？"
+  ],
+  "db_writes": 0
+}

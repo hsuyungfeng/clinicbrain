@@ -1,0 +1,208 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "粉瘤",
+  "topic_en": "epidermoid cyst",
+  "generated_at": "2026-12-22T03:09:51+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000
+  },
+  "run": {
+    "llm_calls": 3,
+    "elapsed_seconds": 58.1,
+    "sources_seen": 3,
+    "sources_cited": 2,
+    "stop_reason": "正常完成",
+    "dropped": {},
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "epidermoid cyst treatment excision outcomes",
+      "query_zh": "粉瘤 手術切除 治療成效",
+      "goal": "瞭解粉瘤的主要治療方式（觀察、切除、引流等）及其術後復發率與併發症風險；找到結果後進一步追蹤不同治療選項的比較型研究或臨床指引，以及術後照護建議。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "epidermoid cyst complications when to see doctor",
+      "query_zh": "粉瘤 併發症 感染 何時就醫",
+      "goal": "瞭解粉瘤可能引發的併發症（感染、發炎、破裂等）以及病人出現哪些症狀時應盡早就醫；找到結果後追蹤官方衛教資料中對居家照護與紅色警訊的建議。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "一項納入94篇研究、共127位患者的系統性回顧顯示，板障型表皮囊腫（intradiploic epidermoid cyst）若達到肉眼全切除（GTR），復發率為4%；若僅次全切除，復發率高達57%（p < 0.001）。",
+      "category": "療效",
+      "quote": "The rate of recurrence was significantly lower in those who received a GTR versus a subtotal resection (4% vs. 57%, p < 0.001)",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40938443/",
+      "query": "epidermoid cyst treatment excision outcomes",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 均未提及「肉眼全切除」與「次全切除」對粉瘤復發率的具體影響資料。L1 指出完整切除復發率僅 4%，次全切除則高達 57%，此為現有 FAQ 未涵蓋的重要資訊。"
+    },
+    {
+      "claim_zh": "同一系統性回顧指出，囊壁完整移除者的復發率為2%，而未完整移除囊壁者復發率高達66%（p < 0.001），顯示手術中完整移除囊壁是降低復發的關鍵。",
+      "category": "療效",
+      "quote": "and in cases where the capsule was completely versus incompletely removed (2% vs. 66%, p < 0.001)",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/40938443/",
+      "query": "epidermoid cyst treatment excision outcomes",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 雖多次提及「完整切除」的治療方式（如 F20），但均未具體說明「囊壁是否完整移除」對復發率的關鍵影響。L2 提供明確資料：囊壁完整移除復發率 2%，未完整移除則高達 66%，此為現有 FAQ 未涵蓋的細節。"
+    },
+    {
+      "claim_zh": "針對脊髓圓錐表皮囊腫的系統性回顧（納入20篇研究、31例）指出，早期手術介入的預後大致良好，但延遲診斷或部分切除的病例則遺留神經功能缺損。",
+      "category": "療效",
+      "quote": "Outcomes were generally favorable, particularly with early surgical intervention. However, residual deficits were noted in cases with delayed diagnosis or partial resection.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/41123613/",
+      "query": "epidermoid cyst treatment excision outcomes",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 均未提及「脊髓圓錐表皮囊腫」此特殊型別，也未討論早期手術介入對神經功能預後的影響。L3 指出延遲診斷或部分切除會遺留神經功能缺損，此為現有 FAQ 完全未觸及的臨床面向。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41145125/",
+      "title": "Radiological and Surgical Findings of Patients with Intradiploic Mass Lesion: Case Series and Systematic Review.（Journal of neurological surgery. Part A, Central European neurosurgery）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Aug",
+      "fetched_at": "2026-12-22T03:09:01+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41123613/",
+      "title": "Conus medullaris epidermoid cyst: a rare cause of chronic Conus medullaris Syndrome: case report and systematic review.（European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Jun",
+      "fetched_at": "2026-12-22T03:09:01+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40938443/",
+      "title": "A systematic review of clinical features of intradiploic epidermoid cysts and strategies for patient management.（Neurosurgical review）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2025-Sep",
+      "fetched_at": "2026-12-22T03:09:01+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 20,
+      "topic_key": "insurance-diagnosis-certificates",
+      "question": "粉瘤可以怎麼治療？"
+    },
+    {
+      "id": 44,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤什麼情況下需要考慮手術切除？"
+    },
+    {
+      "id": 45,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 5"
+    },
+    {
+      "id": 46,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 6"
+    },
+    {
+      "id": 47,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤沒有發炎時，日常要注意什麼？"
+    },
+    {
+      "id": 113,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "關於「未感染粉瘤微創吸引切割刀手術應用」有哪些重點？"
+    },
+    {
+      "id": 114,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "未感染粉瘤的微創吸引切割刀手術是什麼？"
+    },
+    {
+      "id": 115,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 3"
+    },
+    {
+      "id": 118,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 6"
+    },
+    {
+      "id": 119,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 7"
+    },
+    {
+      "id": 120,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 8"
+    },
+    {
+      "id": 121,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 9"
+    },
+    {
+      "id": 122,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 10"
+    },
+    {
+      "id": 123,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 11"
+    },
+    {
+      "id": 124,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 12"
+    }
+  ],
+  "suggested_questions": [
+    "粉瘤手術中囊壁是否完整移除，對術後復發率有什麼影響？",
+    "粉瘤全切除與次全切除的復發率差異有多大？",
+    "粉瘤手術後如果復發，該怎麼辦？",
+    "哪些型別的粉瘤需要特別早期手術介入，以避免神經功能受損？",
+    "粉瘤手術後需要注意什麼才能降低復發機會？"
+  ],
+  "db_writes": 0
+}

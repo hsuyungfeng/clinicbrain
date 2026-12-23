@@ -1,0 +1,353 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "膝關節退化性關節炎",
+  "topic_en": "knee osteoarthritis",
+  "generated_at": "2026-12-22T05:11:53+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000,
+    "population": {
+      "include": [
+        "knee"
+      ],
+      "exclude": [
+        "hip",
+        "spine",
+        "lumbar",
+        "cervical",
+        "rheumatoid",
+        "temporomandibular",
+        "髖",
+        "脊椎",
+        "類風濕"
+      ]
+    }
+  },
+  "run": {
+    "llm_calls": 4,
+    "elapsed_seconds": 53.9,
+    "sources_seen": 9,
+    "sources_cited": 5,
+    "stop_reason": "正常完成",
+    "dropped": {
+      "非目標族群": 4
+    },
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "knee osteoarthritis causes risk factors",
+      "query_zh": "膝關節退化性關節炎 成因 危險因子",
+      "goal": "確認膝關節退化性關節炎的主要危險因子（肥胖、老化、創傷、遺傳等），找到結果後追蹤哪些因子是可介入的、以及衛教時應強調的重點。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "knee osteoarthritis treatment guidelines",
+      "query_zh": "膝關節退化性關節炎 治療指引",
+      "goal": "查詢臨床指引建議的治療階梯（生活型態調整、運動治療、藥物、注射治療、手術），找到結果後追蹤各選項的實證強度與病人應如何與醫師討論選擇。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "退化性關節炎是最常見的關節炎型別，通常與老化或關節外傷有關。",
+      "category": "定義與成因",
+      "quote": "Osteoarthritis is the most common type of arthritis. It's often related to aging or injury.",
+      "source_url": "https://medlineplus.gov/arthritis.html",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1538,
+      "faq_note": "F1538 提及軟骨隨年齡磨損及膝關節疼痛等症狀，與 L1 所述退化性關節炎與老化相關、常見表現為關節疼痛的說法一致。"
+    },
+    {
+      "claim_zh": "關節炎的主要危險因子包括家族史、年齡增長、性別，以及既往關節創傷和肥胖等。",
+      "category": "定義與成因",
+      "quote": "Other factors that might increase your risk of getting arthritis include having a previous joint injury, obesity, or lupus.",
+      "source_url": "https://medlineplus.gov/arthritis.html",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 僅提及年齡與負重，未涵蓋家族史、性別、既往關節創傷及肥胖等危險因子的完整列表。"
+    },
+    {
+      "claim_zh": "近年研究顯示，除了傳統軟骨退化機轉外，免疫代謝異常、慢性低度發炎及全身性代謝改變（如代謝症候群）在膝關節退化性關節炎的發生與進展中亦扮演重要角色。",
+      "category": "定義與成因",
+      "quote": "accumulating evidence increasingly supports a critical role for immunometabolic dysfunction, chronic low-grade inflammation, and systemic metabolic alterations in disease initiation and progression",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42824162/",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 均以軟骨磨損為主軸描述機轉，未提及免疫代謝異常、慢性低度發炎及代謝症候群等全身性機轉。"
+    },
+    {
+      "claim_zh": "統合分析顯示較低的2D:4D指長比（反映胎兒期性荷爾蒙暴露）與較高的退化性關節炎風險、較嚴重的影像學變化及需要人工關節置換的嚴重膝關節退化性關節炎相關，且此關聯在女性中更為明顯。",
+      "category": "定義與成因",
+      "quote": "Most studies reported that lower 2D:4D ratios or Type III finger patterns were associated with increased OA risk, greater radiographic severity, and a higher likelihood of severe knee OA requiring joint replacement.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42706850/",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 完全未提及 2D:4D 指長比與退化性關節炎的關聯。"
+    },
+    {
+      "claim_zh": "退化性關節炎的症狀會隨年齡增長而加重，常見表現為關節疼痛、發紅、發熱及發炎，嚴重時影響關節活動能力。",
+      "category": "症狀與診斷",
+      "quote": "Pain, redness, warmth, and joint inflammation are common arthritis symptoms. You may not be able to move your joint as well as it should.",
+      "source_url": "https://medlineplus.gov/arthritis.html",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [
+        "來源未標示發表日期"
+      ],
+      "faq_status": "consistent",
+      "faq_id": 1538,
+      "faq_note": "F1538 描述軟骨隨年齡磨損及膝蓋疼痛、紅腫熱痛等症狀，與 L5 所述症狀隨年齡加重、常見關節疼痛發紅發熱的說法一致。"
+    },
+    {
+      "claim_zh": "生物標記發現、生活型態介入、表型分層及精準介入治療是目前膝關節退化性關節炎研究的新興熱點，顯示代謝與免疫機轉在疾病成因中的轉化醫學重要性日益增加。",
+      "category": "其他",
+      "quote": "Biomarker discovery, lifestyle intervention, phenotype stratification, and precision-intervention-focused therapies were emerging research hotspots",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/42824162/",
+      "query": "knee osteoarthritis causes risk factors",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未提及生物標記、生活型態介入、表型分層及精準介入治療等研究新趨勢。"
+    },
+    {
+      "claim_zh": "一項納入6項獨立試驗、共463至538名膝關節退化性關節炎患者的系統性回顧與統合分析顯示，騎腳踏車運動在治療結束時可改善疼痛（中等至低確定性證據）及日常活動能力（中等確定性證據），但對生活品質及運動／休閒功能的改善尚不明確，且目前無法確定最佳運動劑量或持續時間。",
+      "category": "療效",
+      "quote": "Cycling-based exercise favored KOOS pain (MD = 6.15, 95% CI: 1.34-10.96; p = 0.022; I 2 = 75.8%; low-certainty evidence), ADL (MD = 5.73, 95% CI: 2.66-8.80; p = 0.005; moderate-certainty evidence), and symptoms (MD = 3.05, 95% CI: 0.29-5.82; p = 0.036; moderate-certainty evidence).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43129057/",
+      "query": "knee osteoarthritis treatment guidelines",
+      "flags": [
+        "含劑量或用藥頻率，需特別確認"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "F1960 雖提及騎腳踏車為適合的有氧運動之一，但為一般性運動建議，未引用系統性回顧與統合分析證據說明騎腳踏車對膝關節退化性關節炎患者疼痛及日常活動能力的具體改善效果。"
+    },
+    {
+      "claim_zh": "一項納入7個獨立研究群體、共1,017名接受關節內注射2.5%聚丙烯醯胺水膠（PAAG）之退化性關節炎患者的系統性回顧顯示，注射後約1年在疼痛、僵硬及身體功能方面有臨床意義的改善，部分追蹤至5年仍有持續改善；但注射後疼痛、積液及腫脹發生率為10.7%至16.6%，淺層及深層感染分別為1.0%及0.6%，且目前證據多為未對照研究，無法確認其優於其他關節內注射治療。",
+      "category": "療效",
+      "quote": "Meta-analysis of four studies demonstrated improvements at 12 months in WOMAC pain (mean change [MC], -15.15; 95% confidence interval [CI], -20.13 to -10.18; I 2 = 82.2%), stiffness (MC, -12.46; 95% CI, -17.95 to -6.96; I 2 = 72.3%), and physical function (MC, -12.95; 95% CI, -19.03 to -6.87; I 2 = 84.4%).",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43054745/",
+      "query": "knee osteoarthritis treatment guidelines",
+      "flags": [
+        "證據等級不足：療效類說法目前只有「文獻回顧」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "F1396 提及增生療法與 PRP 注射，但未涵蓋聚丙烯醯胺水膠（PAAG）關節內注射的療效與副作用資料。"
+    },
+    {
+      "claim_zh": "同上系統性回顧指出，關節內注射2.5% PAAG的現有證據以未對照研究為主，無法將改善歸因於PAAG本身，與對照試驗比較的證據亦未建立其優於其他關節內注射治療的結論，仍需更多隨機對照試驗來確認比較療效及長期安全性。",
+      "category": "風險與副作用",
+      "quote": "However, predominantly uncontrolled evidence limits attribution to PAAG, and comparative evidence has not established superiority over other intra-articular treatments.",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/43054745/",
+      "query": "knee osteoarthritis treatment guidelines",
+      "flags": [
+        "證據等級不足：風險與副作用類說法目前只有「文獻回顧」來源"
+      ],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "現有 FAQ 未討論 PAAG 注射證據的侷限性（以未對照研究為主、無法確認優於其他注射治療）。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43001024/",
+      "title": "Incidence of adverse events with topical and oral nonsteroidal anti-inflammatory drugs for chronic knee pain: a systematic review with meta-analysis and meta-regression.（Pain management）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2026-Nov",
+      "fetched_at": "2026-12-22T05:11:05+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42824162/",
+      "title": "Immunometabolic crosstalk in knee osteoarthritis: a bibliometric and translational analysis (2000-2025).（Frontiers in immunology）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026",
+      "fetched_at": "2026-12-22T05:11:05+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42706850/",
+      "title": "Second-to-Fourth Digit (2D:4D) Ratio as A Risk Factor for Osteoporosis and Osteoarthritis: A Systematic Review.（American journal of human biology : the official journal of the Human Biology Council）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Sep",
+      "fetched_at": "2026-12-22T05:11:05+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/rheumatoidarthritis.html",
+      "title": "Rheumatoid Arthritis",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:11:07+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://medlineplus.gov/arthritis.html",
+      "title": "Arthritis",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:11:07+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://medlineplus.gov/hipinjuriesanddisorders.html",
+      "title": "Hip Injuries and Disorders",
+      "domain": "medlineplus.gov",
+      "provider": "medlineplus",
+      "evidence_level": "official_education",
+      "published_at": "",
+      "fetched_at": "2026-12-22T05:11:07+00:00",
+      "attribution": "Source: MedlinePlus, National Library of Medicine (Public Domain).",
+      "language": "en",
+      "evidence_label": "官方衛教",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129057/",
+      "title": "Effects of cycling-based exercise on KOOS domains in adults with KOA: a systematic review and meta-analysis.（Frontiers in sports and active living）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026",
+      "fetched_at": "2026-12-22T05:11:24+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": true
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43069239/",
+      "title": "Clinical outcome in patients undergoing ACL reconstruction in the presence of concomitant MCL injury: a systematic review and meta-analysis.（Journal of orthopaedic surgery and research）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "systematic_review",
+      "published_at": "2026-Aug",
+      "fetched_at": "2026-12-22T05:11:24+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "系統性回顧／統合分析",
+      "tier": 2,
+      "cited": false
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43054745/",
+      "title": "Clinical outcomes and safety of intra-articular 2.5% polyacrylamide hydrogel for knee osteoarthritis: A systematic review and meta-analysis.（Journal of experimental orthopaedics）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2026-Oct",
+      "fetched_at": "2026-12-22T05:11:24+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 1538,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-what",
+      "question": "膝關節退化性關節炎是什麼？"
+    },
+    {
+      "id": 1539,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-suitable",
+      "question": "膝關節退化性關節炎適合哪些族群評估進行？"
+    },
+    {
+      "id": 1540,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-risk",
+      "question": "膝關節退化性關節炎有哪些風險與注意事項？"
+    },
+    {
+      "id": 1541,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-recovery",
+      "question": "膝關節退化性關節炎術後或日常照護應注意哪些重點？"
+    },
+    {
+      "id": 1542,
+      "topic_key": "prefill-icd-m179-knee-osteoarthritis-when_to_see_doctor",
+      "question": "膝關節退化性關節炎出現哪些異常情況時需要儘速就醫？"
+    },
+    {
+      "id": 1072,
+      "topic_key": "icd-m179-knee-osteoarthritis",
+      "question": "膝關節退化一定要開刀嗎？"
+    },
+    {
+      "id": 1960,
+      "topic_key": "trend-aa28daf0",
+      "question": "每天通勤走很多路，還需要額外運動嗎？適合哪些族群評估進行？"
+    },
+    {
+      "id": 1396,
+      "topic_key": "prefill-hao-prolotherapy-prp-suitable",
+      "question": "骨科再生醫學增生與PRP注射治療適合哪些族群評估進行？"
+    }
+  ],
+  "suggested_questions": [
+    "膝關節退化性關節炎的危險因子有哪些？除了年齡和體重外還有哪些需要注意？",
+    "代謝症候群或慢性發炎與膝關節退化性關節炎有關係嗎？",
+    "騎腳踏車對膝關節退化性關節炎有幫助嗎？怎樣的運動量和強度比較合適？",
+    "關節內注射聚丙烯醯胺水膠（PAAG）是什麼？效果如何？有哪些可能的副作用？",
+    "除了軟骨磨損之外，還有哪些機轉會導致膝關節退化性關節炎惡化？"
+  ],
+  "db_writes": 0
+}

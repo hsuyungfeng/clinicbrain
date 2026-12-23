@@ -1,0 +1,194 @@
+{
+  "schema": "clinicbrain.research.evidence_pack/v1",
+  "topic": "粉瘤",
+  "topic_en": "cutaneous epidermoid cyst",
+  "generated_at": "2026-12-22T04:00:37+00:00",
+  "model_id": "/models/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+  "params": {
+    "breadth": 2,
+    "depth": 1,
+    "providers": [
+      "pubmed",
+      "medlineplus"
+    ],
+    "recent_years": 5,
+    "evidence_filter": true,
+    "max_llm_calls": 24,
+    "max_sources": 30,
+    "time_budget_seconds": 2700.0,
+    "page_chars": 12000,
+    "population": {
+      "include": [
+        "skin",
+        "cutaneous",
+        "subcutaneous",
+        "sebaceous"
+      ],
+      "exclude": [
+        "intradiploic",
+        "intracranial",
+        "skull",
+        "calvarial",
+        "intracerebral",
+        "spinal",
+        "intraspinal",
+        "conus",
+        "medullaris",
+        "clitoral",
+        "paraclitoral",
+        "vulvar",
+        "genital",
+        "dental",
+        "radicular",
+        "odontogenic",
+        "dermoid",
+        "板障",
+        "顱內",
+        "顱骨",
+        "脊髓",
+        "陰蒂",
+        "外陰",
+        "牙根"
+      ]
+    }
+  },
+  "run": {
+    "llm_calls": 3,
+    "elapsed_seconds": 34.9,
+    "sources_seen": 1,
+    "sources_cited": 1,
+    "stop_reason": "正常完成",
+    "dropped": {
+      "已處理過的網址": 1
+    },
+    "errors": []
+  },
+  "queries": [
+    {
+      "query_en": "epidermoid cyst etiology pathogenesis risk factors",
+      "query_zh": "粉瘤 成因 危險因子",
+      "goal": "瞭解粉瘤（表皮囊腫）的成因機制與已知危險因子，例如皮膚外傷、毛囊阻塞、遺傳傾向等；找到結果後進一步追蹤哪些族群屬於高風險、是否與特定皮膚疾病相關。",
+      "depth_level": 0
+    },
+    {
+      "query_en": "epidermoid cyst treatment excision outcomes complications",
+      "query_zh": "粉瘤 治療 手術切除 術後照護 復發",
+      "goal": "瞭解粉瘤的治療選項（觀察、切除手術、類固醇注射等）、各類治療的效果與復發率、術後照護要點及可能的併發症（感染、疤痕）；找到結果後追蹤術後感染預防建議與何時需要就醫的指標。",
+      "depth_level": 0
+    }
+  ],
+  "learnings": [
+    {
+      "claim_zh": "粉瘤（表皮囊腫／皮脂囊腫）是常見的良性皮膚病變，臨床上有多種外科處理方式，其中完整切除（含 entire cyst wall）的術式與較低的復發率相關。",
+      "category": "定義與成因",
+      "quote": "Complete surgical excision was consistently associated with lower recurrence rates compared with incision and drainage",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/41769601/",
+      "query": "epidermoid cyst etiology pathogenesis risk factors",
+      "flags": [],
+      "faq_status": "new",
+      "faq_id": null,
+      "faq_note": "L1 提到「完整切除（含 entire cyst wall）的術式與較低的復發率相關」，現有粉瘤相關 FAQ（F20、F44、F45、F46、F47、F113–F124）均未提及囊壁完整切除與復發率之間的關聯。F20 雖有提到「完整切除」一詞，但僅作為醫師評估選項之一，並未說明完整切除囊壁可降低復發率此一研究發現。"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41769601/",
+      "title": "Surgical Excision Versus Incision and Drainage for Epidermoid (Sebaceous) Cysts: A Systematic Review.（Cureus）",
+      "domain": "pubmed.ncbi.nlm.nih.gov",
+      "provider": "pubmed",
+      "evidence_level": "review",
+      "published_at": "2026-Jan",
+      "fetched_at": "2026-12-22T04:00:11+00:00",
+      "attribution": "資料來源：PubMed, National Library of Medicine",
+      "language": "en",
+      "evidence_label": "文獻回顧",
+      "tier": 4,
+      "cited": true
+    }
+  ],
+  "existing_faqs": [
+    {
+      "id": 20,
+      "topic_key": "insurance-diagnosis-certificates",
+      "question": "粉瘤可以怎麼治療？"
+    },
+    {
+      "id": 44,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤什麼情況下需要考慮手術切除？"
+    },
+    {
+      "id": 45,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 5"
+    },
+    {
+      "id": 46,
+      "topic_key": "doc-Lipoma",
+      "question": "【診所文件】Lipoma - 指示 6"
+    },
+    {
+      "id": 47,
+      "topic_key": "doc-Lipoma",
+      "question": "粉瘤沒有發炎時，日常要注意什麼？"
+    },
+    {
+      "id": 113,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "關於「未感染粉瘤微創吸引切割刀手術應用」有哪些重點？"
+    },
+    {
+      "id": 114,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "未感染粉瘤的微創吸引切割刀手術是什麼？"
+    },
+    {
+      "id": 115,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 3"
+    },
+    {
+      "id": 118,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 6"
+    },
+    {
+      "id": 119,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 7"
+    },
+    {
+      "id": 120,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 8"
+    },
+    {
+      "id": 121,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 9"
+    },
+    {
+      "id": 122,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 10"
+    },
+    {
+      "id": 123,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 11"
+    },
+    {
+      "id": 124,
+      "topic_key": "doc-未感染粉瘤微創吸引切割刀手術應用",
+      "question": "【診所文件】未感染粉瘤微創吸引切割刀手術應用 - 指示 12"
+    }
+  ],
+  "suggested_questions": [
+    "粉瘤手術後為什麼還是會復發？完整切除囊壁與復發率有什麼關係？",
+    "粉瘤（表皮囊腫）和脂肪瘤有什麼不同？",
+    "粉瘤需要切除時，傳統切除與微創切除在完整移除囊壁方面有何差異？",
+    "粉瘤囊壁沒有完全移除會有什麼後果？",
+    "粉瘤切除術後如何降低復發機會？"
+  ],
+  "db_writes": 0
+}

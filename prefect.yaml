@@ -86,7 +86,7 @@ deployments:
     schedules:
       - cron: "15 4 * * 3,0"
         timezone: "Asia/Taipei"
-        active: false
+        active: true
 
   - name: clinicbrain-daily-refresh
     version: "1.0.0"
